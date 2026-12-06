@@ -42,10 +42,10 @@ def xg_distribution(attack: tuple[int, int], defence: tuple[int, int], marked: t
     """
     marked_red, marked_size = marked
     out: Counter = Counter()
-    for k_a, p_a in enumerate(hypergeometric(*attack, s["chance_draws"])):
+    for k_a, p_a in enumerate(hypergeometric(*attack, s["attacker_draws"])):
         for k_d, p_d in enumerate(hypergeometric(*defence, s["defender_draws"])):
             c = min(k_a, k_d)
-            out[Fraction(marked_red + k_a - c, marked_size + s["chance_draws"] - c)] += p_a * p_d
+            out[Fraction(marked_red + k_a - c, marked_size + s["attacker_draws"] - c)] += p_a * p_d
     return out
 
 
@@ -56,7 +56,7 @@ def per_shot(j: int, k: int, s: dict) -> Counter:
         (team, xG value) to probability; empty when who shoots can never be decided.
 
     """
-    home, away = (j + s["home_extra_red"], s["match_urn_size"] + s["home_extra_red"]), (k, s["match_urn_size"])
+    home, away = (j + s["home_balls"], s["match_urn_size"] + s["home_balls"]), (k, s["match_urn_size"])
     draws, margin = s["who_shoots_draws"], s["big_chance_margin"]
     p_home, p_away = hypergeometric(*home, draws), hypergeometric(*away, draws)
     pairs = [(a, b, p_home[a] * p_away[b]) for a in range(draws + 1) for b in range(draws + 1)]
@@ -66,7 +66,7 @@ def per_shot(j: int, k: int, s: dict) -> Counter:
     q = sum(p for a, b, p in pairs if a > b) / (1 - tie)
     beta_h = sum(p for a, b, p in pairs if a - b >= margin) / (1 - tie)
     beta_a = sum(p for a, b, p in pairs if b - a >= margin) / (1 - tie)
-    ordinary = (s["marked_red"], s["marked_red"] + s["marked_white"])
+    ordinary = (s["ordinary_marked_red"], s["ordinary_marked_red"] + s["ordinary_marked_white"])
     big = (s["big_chance_marked_red"], s["big_chance_marked_red"] + s["big_chance_marked_white"])
     out: Counter = Counter()
     for team, att, dfn, total, share in (("H", home, away, q, beta_h), ("A", away, home, 1 - q, beta_a)):
@@ -98,7 +98,7 @@ def simulated_shot(j: int, k: int, s: dict, rng: np.random.Generator) -> tuple[s
         The team that shot, "H" or "A", and the shot's xG.
 
     """
-    urns = {True: (j + s["home_extra_red"], s["match_urn_size"] + s["home_extra_red"]), False: (k, s["match_urn_size"])}
+    urns = {True: (j + s["home_balls"], s["match_urn_size"] + s["home_balls"]), False: (k, s["match_urn_size"])}
     is_home, margin = finish(who_shoots(urns[True], urns[False], s["who_shoots_draws"], rng))
     is_big = margin >= s["big_chance_margin"]
     red, size = finish(build_shot_urn(urns, s, rng, is_home=is_home, is_big_chance=is_big))
