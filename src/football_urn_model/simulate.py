@@ -29,7 +29,7 @@ def model_settings() -> dict[str, int]:
     """Return starting values for every model parameter; none of them is decided yet.
 
     Returns:
-        Parameter name to value. Comments give the notation in docs/design.md.
+        Parameter name to value. Comments give the symbols of the book, section 4.1.
 
     """
     return {
@@ -37,18 +37,18 @@ def model_settings() -> dict[str, int]:
         "red_min": 10,  # red balls in the skill pool of the weakest team
         "red_max": 25,  # ... and of the strongest team
         "match_urn_size": 20,  # M_u
-        "home_extra_red": 1,  # m_h; at least 1, so that both match urns can never be all white (who_shoots)
+        "home_balls": 1,  # x_H; at least 1, so that both match urns can never be all white (who_shoots)
         "rounds": 100,  # n
         "tempo_urn_size": 4,  # M_t
         "tempo_urn_red": 1,  # m_t; average shots per match = rounds * tempo_urn_red / tempo_urn_size
-        "who_shoots_draws": 3,  # k_w
-        "chance_draws": 5,  # k_c
-        "defender_draws": 1,  # k_d
-        "big_chance_margin": 2,  # winning phase 4 by at least this many red balls makes the shot a big chance
-        "marked_red": 1,  # marked balls added to the shot urn of an ordinary shot; marked red counts as red
-        "marked_white": 20,
-        "big_chance_marked_red": 8,  # ... and of a big chance
-        "big_chance_marked_white": 12,
+        "who_shoots_draws": 3,  # K_s
+        "attacker_draws": 5,  # K_a
+        "defender_draws": 1,  # K_d
+        "big_chance_margin": 2,  # b
+        "ordinary_marked_red": 1,  # x_o
+        "ordinary_marked_white": 20,  # X_o - x_o
+        "big_chance_marked_red": 8,  # x_b
+        "big_chance_marked_white": 12,  # X_b - x_b
     }
 
 
@@ -122,7 +122,7 @@ def play_match(
     pool_size, urn_size, home_extra = (
         settings["skill_pool_size"],
         settings["match_urn_size"],
-        settings["home_extra_red"],
+        settings["home_balls"],
     )
     home_red = int(rng.hypergeometric(home_red_balls, pool_size - home_red_balls, urn_size))
     yield ("match urn", True, urn_size, home_red, home_extra)
@@ -200,15 +200,15 @@ def build_shot_urn(
 
     """
     (shooter_red, shooter_size), (defender_red, defender_size) = urns[is_home], urns[not is_home]
-    chance_red = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, settings["chance_draws"]))
-    yield ("chance balls", is_home, settings["chance_draws"], chance_red, is_big_chance)
+    chance_red = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, settings["attacker_draws"]))
+    yield ("chance balls", is_home, settings["attacker_draws"], chance_red, is_big_chance)
     defender_drawn = int(rng.hypergeometric(defender_red, defender_size - defender_red, settings["defender_draws"]))
     cancelled = min(chance_red, defender_drawn)
     if is_big_chance:
         marked_red, marked_white = settings["big_chance_marked_red"], settings["big_chance_marked_white"]
     else:
-        marked_red, marked_white = settings["marked_red"], settings["marked_white"]
+        marked_red, marked_white = settings["ordinary_marked_red"], settings["ordinary_marked_white"]
     shot_urn_red = chance_red - cancelled + marked_red
-    shot_urn_size = settings["chance_draws"] - cancelled + marked_red + marked_white
+    shot_urn_size = settings["attacker_draws"] - cancelled + marked_red + marked_white
     yield ("defender balls", not is_home, settings["defender_draws"], defender_drawn, shot_urn_red, shot_urn_size)
     return shot_urn_red, shot_urn_size  # ruff: ignore[return-in-generator] - read by play_match with yield from
