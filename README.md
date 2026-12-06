@@ -35,6 +35,22 @@ Record for each shot: the round, the shooting team, its xG and whether it was a 
 
 After the match the red h-marked balls are removed and the rest of the balls are placed back in the skill pool.
 
+## Code map
+
+The book in `docs/book/` is the only description of the model's maths. The code says where it follows the book: each
+module below names the part of the book it implements, and docstrings cite section numbers, for example "section
+5.4". The check scripts show that the code and the book agree.
+
+| Module | Book | Command |
+| --- | --- | --- |
+| `simulate.py` | Chapter 4: one match and one season with fixed skill | `uv run simulate` |
+| `simulate_league.py` | Chapter 4: made-up teams whose skill changes over time, stored in SQLite (data for appendix B) | `uv run simulate-league` |
+| `app.py` | Chapter 4, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
+| `calibrate.py` | Appendix B.1: the rough fit | `uv run calibrate` |
+| `data.py` | Real Premier League matches and shots from Understat | – |
+| `scripts/check_chapter5.py` | Chapter 5 and appendix A, checked against the simulator | `uv run python scripts/check_chapter5.py` |
+| `chapters.py`, `shot_counts.py`, `shot_quality.py` | `docs/design.md` and `docs/data-analysis.md`, from before the book | `uv run chapters`, `uv run shot-counts`, `uv run shot-quality` |
+
 ## Running
 
 ### Prerequisites
