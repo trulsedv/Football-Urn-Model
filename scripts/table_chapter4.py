@@ -18,14 +18,15 @@ def main() -> None:
     s = model_settings()
     matchups = example_matchups()
 
-    tables = [shot_count_table(s)]
-    rows = {"S": [], "xG_H": [], "xG_A": [], "G_H": [], "G_A": []}
+    shots = shot_count_moments(s)
+    rows = {"N": [], "S": [], "xG_H": [], "xG_A": [], "G_H": [], "G_A": []}
     for home_red, away_red in matchups:
         cells = match_urn_cells(s, home_red, away_red)
         values = matchup_values(s, cells)
+        values["N"] = shots
         for name, moments in values.items():
             rows[name].append((home_red, away_red, *moments))
-    tables += [skill_table(name, rows[name]) for name in rows]
+    tables = [quantity_table(name, rows[name]) for name in rows]
 
     text = "\n\n".join(tables)
     write_into_chapter(text, Path("docs/book/04-model-mechanics.md"))
@@ -189,37 +190,36 @@ def matchup_values(s: dict, cells: list[dict]) -> dict[str, tuple[float, float, 
     return {name: mixture_moments(part) for name, part in parts.items()}
 
 
-def shot_count_table(s: dict) -> str:
-    """Section 4.3: the binomial number of shots in a match, the same for every matchup.
+def shot_count_moments(s: dict) -> tuple[float, float, float]:
+    """Section 4.3: the mean, variance and skewness of the binomial number of shots, the same for every matchup.
 
     Returns:
-        The table as Markdown.
+        Mean, variance and skewness.
 
     """
     n, p = s["rounds"], s["tempo_urn_red"] / s["tempo_urn_size"]
-    skewness = (1 - 2 * p) / sqrt(n * p * (1 - p))
-    lines = ["**Shots in a match, N** (every matchup)", "", "| Mean | Variance | Skewness |", "| ---: | ---: | ---: |"]
-    lines.append(f"| {n * p:.4g} | {n * p * (1 - p):.4g} | {skewness:.4g} |")
-    return "\n".join(lines)
+    return n * p, n * p * (1 - p), (1 - 2 * p) / sqrt(n * p * (1 - p))
 
 
-def skill_table(name: str, rows: list[tuple]) -> str:
-    """Format one quantity for the nine matchups as a Markdown table.
+def quantity_table(name: str, rows: list[tuple]) -> str:
+    """Format one quantity as a Markdown table: a row per matchup and statistic, a column per source of values.
 
     Returns:
         The table as Markdown.
 
     """
     titles = {
+        "N": "Shots in a match, N",
         "S": "Home share of shots, S",
         "xG_H": "xG of a home shot",
         "xG_A": "xG of an away shot",
         "G_H": "Home goals",
         "G_A": "Away goals",
     }
-    lines = [f"**{titles[name]}**", "", "| Home red | Away red | Mean | Variance | Skewness |"]
-    lines.append("| ---: | ---: | ---: | ---: | ---: |")
-    lines += [f"| {h} | {a} | {mean:.4g} | {variance:.4g} | {skew:.4g} |" for h, a, mean, variance, skew in rows]
+    lines = [f"**{titles[name]}**", "", "| Home red | Away red | Statistic | Formula |", "| ---: | ---: | --- | ---: |"]
+    for home_red, away_red, *moments in rows:
+        for statistic, value in zip(("Mean", "Variance", "Skewness"), moments, strict=True):
+            lines.append(f"| {home_red} | {away_red} | {statistic} | {value:.4g} |")
     return "\n".join(lines)
 
 

@@ -210,92 +210,209 @@ $$
 
 ## 4.8 The formulas for nine matchups
 
-The tables give the mean, variance and skewness of each observable step of a match for nine kinds of matchup, with
-the parameters of appendix B.1. A matchup is given only by the red balls in the two skill pools: three totals of red
-balls (26, 34 and 42), each with the home team 6 red balls weaker than the away team, as strong, and 6 stronger.
+The tables give the mean, variance and skewness of each observable step of a match for nine kinds of matchup, with the
+parameters of appendix B.1. Each table has one row for each matchup and statistic. A matchup is given only by the red
+balls in the two skill pools: three totals of red balls (26, 34 and 42), each with the home team 6 red balls weaker than
+the away team, as strong, and 6 stronger.
 
-The shot count does not depend on the teams (section 4.3). The other values combine this chapter's formulas over the
-match urns the two skill pools can give, each pair of match urns weighted by its probability from section 4.2. Given
-the match urns, the home share of shots is binomial over the shots (section 4.4), the xG of a team's shot mixes its
-ordinary and big chances (section 4.5), and each round gives a team a goal with the probability of a shot that it
-takes and scores, so its goals are binomial over the $n$ rounds (sections 4.3 to 4.6). The pair of match urns in
-which both are all red is left out, since who shoots is never decided there; its probability is below $10^{-15}$ for
-every matchup.
+The shot count does not depend on the teams (section 4.3), so its values are the same for every matchup. The other
+values combine this chapter's formulas over the match urns the two skill pools can give, each pair of match urns
+weighted by its probability from section 4.2. Given the match urns, the home share of shots is binomial over the shots
+(section 4.4), the xG of a team's shot mixes its ordinary and big chances (section 4.5), and each round gives a team a
+goal with the probability of a shot that it takes and scores, so its goals are binomial over the $n$ rounds (sections
+4.3 to 4.6). The pair of match urns in which both are all red is left out, since who shoots is never decided there; its
+probability is below $10^{-15}$ for every matchup.
 
 <!-- table 4.8 start -->
-**Shots in a match, N** (every matchup)
+**Shots in a match, N**
 
-| Mean | Variance | Skewness |
-| ---: | ---: | ---: |
-| 25 | 18.75 | 0.1155 |
+| Home red | Away red | Statistic | Formula |
+| ---: | ---: | --- | ---: |
+| 10 | 16 | Mean | 25 |
+| 10 | 16 | Variance | 18.75 |
+| 10 | 16 | Skewness | 0.1155 |
+| 13 | 13 | Mean | 25 |
+| 13 | 13 | Variance | 18.75 |
+| 13 | 13 | Skewness | 0.1155 |
+| 16 | 10 | Mean | 25 |
+| 16 | 10 | Variance | 18.75 |
+| 16 | 10 | Skewness | 0.1155 |
+| 14 | 20 | Mean | 25 |
+| 14 | 20 | Variance | 18.75 |
+| 14 | 20 | Skewness | 0.1155 |
+| 17 | 17 | Mean | 25 |
+| 17 | 17 | Variance | 18.75 |
+| 17 | 17 | Skewness | 0.1155 |
+| 20 | 14 | Mean | 25 |
+| 20 | 14 | Variance | 18.75 |
+| 20 | 14 | Skewness | 0.1155 |
+| 18 | 24 | Mean | 25 |
+| 18 | 24 | Variance | 18.75 |
+| 18 | 24 | Skewness | 0.1155 |
+| 21 | 21 | Mean | 25 |
+| 21 | 21 | Variance | 18.75 |
+| 21 | 21 | Skewness | 0.1155 |
+| 24 | 18 | Mean | 25 |
+| 24 | 18 | Variance | 18.75 |
+| 24 | 18 | Skewness | 0.1155 |
 
 **Home share of shots, S**
 
-| Home red | Away red | Mean | Variance | Skewness |
-| ---: | ---: | ---: | ---: | ---: |
-| 10 | 16 | 0.4726 | 0.05167 | 0.2378 |
-| 13 | 13 | 0.5964 | 0.05082 | -0.1557 |
-| 16 | 10 | 0.7148 | 0.042 | -0.5625 |
-| 14 | 20 | 0.4694 | 0.04777 | 0.1695 |
-| 17 | 17 | 0.5773 | 0.04726 | -0.1564 |
-| 20 | 14 | 0.6813 | 0.04101 | -0.4901 |
-| 18 | 24 | 0.4676 | 0.04553 | 0.1385 |
-| 21 | 21 | 0.5652 | 0.0452 | -0.1491 |
-| 24 | 18 | 0.6598 | 0.0403 | -0.442 |
+| Home red | Away red | Statistic | Formula |
+| ---: | ---: | --- | ---: |
+| 10 | 16 | Mean | 0.4726 |
+| 10 | 16 | Variance | 0.05167 |
+| 10 | 16 | Skewness | 0.2378 |
+| 13 | 13 | Mean | 0.5964 |
+| 13 | 13 | Variance | 0.05082 |
+| 13 | 13 | Skewness | -0.1557 |
+| 16 | 10 | Mean | 0.7148 |
+| 16 | 10 | Variance | 0.042 |
+| 16 | 10 | Skewness | -0.5625 |
+| 14 | 20 | Mean | 0.4694 |
+| 14 | 20 | Variance | 0.04777 |
+| 14 | 20 | Skewness | 0.1695 |
+| 17 | 17 | Mean | 0.5773 |
+| 17 | 17 | Variance | 0.04726 |
+| 17 | 17 | Skewness | -0.1564 |
+| 20 | 14 | Mean | 0.6813 |
+| 20 | 14 | Variance | 0.04101 |
+| 20 | 14 | Skewness | -0.4901 |
+| 18 | 24 | Mean | 0.4676 |
+| 18 | 24 | Variance | 0.04553 |
+| 18 | 24 | Skewness | 0.1385 |
+| 21 | 21 | Mean | 0.5652 |
+| 21 | 21 | Variance | 0.0452 |
+| 21 | 21 | Skewness | -0.1491 |
+| 24 | 18 | Mean | 0.6598 |
+| 24 | 18 | Variance | 0.0403 |
+| 24 | 18 | Skewness | -0.442 |
 
 **xG of a home shot**
 
-| Home red | Away red | Mean | Variance | Skewness |
-| ---: | ---: | ---: | ---: | ---: |
-| 10 | 16 | 0.09922 | 0.009587 | 2.101 |
-| 13 | 13 | 0.1132 | 0.01163 | 1.768 |
-| 16 | 10 | 0.1273 | 0.01354 | 1.504 |
-| 14 | 20 | 0.1169 | 0.01222 | 1.681 |
-| 17 | 17 | 0.1307 | 0.01404 | 1.439 |
-| 20 | 14 | 0.1449 | 0.01575 | 1.23 |
-| 18 | 24 | 0.133 | 0.01436 | 1.4 |
-| 21 | 21 | 0.1468 | 0.01598 | 1.204 |
-| 24 | 18 | 0.1611 | 0.01751 | 1.028 |
+| Home red | Away red | Statistic | Formula |
+| ---: | ---: | --- | ---: |
+| 10 | 16 | Mean | 0.09922 |
+| 10 | 16 | Variance | 0.009587 |
+| 10 | 16 | Skewness | 2.101 |
+| 13 | 13 | Mean | 0.1132 |
+| 13 | 13 | Variance | 0.01163 |
+| 13 | 13 | Skewness | 1.768 |
+| 16 | 10 | Mean | 0.1273 |
+| 16 | 10 | Variance | 0.01354 |
+| 16 | 10 | Skewness | 1.504 |
+| 14 | 20 | Mean | 0.1169 |
+| 14 | 20 | Variance | 0.01222 |
+| 14 | 20 | Skewness | 1.681 |
+| 17 | 17 | Mean | 0.1307 |
+| 17 | 17 | Variance | 0.01404 |
+| 17 | 17 | Skewness | 1.439 |
+| 20 | 14 | Mean | 0.1449 |
+| 20 | 14 | Variance | 0.01575 |
+| 20 | 14 | Skewness | 1.23 |
+| 18 | 24 | Mean | 0.133 |
+| 18 | 24 | Variance | 0.01436 |
+| 18 | 24 | Skewness | 1.4 |
+| 21 | 21 | Mean | 0.1468 |
+| 21 | 21 | Variance | 0.01598 |
+| 21 | 21 | Skewness | 1.204 |
+| 24 | 18 | Mean | 0.1611 |
+| 24 | 18 | Variance | 0.01751 |
+| 24 | 18 | Skewness | 1.028 |
 
 **xG of an away shot**
 
-| Home red | Away red | Mean | Variance | Skewness |
-| ---: | ---: | ---: | ---: | ---: |
-| 10 | 16 | 0.1108 | 0.01141 | 1.823 |
-| 13 | 13 | 0.09759 | 0.009429 | 2.153 |
-| 16 | 10 | 0.08462 | 0.007353 | 2.595 |
-| 14 | 20 | 0.1283 | 0.01384 | 1.483 |
-| 17 | 17 | 0.1147 | 0.01203 | 1.729 |
-| 20 | 14 | 0.1015 | 0.01012 | 2.028 |
-| 18 | 24 | 0.1446 | 0.01584 | 1.238 |
-| 21 | 21 | 0.1309 | 0.0142 | 1.437 |
-| 24 | 18 | 0.1176 | 0.01248 | 1.665 |
+| Home red | Away red | Statistic | Formula |
+| ---: | ---: | --- | ---: |
+| 10 | 16 | Mean | 0.1108 |
+| 10 | 16 | Variance | 0.01141 |
+| 10 | 16 | Skewness | 1.823 |
+| 13 | 13 | Mean | 0.09759 |
+| 13 | 13 | Variance | 0.009429 |
+| 13 | 13 | Skewness | 2.153 |
+| 16 | 10 | Mean | 0.08462 |
+| 16 | 10 | Variance | 0.007353 |
+| 16 | 10 | Skewness | 2.595 |
+| 14 | 20 | Mean | 0.1283 |
+| 14 | 20 | Variance | 0.01384 |
+| 14 | 20 | Skewness | 1.483 |
+| 17 | 17 | Mean | 0.1147 |
+| 17 | 17 | Variance | 0.01203 |
+| 17 | 17 | Skewness | 1.729 |
+| 20 | 14 | Mean | 0.1015 |
+| 20 | 14 | Variance | 0.01012 |
+| 20 | 14 | Skewness | 2.028 |
+| 18 | 24 | Mean | 0.1446 |
+| 18 | 24 | Variance | 0.01584 |
+| 18 | 24 | Skewness | 1.238 |
+| 21 | 21 | Mean | 0.1309 |
+| 21 | 21 | Variance | 0.0142 |
+| 21 | 21 | Skewness | 1.437 |
+| 24 | 18 | Mean | 0.1176 |
+| 24 | 18 | Variance | 0.01248 |
+| 24 | 18 | Skewness | 1.665 |
 
 **Home goals**
 
-| Home red | Away red | Mean | Variance | Skewness |
-| ---: | ---: | ---: | ---: | ---: |
-| 10 | 16 | 1.172 | 1.728 | 1.408 |
-| 13 | 13 | 1.687 | 2.508 | 1.15 |
-| 16 | 10 | 2.274 | 3.32 | 0.95 |
-| 14 | 20 | 1.372 | 2.095 | 1.338 |
-| 17 | 17 | 1.887 | 2.893 | 1.114 |
-| 20 | 14 | 2.469 | 3.721 | 0.9331 |
-| 18 | 24 | 1.555 | 2.439 | 1.282 |
-| 21 | 21 | 2.074 | 3.256 | 1.079 |
-| 24 | 18 | 2.657 | 4.097 | 0.9128 |
+| Home red | Away red | Statistic | Formula |
+| ---: | ---: | --- | ---: |
+| 10 | 16 | Mean | 1.172 |
+| 10 | 16 | Variance | 1.728 |
+| 10 | 16 | Skewness | 1.408 |
+| 13 | 13 | Mean | 1.687 |
+| 13 | 13 | Variance | 2.508 |
+| 13 | 13 | Skewness | 1.15 |
+| 16 | 10 | Mean | 2.274 |
+| 16 | 10 | Variance | 3.32 |
+| 16 | 10 | Skewness | 0.95 |
+| 14 | 20 | Mean | 1.372 |
+| 14 | 20 | Variance | 2.095 |
+| 14 | 20 | Skewness | 1.338 |
+| 17 | 17 | Mean | 1.887 |
+| 17 | 17 | Variance | 2.893 |
+| 17 | 17 | Skewness | 1.114 |
+| 20 | 14 | Mean | 2.469 |
+| 20 | 14 | Variance | 3.721 |
+| 20 | 14 | Skewness | 0.9331 |
+| 18 | 24 | Mean | 1.555 |
+| 18 | 24 | Variance | 2.439 |
+| 18 | 24 | Skewness | 1.282 |
+| 21 | 21 | Mean | 2.074 |
+| 21 | 21 | Variance | 3.256 |
+| 21 | 21 | Skewness | 1.079 |
+| 24 | 18 | Mean | 2.657 |
+| 24 | 18 | Variance | 4.097 |
+| 24 | 18 | Skewness | 0.9128 |
 
 **Away goals**
 
-| Home red | Away red | Mean | Variance | Skewness |
-| ---: | ---: | ---: | ---: | ---: |
-| 10 | 16 | 1.461 | 2.317 | 1.298 |
-| 13 | 13 | 0.9848 | 1.545 | 1.611 |
-| 16 | 10 | 0.6033 | 0.9092 | 2.032 |
-| 14 | 20 | 1.701 | 2.744 | 1.219 |
-| 17 | 17 | 1.213 | 1.944 | 1.477 |
-| 20 | 14 | 0.8091 | 1.259 | 1.805 |
-| 18 | 24 | 1.925 | 3.145 | 1.155 |
-| 21 | 21 | 1.423 | 2.321 | 1.381 |
-| 24 | 18 | 1 | 1.595 | 1.656 |
+| Home red | Away red | Statistic | Formula |
+| ---: | ---: | --- | ---: |
+| 10 | 16 | Mean | 1.461 |
+| 10 | 16 | Variance | 2.317 |
+| 10 | 16 | Skewness | 1.298 |
+| 13 | 13 | Mean | 0.9848 |
+| 13 | 13 | Variance | 1.545 |
+| 13 | 13 | Skewness | 1.611 |
+| 16 | 10 | Mean | 0.6033 |
+| 16 | 10 | Variance | 0.9092 |
+| 16 | 10 | Skewness | 2.032 |
+| 14 | 20 | Mean | 1.701 |
+| 14 | 20 | Variance | 2.744 |
+| 14 | 20 | Skewness | 1.219 |
+| 17 | 17 | Mean | 1.213 |
+| 17 | 17 | Variance | 1.944 |
+| 17 | 17 | Skewness | 1.477 |
+| 20 | 14 | Mean | 0.8091 |
+| 20 | 14 | Variance | 1.259 |
+| 20 | 14 | Skewness | 1.805 |
+| 18 | 24 | Mean | 1.925 |
+| 18 | 24 | Variance | 3.145 |
+| 18 | 24 | Skewness | 1.155 |
+| 21 | 21 | Mean | 1.423 |
+| 21 | 21 | Variance | 2.321 |
+| 21 | 21 | Skewness | 1.381 |
+| 24 | 18 | Mean | 1 |
+| 24 | 18 | Variance | 1.595 |
+| 24 | 18 | Skewness | 1.656 |
 <!-- table 4.8 end -->
