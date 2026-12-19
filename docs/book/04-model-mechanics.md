@@ -92,10 +92,7 @@ A tie is redrawn. If both teams draw the same number of red balls, all drawn bal
 both teams draw $K_s$ balls again, and this is repeated until one team draws more red balls than the other. That team
 attacks.
 
-The model takes the redraw to end. A tie repeats for ever only if both match urns hold balls of a single colour, the
-same in both. Only white cannot happen, because the home team's h-marked balls are red. Only red needs each team to
-draw only red balls from its skill pool; for any skill pool with far fewer red balls than the match urn holds, this
-is so unlikely that the model ignores it.
+The model takes the redraw to end. A tie repeats for ever only if both match urns hold balls of a single colour, the same in both. Only white cannot happen, because the home team's h-marked balls are red. Only red needs both teams to draw only red balls from their skill pools. That is impossible if either skill pool holds fewer than $M_u$ red balls, and otherwise so unlikely, unless both skill pools are mostly red, that the model ignores it.
 
 The shot is a big chance if the attacking team drew at least $b$ more red balls than the defending team in the draw
 that decided who attacks; otherwise it is an ordinary chance. All drawn balls then go back into the match urns.
@@ -126,8 +123,7 @@ Each shot is therefore, independently of the others, a home ordinary chance with
 big chance with probability $\beta_H$, an away ordinary chance with probability $1 - q - \beta_A$, or an away big
 chance with probability $\beta_A$.
 
-Given the $N$ shots of section 4.3, the home team's shots $N_H$ are binomial, and the home share of shots is
-$S = N_H / N$:
+Given the $N$ shots of section 4.3, the home team's shots $N_H$ are binomial. The home share of shots is $S = N_H / N$, defined only for matches with at least one shot:
 
 $$
 P(N_H = j) = \binom{N}{j}\, q^{\,j} (1 - q)^{N - j}
@@ -210,20 +206,59 @@ $$
 
 ## 4.8 The formulas for nine matchups
 
-The tables give the mean, variance and skewness of each observable step of a match for nine kinds of matchup, with a set
-of example parameter values. Each table has one row for each matchup and statistic. A matchup is given only by the red
-balls in the two skill pools: three totals of red balls (26, 34 and 42), each with the home team 6 red balls weaker than
-the away team, as strong, and 6 stronger.
+The tables give the mean, variance and skewness of the shots, the home share of shots, the xG of a shot and the goals for nine kinds of matchup. The result (section 4.7) is left out. The parameters have the example values in the first table, chosen by hand before any fit. Each of the other tables has one row for each matchup and statistic. A matchup is given only by the red balls in the two skill pools: three totals of red balls (26, 34 and 42), each with the home team 6 red balls weaker than the away team, as strong, and 6 stronger.
 
-The shot count does not depend on the teams (section 4.3), so its values are the same for every matchup. The other
-values combine this chapter's formulas over the match urns the two skill pools can give, each pair of match urns
-weighted by its probability from section 4.2. Given the match urns, the home share of shots is binomial over the shots
-(section 4.4), the xG of a team's shot mixes its ordinary and big chances (section 4.5), and each round gives a team a
-goal with the probability of a shot that it takes and scores, so its goals are binomial over the $n$ rounds (sections
-4.3 to 4.6). The pair of match urns in which both are all red is left out, since who shoots is never decided there; its
-probability is below $10^{-15}$ for every matchup.
+The shot count does not depend on the teams (section 4.3), so its values are the same for every matchup. The rows are kept so that every table has the same form, and because the values in real matches can differ between matchups.
+
+The other values are found in two steps: first the moments given the two match urns, then an average over the match urns that the skill pools can give.
+
+**Given the match urns.** The home share of shots is binomial over the shots (section 4.4). Averaged over the number of shots, for matches with at least one shot, it has mean $q$, variance $q(1 - q)\,E[1/N]$ and third central moment $q(1 - q)(1 - 2q)\,E[1/N^2]$.
+
+A home shot is an ordinary chance with probability $(q - \beta_H)/q$ and a big chance with probability $\beta_H/q$. Each kind has the xG distribution of section 4.5, with means $\mu_{H,o}$ and $\mu_{H,b}$. For an away shot, $1 - q$ and $\beta_A$ take the place of $q$ and $\beta_H$.
+
+Each round gives a home goal with probability $\gamma_H$ and an away goal with probability $\gamma_A$:
+
+$$
+\gamma_H = p_t \big[(q - \beta_H)\,\mu_{H,o} + \beta_H\,\mu_{H,b}\big], \qquad
+\gamma_A = p_t \big[(1 - q - \beta_A)\,\mu_{A,o} + \beta_A\,\mu_{A,b}\big]
+$$
+
+The rounds are independent given the match urns, so a team's goals are binomial over the $n$ rounds, with mean $n\gamma$, variance $n\gamma(1 - \gamma)$ and third central moment $n\gamma(1 - \gamma)(1 - 2\gamma)$.
+
+**Over the match urns.** A pair of match urns has probability $P(m_{u,H})\,P(m_{u,A})$ from section 4.2. The average runs over parts $r$, each with a weight $\omega_r$:
+
+- Home share and goals: one part for each pair of match urns, weighted by the pair's probability.
+- xG of a home shot: two parts for each pair, ordinary and big chances, weighted by the pair's probability times $q - \beta_H$ and $\beta_H$. Match urns that give the home team more shots therefore count more, as they do when all home shots are pooled.
+- xG of an away shot: the same, with $1 - q - \beta_A$ and $\beta_A$.
+
+The weights are scaled to add up to 1. With $\mu_r$, $\sigma_r^2$ and $t_r$ the mean, variance and third central moment of part $r$:
+
+- Mean: $\mu = \sum_r \omega_r \mu_r$
+- Variance: $\sigma^2 = \sum_r \omega_r \big(\sigma_r^2 + (\mu_r - \mu)^2\big)$
+- Skewness: $\sum_r \omega_r \big(t_r + 3(\mu_r - \mu)\sigma_r^2 + (\mu_r - \mu)^3\big) / \sigma^3$
+
+The pair of match urns in which both are all red is left out, since who shoots is never decided there; its probability is below $10^{-15}$ for every matchup.
 
 <!-- table 4.8 start -->
+**Example parameter values**
+
+| Parameter | Value |
+| --- | ---: |
+| $M_s$ | 100 |
+| $M_u$ | 20 |
+| $x_H$ | 1 |
+| $n$ | 100 |
+| $M_t$ | 4 |
+| $m_t$ | 1 |
+| $K_s$ | 3 |
+| $b$ | 2 |
+| $K_a$ | 5 |
+| $K_d$ | 1 |
+| $X_o$ | 21 |
+| $x_o$ | 1 |
+| $X_b$ | 20 |
+| $x_b$ | 8 |
+
 **Shots in a match, N**
 
 | Home red | Away red | Statistic | Formula |

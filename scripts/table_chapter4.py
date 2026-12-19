@@ -26,7 +26,7 @@ def main() -> None:
         values["N"] = shots
         for name, moments in values.items():
             rows[name].append((home_red, away_red, *moments))
-    tables = [quantity_table(name, rows[name]) for name in rows]
+    tables = [parameter_table(s)] + [quantity_table(name, rows[name]) for name in rows]
 
     text = "\n\n".join(tables)
     write_into_chapter(text, Path("docs/book/04-model-mechanics.md"))
@@ -199,6 +199,34 @@ def shot_count_moments(s: dict) -> tuple[float, float, float]:
     """
     n, p = s["rounds"], s["tempo_urn_red"] / s["tempo_urn_size"]
     return n * p, n * p * (1 - p), (1 - 2 * p) / sqrt(n * p * (1 - p))
+
+
+def parameter_table(s: dict) -> str:
+    """Format the parameter values as a Markdown table, with the symbols of section 4.1.
+
+    Returns:
+        The table as Markdown.
+
+    """
+    values = {
+        "M_s": s["skill_pool_size"],
+        "M_u": s["match_urn_size"],
+        "x_H": s["home_balls"],
+        "n": s["rounds"],
+        "M_t": s["tempo_urn_size"],
+        "m_t": s["tempo_urn_red"],
+        "K_s": s["who_shoots_draws"],
+        "b": s["big_chance_margin"],
+        "K_a": s["attacker_draws"],
+        "K_d": s["defender_draws"],
+        "X_o": s["ordinary_marked_red"] + s["ordinary_marked_white"],
+        "x_o": s["ordinary_marked_red"],
+        "X_b": s["big_chance_marked_red"] + s["big_chance_marked_white"],
+        "x_b": s["big_chance_marked_red"],
+    }
+    lines = ["**Example parameter values**", "", "| Parameter | Value |", "| --- | ---: |"]
+    lines += [f"| ${symbol}$ | {value} |" for symbol, value in values.items()]
+    return "\n".join(lines)
 
 
 def quantity_table(name: str, rows: list[tuple]) -> str:
