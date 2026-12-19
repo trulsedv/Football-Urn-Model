@@ -53,8 +53,9 @@ M1 to M4, except M1C and M1D, need no real data. M6 is where the project's end g
 
 The evidence is one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot,
 goals), with its mean, variance and skewness for nine kinds of matchup: three levels of the two teams' combined
-strength, each with the home team weaker, as strong and stronger. M1A to M1C each fill one set of columns: formula,
-simulation and Premier League.
+strength, each with the home team weaker, as strong and stronger. M1A to M1D each fill one column: formula and
+simulation with example parameters, Premier League, and formula with the rough-fit parameters. The first two should
+agree, the example parameters are not expected to match the Premier League, and the rough fit should.
 
 - **M1A, formulas:** chapter 4's formulas, combined over the match urns that each matchup's skill pools can give,
   for example parameters.
@@ -64,8 +65,8 @@ simulation and Premier League.
   into the nine matchups by the teams' final points.
 - **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
   parameter choices are settled here: the skill pool size (today's values give only about 15 skill levels, which is
-  too few) and shot urns that can give every two-decimal xG. Done when the table shows the three columns and B.1's
-  values come from one command and are in `model_settings()`.
+  too few) and shot urns that can give every two-decimal xG. Done when the rough-fit column is filled and B.1's values
+  come from one command and are in `model_settings()`.
 
 ## M2. Inference (chapter 5, appendix A.1–A.2)
 
