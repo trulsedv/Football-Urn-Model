@@ -15,36 +15,36 @@ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 
 | Symbol | Meaning | Section |
 | ---------- | ------------------------------------ | ------ |
-| $M_s$, $m_s$ | Balls and red balls in a skill pool; $m_s$ is the team's skill | 4.1 |
-| $p_s$ | Red share of a skill pool, $m_s / M_s$ | 4.2 |
-| $M_u$, $m_u$ | Balls drawn from the skill pool into a match urn, and red balls among them | 4.1, 4.2 |
-| $M_{u,a}$, $m_{u,a}$, $M_{u,d}$, $m_{u,d}$ | Balls and red balls in the attacking and the defending team's match urn | 4.5 |
-| $x_H$ | Red h-marked balls in the home team's match urn | 4.1, 4.2 |
-| $M_t$, $m_t$ | Balls and red balls in the tempo urn | 4.1 |
-| $p_t$ | Probability of a shot in a round, $m_t / M_t$ | 4.3 |
-| $n$ | Rounds per match | 4.1 |
-| $N$, $N_H$, $N_A$ | Shots in a match: total, home, away | 4.3, 4.4 |
-| $K_s$, $k_s$ | Balls each team draws to decide who shoots, and red balls among them | 4.4 |
-| $k_{s,H}$, $k_{s,A}$ | Red balls the home and the away team draw to decide who shoots | 4.4 |
-| $P_\text{tie}$ | Probability that a who-shoots draw is a tie | 4.4 |
-| $q$ | Probability that the home team takes a shot | 4.4 |
-| $b$ | Big-chance margin | 4.4 |
-| $\beta_H$, $\beta_A$ | Probability that a shot is a home or an away big chance | 4.4 |
-| $S$ | Home share of shots, $N_H / N$ | 4.4 |
-| $K_a$, $k_a$ | Balls drawn by the attacking team, and red balls among them | 4.5 |
-| $K_d$, $k_d$ | Balls drawn by the defending team, and red balls among them | 4.5 |
-| $c$ | Red balls cancelled, $\min(k_a, k_d)$ | 4.5 |
-| $X_o$, $x_o$ | x-marked balls and red x-marked balls for an ordinary chance | 4.5 |
-| $X_b$, $x_b$ | x-marked balls and red x-marked balls for a big chance | 4.5 |
-| $X$, $x$ | Whichever x-marked set the shot uses | 4.5 |
-| $g(k_a, k_d)$ | xG of a shot given the attack and defence draws | 4.5 |
-| $P(i, j)$ | Probability of the attack and defence draws $k_a = i$, $k_d = j$ | 4.5 |
-| $\mu$, $\sigma^2$ | Mean and variance of the xG of one kind of shot | 4.5 |
-| $G_H$, $G_A$ | Goals of the home and the away team | 4.6 |
-| $z$ | Variable of the generating function of the goals | 4.6 |
-| $\mu_{H,o}$, $\mu_{H,b}$, $\mu_{A,o}$, $\mu_{A,b}$ | Mean xG of a home or away ordinary or big chance, given the match urns | 4.8 |
-| $\omega_r$ | Weight of part $r$ in an average over the match urns | 4.8 |
-| $\mu_r$, $\sigma_r^2$, $t_r$ | Mean, variance and third central moment of part $r$ | 4.8 |
+| $M_s$, $m_s$ | Balls and red balls in a skill pool; $m_s$ is the team's skill | 4.2 |
+| $h(i \mid m, M, K)$ | Probability of $i$ red balls when $K$ are drawn from $M$ balls, $m$ of them red (hypergeometric) | 4.3 |
+| $p_s$ | Red share of a skill pool, $m_s / M_s$ | 4.3 |
+| $M_u$, $m_u$ | Balls drawn from the skill pool into a match urn, and red balls among them | 4.2, 4.3 |
+| $M_H$, $m_H$, $M_A$, $m_A$ | Balls and red balls in the home and the away team's match urn, the home team's extra balls included | 4.3 |
+| $M_a$, $m_a$, $M_d$, $m_d$ | Balls and red balls in the attacking and the defending team's match urn | 4.6 |
+| $x_H$ | Extra red balls in the home team's match urn | 4.2, 4.3 |
+| $M_t$, $m_t$ | Balls and red balls in the tempo urn | 4.2 |
+| $p_t$ | Probability of a shot in a round, $m_t / M_t$ | 4.4 |
+| $n$ | Rounds per match | 4.2 |
+| $N$, $N_H$, $N_A$ | Shots in a match: total, home, away | 4.4, 4.5 |
+| $K_s$ | Balls each team draws to decide who shoots | 4.2, 4.5 |
+| $P_s(i, j)$ | Probability that the home team draws $i$ and the away team $j$ red balls to decide who shoots | 4.5 |
+| $q$ | Probability that the home team takes a shot | 4.5 |
+| $b$ | Big-chance margin | 4.5 |
+| $\beta_H$, $\beta_A$ | Probability that a shot is a home or an away big chance | 4.5 |
+| $S$ | Home share of shots, $N_H / N$ | 4.5 |
+| $K_a$, $k_a$ | Balls drawn by the attacking team, and red balls among them | 4.6 |
+| $K_d$, $k_d$ | Balls drawn by the defending team, and red balls among them | 4.6 |
+| $c$ | Red balls removed, $\min(k_a, k_d)$ | 4.6 |
+| $X_o$, $x_o$ | Marked balls and red marked balls for an ordinary chance | 4.6 |
+| $X_b$, $x_b$ | Marked balls and red marked balls for a big chance | 4.6 |
+| $X$, $x$ | Whichever marked set the shot uses | 4.6 |
+| $g(k_a, k_d)$ | xG of a shot given the attack and defence draws | 4.6 |
+| $P(i, j)$ | Probability of the attack and defence draws $k_a = i$, $k_d = j$ | 4.6 |
+| $\mu$, $\sigma^2$ | Mean and variance of the xG of one kind of shot | 4.6 |
+| $G_H$, $G_A$ | Goals of the home and the away team | 4.7 |
+| $\mu_{H,o}$, $\mu_{H,b}$, $\mu_{A,o}$, $\mu_{A,b}$ | Mean xG of a home or away ordinary or big chance, given the match urns | B.4 |
+| $\omega_r$ | Weight of part $r$ in an average over the match urns | B.4 |
+| $\mu_r$, $\sigma_r^2$, $t_r$ | Mean, variance and third central moment of part $r$ | B.4 |
 
 ## Inference (chapter 5)
 

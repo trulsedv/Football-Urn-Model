@@ -1,4 +1,4 @@
-"""M1C: the quantities of section 4.8 in three Premier League seasons, with the matches in nine groups.
+"""M1C: the quantities of appendix B.4 in three Premier League seasons, with the matches in nine groups.
 
 Writes the Premier League column, results/chapter4/premier_league.csv, and what each group holds,
 results/chapter4/groups.csv:

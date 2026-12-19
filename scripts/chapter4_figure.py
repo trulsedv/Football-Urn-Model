@@ -1,6 +1,6 @@
-"""Draw the figure of appendix B.1: the rough fit against the Premier League for the nine groups of matches.
+"""Draw the figures of section 4.8 (formulas against simulation) and appendix B.1 (rough fit against Premier League).
 
-Reads what the chapter4 scripts wrote to results/chapter4, and writes docs/book/figures/B1-rough-fit.png. Saving a PNG
+Reads what the chapter4 scripts wrote to results/chapter4, and writes the figures to docs/book/figures. Saving a PNG
 needs Chrome or Chromium on the computer:
 
     uv run python -m scripts.chapter4_figure
@@ -16,8 +16,30 @@ from scripts.chapter4_table import quantity_titles, read_columns
 
 
 def main() -> None:
-    """Draw one panel for each quantity and statistic, and save the figure."""
+    """Draw the two figures."""
     columns = read_columns()
+    simulation = {"simulation": "Simulated matches, with two standard errors to each side", "formulas": "Formula"}
+    premier_league = {
+        "premier_league": "Premier League, with two standard errors to each side",
+        "rough_fit": "Rough fit",
+    }
+    draw_figure(columns, simulation, "4-formulas-and-simulation")
+    draw_figure(columns, premier_league, "B1-rough-fit")
+
+
+def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> None:
+    """Draw one panel for each quantity and statistic, and save the figure.
+
+    Parameters
+    ----------
+    columns : pd.DataFrame
+        The result of `read_columns`.
+    sources : dict
+        The two columns to compare, each with its name in the legend. The first is drawn with its standard errors.
+    name : str
+        The file's name in docs/book/figures, without .png.
+
+    """
     statistics = ["Mean", "Standard deviation", "Skewness"]
     titles = quantity_titles()
     figure = make_subplots(
@@ -31,18 +53,18 @@ def main() -> None:
     for row, (quantity, title) in enumerate(titles.items(), start=1):
         for col, statistic in enumerate(statistics, start=1):
             panel = columns[columns["quantity"].eq(quantity) & columns["statistic"].eq(statistic)]
-            add_panel(figure, panel, row, col)
+            add_panel(figure, panel, sources, (row, col))
         figure.update_yaxes(title_text=title, row=row, col=1)
     style(figure)
 
-    path = Path("docs/book/figures/B1-rough-fit.png")
+    path = Path("docs/book/figures") / f"{name}.png"
     path.parent.mkdir(exist_ok=True)
     figure.write_image(path, width=1500, height=1500)
     print(f"Wrote {path}")
 
 
-def add_panel(figure: go.Figure, panel: pd.DataFrame, row: int, col: int) -> None:
-    """Draw the real and the fitted values of one statistic, with a gap between the levels of combined strength.
+def add_panel(figure: go.Figure, panel: pd.DataFrame, sources: dict[str, str], place: tuple[int, int]) -> None:
+    """Draw both values of one statistic for every matchup, with a gap between the levels of combined strength.
 
     Parameters
     ----------
@@ -50,33 +72,34 @@ def add_panel(figure: go.Figure, panel: pd.DataFrame, row: int, col: int) -> Non
         The figure to draw in.
     panel : pd.DataFrame
         The nine matchups' values of the statistic, in order.
-    row : int
-        The panel's row.
-    col : int
-        The panel's column.
+    sources : dict
+        The two columns to compare, each with its name in the legend.
+    place : tuple
+        The panel's row and column.
 
     """
+    row, col = place
     positions = [0, 1, 2, 4, 5, 6, 8, 9, 10]
-    is_first = row == 1 and col == 1
-    real = go.Scatter(
+    (measured, measured_name), (model, model_name) = sources.items()
+    measured_dots = go.Scatter(
         x=[position - 0.14 for position in positions],
-        y=panel["premier_league"],
-        error_y={"array": 2 * panel["premier_league_error"], "thickness": 1.5, "width": 0},
+        y=panel[measured],
+        error_y={"array": 2 * panel[f"{measured}_error"], "thickness": 1.5, "width": 0},
         mode="markers",
         marker={"color": "#257de0", "size": 10},
-        name="Premier League, with two standard errors to each side",
-        showlegend=is_first,
+        name=measured_name,
+        showlegend=place == (1, 1),
     )
-    fit = go.Scatter(
+    model_dots = go.Scatter(
         x=[position + 0.14 for position in positions],
-        y=panel["rough_fit"],
+        y=panel[model],
         mode="markers",
         marker={"color": "#f47230", "size": 10, "symbol": "diamond"},
-        name="Rough fit",
-        showlegend=is_first,
+        name=model_name,
+        showlegend=place == (1, 1),
     )
-    figure.add_trace(real, row=row, col=col)
-    figure.add_trace(fit, row=row, col=col)
+    figure.add_trace(measured_dots, row=row, col=col)
+    figure.add_trace(model_dots, row=row, col=col)
 
 
 def style(figure: go.Figure) -> None:

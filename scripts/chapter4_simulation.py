@@ -1,4 +1,4 @@
-"""M1B: the nine matchups of section 4.8 played many times by the simulator, with the example parameters.
+"""M1B: the nine matchups of appendix B.4 played many times by the simulator, with the example parameters.
 
 Writes the Simulation column, results/chapter4/simulation.csv:
 
@@ -62,7 +62,7 @@ def play_batch(task: tuple[int, int, int]) -> np.ndarray:
 
 
 def match_sums(is_home: np.ndarray, xg: np.ndarray, home_goals: int, away_goals: int) -> np.ndarray:
-    """Sum up one match for every quantity of section 4.8, so that matches can be pooled by adding their sums.
+    """Sum up one match for every quantity of appendix B.4, so that matches can be pooled by adding their sums.
 
     Parameters
     ----------

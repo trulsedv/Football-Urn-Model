@@ -1,7 +1,7 @@
-"""M1A: chapter 4's formulas for the nine matchups of section 4.8, with the example parameters.
+"""M1A: chapter 4's formulas for the nine matchups of appendix B.4, with the example parameters.
 
-Each value combines the formulas of sections 4.2 to 4.6 over the match urns that the skill pools can give, as section
-4.8 describes. Writes the Formula column, results/chapter4/formulas.csv:
+Each value combines the formulas of sections 4.3 to 4.7 over the match urns that the skill pools can give, as appendix
+B.4 describes. Writes the Formula column, results/chapter4/formulas.csv:
 
     uv run python -m scripts.chapter4_formulas
 """
@@ -89,7 +89,7 @@ def hypergeometric(red: np.ndarray, size: int, draws: int) -> np.ndarray:
 
 
 def match_urn_probabilities(s: dict[str, int], skills: list[int]) -> np.ndarray:
-    """Section 4.2: compute the probability of each number of red balls drawn into a match urn.
+    """Section 4.3: compute the probability of each number of red balls drawn into a match urn.
 
     Parameters
     ----------
@@ -131,7 +131,7 @@ def draw_probabilities(s: dict[str, int], draws: int) -> tuple[np.ndarray, np.nd
 
 
 def moments_given_match_urns(s: dict[str, int]) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """Compute the moments of every quantity for every pair of match urns, as in section 4.8, "Given the match urns".
+    """Compute the moments of every quantity for every pair of match urns, as in appendix B.4, "Given the match urns".
 
     A pair of match urns is a row (the home team's m_u) and a column (the away team's m_u).
 
@@ -150,7 +150,7 @@ def moments_given_match_urns(s: dict[str, int]) -> dict[str, tuple[np.ndarray, n
     attacks, big_chances = who_shoots(s)
     xg = {team: shot_xg(s, team, attacks[team], big_chances[team]) for team in ("H", "A")}
 
-    # Each round gives a goal with probability gamma (section 4.6).
+    # Each round gives a goal with probability gamma (section 4.7).
     n, p_t = s["rounds"], s["tempo_urn_red"] / s["tempo_urn_size"]
     gamma = {team: p_t * attacks[team] * xg[team][0] for team in ("H", "A")}
 
@@ -168,7 +168,7 @@ def moments_given_match_urns(s: dict[str, int]) -> dict[str, tuple[np.ndarray, n
 
 
 def who_shoots(s: dict[str, int]) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
-    """Section 4.4: compute which team takes a shot, and whether it is a big chance.
+    """Section 4.5: compute which team takes a shot, and whether it is a big chance.
 
     Parameters
     ----------
@@ -195,7 +195,7 @@ def who_shoots(s: dict[str, int]) -> tuple[dict[str, np.ndarray], dict[str, np.n
 
 
 def shot_xg(s: dict[str, int], team: str, attacks: np.ndarray, big_chances: np.ndarray) -> np.ndarray:
-    """Section 4.5: compute the moments of the xG of one team's shots, ordinary and big chances together.
+    """Section 4.6: compute the moments of the xG of one team's shots, ordinary and big chances together.
 
     Parameters
     ----------
@@ -232,7 +232,7 @@ def shot_xg(s: dict[str, int], team: str, attacks: np.ndarray, big_chances: np.n
 
 
 def xg_values(s: dict[str, int], kind: str) -> np.ndarray:
-    """Section 4.5: compute the xG for every attacking draw and defending draw.
+    """Section 4.6: compute the xG for every attacking draw and defending draw.
 
     Parameters
     ----------
@@ -255,7 +255,7 @@ def xg_values(s: dict[str, int], kind: str) -> np.ndarray:
 
 
 def home_share(n: int, p_t: float, q: np.ndarray) -> np.ndarray:
-    """Sections 4.3 and 4.4: compute the moments of the home share of shots, for matches with at least one shot.
+    """Sections 4.4 and 4.5: compute the moments of the home share of shots, for matches with at least one shot.
 
     Parameters
     ----------
@@ -346,7 +346,7 @@ def average_over_match_urns(
     given_urns: dict[str, tuple[np.ndarray, np.ndarray]],
     weights: np.ndarray,
 ) -> dict[str, np.ndarray]:
-    """Average every quantity over the pairs of match urns, as in section 4.8, "Over the match urns".
+    """Average every quantity over the pairs of match urns, as in appendix B.4, "Over the match urns".
 
     Parameters
     ----------
@@ -370,7 +370,7 @@ def average_over_match_urns(
 
 
 def matchup_rows(moments: dict[str, np.ndarray], strength: str, home_team: str) -> pd.DataFrame:
-    """Lay out one matchup's values as rows of a column of the tables of section 4.8 and appendix B.1.
+    """Lay out one matchup's values as rows of a column of the tables of appendices B.1 and B.4.
 
     Parameters
     ----------
@@ -396,7 +396,7 @@ def matchup_rows(moments: dict[str, np.ndarray], strength: str, home_team: str) 
 
 
 def save_column(column: pd.DataFrame, name: str) -> None:
-    """Write one column of the tables of section 4.8 and appendix B.1.
+    """Write one column of the tables of appendices B.1 and B.4.
 
     Parameters
     ----------

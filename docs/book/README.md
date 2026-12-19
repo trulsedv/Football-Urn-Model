@@ -34,12 +34,12 @@ the prediction, from skill to the next match: each team's shot count, the xG of 
 the method of the fit, which scores the predictions: the error function and how to minimise it. Chapter 8 runs it on real data and reports the numbers. Appendix B holds the rough
 fit of the mean, variance and skewness of each step, which is the starting point (B.1), a test on simulated data of
 which parameters the fit can recover (B.2), and the check of the inference on simulated matches, run with the fitted
-parameters (B.3).
+parameters (B.3). It also holds the averages of chapter 4's formulas over the match urns, with the numbers behind the figure of section 4.8 (B.4).
 
 ## Conventions
 
-- **No values in the theory.** Chapters 4 to 7 are written in symbols and hold for any parameter values. Concrete
-  values first appear in chapter 8, where they are fitted.
+- **No values in the theory.** The formulas of chapters 4 to 7 are written in symbols and hold for any parameter
+  values. Fitted values first appear in chapter 8. Chapter 4 also gives example values, so that the game can be played.
 - **What, not how.** The theory chapters say what is computed. How it is computed exactly and cheaply is in
   appendix A.
 - **Assumptions.** Each assumption is stated once, as a paragraph starting "**Assumption (name).**". Chapter 10 lists

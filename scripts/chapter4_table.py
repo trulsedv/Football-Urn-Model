@@ -1,4 +1,4 @@
-"""Join the columns of M1A to M1D into the tables of section 4.8 and appendix B.1.
+"""Join the columns of M1A to M1D into the tables of appendices B.1 and B.4.
 
 Computes no model values itself: it only reads what the four chapter4 scripts wrote to results/chapter4. Rerunning it
 and seeing no change in the book confirms that the book shows those values:
@@ -19,10 +19,11 @@ def main() -> None:
     columns = read_columns()
     checks = quantity_tables(columns, {"formulas": "formula", "simulation": "simulation"})
     fits = quantity_tables(columns, {"premier_league": "real", "rough_fit": "fit"})
-    mechanics = [parameter_table("example"), *checks, simulation_sentence(columns)]
-    rough_fit = [parameter_table("rough_fit"), group_table(), *fits, gap_table(columns), xg_table()]
-    write_between_markers(mechanics, "docs/book/04-model-mechanics.md", "table 4.8")
+    rough_fit = [rough_fit_parameters(), group_table(), *fits, gap_table(columns), xg_table()]
+    write_between_markers([set_up_table()], "docs/book/04-model-mechanics.md", "table 4.2")
+    write_between_markers([simulation_sentence(columns)], "docs/book/04-model-mechanics.md", "table 4.8")
     write_between_markers(rough_fit, "docs/book/B-starting-point-and-checks.md", "table B.1")
+    write_between_markers(checks, "docs/book/B-starting-point-and-checks.md", "table B.4")
 
 
 def read_columns() -> pd.DataFrame:
@@ -43,8 +44,8 @@ def read_columns() -> pd.DataFrame:
     return columns
 
 
-def parameter_table(name: str) -> str:
-    """Lay out one set of parameter values with the symbols of section 4.1.
+def parameter_values(name: str) -> dict[str, int]:
+    """Read one set of parameter values, named with the symbols of section 4.2.
 
     Parameters
     ----------
@@ -53,12 +54,12 @@ def parameter_table(name: str) -> str:
 
     Returns
     -------
-    str
-        The table as Markdown.
+    dict
+        Symbol to value.
 
     """
     s = load_parameters(name)
-    values = {
+    return {
         "M_s": s["skill_pool_size"],
         "M_u": s["match_urn_size"],
         "x_H": s["home_balls"],
@@ -74,11 +75,51 @@ def parameter_table(name: str) -> str:
         "X_b": s["big_chance_marked_red"] + s["big_chance_marked_white"],
         "x_b": s["big_chance_marked_red"],
     }
-    rows = [[f"${symbol}$", str(value)] for symbol, value in values.items()]
-    if name == "rough_fit":
-        rows.append(["$m_s$ of each season's lowest and highest team", f"{s['red_min']} and {s['red_max']}"])
-    title = {"example": "Example parameter values", "rough_fit": "Rough-fit parameter values"}[name]
-    return markdown_table(title, ["Parameter", "Value"], rows)
+
+
+def set_up_table() -> str:
+    """Lay out what each parameter means, with its example value.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    meanings = {
+        "M_s": "Balls in a skill pool",
+        "M_u": "Balls drawn from the skill pool into a match urn",
+        "x_H": "Extra red balls for the home team, at least 1",
+        "n": "Rounds in a match",
+        "M_t": "Balls in the tempo urn",
+        "m_t": "Red balls among them",
+        "K_s": "Balls each team draws to decide who shoots",
+        "b": "How many more red balls than the other team make a big chance",
+        "K_a": "Balls the shooting team draws for the shot urn",
+        "K_d": "Balls the defending team draws against them",
+        "X_o": "Marked balls for an ordinary chance",
+        "x_o": "Red balls among them",
+        "X_b": "Marked balls for a big chance",
+        "x_b": "Red balls among them",
+    }
+    values = parameter_values("example")
+    rows = [[meaning, f"${symbol}$", str(values[symbol])] for symbol, meaning in meanings.items()]
+    return markdown_table("The set-up", ["What it is", "Symbol", "Example"], rows)
+
+
+def rough_fit_parameters() -> str:
+    """Lay out the rough fit's parameter values.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    rows = [[f"${symbol}$", str(value)] for symbol, value in parameter_values("rough_fit").items()]
+    s = load_parameters("rough_fit")
+    rows.append(["$m_s$ of each season's lowest and highest team", f"{s['red_min']} and {s['red_max']}"])
+    return markdown_table("Rough-fit parameter values", ["Parameter", "Value"], rows)
 
 
 def group_table() -> str:
@@ -192,8 +233,8 @@ def simulation_sentence(columns: pd.DataFrame) -> str:
     """
     gaps = (columns["simulation"] - columns["formulas"]).abs() / columns["simulation_error"]
     return (
-        f"Of the {len(gaps)} simulated values, {gaps.lt(2).sum()} are within 2 standard errors of the formula, and the "
-        f"largest gap is {gaps.max():.1f} standard errors."
+        f"The formula lies inside the bars for {gaps.lt(2).sum()} of the {len(gaps)} values, {gaps.lt(2).mean():.0%}, "
+        "which is what chance alone would give."
     )
 
 

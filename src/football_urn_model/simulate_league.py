@@ -1,7 +1,7 @@
 """Simulate a league of made-up teams whose skill changes over time, and store it in SQLite.
 
 The matches are played by the rules of chapter 4, with simulate_match from simulate.py. Each team's red balls follow
-its own sine curve over the rounds (section 4.2: skill changes only between matches). The database holds the same
+its own sine curve over the rounds (section 4.1: skill changes only between matches). The database holds the same
 matches and shots tables that real data will go into, plus the true red balls, which only simulated data has.
 """
 

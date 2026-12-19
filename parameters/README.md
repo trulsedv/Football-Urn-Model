@@ -7,7 +7,7 @@ Each file holds one set of parameter values, read with `load_parameters()` in `s
 | `example.json` | Example values, chosen by hand before any fit | Milestones M1A and M1B, `model_settings()` |
 | `rough_fit.json` | Matched roughly to three Premier League seasons (appendix B.1) | Written by `scripts/chapter4_rough_fit.py` (milestone M1D) |
 
-The book's symbol for each name (section 4.1):
+The book's symbol for each name (section 4.2):
 
 | Name | Symbol |
 | --- | --- |

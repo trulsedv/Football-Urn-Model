@@ -18,18 +18,18 @@ $$
 \omega_H(j) = \sum_{s} \pi_H(s)\, P(m_u = j \mid m_s = s)
 $$
 
-with the hypergeometric probabilities of section 4.2, and $\omega_A(k)$ is the same for the away team. The two skill
+with the hypergeometric probabilities of section 4.3, and $\omega_A(k)$ is the same for the away team. The two skill
 distributions are independent (section 5.6), and so are the two draws into the match urns, so a pair of match urns
 has the probability $\omega_H(j)\, \omega_A(k)$.
 
-One pair is left out. When both match urns hold only red balls, who shoots is never decided (section 4.4), so the
+One pair is left out. When both match urns hold only red balls, who shoots is never decided (section 4.5), so the
 pair is given probability zero, as in section 5.4, and the other pairs are scaled so that their probabilities add up
 to one. Below, $\omega(j, k)$ is that scaled probability.
 
 ## 6.2 Shot counts
 
 Given the match urns, each team's number of shots is binomial. Each round gives a home shot with probability $p_t q$
-and an away shot with probability $p_t (1 - q)$, with $p_t$ of section 4.3 and $q$ of section 4.4, so before the
+and an away shot with probability $p_t (1 - q)$, with $p_t$ of section 4.4 and $q$ of section 4.5, so before the
 match
 
 $$
@@ -37,7 +37,7 @@ P(N_H = c) = \sum_{j, k} \omega(j, k) \binom{n}{c} \big(p_t q\big)^c \big(1 - p_
 $$
 
 with $q$ computed for the match urns $j$ and $k$, and $P(N_A = c)$ the same with $1 - q$. The two counts share the
-$n$ rounds, so they are not independent: given the match urns, $N_H + N_A$ is the binomial $N$ of section 4.3.
+$n$ rounds, so they are not independent: given the match urns, $N_H + N_A$ is the binomial $N$ of section 4.4.
 
 ## 6.3 The xG of a shot
 
@@ -55,7 +55,7 @@ urns, so their xG values are not independent of each other before the match.
 ## 6.4 The result
 
 Given the match urns, every round is a draw with three outcomes: a home goal, an away goal, or neither. A round
-holds at most one shot, and a shot is a goal with probability equal to its xG (section 4.6), so the probability of a
+holds at most one shot, and a shot is a goal with probability equal to its xG (section 4.7), so the probability of a
 home goal in a round is the probability of a home shot times the mean xG of a home shot:
 
 $$

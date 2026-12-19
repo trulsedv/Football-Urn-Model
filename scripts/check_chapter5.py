@@ -34,7 +34,7 @@ def hypergeometric(red: int, total: int, draws: int) -> list[float]:
 
 
 def xg_distribution(attack: tuple[int, int], defence: tuple[int, int], marked: tuple[int, int], s: dict) -> Counter:
-    """Return the xG distribution of one kind of shot (section 4.5), for urns given as (red, size).
+    """Return the xG distribution of one kind of shot (section 4.6), for urns given as (red, size).
 
     Returns:
         xG value to probability.

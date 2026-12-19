@@ -1,4 +1,4 @@
-"""M1D: the rough fit of appendix B.1, and the formulas of section 4.8 with its parameters.
+"""M1D: the rough fit of appendix B.1, and the formulas of appendix B.4 with its parameters.
 
 The fit makes the formulas' mean, standard deviation and skewness match the Premier League column. Writes the
 parameters, parameters/rough_fit.json, and the Rough fit column, results/chapter4/rough_fit.csv. Run
@@ -221,7 +221,7 @@ def fit_error(s: dict[str, int], matches: pd.DataFrame, premier_league: pd.DataF
 
 
 def model_column(s: dict[str, int], matches: pd.DataFrame) -> pd.DataFrame:
-    """Compute the formulas of section 4.8 for the nine groups of Premier League matches.
+    """Compute the formulas of appendix B.4 for the nine groups of Premier League matches.
 
     Parameters
     ----------
