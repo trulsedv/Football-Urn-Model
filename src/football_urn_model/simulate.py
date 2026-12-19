@@ -1,6 +1,8 @@
 """The urn model: simulate a Premier League season, phase by phase (see docs/design.md)."""
 
+import json
 from collections.abc import Generator
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -26,30 +28,24 @@ def main() -> None:
 
 
 def model_settings() -> dict[str, int]:
-    """Return starting values for every model parameter; none of them is decided yet.
+    """Return the example parameters, parameters/example.json; none of them is decided yet.
 
     Returns:
-        Parameter name to value. Comments give the symbols of the book, section 4.1.
+        Parameter name to value; parameters/README.md gives the book's symbol for each name.
 
     """
-    return {
-        "skill_pool_size": 100,  # M_s
-        "red_min": 10,  # red balls in the skill pool of the weakest team
-        "red_max": 25,  # ... and of the strongest team
-        "match_urn_size": 20,  # M_u
-        "home_balls": 1,  # x_H; at least 1, so that both match urns can never be all white (who_shoots)
-        "rounds": 100,  # n
-        "tempo_urn_size": 4,  # M_t
-        "tempo_urn_red": 1,  # m_t; average shots per match = rounds * tempo_urn_red / tempo_urn_size
-        "who_shoots_draws": 3,  # K_s
-        "attacker_draws": 5,  # K_a
-        "defender_draws": 1,  # K_d
-        "big_chance_margin": 2,  # b
-        "ordinary_marked_red": 1,  # x_o
-        "ordinary_marked_white": 20,  # X_o - x_o
-        "big_chance_marked_red": 8,  # x_b
-        "big_chance_marked_white": 12,  # X_b - x_b
-    }
+    return load_parameters("example")
+
+
+def load_parameters(name: str) -> dict[str, int]:
+    """Read one set of parameter values from parameters/<name>.json.
+
+    Returns:
+        Parameter name to value.
+
+    """
+    path = Path(__file__).parents[2] / "parameters" / f"{name}.json"
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def starting_red_balls(points: pd.Series, settings: dict[str, int]) -> dict[str, int]:
