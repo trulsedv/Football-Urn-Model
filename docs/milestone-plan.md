@@ -20,6 +20,7 @@ not a goal, because it would take more seasons of xG data than exist.
   not before.
 - **Review:** reviewing a milestone means reading the chapter and looking at the evidence next to it. Every "done when"
   item is something you can see, not something you have to judge.
+- **Pull request:** names, for each figure and table, the script that produced it and the command that runs it.
 - **Merged:** everything is merged to main before the next milestone starts, so open work is never stacked more than
   one pull request deep.
 - **MVP:** the smallest version that proves the point.
