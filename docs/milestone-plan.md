@@ -51,13 +51,17 @@ M1 to M4, except M1C and M1D, need no real data. M6 is where the project's end g
 
 ## M1. Model mechanics (chapter 4, appendix B.1)
 
-The evidence is one table with three columns for each quantity of chapter 4 (shots, shot share, xG and so on):
-formula, simulation and Premier League. Each step fills one column.
+The evidence is one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot,
+goals), with its mean, variance and skewness for nine kinds of matchup: three levels of the two teams' combined
+strength, each with the home team weaker, as strong and stronger. M1A to M1C each fill one set of columns: formula,
+simulation and Premier League.
 
-- **M1A, formulas:** chapter 4's formulas, evaluated for example parameters, give the predicted values.
+- **M1A, formulas:** chapter 4's formulas, combined over the match urns that each matchup's skill pools can give,
+  for example parameters.
 - **M1B, simulation:** the simulator plays the same parameters many times. Done when the simulated column matches the
   formula column within the simulation's own wobble.
-- **M1C, Premier League data:** the real values of the same quantities, from Understat.
+- **M1C, Premier League data:** the real values of the same quantities, from Understat, with the matches grouped
+  into the nine matchups by the teams' final points.
 - **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
   parameter choices are settled here: the skill pool size (today's values give only about 15 skill levels, which is
   too few) and shot urns that can give every two-decimal xG. Done when the table shows the three columns and B.1's
