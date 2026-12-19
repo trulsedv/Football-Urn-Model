@@ -1,8 +1,9 @@
-"""Write the table of section 4.8: chapter 4's formulas evaluated for one example match.
+"""Write the tables of section 4.8: chapter 4's formulas for nine kinds of matchup, given only the skill pools.
 
-Every value comes from the formulas of sections 4.2 to 4.7, with the parameters in model_settings(). The table is
-written into docs/book/04-model-mechanics.md between its table markers, so rerunning the script and finding no change
-in the chapter confirms that the chapter shows what the formulas give:
+Each value combines the formulas of sections 4.2 to 4.6 over the match urns that the skill pools can give, with the
+parameters in model_settings(). The tables are written into docs/book/04-model-mechanics.md between its table
+markers, so rerunning the script and finding no change in the chapter confirms that the chapter shows what the
+formulas give:
 
     uv run python scripts/table_chapter4.py
 """
@@ -15,35 +16,32 @@ from football_urn_model.simulate import model_settings
 
 def main() -> None:
     s = model_settings()
-    example = example_match()
+    matchups = example_matchups()
 
-    rows = match_urn_rows(s, example)
-    rows += shot_count_rows(s)
-    rows += who_shoots_rows(s, example)
-    rows += xg_rows(s, example)
-    rows += goal_and_result_rows(example)
+    tables = [shot_count_table(s)]
+    rows = {"S": [], "xG_H": [], "xG_A": [], "G_H": [], "G_A": []}
+    for home_red, away_red in matchups:
+        cells = match_urn_cells(s, home_red, away_red)
+        values = matchup_values(s, cells)
+        for name, moments in values.items():
+            rows[name].append((home_red, away_red, *moments))
+    tables += [skill_table(name, rows[name]) for name in rows]
 
-    table = markdown_table(rows)
-    write_into_chapter(table, Path("docs/book/04-model-mechanics.md"))
-    print(table)
+    text = "\n\n".join(tables)
+    write_into_chapter(text, Path("docs/book/04-model-mechanics.md"))
+    print(text)
 
 
-def example_match() -> dict:
-    """Return the example of section 4.8: skill pools, match urns, shot count and xG lists.
+def example_matchups() -> list[tuple[int, int]]:
+    """Return the nine matchups of section 4.8 as (home red balls, away red balls) in the skill pools.
 
     Returns:
-        The example's values, named by the book's symbols.
+        Three sums of red balls (26, 34, 42), each with the home team 6 red balls weaker, equal and 6 stronger.
 
     """
-    return {
-        "m_s_H": 20,  # red balls in the home team's skill pool
-        "m_s_A": 15,  # ... and the away team's
-        "m_u_H": 4,  # red balls drawn into the home match urn, the mean for m_s_H (h-marked balls not counted)
-        "m_u_A": 3,  # ... and the away match urn, the mean for m_s_A
-        "N": 25,  # shots in the match, the mean shot count
-        "xg_H": [0.1, 0.1, 0.2, 0.4],  # the home team's shots
-        "xg_A": [0.1, 0.3],  # the away team's shots
-    }
+    return [
+        ((total + difference) // 2, (total - difference) // 2) for total in (26, 34, 42) for difference in (-6, 0, 6)
+    ]
 
 
 def hypergeometric(red: int, total: int, draws: int) -> list[float]:
@@ -54,100 +52,6 @@ def hypergeometric(red: int, total: int, draws: int) -> list[float]:
 
     """
     return [comb(red, i) * comb(total - red, draws - i) / comb(total, draws) for i in range(draws + 1)]
-
-
-def moments(distribution: dict[float, float]) -> tuple[float, float, float]:
-    """Return the mean, variance and skewness of a distribution given as value to probability.
-
-    Returns:
-        Mean, variance and skewness.
-
-    """
-    mean = sum(p * v for v, p in distribution.items())
-    variance = sum(p * (v - mean) ** 2 for v, p in distribution.items())
-    skewness = sum(p * (v - mean) ** 3 for v, p in distribution.items()) / variance**1.5
-    return mean, variance, skewness
-
-
-def match_urn_rows(s: dict, example: dict) -> list[tuple]:
-    """Section 4.2: the red balls in each match urn, from the closed forms for the hypergeometric draw.
-
-    Returns:
-        Table rows (section, quantity, statistic, value).
-
-    """
-    big, size, home_balls = s["skill_pool_size"], s["match_urn_size"], s["home_balls"]
-    rows = []
-    for team, red, added, label in (
-        ("home", example["m_s_H"], home_balls, ", h-marked included"),
-        ("away", example["m_s_A"], 0, ""),
-    ):
-        p = red / big
-        mean = size * p + added
-        variance = size * p * (1 - p) * (big - size) / (big - 1)
-        skew_top = (big - 2 * red) * (big - 2 * size) * sqrt(big - 1)
-        skewness = skew_top / ((big - 2) * sqrt(size * red * (big - red) * (big - size)))
-        quantity = f"Red balls in the {team} match urn{label}, skill pool with {red} red"
-        rows += [("4.2", quantity, "Mean", mean), ("4.2", quantity, "Variance", variance)]
-        rows += [("4.2", quantity, "Skewness", skewness)]
-    return rows
-
-
-def shot_count_rows(s: dict) -> list[tuple]:
-    """Section 4.3: the binomial number of shots in a match.
-
-    Returns:
-        Table rows (section, quantity, statistic, value).
-
-    """
-    n, p = s["rounds"], s["tempo_urn_red"] / s["tempo_urn_size"]
-    quantity = "Shots in a match, N"
-    return [
-        ("4.3", quantity, "Mean", n * p),
-        ("4.3", quantity, "Variance", n * p * (1 - p)),
-        ("4.3", quantity, "Skewness", (1 - 2 * p) / sqrt(n * p * (1 - p))),
-    ]
-
-
-def shot_probabilities(s: dict, example: dict) -> dict[str, float]:
-    """Section 4.4: the probabilities of a tie, of the home team attacking, and of a home or away big chance.
-
-    Returns:
-        P_tie, q, beta_H and beta_A.
-
-    """
-    draws, margin, home_balls = s["who_shoots_draws"], s["big_chance_margin"], s["home_balls"]
-    p_home = hypergeometric(example["m_u_H"] + home_balls, s["match_urn_size"] + home_balls, draws)
-    p_away = hypergeometric(example["m_u_A"], s["match_urn_size"], draws)
-    pairs = [(i, j, p_home[i] * p_away[j]) for i in range(draws + 1) for j in range(draws + 1)]
-    tie = sum(p for i, j, p in pairs if i == j)
-    return {
-        "P_tie": tie,
-        "q": sum(p for i, j, p in pairs if i > j) / (1 - tie),
-        "beta_H": sum(p for i, j, p in pairs if i - j >= margin) / (1 - tie),
-        "beta_A": sum(p for i, j, p in pairs if j - i >= margin) / (1 - tie),
-    }
-
-
-def who_shoots_rows(s: dict, example: dict) -> list[tuple]:
-    """Section 4.4: who shoots, the kind of chance, and the home share of N shots.
-
-    Returns:
-        Table rows (section, quantity, statistic, value).
-
-    """
-    probabilities = shot_probabilities(s, example)
-    q, shots = probabilities["q"], example["N"]
-    share = f"Home share of shots, S, given {shots} shots"
-    return [
-        ("4.4", "A tie in the draw for who shoots, P_tie", "Probability", probabilities["P_tie"]),
-        ("4.4", "The home team attacks, q", "Probability", q),
-        ("4.4", "A home big chance, beta_H", "Probability", probabilities["beta_H"]),
-        ("4.4", "An away big chance, beta_A", "Probability", probabilities["beta_A"]),
-        ("4.4", share, "Mean", q),
-        ("4.4", share, "Variance", q * (1 - q) / shots),
-        ("4.4", share, "Skewness", (1 - 2 * q) / sqrt(shots * q * (1 - q))),
-    ]
 
 
 def xg_distribution(attack: tuple[int, int], defence: tuple[int, int], marked: tuple[int, int], s: dict) -> dict:
@@ -167,87 +71,165 @@ def xg_distribution(attack: tuple[int, int], defence: tuple[int, int], marked: t
     return distribution
 
 
-def xg_rows(s: dict, example: dict) -> list[tuple]:
-    """Section 4.5: the mean, variance and skewness of the xG for each team and kind of chance.
+def match_urn_cells(s: dict, home_red: int, away_red: int) -> list[dict]:
+    """Sections 4.2, 4.4 and 4.5 for every pair of match urns the two skill pools can give.
+
+    The pair where both match urns are all red is left out: who shoots is never decided there (section 4.4), and its
+    probability is below 1e-15 for every matchup of section 4.8.
 
     Returns:
-        Table rows (section, quantity, statistic, value).
+        One dict per pair of match urns: its probability w, q, beta_H, beta_A, and the four xG distributions.
 
     """
-    home = (example["m_u_H"] + s["home_balls"], s["match_urn_size"] + s["home_balls"])
-    away = (example["m_u_A"], s["match_urn_size"])
-    ordinary_red, big_red = s["ordinary_marked_red"], s["big_chance_marked_red"]
-    ordinary = (ordinary_red, ordinary_red + s["ordinary_marked_white"])
-    big = (big_red, big_red + s["big_chance_marked_white"])
-    rows = []
-    for team, attack, defence in (("home", home, away), ("away", away, home)):
-        for kind, marked in (("an ordinary", ordinary), ("a big", big)):
-            mean, variance, skewness = moments(xg_distribution(attack, defence, marked, s))
-            quantity = f"xG of {kind} chance for the {team} team"
-            rows += [("4.5", quantity, "Mean", mean), ("4.5", quantity, "Variance", variance)]
-            rows += [("4.5", quantity, "Skewness", skewness)]
-    return rows
+    size, home_balls, draws, margin = (
+        s["match_urn_size"],
+        s["home_balls"],
+        s["who_shoots_draws"],
+        s["big_chance_margin"],
+    )
+    w_home = hypergeometric(home_red, s["skill_pool_size"], size)
+    w_away = hypergeometric(away_red, s["skill_pool_size"], size)
+    ordinary = (s["ordinary_marked_red"], s["ordinary_marked_red"] + s["ordinary_marked_white"])
+    big = (s["big_chance_marked_red"], s["big_chance_marked_red"] + s["big_chance_marked_white"])
+
+    cells = []
+    for j in range(size + 1):
+        for k in range(size + 1):
+            home, away = (j + home_balls, size + home_balls), (k, size)
+            p_home, p_away = hypergeometric(*home, draws), hypergeometric(*away, draws)
+            pairs = [(a, b, p_home[a] * p_away[b]) for a in range(draws + 1) for b in range(draws + 1)]
+            tie = sum(p for a, b, p in pairs if a == b)
+            if tie > 1 - 1e-12:
+                continue
+            cells.append({
+                "w": w_home[j] * w_away[k],
+                "q": sum(p for a, b, p in pairs if a > b) / (1 - tie),
+                "beta_H": sum(p for a, b, p in pairs if a - b >= margin) / (1 - tie),
+                "beta_A": sum(p for a, b, p in pairs if b - a >= margin) / (1 - tie),
+                "ordinary_H": xg_distribution(home, away, ordinary, s),
+                "big_H": xg_distribution(home, away, big, s),
+                "ordinary_A": xg_distribution(away, home, ordinary, s),
+                "big_A": xg_distribution(away, home, big, s),
+            })
+    return cells
 
 
-def goal_distribution(xgs: list[float]) -> list[float]:
-    """Section 4.6: the distribution of a team's goals, the coefficients of the product over its shots.
+def mixture_moments(parts: list[tuple[float, float, float, float]]) -> tuple[float, float, float]:
+    """Combine distributions given as (weight, mean, variance, third central moment) into one mixture.
 
     Returns:
-        The probability of 0, 1, ... goals.
+        The mixture's mean, variance and skewness.
 
     """
-    distribution = [1.0]
-    for xg in xgs:
-        no_goal = [p * (1 - xg) for p in distribution] + [0.0]
-        goal = [0.0] + [p * xg for p in distribution]
-        distribution = [a + b for a, b in zip(no_goal, goal, strict=True)]
-    return distribution
+    total = sum(w for w, _, _, _ in parts)
+    raw1 = sum(w * m for w, m, _, _ in parts) / total
+    raw2 = sum(w * (v + m**2) for w, m, v, _ in parts) / total
+    raw3 = sum(w * (t + 3 * m * v + m**3) for w, m, v, t in parts) / total
+    variance = raw2 - raw1**2
+    third = raw3 - 3 * raw1 * raw2 + 2 * raw1**3
+    return raw1, variance, third / variance**1.5
 
 
-def goal_and_result_rows(example: dict) -> list[tuple]:
-    """Sections 4.6 and 4.7: each team's goals given its shots' xG, and the result.
+def distribution_parts(distribution: dict[float, float], weight: float) -> tuple[float, float, float, float]:
+    """Turn a distribution given as value to probability into (weight, mean, variance, third central moment).
 
     Returns:
-        Table rows (section, quantity, statistic, value).
+        The weight and the distribution's first three moments.
 
     """
-    rows = []
-    for team, xgs in (("Home", example["xg_H"]), ("Away", example["xg_A"])):
-        variance = sum(xg * (1 - xg) for xg in xgs)
-        skewness = sum(xg * (1 - xg) * (1 - 2 * xg) for xg in xgs) / variance**1.5
-        quantity = f"{team} goals, given shots with xG {', '.join(str(xg) for xg in xgs)}"
-        rows += [("4.6", quantity, "Mean", sum(xgs)), ("4.6", quantity, "Variance", variance)]
-        rows += [("4.6", quantity, "Skewness", skewness)]
-
-    home, away = goal_distribution(example["xg_H"]), goal_distribution(example["xg_A"])
-    pairs = [(i, j, p * r) for i, p in enumerate(home) for j, r in enumerate(away)]
-    rows += [
-        ("4.7", "Home win", "Probability", sum(p for i, j, p in pairs if i > j)),
-        ("4.7", "Draw", "Probability", sum(p for i, j, p in pairs if i == j)),
-        ("4.7", "Away win", "Probability", sum(p for i, j, p in pairs if i < j)),
-    ]
-    return rows
+    mean = sum(p * v for v, p in distribution.items())
+    variance = sum(p * (v - mean) ** 2 for v, p in distribution.items())
+    third = sum(p * (v - mean) ** 3 for v, p in distribution.items())
+    return weight, mean, variance, third
 
 
-def markdown_table(rows: list[tuple]) -> str:
-    """Format the rows as a Markdown table with a Formula column.
+def inverse_shot_moments(n: int, p_t: float) -> tuple[float, float]:
+    """Section 4.3: E[1/N] and E[1/N^2] over the binomial shot count, for matches with at least one shot.
+
+    Returns:
+        E[1/N] and E[1/N^2].
+
+    """
+    shots = [(j, comb(n, j) * p_t**j * (1 - p_t) ** (n - j)) for j in range(1, n + 1)]
+    at_least_one = sum(p for _, p in shots)
+    inverse = sum(p / j for j, p in shots) / at_least_one
+    inverse_square = sum(p / j**2 for j, p in shots) / at_least_one
+    return inverse, inverse_square
+
+
+def matchup_values(s: dict, cells: list[dict]) -> dict[str, tuple[float, float, float]]:
+    """Mean, variance and skewness of the home share of shots, each team's xG per shot and each team's goals.
+
+    Given the match urns, the home share of N shots is binomial over N (section 4.4), a team's shot is an ordinary or
+    a big chance with the xG distributions of section 4.5, and each round gives a home goal with probability
+    p_t times the home team's chance of a shot that scores, so a team's goals are binomial over the rounds
+    (sections 4.3 to 4.6). Each is then averaged over the match urns with their probabilities w (section 4.2).
+
+    Returns:
+        Name to (mean, variance, skewness).
+
+    """
+    n, p_t = s["rounds"], s["tempo_urn_red"] / s["tempo_urn_size"]
+    inverse, inverse_square = inverse_shot_moments(n, p_t)
+
+    parts = {"S": [], "xG_H": [], "xG_A": [], "G_H": [], "G_A": []}
+    for cell in cells:
+        q, w = cell["q"], cell["w"]
+        parts["S"].append((w, q, q * (1 - q) * inverse, q * (1 - q) * (1 - 2 * q) * inverse_square))
+        for team, attacks in (("H", q), ("A", 1 - q)):
+            beta = cell[f"beta_{team}"]
+            ordinary, big = cell[f"ordinary_{team}"], cell[f"big_{team}"]
+            parts[f"xG_{team}"].append(distribution_parts(ordinary, w * (attacks - beta)))
+            parts[f"xG_{team}"].append(distribution_parts(big, w * beta))
+            mean_ordinary = distribution_parts(ordinary, 1)[1]
+            mean_big = distribution_parts(big, 1)[1]
+            gamma = p_t * ((attacks - beta) * mean_ordinary + beta * mean_big)
+            goals = (w, n * gamma, n * gamma * (1 - gamma), n * gamma * (1 - gamma) * (1 - 2 * gamma))
+            parts[f"G_{team}"].append(goals)
+    return {name: mixture_moments(part) for name, part in parts.items()}
+
+
+def shot_count_table(s: dict) -> str:
+    """Section 4.3: the binomial number of shots in a match, the same for every matchup.
 
     Returns:
         The table as Markdown.
 
     """
-    lines = ["| Section | Quantity | Statistic | Formula |", "| --- | --- | --- | ---: |"]
-    lines += [f"| {section} | {quantity} | {statistic} | {value:.4g} |" for section, quantity, statistic, value in rows]
+    n, p = s["rounds"], s["tempo_urn_red"] / s["tempo_urn_size"]
+    skewness = (1 - 2 * p) / sqrt(n * p * (1 - p))
+    lines = ["**Shots in a match, N** (every matchup)", "", "| Mean | Variance | Skewness |", "| ---: | ---: | ---: |"]
+    lines.append(f"| {n * p:.4g} | {n * p * (1 - p):.4g} | {skewness:.4g} |")
     return "\n".join(lines)
 
 
-def write_into_chapter(table: str, chapter: Path) -> None:
-    """Replace the text between the chapter's table markers with the table."""
+def skill_table(name: str, rows: list[tuple]) -> str:
+    """Format one quantity for the nine matchups as a Markdown table.
+
+    Returns:
+        The table as Markdown.
+
+    """
+    titles = {
+        "S": "Home share of shots, S",
+        "xG_H": "xG of a home shot",
+        "xG_A": "xG of an away shot",
+        "G_H": "Home goals",
+        "G_A": "Away goals",
+    }
+    lines = [f"**{titles[name]}**", "", "| Home red | Away red | Mean | Variance | Skewness |"]
+    lines.append("| ---: | ---: | ---: | ---: | ---: |")
+    lines += [f"| {h} | {a} | {mean:.4g} | {variance:.4g} | {skew:.4g} |" for h, a, mean, variance, skew in rows]
+    return "\n".join(lines)
+
+
+def write_into_chapter(text: str, chapter: Path) -> None:
+    """Replace the text between the chapter's table markers with the tables."""
     start, end = "<!-- table 4.8 start -->", "<!-- table 4.8 end -->"
-    text = chapter.read_text(encoding="utf-8")
-    before = text.split(start)[0]
-    after = text.split(end)[1]
-    chapter.write_text(f"{before}{start}\n{table}\n{end}{after}", encoding="utf-8")
+    chapter_text = chapter.read_text(encoding="utf-8")
+    before = chapter_text.split(start)[0]
+    after = chapter_text.split(end)[1]
+    chapter.write_text(f"{before}{start}\n{text}\n{end}{after}", encoding="utf-8")
 
 
 if __name__ == "__main__":

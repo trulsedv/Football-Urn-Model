@@ -208,52 +208,94 @@ P(\text{draw}) = \sum_i P(G_H = i)\,P(G_A = i), \qquad
 P(\text{away win}) = \sum_{i < j} P(G_H = i)\,P(G_A = j)
 $$
 
-## 4.8 The formulas for one example
+## 4.8 The formulas for nine matchups
 
-The table gives the values of this chapter's formulas for one example match, with the parameters of appendix B.1.
-The home team has 20 red balls in its skill pool and the away team 15. For sections 4.4 and 4.5 the match urns hold
-the mean number of red balls drawn from those skill pools, 4 for the home team before its h-marked balls and 3 for
-the away team. The home share of shots is given for 25 shots, the mean shot count. The goals and the result are given
-for home shots with xG 0.1, 0.1, 0.2 and 0.4, and away shots with xG 0.1 and 0.3.
+The tables give the mean, variance and skewness of each observable step of a match for nine kinds of matchup, with
+the parameters of appendix B.1. A matchup is given only by the red balls in the two skill pools: three totals of red
+balls (26, 34 and 42), each with the home team 6 red balls weaker than the away team, as strong, and 6 stronger.
+
+The shot count does not depend on the teams (section 4.3). The other values combine this chapter's formulas over the
+match urns the two skill pools can give, each pair of match urns weighted by its probability from section 4.2. Given
+the match urns, the home share of shots is binomial over the shots (section 4.4), the xG of a team's shot mixes its
+ordinary and big chances (section 4.5), and each round gives a team a goal with the probability of a shot that it
+takes and scores, so its goals are binomial over the $n$ rounds (sections 4.3 to 4.6). The pair of match urns in
+which both are all red is left out, since who shoots is never decided there; its probability is below $10^{-15}$ for
+every matchup.
 
 <!-- table 4.8 start -->
-| Section | Quantity | Statistic | Formula |
-| --- | --- | --- | ---: |
-| 4.2 | Red balls in the home match urn, h-marked included, skill pool with 20 red | Mean | 5 |
-| 4.2 | Red balls in the home match urn, h-marked included, skill pool with 20 red | Variance | 2.586 |
-| 4.2 | Red balls in the home match urn, h-marked included, skill pool with 20 red | Skewness | 0.2284 |
-| 4.2 | Red balls in the away match urn, skill pool with 15 red | Mean | 3 |
-| 4.2 | Red balls in the away match urn, skill pool with 15 red | Variance | 2.061 |
-| 4.2 | Red balls in the away match urn, skill pool with 15 red | Skewness | 0.2986 |
-| 4.3 | Shots in a match, N | Mean | 25 |
-| 4.3 | Shots in a match, N | Variance | 18.75 |
-| 4.3 | Shots in a match, N | Skewness | 0.1155 |
-| 4.4 | A tie in the draw for who shoots, P_tie | Probability | 0.418 |
-| 4.4 | The home team attacks, q | Probability | 0.6725 |
-| 4.4 | A home big chance, beta_H | Probability | 0.1356 |
-| 4.4 | An away big chance, beta_A | Probability | 0.03368 |
-| 4.4 | Home share of shots, S, given 25 shots | Mean | 0.6725 |
-| 4.4 | Home share of shots, S, given 25 shots | Variance | 0.008809 |
-| 4.4 | Home share of shots, S, given 25 shots | Skewness | -0.1471 |
-| 4.5 | xG of an ordinary chance for the home team | Mean | 0.07999 |
-| 4.5 | xG of an ordinary chance for the home team | Variance | 0.001109 |
-| 4.5 | xG of an ordinary chance for the home team | Skewness | 0.4508 |
-| 4.5 | xG of a big chance for the home team | Mean | 0.3646 |
-| 4.5 | xG of a big chance for the home team | Variance | 0.001158 |
-| 4.5 | xG of a big chance for the home team | Skewness | 0.4542 |
-| 4.5 | xG of an ordinary chance for the away team | Mean | 0.06208 |
-| 4.5 | xG of an ordinary chance for the away team | Variance | 0.0007116 |
-| 4.5 | xG of an ordinary chance for the away team | Skewness | 0.8241 |
-| 4.5 | xG of a big chance for the away team | Mean | 0.3462 |
-| 4.5 | xG of a big chance for the away team | Variance | 0.0007443 |
-| 4.5 | xG of a big chance for the away team | Skewness | 0.7889 |
-| 4.6 | Home goals, given shots with xG 0.1, 0.1, 0.2, 0.4 | Mean | 0.8 |
-| 4.6 | Home goals, given shots with xG 0.1, 0.1, 0.2, 0.4 | Variance | 0.58 |
-| 4.6 | Home goals, given shots with xG 0.1, 0.1, 0.2, 0.4 | Skewness | 0.652 |
-| 4.6 | Away goals, given shots with xG 0.1, 0.3 | Mean | 0.4 |
-| 4.6 | Away goals, given shots with xG 0.1, 0.3 | Variance | 0.3 |
-| 4.6 | Away goals, given shots with xG 0.1, 0.3 | Skewness | 0.9494 |
-| 4.7 | Home win | Probability | 0.4429 |
-| 4.7 | Draw | Probability | 0.4 |
-| 4.7 | Away win | Probability | 0.1571 |
+**Shots in a match, N** (every matchup)
+
+| Mean | Variance | Skewness |
+| ---: | ---: | ---: |
+| 25 | 18.75 | 0.1155 |
+
+**Home share of shots, S**
+
+| Home red | Away red | Mean | Variance | Skewness |
+| ---: | ---: | ---: | ---: | ---: |
+| 10 | 16 | 0.4726 | 0.05167 | 0.2378 |
+| 13 | 13 | 0.5964 | 0.05082 | -0.1557 |
+| 16 | 10 | 0.7148 | 0.042 | -0.5625 |
+| 14 | 20 | 0.4694 | 0.04777 | 0.1695 |
+| 17 | 17 | 0.5773 | 0.04726 | -0.1564 |
+| 20 | 14 | 0.6813 | 0.04101 | -0.4901 |
+| 18 | 24 | 0.4676 | 0.04553 | 0.1385 |
+| 21 | 21 | 0.5652 | 0.0452 | -0.1491 |
+| 24 | 18 | 0.6598 | 0.0403 | -0.442 |
+
+**xG of a home shot**
+
+| Home red | Away red | Mean | Variance | Skewness |
+| ---: | ---: | ---: | ---: | ---: |
+| 10 | 16 | 0.09922 | 0.009587 | 2.101 |
+| 13 | 13 | 0.1132 | 0.01163 | 1.768 |
+| 16 | 10 | 0.1273 | 0.01354 | 1.504 |
+| 14 | 20 | 0.1169 | 0.01222 | 1.681 |
+| 17 | 17 | 0.1307 | 0.01404 | 1.439 |
+| 20 | 14 | 0.1449 | 0.01575 | 1.23 |
+| 18 | 24 | 0.133 | 0.01436 | 1.4 |
+| 21 | 21 | 0.1468 | 0.01598 | 1.204 |
+| 24 | 18 | 0.1611 | 0.01751 | 1.028 |
+
+**xG of an away shot**
+
+| Home red | Away red | Mean | Variance | Skewness |
+| ---: | ---: | ---: | ---: | ---: |
+| 10 | 16 | 0.1108 | 0.01141 | 1.823 |
+| 13 | 13 | 0.09759 | 0.009429 | 2.153 |
+| 16 | 10 | 0.08462 | 0.007353 | 2.595 |
+| 14 | 20 | 0.1283 | 0.01384 | 1.483 |
+| 17 | 17 | 0.1147 | 0.01203 | 1.729 |
+| 20 | 14 | 0.1015 | 0.01012 | 2.028 |
+| 18 | 24 | 0.1446 | 0.01584 | 1.238 |
+| 21 | 21 | 0.1309 | 0.0142 | 1.437 |
+| 24 | 18 | 0.1176 | 0.01248 | 1.665 |
+
+**Home goals**
+
+| Home red | Away red | Mean | Variance | Skewness |
+| ---: | ---: | ---: | ---: | ---: |
+| 10 | 16 | 1.172 | 1.728 | 1.408 |
+| 13 | 13 | 1.687 | 2.508 | 1.15 |
+| 16 | 10 | 2.274 | 3.32 | 0.95 |
+| 14 | 20 | 1.372 | 2.095 | 1.338 |
+| 17 | 17 | 1.887 | 2.893 | 1.114 |
+| 20 | 14 | 2.469 | 3.721 | 0.9331 |
+| 18 | 24 | 1.555 | 2.439 | 1.282 |
+| 21 | 21 | 2.074 | 3.256 | 1.079 |
+| 24 | 18 | 2.657 | 4.097 | 0.9128 |
+
+**Away goals**
+
+| Home red | Away red | Mean | Variance | Skewness |
+| ---: | ---: | ---: | ---: | ---: |
+| 10 | 16 | 1.461 | 2.317 | 1.298 |
+| 13 | 13 | 0.9848 | 1.545 | 1.611 |
+| 16 | 10 | 0.6033 | 0.9092 | 2.032 |
+| 14 | 20 | 1.701 | 2.744 | 1.219 |
+| 17 | 17 | 1.213 | 1.944 | 1.477 |
+| 20 | 14 | 0.8091 | 1.259 | 1.805 |
+| 18 | 24 | 1.925 | 3.145 | 1.155 |
+| 21 | 21 | 1.423 | 2.321 | 1.381 |
+| 24 | 18 | 1 | 1.595 | 1.656 |
 <!-- table 4.8 end -->
