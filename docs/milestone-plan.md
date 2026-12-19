@@ -58,15 +58,15 @@ simulation with example parameters, Premier League, and formula with the rough-f
 agree, the example parameters are not expected to match the Premier League, and the rough fit should.
 
 - **M1A, formulas:** chapter 4's formulas, combined over the match urns that each matchup's skill pools can give,
-  for example parameters.
-- **M1B, simulation:** the simulator plays the same parameters many times. Done when the simulated column matches the
+  for the example parameters in `parameters/example.json`.
+- **M1B, simulation:** the simulator plays the same example parameters many times. Done when the simulated column matches the
   formula column within the simulation's own wobble.
 - **M1C, Premier League data:** the real values of the same quantities, from Understat, with the matches grouped
   into the nine matchups by the teams' final points.
 - **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
   parameter choices are settled here: the skill pool size (today's values give only about 15 skill levels, which is
   too few) and shot urns that can give every two-decimal xG. Done when the rough-fit column is filled and B.1's values
-  come from one command and are in `model_settings()`.
+  come from one command and are written to `parameters/rough_fit.json`.
 
 ## M2. Inference (chapter 5, appendix A.1–A.2)
 

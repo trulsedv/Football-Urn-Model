@@ -210,8 +210,8 @@ $$
 
 ## 4.8 The formulas for nine matchups
 
-The tables give the mean, variance and skewness of each observable step of a match for nine kinds of matchup, with the
-parameters of appendix B.1. Each table has one row for each matchup and statistic. A matchup is given only by the red
+The tables give the mean, variance and skewness of each observable step of a match for nine kinds of matchup, with a set
+of example parameter values. Each table has one row for each matchup and statistic. A matchup is given only by the red
 balls in the two skill pools: three totals of red balls (26, 34 and 42), each with the home team 6 red balls weaker than
 the away team, as strong, and 6 stronger.
 

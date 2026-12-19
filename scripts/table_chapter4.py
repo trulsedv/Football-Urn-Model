@@ -1,9 +1,9 @@
 """Write the tables of section 4.8: chapter 4's formulas for nine kinds of matchup, given only the skill pools.
 
 Each value combines the formulas of sections 4.2 to 4.6 over the match urns that the skill pools can give, with the
-parameters in model_settings(). The tables are written into docs/book/04-model-mechanics.md between its table
-markers, so rerunning the script and finding no change in the chapter confirms that the chapter shows what the
-formulas give:
+example parameters in parameters/example.json. The tables are written into docs/book/04-model-mechanics.md between
+its table markers, so rerunning the script and finding no change in the chapter confirms that the chapter shows what
+the formulas give:
 
     uv run python scripts/table_chapter4.py
 """
@@ -11,11 +11,11 @@ formulas give:
 from math import comb, sqrt
 from pathlib import Path
 
-from football_urn_model.simulate import model_settings
+from football_urn_model.simulate import load_parameters
 
 
 def main() -> None:
-    s = model_settings()
+    s = load_parameters("example")
     matchups = example_matchups()
 
     shots = shot_count_moments(s)
