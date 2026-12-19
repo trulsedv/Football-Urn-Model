@@ -1,0 +1,146 @@
+# Milestone plan: the urn model of football
+
+## Goal
+
+The finished product is the book, plus code that checks every claim the book makes. The book is the main delivery,
+because it is the record of what was done and found. Each milestone delivers one part of the book together with the
+code that implements and checks it.
+
+Every claim is checked on simulated data, where the true answer is known. On real Premier League data, the end goal is
+to show that the model is usable: its probabilities are calibrated, it predicts results significantly better than
+fixed league-wide result rates, and it is not significantly worse than Elo. Proving an edge over bookmakers or Elo is
+not a goal, because it would take more seasons of xG data than exist.
+
+## What every milestone delivers
+
+- **Book:** the milestone's chapter, where every claim is backed by a figure or table that the code produced.
+- **Code:** the code implements those sections, its docstrings cite them, and it is listed in the code map.
+- **Check:** a script, run with one command, confirms that the numbers in the chapter are the ones the code produces.
+- **Status:** every chapter starts marked "Draft, not verified". It is marked verified when its milestone is done, and
+  not before.
+- **Review:** reviewing a milestone means reading the chapter and looking at the evidence next to it. Every "done when"
+  item is something you can see, not something you have to judge.
+- **Merged:** everything is merged to main before the next milestone starts, so open work is never stacked more than
+  one pull request deep.
+- **MVP:** the smallest version that proves the point.
+
+## Overview
+
+| # | Milestone | Book | What you look at when it is done |
+| --- | --- | --- | --- |
+| M0 | Clear the stack | – | Main holds all work; every chapter marked as a draft |
+| M1 | Model mechanics | Ch. 4, B.1 | One table: formula, simulation and Premier League side by side |
+| M2 | Inference | Ch. 5, A.1–A.2 | Each team's true red balls against the estimate and its band |
+| M3 | Prediction | Ch. 6, A.3 | Formula against simulation for a few matchups; calibration on simulated seasons |
+| M4 | Fitting method | Ch. 7, B.2 | True parameters against the fitted ones, from many starts |
+| M5 | Fit to real data | Ch. 8 (fit) | Fitted parameters; model against the Premier League |
+| M6 | The final test | Ch. 8 (results) | Urn model against fixed rates and Elo on held-out real results |
+| M7 | The complete book | Ch. 1–3, 9, C | The book reads from start to end |
+| M8 | A usable library | – | Predict a match in a few lines, from the README |
+
+M1 to M4, except M1C and M1D, need no real data. M6 is where the project's end goal is met or not.
+
+## M0. Clear the stack
+
+- **Work:** merge #5, #6 and #8 in that order, as they are, without reviewing their content. Mark every chapter and
+  appendix "Draft, not verified", both in the status table of `docs/book/README.md` and at the top of each chapter
+  file. Close issue #4, and point issue #7 to this plan.
+- **Done when:** main holds chapters 4–7, appendices A–C and the season simulator, every chapter carries the draft
+  mark, main is the only branch, and no pull requests are open.
+
+## M1. Model mechanics (chapter 4, appendix B.1)
+
+The evidence is one table with three columns for each quantity of chapter 4 (shots, shot share, xG and so on):
+formula, simulation and Premier League. Each step fills one column.
+
+- **M1A, formulas:** chapter 4's formulas, evaluated for example parameters, give the predicted values. Chapter 4's open
+  to-dos are settled here: the notation, how the combined equations are handled, shot urns that can give every
+  two-decimal xG, and the skill pool size (today's values give only about 15 skill levels, which is too few).
+- **M1B, simulation:** the simulator plays the same parameters many times. Done when the simulated column matches the
+  formula column within the simulation's own wobble.
+- **M1C, Premier League data:** the real values of the same quantities, from Understat.
+- **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. Done when
+  the table shows the three columns and B.1's values come from one command and are in `model_settings()`.
+
+## M2. Inference (chapter 5, appendix A.1–A.2)
+
+The inference is a calculation, not a random process, so the check is whether it finds a truth that was planted in
+simulated matches.
+
+- **M2A, a tiny case:** two teams and a handful of simulated matches. Done when a figure shows the estimates moving the
+  right way towards the planted skills.
+- **M2B, a full season:** twenty teams whose red balls change over the season, from the season simulator. Done when a
+  figure per team shows the true red balls as a line and the estimate with its uncertainty band, and the true line
+  mostly sits inside the band.
+
+## M3. Prediction (chapter 6, appendix A.3)
+
+- **M3A, formula against simulation:** for a few matchups, such as strong against weak and two even teams, the
+  formulas give expected shots, xG and the chances of home win, draw and away win, from given skills. Each matchup is
+  simulated about a million times with the same skills. Done when a table shows formula and simulation side by side,
+  agreeing within the simulation's wobble.
+- **M3B, calibration on simulated seasons:** as in M2B, but before each match the outcome is also predicted from the
+  current skill estimates. The predictions are put into bins (for example all home wins predicted at 40–45%), and each
+  bin is compared with how often that outcome happened. Simulated seasons are run until the bins hold enough matches.
+  This checks the averaging over each team's skill distribution, and whether the uncertainty bands of M2B are the right
+  width: bands too narrow give predictions that are too sure. Nothing is tuned here; the drift σ is the one the
+  simulation used. Done when a figure shows predicted against observed for every bin, close to the diagonal.
+
+## M4. Fitting method (chapter 7, appendix B.2)
+
+- **Work:** chapter 7's error function and search, run on simulated data with known parameters, about the size of the
+  real Premier League data, from many random starting points.
+- **Done when:** a table shows, for each parameter, the true value next to the spread of the fitted values across the
+  starts. A tight spread means the parameter can be trained; a wide spread means the data cannot pin it down, and it
+  is fixed instead. A figure shows the error falling as the search runs, and a figure shows the error rising as each
+  parameter is moved away from the truth. The error at the fitted parameters is about the error at the true ones.
+
+## M5. Fit to real data (chapter 8, first part)
+
+- **Work:** the search of M4 on the real Premier League seasons, giving the actual parameters, including σ. The data
+  split into training, tuning and held-out matches, and the handling of shots with an xG of 0.00, are settled here.
+- **Done when:** the fitted parameters are reported with their spread across the starts, and the M1 table, now with
+  the fitted model as a column, matches the Premier League at least as well as the rough fit of M1D.
+
+## M6. The final test (chapter 8, last section)
+
+- **Book:** the test on results, comparing three prediction models: fixed league-wide result rates, Elo, and the urn
+  model.
+- **Code:** the two simpler models, λ tuned on the tuning set, then predictions for the held-out matches (2025/26 at
+  least), each made only from what came before the match.
+- **Calibration:** for each model, every home, draw and away probability goes into a bin, and the share of those events
+  that happened is compared with the bin.
+- **Comparison with fixed rates and Elo (method open):** how to measure "significantly better" and "not significantly
+  worse" is not decided yet. It is settled before M6 starts, starting from the author's own wording in real values,
+  not from a ready-made score.
+- **Needed first:** how many matches the comparison needs, worked out on simulated seasons. If 2025/26 alone is too
+  few, the comparison runs walk forward over every season with xG data.
+- **Done when:** a calibration figure and a comparison table show the calibration holds, and the urn model is
+  significantly better than fixed rates and not significantly worse than Elo, by the method chosen, with the range luck
+  allows reported next to each result.
+
+## M7. The complete book
+
+- **Book:** chapters 1–3 (introduction, theory, from theory to model), with what the model is for given in the
+  introduction. There is no chapter on use. Known limitations becomes chapter 9, with the list of assumptions.
+  Appendix C final. The material in `docs/design.md`, `docs/considerations.md` and the other old docs is either moved
+  into the book or removed.
+- **Done when:** every chapter is marked verified and no old document duplicates the book.
+- **Note:** chapters 1–3 do not depend on code, so they can be written alongside any earlier milestone.
+
+## M8. A usable library
+
+- **Work:** the code cleaned up into a library that is easy to use, as the base for the app planned after the book.
+- **Done when:** the package installs, and an example in the README that predicts a match in a few lines runs as
+  written.
+
+## Risks and open questions
+
+| Risk | Consequence | Value of acting | Cost |
+| --- | --- | --- | --- |
+| Run time | Each fit try runs the inference over several seasons, and the search needs many tries. If one try takes minutes, the search in chapter 7 is not feasible. Measured in M2 and M4. | High | Low |
+| Skill pool size | About 15 levels is too coarse for real teams, but more levels make the lookup table larger and every step slower. Settled in M1A. | High | Medium |
+| Seasons of xG data | Not yet checked how far back shot-level xG goes for the Premier League. Too few seasons limit both the fit (M5) and the final test (M6). Worth checking in M1C. | High | Low |
+| Method for the final test | How to compare the urn model with fixed rates and Elo is open. Without it, M6 has no clear point where it is done. | High | Low |
+| Test against fixed rates too weak | If the held-out matches are too few, even a real improvement over fixed rates may not show. Worked out on simulated seasons before M6. | High | Low |
+| Chapters 1–3 not started | The book is the main delivery. Left to the end, they risk never being written. | Medium | Medium |
