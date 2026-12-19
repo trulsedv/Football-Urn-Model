@@ -54,14 +54,14 @@ M1 to M4, except M1C and M1D, need no real data. M6 is where the project's end g
 The evidence is one table with three columns for each quantity of chapter 4 (shots, shot share, xG and so on):
 formula, simulation and Premier League. Each step fills one column.
 
-- **M1A, formulas:** chapter 4's formulas, evaluated for example parameters, give the predicted values. Chapter 4's open
-  to-dos are settled here: the notation, how the combined equations are handled, shot urns that can give every
-  two-decimal xG, and the skill pool size (today's values give only about 15 skill levels, which is too few).
+- **M1A, formulas:** chapter 4's formulas, evaluated for example parameters, give the predicted values.
 - **M1B, simulation:** the simulator plays the same parameters many times. Done when the simulated column matches the
   formula column within the simulation's own wobble.
 - **M1C, Premier League data:** the real values of the same quantities, from Understat.
-- **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. Done when
-  the table shows the three columns and B.1's values come from one command and are in `model_settings()`.
+- **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
+  parameter choices are settled here: the skill pool size (today's values give only about 15 skill levels, which is
+  too few) and shot urns that can give every two-decimal xG. Done when the table shows the three columns and B.1's
+  values come from one command and are in `model_settings()`.
 
 ## M2. Inference (chapter 5, appendix A.1–A.2)
 
@@ -140,7 +140,7 @@ simulated matches.
 | Risk | Consequence | Value of acting | Cost |
 | --- | --- | --- | --- |
 | Run time | Each fit try runs the inference over several seasons, and the search needs many tries. If one try takes minutes, the search in chapter 7 is not feasible. Measured in M2 and M4. | High | Low |
-| Skill pool size | About 15 levels is too coarse for real teams, but more levels make the lookup table larger and every step slower. Settled in M1A. | High | Medium |
+| Skill pool size | About 15 levels is too coarse for real teams, but more levels make the lookup table larger and every step slower. Settled in M1D. | High | Medium |
 | Seasons of xG data | Not yet checked how far back shot-level xG goes for the Premier League. Too few seasons limit both the fit (M5) and the final test (M6). Worth checking in M1C. | High | Low |
 | Method for the final test | How to compare the urn model with fixed rates and Elo is open. Without it, M6 has no clear point where it is done. | High | Low |
 | Test against fixed rates too weak | If the held-out matches are too few, even a real improvement over fixed rates may not show. Worked out on simulated seasons before M6. | High | Low |
