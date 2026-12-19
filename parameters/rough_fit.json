@@ -5,14 +5,14 @@
     "who_shoots_draws": 6,
     "ordinary_marked_red": 1,
     "tempo_urn_red": 26,
-    "red_min": 97,
-    "red_max": 126,
-    "match_urn_size": 125,
+    "red_min": 99,
+    "red_max": 129,
+    "match_urn_size": 118,
     "home_balls": 2,
     "big_chance_margin": 3,
-    "attacker_draws": 48,
+    "attacker_draws": 47,
     "defender_draws": 27,
-    "ordinary_marked_white": 51,
-    "big_chance_marked_red": 50,
-    "big_chance_marked_white": 2
+    "ordinary_marked_white": 52,
+    "big_chance_marked_red": 49,
+    "big_chance_marked_white": 4
 }

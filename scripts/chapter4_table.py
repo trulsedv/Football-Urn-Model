@@ -116,9 +116,10 @@ def quantity_tables(columns: pd.DataFrame, sources: dict[str, str]) -> list[str]
         One Markdown table for each quantity.
 
     """
-    statistics = ["Mean", "Variance", "Skewness"]
+    statistics = ["Mean", "Standard deviation", "Skewness"]
     header = ["Combined strength", "Home team"]
-    header += [f"{statistic}, {name}" for statistic in statistics for name in sources.values()]
+    short_names = ["Mean", "SD", "Skewness"]
+    header += [f"{statistic}, {name}" for statistic in short_names for name in sources.values()]
     tables = []
     for quantity, title in quantity_titles().items():
         of_quantity = columns[columns["quantity"] == quantity]
@@ -142,7 +143,7 @@ def decimals(quantity: str, statistic: str) -> int:
     quantity : str
         The quantity.
     statistic : str
-        "Mean", "Variance" or "Skewness".
+        "Mean", "Standard deviation" or "Skewness".
 
     Returns
     -------
@@ -153,8 +154,6 @@ def decimals(quantity: str, statistic: str) -> int:
     if statistic == "Skewness":
         return 2
     places = {"N": 1, "S": 3, "xG_H": 3, "xG_A": 3, "G_H": 2, "G_A": 2}
-    if statistic == "Variance" and quantity in {"xG_H", "xG_A"}:
-        return 4
     return places[quantity]
 
 
@@ -217,10 +216,10 @@ def gap_table(columns: pd.DataFrame) -> str:
     typical = np.sqrt(squared.groupby(["quantity", "statistic"])["squared"].mean())
     rows = []
     for quantity, title in quantity_titles().items():
-        values = [f"{typical[quantity, statistic]:.1f}" for statistic in ("Mean", "Variance", "Skewness")]
+        values = [f"{typical[quantity, statistic]:.1f}" for statistic in ("Mean", "Standard deviation", "Skewness")]
         rows.append([title, *values])
     title = "Typical gap between the rough fit and the Premier League, in standard errors"
-    return markdown_table(title, ["Quantity", "Mean", "Variance", "Skewness"], rows)
+    return markdown_table(title, ["Quantity", "Mean", "SD", "Skewness"], rows)
 
 
 def xg_table() -> str:

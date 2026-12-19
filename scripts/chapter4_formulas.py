@@ -332,13 +332,14 @@ def central_moments(raw: np.ndarray) -> np.ndarray:
     Returns
     -------
     np.ndarray
-        Mean, variance and skewness.
+        Mean, standard deviation and skewness.
 
     """
     mean, square, cube = raw
     variance = square - mean**2
     third = cube - 3 * mean * variance - mean**3
-    return np.array([mean, variance, third / variance**1.5])
+    standard_deviation = np.sqrt(variance)
+    return np.array([mean, standard_deviation, third / standard_deviation**3])
 
 
 def average_over_match_urns(
@@ -357,7 +358,7 @@ def average_over_match_urns(
     Returns
     -------
     dict
-        Quantity to mean, variance and skewness.
+        Quantity to mean, standard deviation and skewness.
 
     """
     result = {}
@@ -374,7 +375,7 @@ def matchup_rows(moments: dict[str, np.ndarray], strength: str, home_team: str) 
     Parameters
     ----------
     moments : dict
-        Quantity to mean, variance and skewness.
+        Quantity to mean, standard deviation and skewness.
     strength : str
         The teams' combined strength: "Low", "Middle" or "High".
     home_team : str
@@ -386,7 +387,7 @@ def matchup_rows(moments: dict[str, np.ndarray], strength: str, home_team: str) 
         One row per quantity and statistic.
 
     """
-    rows = pd.DataFrame(moments, index=["Mean", "Variance", "Skewness"])
+    rows = pd.DataFrame(moments, index=["Mean", "Standard deviation", "Skewness"])
     rows = rows.rename_axis("statistic").reset_index()
     rows = rows.melt(id_vars="statistic", var_name="quantity")
     rows["strength"] = strength

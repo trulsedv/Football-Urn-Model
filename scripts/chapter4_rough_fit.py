@@ -1,8 +1,8 @@
 """M1D: the rough fit of appendix B.1, and the formulas of section 4.8 with its parameters.
 
-The fit makes the formulas' mean, variance and skewness match the Premier League column. Writes the parameters,
-parameters/rough_fit.json, and the Rough fit column, results/chapter4/rough_fit.csv. Run chapter4_premier_league.py
-first:
+The fit makes the formulas' mean, standard deviation and skewness match the Premier League column. Writes the
+parameters, parameters/rough_fit.json, and the Rough fit column, results/chapter4/rough_fit.csv. Run
+chapter4_premier_league.py first:
 
     uv run python -m scripts.chapter4_rough_fit
 """
@@ -212,7 +212,7 @@ def fit_error(s: dict[str, int], matches: pd.DataFrame, premier_league: pd.DataF
     Returns
     -------
     float
-        The sum of the squared gaps in mean, variance and skewness, each gap in the real value's standard errors.
+        The sum of the squared gaps in mean, standard deviation and skewness, each in the real value's standard errors.
 
     """
     gap = (model_column(s, matches)["value"] - premier_league["value"]) / premier_league["standard_error"]

@@ -51,7 +51,7 @@ M1 to M4, except M1C and M1D, need no real data. M6 is where the project's end g
 
 ## M1. Model mechanics (chapter 4, appendix B.1)
 
-The evidence is two sets of tables, one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot, goals), with its mean, variance and skewness for nine kinds of matchup: three levels of the two teams' combined strength, each with the home team weaker, as strong and stronger. Section 4.8 puts the formulas (M1A) next to the simulation (M1B), both with example parameters, and the two should agree. Appendix B.1 puts the Premier League (M1C) next to the formulas with the rough-fit parameters (M1D), and the two should roughly match.
+The evidence is two sets of tables, one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot, goals), with its mean, standard deviation and skewness for nine kinds of matchup: three levels of the two teams' combined strength, each with the home team weaker, as strong and stronger. Section 4.8 puts the formulas (M1A) next to the simulation (M1B), both with example parameters, and the two should agree. Appendix B.1 puts the Premier League (M1C) next to the formulas with the rough-fit parameters (M1D), and the two should roughly match.
 
 - **M1A, formulas:** chapter 4's formulas, combined over the match urns that each matchup's skill pools can give,
   for the example parameters in `parameters/example.json`.

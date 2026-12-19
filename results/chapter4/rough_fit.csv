@@ -1,163 +1,163 @@
 quantity,strength,home_team,statistic,value
 N,Low,Weaker,Mean,26
-N,Low,Weaker,Variance,19.24
+N,Low,Weaker,Standard deviation,4.38634244
 N,Low,Weaker,Skewness,0.1094305806
-S,Low,Weaker,Mean,0.4745422748
-S,Low,Weaker,Variance,0.01958442007
-S,Low,Weaker,Skewness,0.04684780616
-xG_H,Low,Weaker,Mean,0.1097804399
-xG_H,Low,Weaker,Variance,0.0250297532
-xG_H,Low,Weaker,Skewness,2.561699754
-xG_A,Low,Weaker,Mean,0.124049117
-xG_A,Low,Weaker,Variance,0.02763254751
-xG_A,Low,Weaker,Skewness,2.363653392
-G_H,Low,Weaker,Mean,1.354481952
-G_H,Low,Weaker,Variance,1.739071679
-G_H,Low,Weaker,Skewness,1.174119245
-G_A,Low,Weaker,Mean,1.694746738
-G_A,Low,Weaker,Variance,2.221910022
-G_A,Low,Weaker,Skewness,1.065399946
+S,Low,Weaker,Mean,0.4744412761
+S,Low,Weaker,Standard deviation,0.1423796511
+S,Low,Weaker,Skewness,0.04854339492
+xG_H,Low,Weaker,Mean,0.1094060319
+xG_H,Low,Weaker,Standard deviation,0.1572766312
+xG_H,Low,Weaker,Skewness,2.510768691
+xG_A,Low,Weaker,Mean,0.1236673943
+xG_A,Low,Weaker,Standard deviation,0.1651976957
+xG_A,Low,Weaker,Skewness,2.314962442
+G_H,Low,Weaker,Mean,1.349575172
+G_H,Low,Weaker,Standard deviation,1.326565529
+G_H,Low,Weaker,Skewness,1.196206153
+G_A,Low,Weaker,Mean,1.689856426
+G_A,Low,Weaker,Standard deviation,1.500551034
+G_A,Low,Weaker,Skewness,1.084735496
 N,Low,Equal,Mean,26
-N,Low,Equal,Variance,19.24
+N,Low,Equal,Standard deviation,4.38634244
 N,Low,Equal,Skewness,0.1094305806
-S,Low,Equal,Mean,0.5282918763
-S,Low,Equal,Variance,0.01927591655
-S,Low,Equal,Skewness,-0.04652332287
-xG_H,Low,Equal,Mean,0.1253833048
-xG_H,Low,Equal,Variance,0.02788116886
-xG_H,Low,Equal,Skewness,2.345372406
-xG_A,Low,Equal,Mean,0.1101247869
-xG_A,Low,Equal,Variance,0.02521874974
-xG_A,Low,Equal,Skewness,2.552028079
-G_H,Low,Equal,Mean,1.722213515
-G_H,Low,Equal,Variance,2.224089093
-G_H,Low,Equal,Skewness,1.040084642
-G_A,Low,Equal,Mean,1.350615671
-G_A,Low,Equal,Variance,1.737869333
-G_A,Low,Equal,Skewness,1.177751042
+S,Low,Equal,Mean,0.5292923698
+S,Low,Equal,Standard deviation,0.1410796915
+S,Low,Equal,Skewness,-0.04947180086
+xG_H,Low,Equal,Mean,0.1252681308
+xG_H,Low,Equal,Standard deviation,0.1660706757
+xG_H,Low,Equal,Skewness,2.293494195
+xG_A,Low,Equal,Mean,0.1095554856
+xG_A,Low,Equal,Standard deviation,0.1577751006
+xG_A,Low,Equal,Skewness,2.504017067
+G_H,Low,Equal,Mean,1.723890111
+G_H,Low,Equal,Standard deviation,1.503216701
+G_H,Low,Equal,Skewness,1.055569485
+G_A,Low,Equal,Mean,1.340783678
+G_A,Low,Equal,Standard deviation,1.322947107
+G_A,Low,Equal,Skewness,1.200608203
 N,Low,Stronger,Mean,26
-N,Low,Stronger,Variance,19.24
+N,Low,Stronger,Standard deviation,4.38634244
 N,Low,Stronger,Skewness,0.1094305806
-S,Low,Stronger,Mean,0.5811414744
-S,Low,Stronger,Variance,0.0189785138
-S,Low,Stronger,Skewness,-0.1404641958
-xG_H,Low,Stronger,Mean,0.1395508514
-xG_H,Low,Stronger,Variance,0.03025978392
-xG_H,Low,Stronger,Skewness,2.178068982
-xG_A,Low,Stronger,Mean,0.09534056135
-xG_A,Low,Stronger,Variance,0.02240822437
-xG_A,Low,Stronger,Skewness,2.79395897
-G_H,Low,Stronger,Mean,2.108568476
-G_H,Low,Stronger,Variance,2.757309518
-G_H,Low,Stronger,Skewness,0.9455487555
-G_A,Low,Stronger,Mean,1.038289381
-G_A,Low,Stronger,Variance,1.319569581
-G_A,Low,Stronger,Skewness,1.333926901
+S,Low,Stronger,Mean,0.5835322929
+S,Low,Stronger,Standard deviation,0.1399905039
+S,Low,Stronger,Skewness,-0.148874872
+xG_H,Low,Stronger,Mean,0.1397525933
+xG_H,Low,Stronger,Standard deviation,0.1730726526
+xG_H,Low,Stronger,Skewness,2.124847502
+xG_A,Low,Stronger,Mean,0.0944833896
+xG_A,Low,Stronger,Standard deviation,0.1485563489
+xG_A,Low,Stronger,Skewness,2.74930671
+G_H,Low,Stronger,Mean,2.120303931
+G_H,Low,Stronger,Standard deviation,1.678607328
+G_H,Low,Stronger,Skewness,0.9577367482
+G_A,Low,Stronger,Mean,1.023081296
+G_A,Low,Stronger,Standard deviation,1.148242255
+G_A,Low,Stronger,Skewness,1.365524805
 N,Middle,Weaker,Mean,26
-N,Middle,Weaker,Variance,19.24
+N,Middle,Weaker,Standard deviation,4.38634244
 N,Middle,Weaker,Skewness,0.1094305806
-S,Middle,Weaker,Mean,0.4805771775
-S,Middle,Weaker,Variance,0.01983504116
-S,Middle,Weaker,Skewness,0.02783216312
-xG_H,Middle,Weaker,Mean,0.1182450343
-xG_H,Middle,Weaker,Variance,0.02715623167
-xG_H,Middle,Weaker,Skewness,2.415720656
-xG_A,Middle,Weaker,Mean,0.1295312081
-xG_A,Middle,Weaker,Variance,0.02919735495
-xG_A,Middle,Weaker,Skewness,2.271867391
-G_H,Middle,Weaker,Mean,1.477472486
-G_H,Middle,Weaker,Variance,1.92377148
-G_H,Middle,Weaker,Skewness,1.135987538
-G_A,Middle,Weaker,Mean,1.749318108
-G_A,Middle,Weaker,Variance,2.31912828
-G_A,Middle,Weaker,Skewness,1.06331269
+S,Middle,Weaker,Mean,0.4810863783
+S,Middle,Weaker,Standard deviation,0.1432764373
+S,Middle,Weaker,Skewness,0.02794846544
+xG_H,Middle,Weaker,Mean,0.1180983391
+xG_H,Middle,Weaker,Standard deviation,0.163929039
+xG_H,Middle,Weaker,Skewness,2.363485273
+xG_A,Middle,Weaker,Mean,0.1290619784
+xG_A,Middle,Weaker,Standard deviation,0.1697689684
+xG_A,Middle,Weaker,Skewness,2.225248591
+G_H,Middle,Weaker,Mean,1.477203058
+G_H,Middle,Weaker,Standard deviation,1.397910611
+G_H,Middle,Weaker,Skewness,1.155007301
+G_A,Middle,Weaker,Mean,1.741272485
+G_A,Middle,Weaker,Standard deviation,1.531990375
+G_A,Middle,Weaker,Skewness,1.083717046
 N,Middle,Equal,Mean,26
-N,Middle,Equal,Variance,19.24
+N,Middle,Equal,Standard deviation,4.38634244
 N,Middle,Equal,Skewness,0.1094305806
-S,Middle,Equal,Mean,0.5272534433
-S,Middle,Equal,Variance,0.01919278596
-S,Middle,Equal,Skewness,-0.04477667894
-xG_H,Middle,Equal,Mean,0.1300230393
-xG_H,Middle,Equal,Variance,0.02909806354
-xG_H,Middle,Equal,Skewness,2.272333168
-xG_A,Middle,Equal,Mean,0.1148942697
-xG_A,Middle,Equal,Variance,0.02647867157
-xG_A,Middle,Equal,Skewness,2.465818121
-G_H,Middle,Equal,Mean,1.782432474
-G_H,Middle,Equal,Variance,2.30651825
-G_H,Middle,Equal,Skewness,1.02396599
-G_A,Middle,Equal,Mean,1.41221263
-G_A,Middle,Equal,Variance,1.821962557
-G_A,Middle,Equal,Skewness,1.15437907
+S,Middle,Equal,Mean,0.5283872379
+S,Middle,Equal,Standard deviation,0.1408693873
+S,Middle,Equal,Skewness,-0.0479736802
+xG_H,Middle,Equal,Mean,0.1296861256
+xG_H,Middle,Equal,Standard deviation,0.1694566432
+xG_H,Middle,Equal,Skewness,2.224950698
+xG_A,Middle,Equal,Mean,0.1140317181
+xG_A,Middle,Equal,Standard deviation,0.1614289184
+xG_A,Middle,Equal,Skewness,2.423678888
+G_H,Middle,Equal,Mean,1.781636836
+G_H,Middle,Equal,Standard deviation,1.530186633
+G_H,Middle,Equal,Skewness,1.040523538
+G_A,Middle,Equal,Mean,1.398249152
+G_A,Middle,Equal,Standard deviation,1.353104718
+G_A,Middle,Equal,Skewness,1.178857567
 N,Middle,Stronger,Mean,26
-N,Middle,Stronger,Variance,19.24
+N,Middle,Stronger,Standard deviation,4.38634244
 N,Middle,Stronger,Skewness,0.1094305806
-S,Middle,Stronger,Mean,0.5732431963
-S,Middle,Stronger,Variance,0.0193370023
-S,Middle,Stronger,Skewness,-0.1195230786
-xG_H,Middle,Stronger,Mean,0.1451860851
-xG_H,Middle,Stronger,Variance,0.03184300688
-xG_H,Middle,Stronger,Skewness,2.095261799
-xG_A,Middle,Stronger,Mean,0.1037472863
-xG_A,Middle,Stronger,Variance,0.02457384821
-xG_A,Middle,Stronger,Skewness,2.623098139
-G_H,Middle,Stronger,Mean,2.163900323
-G_H,Middle,Stronger,Variance,2.863658243
-G_H,Middle,Stronger,Skewness,0.9471711565
-G_A,Middle,Stronger,Mean,1.151146367
-G_A,Middle,Stronger,Variance,1.486562964
-G_A,Middle,Stronger,Skewness,1.284319872
+S,Middle,Stronger,Mean,0.574732483
+S,Middle,Stronger,Standard deviation,0.1413803772
+S,Middle,Stronger,Skewness,-0.1257555388
+xG_H,Middle,Stronger,Mean,0.1452595811
+xG_H,Middle,Stronger,Standard deviation,0.1774734134
+xG_H,Middle,Stronger,Skewness,2.044606742
+xG_A,Middle,Stronger,Mean,0.1031795309
+xG_A,Middle,Stronger,Standard deviation,0.1557718481
+xG_A,Middle,Stronger,Skewness,2.574749845
+G_H,Middle,Stronger,Mean,2.170620393
+G_H,Middle,Stronger,Standard deviation,1.709110786
+G_H,Middle,Stronger,Skewness,0.9609463668
+G_A,Middle,Stronger,Mean,1.140851475
+G_A,Middle,Stronger,Standard deviation,1.22286667
+G_A,Middle,Stronger,Skewness,1.311508607
 N,High,Weaker,Mean,26
-N,High,Weaker,Variance,19.24
+N,High,Weaker,Standard deviation,4.38634244
 N,High,Weaker,Skewness,0.1094305806
-S,High,Weaker,Mean,0.478182529
-S,High,Weaker,Variance,0.01936237956
-S,High,Weaker,Skewness,0.03935769745
-xG_H,High,Weaker,Mean,0.1226971277
-xG_H,High,Weaker,Variance,0.02839683063
-xG_H,High,Weaker,Skewness,2.341617821
-xG_A,High,Weaker,Mean,0.1356312053
-xG_A,High,Weaker,Variance,0.03067801427
-xG_A,High,Weaker,Skewness,2.187459435
-G_H,High,Weaker,Mean,1.525462193
-G_H,High,Weaker,Variance,1.979857645
-G_H,High,Weaker,Skewness,1.116794584
-G_A,High,Weaker,Mean,1.840143046
-G_A,High,Weaker,Variance,2.420142727
-G_A,High,Weaker,Skewness,1.023839292
+S,High,Weaker,Mean,0.47787111
+S,High,Weaker,Standard deviation,0.1414268211
+S,High,Weaker,Skewness,0.04111171149
+xG_H,High,Weaker,Mean,0.122119432
+xG_H,High,Weaker,Standard deviation,0.1673359882
+xG_H,High,Weaker,Skewness,2.296650532
+xG_A,High,Weaker,Mean,0.1351825768
+xG_A,High,Weaker,Standard deviation,0.1739573247
+xG_A,High,Weaker,Skewness,2.142308637
+G_H,High,Weaker,Mean,1.517291062
+G_H,High,Weaker,Standard deviation,1.413715971
+G_H,High,Weaker,Skewness,1.137588953
+G_A,High,Weaker,Mean,1.835150948
+G_A,High,Weaker,Standard deviation,1.565864989
+G_A,High,Weaker,Skewness,1.041696586
 N,High,Equal,Mean,26
-N,High,Equal,Variance,19.24
+N,High,Equal,Standard deviation,4.38634244
 N,High,Equal,Skewness,0.1094305806
-S,High,Equal,Mean,0.5260150201
-S,High,Equal,Variance,0.01910943685
-S,High,Equal,Skewness,-0.04273827015
-xG_H,High,Equal,Mean,0.1374730265
-xG_H,High,Equal,Variance,0.03101642528
-xG_H,High,Equal,Skewness,2.165911173
-xG_A,High,Equal,Mean,0.1224265485
-xG_A,High,Equal,Variance,0.02844671671
-xG_A,High,Equal,Skewness,2.342736202
-G_H,High,Equal,Mean,1.880134796
-G_H,High,Equal,Variance,2.44640473
-G_H,High,Equal,Skewness,1.001993239
-G_A,High,Equal,Mean,1.508736974
-G_A,High,Equal,Variance,1.959143495
-G_A,High,Equal,Skewness,1.123647667
+S,High,Equal,Mean,0.5270836541
+S,High,Equal,Standard deviation,0.1406680268
+S,High,Equal,Skewness,-0.04584529715
+xG_H,High,Equal,Mean,0.1373341914
+xG_H,High,Equal,Standard deviation,0.1750725819
+xG_H,High,Equal,Skewness,2.117280921
+xG_A,High,Equal,Mean,0.1217556031
+xG_A,High,Equal,Standard deviation,0.1674708128
+xG_A,High,Equal,Skewness,2.298638873
+G_H,High,Equal,Mean,1.882051793
+G_H,High,Equal,Standard deviation,1.578093917
+G_H,High,Equal,Skewness,1.01860708
+G_A,High,Equal,Mean,1.497085587
+G_A,High,Equal,Standard deviation,1.405632189
+G_A,High,Equal,Skewness,1.147669595
 N,High,Stronger,Mean,26
-N,High,Stronger,Variance,19.24
+N,High,Stronger,Standard deviation,4.38634244
 N,High,Stronger,Skewness,0.1094305806
-S,High,Stronger,Mean,0.5731694033
-S,High,Stronger,Variance,0.01888685182
-S,High,Stronger,Skewness,-0.1251631886
-xG_H,High,Stronger,Mean,0.151070175
-xG_H,High,Stronger,Variance,0.03325754906
-xG_H,High,Stronger,Skewness,2.02296267
-xG_A,High,Stronger,Mean,0.1084417874
-xG_A,High,Stronger,Variance,0.02588331704
-xG_A,High,Stronger,Skewness,2.533133571
-G_H,High,Stronger,Mean,2.251308853
-G_H,High,Stronger,Variance,2.953728448
-G_H,High,Stronger,Skewness,0.9165491483
-G_A,High,Stronger,Mean,1.203443093
-G_A,High,Stronger,Variance,1.550580275
-G_A,High,Stronger,Skewness,1.255152639
+S,High,Stronger,Mean,0.5754463853
+S,High,Stronger,Standard deviation,0.1395568418
+S,High,Stronger,Skewness,-0.1327334637
+xG_H,High,Stronger,Mean,0.1511527743
+xG_H,High,Stronger,Standard deviation,0.1812860363
+xG_H,High,Stronger,Skewness,1.97403878
+xG_A,High,Stronger,Mean,0.1074331728
+xG_A,High,Stronger,Standard deviation,0.1595546983
+xG_A,High,Stronger,Skewness,2.493027245
+G_H,High,Stronger,Mean,2.261488258
+G_H,High,Stronger,Standard deviation,1.736200432
+G_H,High,Stronger,Skewness,0.928432158
+G_A,High,Stronger,Mean,1.185889688
+G_A,High,Stronger,Standard deviation,1.244620919
+G_A,High,Stronger,Skewness,1.284108692

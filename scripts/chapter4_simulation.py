@@ -90,7 +90,7 @@ def match_sums(is_home: np.ndarray, xg: np.ndarray, home_goals: int, away_goals:
 
 
 def describe_matches(matches: np.ndarray, strength: str, home_team: str) -> pd.DataFrame:
-    """Compute every quantity's mean, variance and skewness over the matches of one matchup, with standard errors.
+    """Compute every quantity's mean, standard deviation and skewness over one matchup's matches, with standard errors.
 
     The standard error is how much the value varies when the matches are drawn again with replacement, 400 times.
 
@@ -137,7 +137,7 @@ def pooled_moments(sums: np.ndarray) -> np.ndarray:
     Returns
     -------
     np.ndarray
-        Mean, variance and skewness as rows, quantities as columns.
+        Mean, standard deviation and skewness as rows, quantities as columns.
 
     """
     raw = sums[:, 1:] / sums[:, :1]
