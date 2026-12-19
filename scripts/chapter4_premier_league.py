@@ -110,6 +110,8 @@ def describe_group(group: pd.DataFrame, strength: str, home_team: str) -> dict[s
 def print_totals(matches: pd.DataFrame, shots: pd.DataFrame) -> None:
     """Print each season's xG against its goals.
 
+    Luck is the standard deviation of the goals if every shot's xG were its true chance of scoring.
+
     Parameters
     ----------
     matches : pd.DataFrame
@@ -119,7 +121,10 @@ def print_totals(matches: pd.DataFrame, shots: pd.DataFrame) -> None:
 
     """
     shots = shots.assign(is_goal=shots["result"].eq("Goal").astype(int), xg=shots["xg"].astype(float))
-    totals = shots.groupby("season").agg(shots=("xg", "size"), xg=("xg", "sum"), goals_from_shots=("is_goal", "sum"))
+    shots["goal_variance"] = shots["xg"] * (1 - shots["xg"])
+    by_season = shots.groupby("season")
+    totals = by_season.agg(shots=("xg", "size"), xg=("xg", "sum"), goals_from_shots=("is_goal", "sum"))
+    totals["luck"] = np.sqrt(by_season["goal_variance"].sum())
     goals = matches["home_goals"] + matches["away_goals"]
     totals["goals_with_own_goals"] = goals.groupby(matches["season"]).sum()
     print(totals.to_string(float_format="%.0f"))
