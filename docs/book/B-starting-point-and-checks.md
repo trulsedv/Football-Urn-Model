@@ -1,5 +1,8 @@
 # Appendix B. Starting point and checks on simulated data
 
+> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> status table in [README.md](README.md).
+
 This appendix holds the work that supports the fit without being part of it: the rough fit that gives the starting
 point, and two checks on simulated data. Simulated matches come from the model itself, so they cannot fit it to real
 football. They can show what the method recovers when the model is right by construction.

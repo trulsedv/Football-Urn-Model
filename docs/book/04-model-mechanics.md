@@ -1,5 +1,8 @@
 # 4. Model mechanics
 
+> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> status table in [README.md](README.md).
+
 This chapter defines the model: how a match is played with urns and balls, and how the mean, variance and skewness
 of each step follow from the step before.
 

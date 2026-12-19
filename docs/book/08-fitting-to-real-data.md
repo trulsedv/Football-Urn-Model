@@ -1,5 +1,8 @@
 # 8. Fitting to real data
 
+> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> status table in [README.md](README.md).
+
 Not written yet. This chapter runs the method of chapter 7 on real matches and reports the numbers. The plan is in
 `docs/report-outline.md` and the to-dos in `docs/book/README.md`.
 
