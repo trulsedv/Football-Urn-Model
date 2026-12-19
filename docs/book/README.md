@@ -84,10 +84,7 @@ item below is to be decided or done as the chapters are written.
   match urns of products over the shots (sections 5.3 and 5.4). Open: whether closed-form combined equations are
   needed anywhere else, for the rough fit of appendix B.1, or whether combining
   numerically is enough everywhere. If numerically is enough, drop the list of closed forms under chapter 8 below.
-- [x] **Rerun `uv run calibrate` after the redraw rule.** Replaced by the rough fit of appendix B.1. The redraw raises the big-chance share (about 1.7 times
-  in the former running example of chapter 4, commit `2481745`), which moves xG and goals per
-  match, and `calibrate` fits `marked_white` against goals per match. `uv run chapters` can wait: the figures it gives `docs/design.md` (total shots, home share
-  of shots) barely move, so rerun it when the xG and goal chapters are filled in.
+- [x] **Rerun the rough fit after the redraw rule.** Done by the rough fit of appendix B.1.
 - [ ] **Notation.** Chapter 4 uses a revised set of symbols: $K$ and $k$ for drawn balls and the red among them, $X$
   and $x$ for marked balls, subscripts $s$, $a$ and $d$ for the shot, attack and defence draws, $N$ for shots, $p_t$
   for the shot probability per round, and $H$ and $A$ for home and away. Rename the symbols in the README,
@@ -110,10 +107,8 @@ item below is to be decided or done as the chapters are written.
   count and each shot's xG, predicted before the match, on fixed xG bins, with a weight $\lambda$ between the two
   tuned on results (sections 7.3 to 7.5 and 7.9).
 - [ ] **Code for the proper fit** (chapter 7, run in chapter 8). The predictions of chapter 6, the score, and the
-  search of section 7.8 on top of the inference code. `calibrate.py` stays as the rough fit of appendix B.1.
-- [x] **Rerun the rough fit** (appendix B.1). Done by `scripts/chapter4_rough_fit.py`, which writes `parameters/rough_fit.json`; `model_settings()` still reads the example values. Replace the values in `model_settings()` with the output of
-  `uv run calibrate`, so that B.2 and chapter 8 start from it. B.1's table of values is produced by a command, not
-  typed in.
+  search of section 7.8 on top of the inference code. The rough fit of appendix B.1 is its starting point.
+- [x] **Rerun the rough fit** (appendix B.1). Done by `scripts/chapter4_rough_fit.py`, which writes `parameters/rough_fit.json`. `model_settings()` still reads the example values.
 - [ ] **Choose $M_t$** (chapter 8). It sets the step $n / M_t$ in which the mean shot count can be fitted (section
   7.7).
 - [ ] **Trainability study** (appendix B.2). Simulate as many matches as the real data has from B.1's values, fit

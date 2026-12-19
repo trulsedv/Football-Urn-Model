@@ -46,15 +46,13 @@ module below names the part of the book it implements, and docstrings cite secti
 | `simulate.py` | Chapter 4: one match and one season with fixed skill | `uv run simulate` |
 | `simulate_league.py` | Chapter 4: made-up teams whose skill changes over time, stored in SQLite (data for appendix B) | `uv run simulate-league` |
 | `app.py` | Chapter 4, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
-| `calibrate.py` | The rough fit from before the book, replaced by `scripts/chapter4_rough_fit.py` | `uv run calibrate` |
 | `data.py` | Real Premier League matches and shots from Understat | – |
-| `scripts/chapter4_formulas.py` | Section 4.8, Formula column (M1A) | `uv run python -m scripts.chapter4_formulas` |
-| `scripts/chapter4_simulation.py` | Section 4.8, Simulation column (M1B) | `uv run python -m scripts.chapter4_simulation` |
-| `scripts/chapter4_premier_league.py` | Section 4.8, Premier League column (M1C) | `uv run python -m scripts.chapter4_premier_league` |
-| `scripts/chapter4_rough_fit.py` | Appendix B.1, and section 4.8's Rough fit column (M1D) | `uv run python -m scripts.chapter4_rough_fit` |
-| `scripts/chapter4_table.py` | Joins the four columns into the tables of section 4.8 and appendix B.1 | `uv run python -m scripts.chapter4_table` |
+| `scripts/chapter4_formulas.py` | Section 4.8, formula columns (M1A) | `uv run python -m scripts.chapter4_formulas` |
+| `scripts/chapter4_simulation.py` | Section 4.8, simulation columns (M1B) | `uv run python -m scripts.chapter4_simulation` |
+| `scripts/chapter4_premier_league.py` | Appendix B.1, Premier League columns (M1C) | `uv run python -m scripts.chapter4_premier_league` |
+| `scripts/chapter4_rough_fit.py` | Appendix B.1, parameters and rough-fit columns (M1D) | `uv run python -m scripts.chapter4_rough_fit` |
+| `scripts/chapter4_table.py` | Joins the results into the tables of section 4.8 and appendix B.1 | `uv run python -m scripts.chapter4_table` |
 | `scripts/check_chapter5.py` | Chapter 5 and appendix A, checked against the simulator | `uv run python scripts/check_chapter5.py` |
-| `chapters.py`, `shot_counts.py`, `shot_quality.py` | `docs/design.md` and `docs/data-analysis.md`, from before the book | `uv run chapters`, `uv run shot-counts`, `uv run shot-quality` |
 
 The four `chapter4` scripts each write their own files to `results/chapter4/`, and `chapter4_table.py` only joins them. The rough fit reads the Premier League column, so run that one first.
 
