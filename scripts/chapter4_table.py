@@ -224,7 +224,8 @@ def xg_table() -> str:
     lowest, highest = given["xg"].min(), given["xg"].max()
     sentence = (
         f"The shot urns can give xG from {lowest:.2f} to {highest:.2f}, with {missing} two-decimal values missing in "
-        f"between. But {rare:.1%} of the real shots have an xG that the model gives to fewer than one shot in a million."
+        f"between. But {rare:.1%} of the real shots have an xG that the model gives to fewer than one shot in a "
+        "million."
     )
     return f"{table}\n\n{sentence}"
 
