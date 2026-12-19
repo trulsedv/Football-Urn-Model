@@ -42,6 +42,9 @@ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 | $\mu$, $\sigma^2$ | Mean and variance of the xG of one kind of shot | 4.5 |
 | $G_H$, $G_A$ | Goals of the home and the away team | 4.6 |
 | $z$ | Variable of the generating function of the goals | 4.6 |
+| $\mu_{H,o}$, $\mu_{H,b}$, $\mu_{A,o}$, $\mu_{A,b}$ | Mean xG of a home or away ordinary or big chance, given the match urns | 4.8 |
+| $\omega_r$ | Weight of part $r$ in an average over the match urns | 4.8 |
+| $\mu_r$, $\sigma_r^2$, $t_r$ | Mean, variance and third central moment of part $r$ | 4.8 |
 
 ## Inference (chapter 5)
 

@@ -5,13 +5,14 @@ Each file holds one set of parameter values, read with `load_parameters()` in `s
 | File | What it is | Used by |
 | --- | --- | --- |
 | `example.json` | Example values, chosen by hand before any fit | Milestones M1A and M1B, `model_settings()` |
+| `rough_fit.json` | Matched roughly to three Premier League seasons (appendix B.1) | Written by `scripts/chapter4_rough_fit.py` (milestone M1D) |
 
 The book's symbol for each name (section 4.1):
 
 | Name | Symbol |
 | --- | --- |
 | `skill_pool_size` | $M_s$ |
-| `red_min`, `red_max` | Not model parameters: the red balls of the weakest and strongest team in `simulate.py`'s starting season |
+| `red_min`, `red_max` | Not model parameters: the red balls of the teams with the fewest and the most final points in a season, with the rest placed between them |
 | `match_urn_size` | $M_u$ |
 | `home_balls` | $x_H$, at least 1 |
 | `rounds` | $n$ |

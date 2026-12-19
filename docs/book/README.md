@@ -84,7 +84,7 @@ item below is to be decided or done as the chapters are written.
   match urns of products over the shots (sections 5.3 and 5.4). Open: whether closed-form combined equations are
   needed anywhere else, for the rough fit of appendix B.1, or whether combining
   numerically is enough everywhere. If numerically is enough, drop the list of closed forms under chapter 8 below.
-- [ ] **Rerun `uv run calibrate` after the redraw rule.** The redraw raises the big-chance share (about 1.7 times
+- [x] **Rerun `uv run calibrate` after the redraw rule.** Replaced by the rough fit of appendix B.1. The redraw raises the big-chance share (about 1.7 times
   in the former running example of chapter 4, commit `2481745`), which moves xG and goals per
   match, and `calibrate` fits `marked_white` against goals per match. `uv run chapters` can wait: the figures it gives `docs/design.md` (total shots, home share
   of shots) barely move, so rerun it when the xG and goal chapters are filled in.
@@ -111,7 +111,7 @@ item below is to be decided or done as the chapters are written.
   tuned on results (sections 7.3 to 7.5 and 7.9).
 - [ ] **Code for the proper fit** (chapter 7, run in chapter 8). The predictions of chapter 6, the score, and the
   search of section 7.8 on top of the inference code. `calibrate.py` stays as the rough fit of appendix B.1.
-- [ ] **Rerun the rough fit** (appendix B.1). Replace the values in `model_settings()` with the output of
+- [x] **Rerun the rough fit** (appendix B.1). Done by `scripts/chapter4_rough_fit.py`, which writes `parameters/rough_fit.json`; `model_settings()` still reads the example values. Replace the values in `model_settings()` with the output of
   `uv run calibrate`, so that B.2 and chapter 8 start from it. B.1's table of values is produced by a command, not
   typed in.
 - [ ] **Choose $M_t$** (chapter 8). It sets the step $n / M_t$ in which the mean shot count can be fitted (section
@@ -138,7 +138,7 @@ item below is to be decided or done as the chapters are written.
   should mark theirs the same way when they are revised.
 - [x] **Where resolution against variance goes.** Its own section in chapter 8. It is a design trade-off, so it is
   kept apart from the mismatch section, which takes the variance gaps found by the fit and feeds chapter 10.
-- [ ] **xG for every two decimals.** Set up the shot urns so that they can produce every two-decimal xG value within
+- [x] **xG for every two decimals.** Done in the rough fit (appendix B.1), but the values between 0.2 and 0.5 are almost never drawn. Set up the shot urns so that they can produce every two-decimal xG value within
   a range. Belongs with resolution against variance, and makes the rule of section 5.5 matter less.
 - [ ] **xG of 0.00** (chapter 8). Real data has many shots with an xG of 0.00, which the rule of section 5.5 counts
   as the lowest model value. Check how many there are, and make the model's list of values reach close to zero.
