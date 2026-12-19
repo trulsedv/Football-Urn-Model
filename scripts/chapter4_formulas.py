@@ -369,7 +369,7 @@ def average_over_match_urns(
 
 
 def matchup_rows(moments: dict[str, np.ndarray], strength: str, home_team: str) -> pd.DataFrame:
-    """Lay out one matchup's values as rows of a column of section 4.8's tables.
+    """Lay out one matchup's values as rows of a column of the tables of section 4.8 and appendix B.1.
 
     Parameters
     ----------
@@ -395,7 +395,7 @@ def matchup_rows(moments: dict[str, np.ndarray], strength: str, home_team: str) 
 
 
 def save_column(column: pd.DataFrame, name: str) -> None:
-    """Write one column of section 4.8's tables.
+    """Write one column of the tables of section 4.8 and appendix B.1.
 
     Parameters
     ----------

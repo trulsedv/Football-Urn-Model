@@ -30,7 +30,7 @@ not a goal, because it would take more seasons of xG data than exist.
 | # | Milestone | Book | What you look at when it is done |
 | --- | --- | --- | --- |
 | M0 | Clear the stack | – | Main holds all work; every chapter marked as a draft |
-| M1 | Model mechanics | Ch. 4, B.1 | One table: formula, simulation and Premier League side by side |
+| M1 | Model mechanics | Ch. 4, B.1 | Formula next to simulation, and the Premier League next to the rough fit |
 | M2 | Inference | Ch. 5, A.1–A.2 | Each team's true red balls against the estimate and its band |
 | M3 | Prediction | Ch. 6, A.3 | Formula against simulation for a few matchups; calibration on simulated seasons |
 | M4 | Fitting method | Ch. 7, B.2 | True parameters against the fitted ones, from many starts |
@@ -51,11 +51,7 @@ M1 to M4, except M1C and M1D, need no real data. M6 is where the project's end g
 
 ## M1. Model mechanics (chapter 4, appendix B.1)
 
-The evidence is one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot,
-goals), with its mean, variance and skewness for nine kinds of matchup: three levels of the two teams' combined
-strength, each with the home team weaker, as strong and stronger. M1A to M1D each fill one column: formula and
-simulation with example parameters, Premier League, and formula with the rough-fit parameters. The first two should
-agree, the example parameters are not expected to match the Premier League, and the rough fit should.
+The evidence is two sets of tables, one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot, goals), with its mean, variance and skewness for nine kinds of matchup: three levels of the two teams' combined strength, each with the home team weaker, as strong and stronger. Section 4.8 puts the formulas (M1A) next to the simulation (M1B), both with example parameters, and the two should agree. Appendix B.1 puts the Premier League (M1C) next to the formulas with the rough-fit parameters (M1D), and the two should roughly match.
 
 - **M1A, formulas:** chapter 4's formulas, combined over the match urns that each matchup's skill pools can give,
   for the example parameters in `parameters/example.json`.

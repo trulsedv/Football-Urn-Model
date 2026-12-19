@@ -12,14 +12,15 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.simulate import load_parameters
-from scripts.chapter4_formulas import example_matchups
 
 
 def main() -> None:
     """Write the tables into the book."""
     columns = read_columns()
-    mechanics = [parameter_table("example"), matchup_table(), *quantity_tables(columns), simulation_sentence(columns)]
-    rough_fit = [parameter_table("rough_fit"), gap_table(columns), xg_table()]
+    checks = quantity_tables(columns, {"formulas": "formula", "simulation": "simulation"})
+    fits = quantity_tables(columns, {"premier_league": "real", "rough_fit": "fit"})
+    mechanics = [parameter_table("example"), *checks, simulation_sentence(columns)]
+    rough_fit = [parameter_table("rough_fit"), group_table(), *fits, gap_table(columns), xg_table()]
     write_between_markers(mechanics, "docs/book/04-model-mechanics.md", "table 4.8")
     write_between_markers(rough_fit, "docs/book/B-starting-point-and-checks.md", "table B.1")
 
@@ -80,8 +81,8 @@ def parameter_table(name: str) -> str:
     return markdown_table(title, ["Parameter", "Value"], rows)
 
 
-def matchup_table() -> str:
-    """Lay out what each matchup is, in the model and in the Premier League.
+def group_table() -> str:
+    """Lay out which Premier League matches each group holds.
 
     Returns
     -------
@@ -92,27 +93,22 @@ def matchup_table() -> str:
     groups = pd.read_csv("results/chapter4/groups.csv")
     rows = []
     for group in groups.to_dict("records"):
-        home_red, away_red = example_matchups()[group["strength"], group["home_team"]]
-        rows.append([
-            group["strength"],
-            group["home_team"],
-            f"{home_red} and {away_red}",
-            f"{group['matches']}",
-            f"{group['sum_low']:.0f} to {group['sum_high']:.0f}",
-            f"{group['difference_low']:.0f} to {group['difference_high']:.0f}",
-        ])
-    header = ["Combined strength", "Home team", "Example $m_s$, home and away", "Premier League matches"]
-    header += ["Summed points", "Home minus away points"]
-    return markdown_table("The nine matchups", header, rows)
+        summed_points = f"{group['sum_low']:.0f} to {group['sum_high']:.0f}"
+        difference = f"{group['difference_low']:.0f} to {group['difference_high']:.0f}"
+        rows.append([group["strength"], group["home_team"], str(group["matches"]), summed_points, difference])
+    header = ["Combined strength", "Home team", "Matches", "Summed points", "Home minus away points"]
+    return markdown_table("The nine groups of Premier League matches", header, rows)
 
 
-def quantity_tables(columns: pd.DataFrame) -> list[str]:
-    """Lay out the four columns for every quantity.
+def quantity_tables(columns: pd.DataFrame, sources: dict[str, str]) -> list[str]:
+    """Lay out two columns side by side for every quantity, with a row for each matchup.
 
     Parameters
     ----------
     columns : pd.DataFrame
         The result of `read_columns`.
+    sources : dict
+        The two columns to compare, each with its name in the table.
 
     Returns
     -------
@@ -120,16 +116,46 @@ def quantity_tables(columns: pd.DataFrame) -> list[str]:
         One Markdown table for each quantity.
 
     """
-    header = ["Combined strength", "Home team", "Statistic", "Formula", "Simulation", "Premier League", "Rough fit"]
+    statistics = ["Mean", "Variance", "Skewness"]
+    header = ["Combined strength", "Home team"]
+    header += [f"{statistic}, {name}" for statistic in statistics for name in sources.values()]
     tables = []
     for quantity, title in quantity_titles().items():
         of_quantity = columns[columns["quantity"] == quantity]
         rows = []
-        for row in of_quantity.to_dict("records"):
-            values = [f"{row[name]:.4g}" for name in ("formulas", "simulation", "premier_league", "rough_fit")]
-            rows.append([row["strength"], row["home_team"], row["statistic"], *values])
+        for (strength, home_team), matchup in of_quantity.groupby(["strength", "home_team"], sort=False):
+            values = matchup.set_index("statistic")[list(sources)]
+            cells = []
+            for statistic in statistics:
+                places = decimals(quantity, statistic)
+                cells += [f"{value:.{places}f}" for value in values.loc[statistic]]
+            rows.append([strength, home_team, *cells])
         tables.append(markdown_table(title, header, rows))
     return tables
+
+
+def decimals(quantity: str, statistic: str) -> int:
+    """Choose how many decimals a statistic is shown with, the same down a whole column.
+
+    Parameters
+    ----------
+    quantity : str
+        The quantity.
+    statistic : str
+        "Mean", "Variance" or "Skewness".
+
+    Returns
+    -------
+    int
+        The number of decimals.
+
+    """
+    if statistic == "Skewness":
+        return 2
+    places = {"N": 1, "S": 3, "xG_H": 3, "xG_A": 3, "G_H": 2, "G_A": 2}
+    if statistic == "Variance" and quantity in {"xG_H", "xG_A"}:
+        return 4
+    return places[quantity]
 
 
 def quantity_titles() -> dict[str, str]:
@@ -248,7 +274,9 @@ def markdown_table(title: str, header: list[str], rows: list[list[str]]) -> str:
         The title and the table.
 
     """
-    lines = [header, ["---"] * len(header), *rows]
+    is_number = [cell.replace(".", "").lstrip("-").isdigit() for cell in rows[0]]
+    alignment = ["---:" if number else "---" for number in is_number]
+    lines = [header, alignment, *rows]
     table = "\n".join("| " + " | ".join(line) + " |" for line in lines)
     return f"**{title}**\n\n{table}"
 

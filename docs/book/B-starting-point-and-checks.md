@@ -21,13 +21,15 @@ The rough fit is the starting point of the search of section 7.8, and its values
 
 **Fitted.** The tempo urn is set directly from the mean number of shots. The other parameters are changed a few balls at a time, for as long as the error falls. The error adds up the squared gaps between the model and the Premier League in the home share of shots and the xG of a shot, each gap measured in the real value's standard errors. The standard errors show how much the real values would vary with another set of matches, so uncertain values count less.
 
-**Goals are not fitted.** Understat's xG adds up to more than the goals scored in all three seasons, so the model cannot match both. The fit follows the xG, since the inference of chapter 5 reads Understat's xG.
+**Goals are not fitted.** Understat's xG adds up to more than the goals scored in all three seasons, so the model cannot match both. The fit follows the xG, since the inference of chapter 5 reads Understat's xG. Whether that xG needs a correction first is left open.
+
+**The comparison.** The Premier League matches are all 1,140 of 2023/24, 2024/25 and 2025/26, with xG from Understat. They are split in three by the two teams' summed final points, and in three by the home team's final points minus the away team's. Own goals count as goals, but not as shots. The rough-fit values come from the formulas of section 4.8, averaged over the skill pools of each group's matches. In the tables, "real" is the Premier League and "fit" the rough fit.
 
 <!-- table B.1 start -->
 **Rough-fit parameter values**
 
 | Parameter | Value |
-| --- | --- |
+| --- | ---: |
 | $M_s$ | 500 |
 | $M_u$ | 125 |
 | $x_H$ | 2 |
@@ -44,10 +46,108 @@ The rough fit is the starting point of the search of section 7.8, and its values
 | $x_b$ | 50 |
 | $m_s$ of each season's lowest and highest team | 97 and 126 |
 
+**The nine groups of Premier League matches**
+
+| Combined strength | Home team | Matches | Summed points | Home minus away points |
+| --- | --- | ---: | --- | --- |
+| Low | Weaker | 142 | 37 to 95 | -62 to -11 |
+| Low | Equal | 107 | 34 to 95 | -10 to 11 |
+| Low | Stronger | 137 | 37 to 95 | 12 to 62 |
+| Middle | Weaker | 114 | 96 to 115 | -75 to -11 |
+| Middle | Equal | 164 | 96 to 115 | -10 to 11 |
+| Middle | Stronger | 108 | 96 to 115 | 12 to 75 |
+| High | Weaker | 136 | 116 to 159 | -65 to -11 |
+| High | Equal | 99 | 117 to 180 | -10 to 11 |
+| High | Stronger | 133 | 116 to 159 | 12 to 65 |
+
+**Shots in a match, N**
+
+| Combined strength | Home team | Mean, real | Mean, fit | Variance, real | Variance, fit | Skewness, real | Skewness, fit |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 26.1 | 26.0 | 31.1 | 19.2 | 0.29 | 0.11 |
+| Low | Equal | 26.2 | 26.0 | 30.9 | 19.2 | 0.56 | 0.11 |
+| Low | Stronger | 26.2 | 26.0 | 46.2 | 19.2 | 0.86 | 0.11 |
+| Middle | Weaker | 25.7 | 26.0 | 29.6 | 19.2 | 0.06 | 0.11 |
+| Middle | Equal | 25.2 | 26.0 | 32.1 | 19.2 | -0.03 | 0.11 |
+| Middle | Stronger | 26.5 | 26.0 | 43.6 | 19.2 | 0.34 | 0.11 |
+| High | Weaker | 26.2 | 26.0 | 33.6 | 19.2 | 0.64 | 0.11 |
+| High | Equal | 26.5 | 26.0 | 37.3 | 19.2 | 0.48 | 0.11 |
+| High | Stronger | 27.0 | 26.0 | 38.4 | 19.2 | 0.21 | 0.11 |
+
+**Home share of shots, S**
+
+| Combined strength | Home team | Mean, real | Mean, fit | Variance, real | Variance, fit | Skewness, real | Skewness, fit |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 0.448 | 0.475 | 0.028 | 0.020 | 0.12 | 0.05 |
+| Low | Equal | 0.532 | 0.528 | 0.016 | 0.019 | -0.51 | -0.05 |
+| Low | Stronger | 0.648 | 0.581 | 0.017 | 0.019 | -0.51 | -0.14 |
+| Middle | Weaker | 0.480 | 0.481 | 0.027 | 0.020 | -0.26 | 0.03 |
+| Middle | Equal | 0.553 | 0.527 | 0.018 | 0.019 | -0.10 | -0.04 |
+| Middle | Stronger | 0.598 | 0.573 | 0.025 | 0.019 | -0.23 | -0.12 |
+| High | Weaker | 0.443 | 0.478 | 0.028 | 0.019 | 0.31 | 0.04 |
+| High | Equal | 0.560 | 0.526 | 0.015 | 0.019 | -0.01 | -0.04 |
+| High | Stronger | 0.669 | 0.573 | 0.019 | 0.019 | -0.31 | -0.13 |
+
+**xG of a home shot**
+
+| Combined strength | Home team | Mean, real | Mean, fit | Variance, real | Variance, fit | Skewness, real | Skewness, fit |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 0.112 | 0.110 | 0.0249 | 0.0250 | 2.40 | 2.56 |
+| Low | Equal | 0.128 | 0.125 | 0.0289 | 0.0279 | 2.14 | 2.35 |
+| Low | Stronger | 0.133 | 0.140 | 0.0321 | 0.0303 | 2.21 | 2.18 |
+| Middle | Weaker | 0.119 | 0.118 | 0.0278 | 0.0272 | 2.42 | 2.42 |
+| Middle | Equal | 0.121 | 0.130 | 0.0278 | 0.0291 | 2.34 | 2.27 |
+| Middle | Stronger | 0.128 | 0.145 | 0.0304 | 0.0318 | 2.38 | 2.10 |
+| High | Weaker | 0.120 | 0.123 | 0.0265 | 0.0284 | 2.36 | 2.34 |
+| High | Equal | 0.135 | 0.137 | 0.0300 | 0.0310 | 2.08 | 2.17 |
+| High | Stronger | 0.132 | 0.151 | 0.0300 | 0.0333 | 2.26 | 2.02 |
+
+**xG of an away shot**
+
+| Combined strength | Home team | Mean, real | Mean, fit | Variance, real | Variance, fit | Skewness, real | Skewness, fit |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 0.138 | 0.124 | 0.0326 | 0.0276 | 2.13 | 2.36 |
+| Low | Equal | 0.121 | 0.110 | 0.0277 | 0.0252 | 2.36 | 2.55 |
+| Low | Stronger | 0.106 | 0.095 | 0.0240 | 0.0224 | 2.63 | 2.79 |
+| Middle | Weaker | 0.132 | 0.130 | 0.0287 | 0.0292 | 2.10 | 2.27 |
+| Middle | Equal | 0.122 | 0.115 | 0.0297 | 0.0265 | 2.40 | 2.47 |
+| Middle | Stronger | 0.108 | 0.104 | 0.0232 | 0.0246 | 2.76 | 2.62 |
+| High | Weaker | 0.133 | 0.136 | 0.0306 | 0.0307 | 2.28 | 2.19 |
+| High | Equal | 0.119 | 0.122 | 0.0248 | 0.0284 | 2.40 | 2.34 |
+| High | Stronger | 0.122 | 0.108 | 0.0276 | 0.0259 | 2.32 | 2.53 |
+
+**Home goals**
+
+| Combined strength | Home team | Mean, real | Mean, fit | Variance, real | Variance, fit | Skewness, real | Skewness, fit |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 1.03 | 1.35 | 0.87 | 1.74 | 0.57 | 1.17 |
+| Low | Equal | 1.58 | 1.72 | 1.57 | 2.22 | 0.63 | 1.04 |
+| Low | Stronger | 2.05 | 2.11 | 1.26 | 2.76 | 0.21 | 0.95 |
+| Middle | Weaker | 1.14 | 1.48 | 1.19 | 1.92 | 0.61 | 1.14 |
+| Middle | Equal | 1.47 | 1.78 | 1.37 | 2.31 | 0.69 | 1.02 |
+| Middle | Stronger | 1.99 | 2.16 | 1.84 | 2.86 | 0.39 | 0.95 |
+| High | Weaker | 1.12 | 1.53 | 1.13 | 1.98 | 0.93 | 1.12 |
+| High | Equal | 2.02 | 1.88 | 2.10 | 2.45 | 0.58 | 1.00 |
+| High | Stronger | 2.29 | 2.25 | 1.86 | 2.95 | 0.47 | 0.92 |
+
+**Away goals**
+
+| Combined strength | Home team | Mean, real | Mean, fit | Variance, real | Variance, fit | Skewness, real | Skewness, fit |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 2.05 | 1.69 | 2.05 | 2.22 | 0.94 | 1.07 |
+| Low | Equal | 1.29 | 1.35 | 1.10 | 1.74 | 0.56 | 1.18 |
+| Low | Stronger | 0.85 | 1.04 | 0.75 | 1.32 | 0.76 | 1.33 |
+| Middle | Weaker | 1.86 | 1.75 | 1.58 | 2.32 | 0.69 | 1.06 |
+| Middle | Equal | 1.19 | 1.41 | 1.08 | 1.82 | 0.76 | 1.15 |
+| Middle | Stronger | 1.13 | 1.15 | 1.00 | 1.49 | 0.85 | 1.28 |
+| High | Weaker | 1.82 | 1.84 | 1.76 | 2.42 | 0.87 | 1.02 |
+| High | Equal | 1.22 | 1.51 | 0.98 | 1.96 | 0.67 | 1.12 |
+| High | Stronger | 0.92 | 1.20 | 0.78 | 1.55 | 0.87 | 1.26 |
+
 **Typical gap between the rough fit and the Premier League, in standard errors**
 
 | Quantity | Mean | Variance | Skewness |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | Shots in a match, N | 1.0 | 3.6 | 1.7 |
 | Home share of shots, S | 3.8 | 1.8 | 1.4 |
 | xG of a home shot | 2.2 | 0.9 | 1.5 |
@@ -73,7 +173,7 @@ The rough fit is the starting point of the search of section 7.8, and its values
 The shot urns can give xG from 0.01 to 0.98, with 0 two-decimal values missing in between. But 12.3% of the real shots have an xG that the model gives to fewer than one shot in a million.
 <!-- table B.1 end -->
 
-**What fits and what does not.** The full comparison is in section 4.8.
+**What fits and what does not.**
 
 - The xG of a shot fits well in mean, variance and skewness.
 - The home share of shots fits less well. It moves less with the teams' strength in the model than in the Premier League, because the same red balls also decide the xG, which moves less with strength.

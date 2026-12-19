@@ -206,12 +206,14 @@ $$
 
 ## 4.8 The formulas for nine matchups
 
-The tables give the mean, variance and skewness of the shots, the home share of shots, the xG of a shot and the goals for nine kinds of matchup: three levels of the two teams' combined strength, each with the home team weaker, as strong, and stronger. The result (section 4.7) is left out. Each table has one row for each matchup and statistic, and four columns:
+The tables check the formulas against simulated matches. They give the mean, variance and skewness of the shots, the home share of shots, the xG of a shot and the goals; the result (section 4.7) is left out. The parameters have the example values in the first table, chosen by hand before any fit.
 
-- **Formula:** this chapter's formulas with the example parameter values in the first table, chosen by hand before any fit. A matchup is given only by the red balls in the two skill pools.
-- **Simulation:** the same matchups and parameters, played 40,000 times each by the rules of sections 4.2 to 4.6. It should agree with the formulas.
-- **Premier League:** all 1,140 matches of 2023/24, 2024/25 and 2025/26, with xG from Understat. The matches are split in three by the two teams' summed final points, and in three by the home team's final points minus the away team's. Own goals count as goals, but not as shots. The example parameters are not expected to match these values.
-- **Rough fit:** the formulas again, with parameters chosen to match the Premier League column (appendix B.1). Each group's values are averaged over the skill pools of its real matches, since a group holds teams of different strength.
+There are nine matchups: three levels of the two teams' combined strength, each with the home team weaker, as strong, and stronger. A matchup is given only by the red balls in the two skill pools. Together the teams have 26, 34 or 42 red balls, and the home team has 6 fewer than the away team, as many, or 6 more.
+
+- **Formula:** this chapter's formulas.
+- **Simulation:** the same matchups, played 40,000 times each by the rules of sections 4.2 to 4.6.
+
+Appendix B.1 compares the model with the Premier League in the same way, with parameters chosen to match it.
 
 In the model, the shot count does not depend on the teams (section 4.3), so its formula is the same for every matchup.
 
@@ -242,13 +244,13 @@ The weights are scaled to add up to 1. With $\mu_r$, $\sigma_r^2$ and $t_r$ the 
 - Variance: $\sigma^2 = \sum_r \omega_r \big(\sigma_r^2 + (\mu_r - \mu)^2\big)$
 - Skewness: $\sum_r \omega_r \big(t_r + 3(\mu_r - \mu)\sigma_r^2 + (\mu_r - \mu)^3\big) / \sigma^3$
 
-The pair of match urns in which both are all red is left out, since who shoots is never decided there; its probability is below $10^{-15}$ for every matchup in the Formula column.
+The pair of match urns in which both are all red is left out, since who shoots is never decided there; its probability is below $10^{-15}$ for every matchup.
 
 <!-- table 4.8 start -->
 **Example parameter values**
 
 | Parameter | Value |
-| --- | --- |
+| --- | ---: |
 | $M_s$ | 100 |
 | $M_u$ | 20 |
 | $x_H$ | 1 |
@@ -264,211 +266,89 @@ The pair of match urns in which both are all red is left out, since who shoots i
 | $X_b$ | 20 |
 | $x_b$ | 8 |
 
-**The nine matchups**
-
-| Combined strength | Home team | Example $m_s$, home and away | Premier League matches | Summed points | Home minus away points |
-| --- | --- | --- | --- | --- | --- |
-| Low | Weaker | 10 and 16 | 142 | 37 to 95 | -62 to -11 |
-| Low | Equal | 13 and 13 | 107 | 34 to 95 | -10 to 11 |
-| Low | Stronger | 16 and 10 | 137 | 37 to 95 | 12 to 62 |
-| Middle | Weaker | 14 and 20 | 114 | 96 to 115 | -75 to -11 |
-| Middle | Equal | 17 and 17 | 164 | 96 to 115 | -10 to 11 |
-| Middle | Stronger | 20 and 14 | 108 | 96 to 115 | 12 to 75 |
-| High | Weaker | 18 and 24 | 136 | 116 to 159 | -65 to -11 |
-| High | Equal | 21 and 21 | 99 | 117 to 180 | -10 to 11 |
-| High | Stronger | 24 and 18 | 133 | 116 to 159 | 12 to 65 |
-
 **Shots in a match, N**
 
-| Combined strength | Home team | Statistic | Formula | Simulation | Premier League | Rough fit |
-| --- | --- | --- | --- | --- | --- | --- |
-| Low | Weaker | Mean | 25 | 24.94 | 26.07 | 26 |
-| Low | Weaker | Variance | 18.75 | 18.69 | 31.05 | 19.24 |
-| Low | Weaker | Skewness | 0.1155 | 0.1245 | 0.2873 | 0.1094 |
-| Low | Equal | Mean | 25 | 25 | 26.16 | 26 |
-| Low | Equal | Variance | 18.75 | 18.55 | 30.88 | 19.24 |
-| Low | Equal | Skewness | 0.1155 | 0.1016 | 0.5598 | 0.1094 |
-| Low | Stronger | Mean | 25 | 24.99 | 26.2 | 26 |
-| Low | Stronger | Variance | 18.75 | 18.76 | 46.23 | 19.24 |
-| Low | Stronger | Skewness | 0.1155 | 0.1089 | 0.8641 | 0.1094 |
-| Middle | Weaker | Mean | 25 | 24.98 | 25.75 | 26 |
-| Middle | Weaker | Variance | 18.75 | 18.87 | 29.63 | 19.24 |
-| Middle | Weaker | Skewness | 0.1155 | 0.1044 | 0.05551 | 0.1094 |
-| Middle | Equal | Mean | 25 | 24.94 | 25.19 | 26 |
-| Middle | Equal | Variance | 18.75 | 18.64 | 32.12 | 19.24 |
-| Middle | Equal | Skewness | 0.1155 | 0.1362 | -0.03313 | 0.1094 |
-| Middle | Stronger | Mean | 25 | 25.01 | 26.55 | 26 |
-| Middle | Stronger | Variance | 18.75 | 18.48 | 43.62 | 19.24 |
-| Middle | Stronger | Skewness | 0.1155 | 0.1148 | 0.341 | 0.1094 |
-| High | Weaker | Mean | 25 | 24.99 | 26.18 | 26 |
-| High | Weaker | Variance | 18.75 | 18.68 | 33.64 | 19.24 |
-| High | Weaker | Skewness | 0.1155 | 0.1326 | 0.6404 | 0.1094 |
-| High | Equal | Mean | 25 | 24.99 | 26.54 | 26 |
-| High | Equal | Variance | 18.75 | 18.6 | 37.32 | 19.24 |
-| High | Equal | Skewness | 0.1155 | 0.118 | 0.4759 | 0.1094 |
-| High | Stronger | Mean | 25 | 24.99 | 26.99 | 26 |
-| High | Stronger | Variance | 18.75 | 18.78 | 38.41 | 19.24 |
-| High | Stronger | Skewness | 0.1155 | 0.1143 | 0.2107 | 0.1094 |
+| Combined strength | Home team | Mean, formula | Mean, simulation | Variance, formula | Variance, simulation | Skewness, formula | Skewness, simulation |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 25.0 | 24.9 | 18.8 | 18.7 | 0.12 | 0.12 |
+| Low | Equal | 25.0 | 25.0 | 18.8 | 18.5 | 0.12 | 0.10 |
+| Low | Stronger | 25.0 | 25.0 | 18.8 | 18.8 | 0.12 | 0.11 |
+| Middle | Weaker | 25.0 | 25.0 | 18.8 | 18.9 | 0.12 | 0.10 |
+| Middle | Equal | 25.0 | 24.9 | 18.8 | 18.6 | 0.12 | 0.14 |
+| Middle | Stronger | 25.0 | 25.0 | 18.8 | 18.5 | 0.12 | 0.11 |
+| High | Weaker | 25.0 | 25.0 | 18.8 | 18.7 | 0.12 | 0.13 |
+| High | Equal | 25.0 | 25.0 | 18.8 | 18.6 | 0.12 | 0.12 |
+| High | Stronger | 25.0 | 25.0 | 18.8 | 18.8 | 0.12 | 0.11 |
 
 **Home share of shots, S**
 
-| Combined strength | Home team | Statistic | Formula | Simulation | Premier League | Rough fit |
-| --- | --- | --- | --- | --- | --- | --- |
-| Low | Weaker | Mean | 0.4726 | 0.472 | 0.4483 | 0.4745 |
-| Low | Weaker | Variance | 0.05167 | 0.05175 | 0.02761 | 0.01958 |
-| Low | Weaker | Skewness | 0.2378 | 0.2295 | 0.1205 | 0.04685 |
-| Low | Equal | Mean | 0.5964 | 0.597 | 0.5324 | 0.5283 |
-| Low | Equal | Variance | 0.05082 | 0.05089 | 0.01576 | 0.01928 |
-| Low | Equal | Skewness | -0.1557 | -0.1522 | -0.5115 | -0.04652 |
-| Low | Stronger | Mean | 0.7148 | 0.7153 | 0.6477 | 0.5811 |
-| Low | Stronger | Variance | 0.042 | 0.04162 | 0.01704 | 0.01898 |
-| Low | Stronger | Skewness | -0.5625 | -0.5679 | -0.5116 | -0.1405 |
-| Middle | Weaker | Mean | 0.4694 | 0.471 | 0.4805 | 0.4806 |
-| Middle | Weaker | Variance | 0.04777 | 0.04771 | 0.02722 | 0.01984 |
-| Middle | Weaker | Skewness | 0.1695 | 0.1616 | -0.2636 | 0.02783 |
-| Middle | Equal | Mean | 0.5773 | 0.5761 | 0.5527 | 0.5273 |
-| Middle | Equal | Variance | 0.04726 | 0.04763 | 0.01778 | 0.01919 |
-| Middle | Equal | Skewness | -0.1564 | -0.1566 | -0.09595 | -0.04478 |
-| Middle | Stronger | Mean | 0.6813 | 0.6807 | 0.5976 | 0.5732 |
-| Middle | Stronger | Variance | 0.04101 | 0.04076 | 0.02521 | 0.01934 |
-| Middle | Stronger | Skewness | -0.4901 | -0.4817 | -0.2298 | -0.1195 |
-| High | Weaker | Mean | 0.4676 | 0.4676 | 0.4429 | 0.4782 |
-| High | Weaker | Variance | 0.04553 | 0.04563 | 0.0279 | 0.01936 |
-| High | Weaker | Skewness | 0.1385 | 0.1419 | 0.3058 | 0.03936 |
-| High | Equal | Mean | 0.5652 | 0.5654 | 0.5598 | 0.526 |
-| High | Equal | Variance | 0.0452 | 0.04496 | 0.01542 | 0.01911 |
-| High | Equal | Skewness | -0.1491 | -0.1484 | -0.006384 | -0.04274 |
-| High | Stronger | Mean | 0.6598 | 0.6587 | 0.6689 | 0.5732 |
-| High | Stronger | Variance | 0.0403 | 0.04068 | 0.01879 | 0.01889 |
-| High | Stronger | Skewness | -0.442 | -0.4297 | -0.3087 | -0.1252 |
+| Combined strength | Home team | Mean, formula | Mean, simulation | Variance, formula | Variance, simulation | Skewness, formula | Skewness, simulation |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 0.473 | 0.472 | 0.052 | 0.052 | 0.24 | 0.23 |
+| Low | Equal | 0.596 | 0.597 | 0.051 | 0.051 | -0.16 | -0.15 |
+| Low | Stronger | 0.715 | 0.715 | 0.042 | 0.042 | -0.56 | -0.57 |
+| Middle | Weaker | 0.469 | 0.471 | 0.048 | 0.048 | 0.17 | 0.16 |
+| Middle | Equal | 0.577 | 0.576 | 0.047 | 0.048 | -0.16 | -0.16 |
+| Middle | Stronger | 0.681 | 0.681 | 0.041 | 0.041 | -0.49 | -0.48 |
+| High | Weaker | 0.468 | 0.468 | 0.046 | 0.046 | 0.14 | 0.14 |
+| High | Equal | 0.565 | 0.565 | 0.045 | 0.045 | -0.15 | -0.15 |
+| High | Stronger | 0.660 | 0.659 | 0.040 | 0.041 | -0.44 | -0.43 |
 
 **xG of a home shot**
 
-| Combined strength | Home team | Statistic | Formula | Simulation | Premier League | Rough fit |
-| --- | --- | --- | --- | --- | --- | --- |
-| Low | Weaker | Mean | 0.09922 | 0.09894 | 0.1119 | 0.1098 |
-| Low | Weaker | Variance | 0.009587 | 0.009529 | 0.02494 | 0.02503 |
-| Low | Weaker | Skewness | 2.101 | 2.109 | 2.396 | 2.562 |
-| Low | Equal | Mean | 0.1132 | 0.1131 | 0.1278 | 0.1254 |
-| Low | Equal | Variance | 0.01163 | 0.01161 | 0.02888 | 0.02788 |
-| Low | Equal | Skewness | 1.768 | 1.769 | 2.145 | 2.345 |
-| Low | Stronger | Mean | 0.1273 | 0.127 | 0.1333 | 0.1396 |
-| Low | Stronger | Variance | 0.01354 | 0.01349 | 0.03211 | 0.03026 |
-| Low | Stronger | Skewness | 1.504 | 1.509 | 2.209 | 2.178 |
-| Middle | Weaker | Mean | 0.1169 | 0.1169 | 0.1191 | 0.1182 |
-| Middle | Weaker | Variance | 0.01222 | 0.01222 | 0.02777 | 0.02716 |
-| Middle | Weaker | Skewness | 1.681 | 1.681 | 2.425 | 2.416 |
-| Middle | Equal | Mean | 0.1307 | 0.131 | 0.1215 | 0.13 |
-| Middle | Equal | Variance | 0.01404 | 0.0141 | 0.02781 | 0.0291 |
-| Middle | Equal | Skewness | 1.439 | 1.433 | 2.339 | 2.272 |
-| Middle | Stronger | Mean | 0.1449 | 0.1448 | 0.1275 | 0.1452 |
-| Middle | Stronger | Variance | 0.01575 | 0.01573 | 0.03038 | 0.03184 |
-| Middle | Stronger | Skewness | 1.23 | 1.231 | 2.383 | 2.095 |
-| High | Weaker | Mean | 0.133 | 0.1329 | 0.1197 | 0.1227 |
-| High | Weaker | Variance | 0.01436 | 0.01434 | 0.02647 | 0.0284 |
-| High | Weaker | Skewness | 1.4 | 1.403 | 2.356 | 2.342 |
-| High | Equal | Mean | 0.1468 | 0.1466 | 0.1352 | 0.1375 |
-| High | Equal | Variance | 0.01598 | 0.01596 | 0.03 | 0.03102 |
-| High | Equal | Skewness | 1.204 | 1.208 | 2.076 | 2.166 |
-| High | Stronger | Mean | 0.1611 | 0.1609 | 0.1317 | 0.1511 |
-| High | Stronger | Variance | 0.01751 | 0.01751 | 0.02996 | 0.03326 |
-| High | Stronger | Skewness | 1.028 | 1.031 | 2.256 | 2.023 |
+| Combined strength | Home team | Mean, formula | Mean, simulation | Variance, formula | Variance, simulation | Skewness, formula | Skewness, simulation |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 0.099 | 0.099 | 0.0096 | 0.0095 | 2.10 | 2.11 |
+| Low | Equal | 0.113 | 0.113 | 0.0116 | 0.0116 | 1.77 | 1.77 |
+| Low | Stronger | 0.127 | 0.127 | 0.0135 | 0.0135 | 1.50 | 1.51 |
+| Middle | Weaker | 0.117 | 0.117 | 0.0122 | 0.0122 | 1.68 | 1.68 |
+| Middle | Equal | 0.131 | 0.131 | 0.0140 | 0.0141 | 1.44 | 1.43 |
+| Middle | Stronger | 0.145 | 0.145 | 0.0158 | 0.0157 | 1.23 | 1.23 |
+| High | Weaker | 0.133 | 0.133 | 0.0144 | 0.0143 | 1.40 | 1.40 |
+| High | Equal | 0.147 | 0.147 | 0.0160 | 0.0160 | 1.20 | 1.21 |
+| High | Stronger | 0.161 | 0.161 | 0.0175 | 0.0175 | 1.03 | 1.03 |
 
 **xG of an away shot**
 
-| Combined strength | Home team | Statistic | Formula | Simulation | Premier League | Rough fit |
-| --- | --- | --- | --- | --- | --- | --- |
-| Low | Weaker | Mean | 0.1108 | 0.1108 | 0.1375 | 0.124 |
-| Low | Weaker | Variance | 0.01141 | 0.01139 | 0.03262 | 0.02763 |
-| Low | Weaker | Skewness | 1.823 | 1.824 | 2.129 | 2.364 |
-| Low | Equal | Mean | 0.09759 | 0.09752 | 0.1213 | 0.1101 |
-| Low | Equal | Variance | 0.009429 | 0.009407 | 0.02772 | 0.02522 |
-| Low | Equal | Skewness | 2.153 | 2.157 | 2.364 | 2.552 |
-| Low | Stronger | Mean | 0.08462 | 0.08438 | 0.1064 | 0.09534 |
-| Low | Stronger | Variance | 0.007353 | 0.007307 | 0.02397 | 0.02241 |
-| Low | Stronger | Skewness | 2.595 | 2.608 | 2.628 | 2.794 |
-| Middle | Weaker | Mean | 0.1283 | 0.1283 | 0.1322 | 0.1295 |
-| Middle | Weaker | Variance | 0.01384 | 0.01385 | 0.02868 | 0.0292 |
-| Middle | Weaker | Skewness | 1.483 | 1.483 | 2.102 | 2.272 |
-| Middle | Equal | Mean | 0.1147 | 0.1146 | 0.1224 | 0.1149 |
-| Middle | Equal | Variance | 0.01203 | 0.01199 | 0.0297 | 0.02648 |
-| Middle | Equal | Skewness | 1.729 | 1.736 | 2.404 | 2.466 |
-| Middle | Stronger | Mean | 0.1015 | 0.1013 | 0.1077 | 0.1037 |
-| Middle | Stronger | Variance | 0.01012 | 0.01007 | 0.02317 | 0.02457 |
-| Middle | Stronger | Skewness | 2.028 | 2.035 | 2.76 | 2.623 |
-| High | Weaker | Mean | 0.1446 | 0.1449 | 0.1326 | 0.1356 |
-| High | Weaker | Variance | 0.01584 | 0.01589 | 0.03056 | 0.03068 |
-| High | Weaker | Skewness | 1.238 | 1.234 | 2.284 | 2.187 |
-| High | Equal | Mean | 0.1309 | 0.1312 | 0.1188 | 0.1224 |
-| High | Equal | Variance | 0.0142 | 0.01427 | 0.02475 | 0.02845 |
-| High | Equal | Skewness | 1.437 | 1.433 | 2.397 | 2.343 |
-| High | Stronger | Mean | 0.1176 | 0.1178 | 0.1218 | 0.1084 |
-| High | Stronger | Variance | 0.01248 | 0.0125 | 0.02763 | 0.02588 |
-| High | Stronger | Skewness | 1.665 | 1.664 | 2.322 | 2.533 |
+| Combined strength | Home team | Mean, formula | Mean, simulation | Variance, formula | Variance, simulation | Skewness, formula | Skewness, simulation |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 0.111 | 0.111 | 0.0114 | 0.0114 | 1.82 | 1.82 |
+| Low | Equal | 0.098 | 0.098 | 0.0094 | 0.0094 | 2.15 | 2.16 |
+| Low | Stronger | 0.085 | 0.084 | 0.0074 | 0.0073 | 2.59 | 2.61 |
+| Middle | Weaker | 0.128 | 0.128 | 0.0138 | 0.0139 | 1.48 | 1.48 |
+| Middle | Equal | 0.115 | 0.115 | 0.0120 | 0.0120 | 1.73 | 1.74 |
+| Middle | Stronger | 0.102 | 0.101 | 0.0101 | 0.0101 | 2.03 | 2.04 |
+| High | Weaker | 0.145 | 0.145 | 0.0158 | 0.0159 | 1.24 | 1.23 |
+| High | Equal | 0.131 | 0.131 | 0.0142 | 0.0143 | 1.44 | 1.43 |
+| High | Stronger | 0.118 | 0.118 | 0.0125 | 0.0125 | 1.66 | 1.66 |
 
 **Home goals**
 
-| Combined strength | Home team | Statistic | Formula | Simulation | Premier League | Rough fit |
-| --- | --- | --- | --- | --- | --- | --- |
-| Low | Weaker | Mean | 1.172 | 1.154 | 1.028 | 1.354 |
-| Low | Weaker | Variance | 1.728 | 1.682 | 0.8724 | 1.739 |
-| Low | Weaker | Skewness | 1.408 | 1.413 | 0.5663 | 1.174 |
-| Low | Equal | Mean | 1.687 | 1.677 | 1.579 | 1.722 |
-| Low | Equal | Variance | 2.508 | 2.49 | 1.571 | 2.224 |
-| Low | Equal | Skewness | 1.15 | 1.155 | 0.6315 | 1.04 |
-| Low | Stronger | Mean | 2.274 | 2.254 | 2.051 | 2.109 |
-| Low | Stronger | Variance | 3.32 | 3.257 | 1.26 | 2.757 |
-| Low | Stronger | Skewness | 0.95 | 0.9319 | 0.2091 | 0.9455 |
-| Middle | Weaker | Mean | 1.372 | 1.378 | 1.14 | 1.477 |
-| Middle | Weaker | Variance | 2.095 | 2.1 | 1.191 | 1.924 |
-| Middle | Weaker | Skewness | 1.338 | 1.313 | 0.6111 | 1.136 |
-| Middle | Equal | Mean | 1.887 | 1.884 | 1.47 | 1.782 |
-| Middle | Equal | Variance | 2.893 | 2.896 | 1.371 | 2.307 |
-| Middle | Equal | Skewness | 1.114 | 1.116 | 0.6887 | 1.024 |
-| Middle | Stronger | Mean | 2.469 | 2.464 | 1.991 | 2.164 |
-| Middle | Stronger | Variance | 3.721 | 3.669 | 1.843 | 2.864 |
-| Middle | Stronger | Skewness | 0.9331 | 0.9267 | 0.3944 | 0.9472 |
-| High | Weaker | Mean | 1.555 | 1.55 | 1.118 | 1.525 |
-| High | Weaker | Variance | 2.439 | 2.42 | 1.133 | 1.98 |
-| High | Weaker | Skewness | 1.282 | 1.259 | 0.9349 | 1.117 |
-| High | Equal | Mean | 2.074 | 2.083 | 2.02 | 1.88 |
-| High | Equal | Variance | 3.256 | 3.272 | 2.101 | 2.446 |
-| High | Equal | Skewness | 1.079 | 1.064 | 0.5819 | 1.002 |
-| High | Stronger | Mean | 2.657 | 2.649 | 2.293 | 2.251 |
-| High | Stronger | Variance | 4.097 | 4.062 | 1.861 | 2.954 |
-| High | Stronger | Skewness | 0.9128 | 0.9227 | 0.4733 | 0.9165 |
+| Combined strength | Home team | Mean, formula | Mean, simulation | Variance, formula | Variance, simulation | Skewness, formula | Skewness, simulation |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 1.17 | 1.15 | 1.73 | 1.68 | 1.41 | 1.41 |
+| Low | Equal | 1.69 | 1.68 | 2.51 | 2.49 | 1.15 | 1.15 |
+| Low | Stronger | 2.27 | 2.25 | 3.32 | 3.26 | 0.95 | 0.93 |
+| Middle | Weaker | 1.37 | 1.38 | 2.09 | 2.10 | 1.34 | 1.31 |
+| Middle | Equal | 1.89 | 1.88 | 2.89 | 2.90 | 1.11 | 1.12 |
+| Middle | Stronger | 2.47 | 2.46 | 3.72 | 3.67 | 0.93 | 0.93 |
+| High | Weaker | 1.55 | 1.55 | 2.44 | 2.42 | 1.28 | 1.26 |
+| High | Equal | 2.07 | 2.08 | 3.26 | 3.27 | 1.08 | 1.06 |
+| High | Stronger | 2.66 | 2.65 | 4.10 | 4.06 | 0.91 | 0.92 |
 
 **Away goals**
 
-| Combined strength | Home team | Statistic | Formula | Simulation | Premier League | Rough fit |
-| --- | --- | --- | --- | --- | --- | --- |
-| Low | Weaker | Mean | 1.461 | 1.458 | 2.049 | 1.695 |
-| Low | Weaker | Variance | 2.317 | 2.309 | 2.047 | 2.222 |
-| Low | Weaker | Skewness | 1.298 | 1.314 | 0.9379 | 1.065 |
-| Low | Equal | Mean | 0.9848 | 0.9888 | 1.29 | 1.351 |
-| Low | Equal | Variance | 1.545 | 1.554 | 1.103 | 1.738 |
-| Low | Equal | Skewness | 1.611 | 1.605 | 0.5633 | 1.178 |
-| Low | Stronger | Mean | 0.6033 | 0.6025 | 0.854 | 1.038 |
-| Low | Stronger | Variance | 0.9092 | 0.9101 | 0.7524 | 1.32 |
-| Low | Stronger | Skewness | 2.032 | 2.026 | 0.7557 | 1.334 |
-| Middle | Weaker | Mean | 1.701 | 1.699 | 1.86 | 1.749 |
-| Middle | Weaker | Variance | 2.744 | 2.749 | 1.577 | 2.319 |
-| Middle | Weaker | Skewness | 1.219 | 1.233 | 0.6911 | 1.063 |
-| Middle | Equal | Mean | 1.213 | 1.217 | 1.189 | 1.412 |
-| Middle | Equal | Variance | 1.944 | 1.958 | 1.08 | 1.822 |
-| Middle | Equal | Skewness | 1.477 | 1.481 | 0.7574 | 1.154 |
-| Middle | Stronger | Mean | 0.8091 | 0.8151 | 1.13 | 1.151 |
-| Middle | Stronger | Variance | 1.259 | 1.27 | 1.002 | 1.487 |
-| Middle | Stronger | Skewness | 1.805 | 1.787 | 0.8468 | 1.284 |
-| High | Weaker | Mean | 1.925 | 1.927 | 1.824 | 1.84 |
-| High | Weaker | Variance | 3.145 | 3.185 | 1.763 | 2.42 |
-| High | Weaker | Skewness | 1.155 | 1.169 | 0.8722 | 1.024 |
-| High | Equal | Mean | 1.423 | 1.431 | 1.222 | 1.509 |
-| High | Equal | Variance | 2.321 | 2.327 | 0.9809 | 1.959 |
-| High | Equal | Skewness | 1.381 | 1.357 | 0.6672 | 1.124 |
-| High | Stronger | Mean | 1 | 1 | 0.9248 | 1.203 |
-| High | Stronger | Variance | 1.595 | 1.589 | 0.7763 | 1.551 |
-| High | Stronger | Skewness | 1.656 | 1.61 | 0.8722 | 1.255 |
+| Combined strength | Home team | Mean, formula | Mean, simulation | Variance, formula | Variance, simulation | Skewness, formula | Skewness, simulation |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 1.46 | 1.46 | 2.32 | 2.31 | 1.30 | 1.31 |
+| Low | Equal | 0.98 | 0.99 | 1.54 | 1.55 | 1.61 | 1.60 |
+| Low | Stronger | 0.60 | 0.60 | 0.91 | 0.91 | 2.03 | 2.03 |
+| Middle | Weaker | 1.70 | 1.70 | 2.74 | 2.75 | 1.22 | 1.23 |
+| Middle | Equal | 1.21 | 1.22 | 1.94 | 1.96 | 1.48 | 1.48 |
+| Middle | Stronger | 0.81 | 0.82 | 1.26 | 1.27 | 1.80 | 1.79 |
+| High | Weaker | 1.93 | 1.93 | 3.15 | 3.18 | 1.16 | 1.17 |
+| High | Equal | 1.42 | 1.43 | 2.32 | 2.33 | 1.38 | 1.36 |
+| High | Stronger | 1.00 | 1.00 | 1.60 | 1.59 | 1.66 | 1.61 |
 
 Of the 162 simulated values, 154 are within 2 standard errors of the formula, and the largest gap is 2.8 standard errors.
 <!-- table 4.8 end -->
