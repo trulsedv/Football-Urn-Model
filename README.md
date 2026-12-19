@@ -52,9 +52,10 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter4_premier_league.py` | Appendix B.1, Premier League columns (M1C) | `uv run python -m scripts.chapter4_premier_league` |
 | `scripts/chapter4_rough_fit.py` | Appendix B.1, parameters and rough-fit columns (M1D) | `uv run python -m scripts.chapter4_rough_fit` |
 | `scripts/chapter4_table.py` | Joins the results into the tables of section 4.8 and appendix B.1 | `uv run python -m scripts.chapter4_table` |
+| `scripts/chapter4_figure.py` | The figure of appendix B.1 | `uv run python -m scripts.chapter4_figure` |
 | `scripts/check_chapter5.py` | Chapter 5 and appendix A, checked against the simulator | `uv run python scripts/check_chapter5.py` |
 
-The four `chapter4` scripts each write their own files to `results/chapter4/`, and `chapter4_table.py` only joins them. The rough fit reads the Premier League column, so run that one first.
+The four `chapter4` scripts each write their own files to `results/chapter4/`, and `chapter4_table.py` only joins them. The rough fit reads the Premier League column, so run that one first. `chapter4_figure.py` needs Chrome or Chromium on the computer to save the figure; if there is none, `uv run plotly_get_chrome` installs one.
 
 ## Running
 
