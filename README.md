@@ -48,6 +48,7 @@ module below names the part of the book it implements, and docstrings cite secti
 | `app.py` | Chapter 4, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
 | `calibrate.py` | Appendix B.1: the rough fit | `uv run calibrate` |
 | `data.py` | Real Premier League matches and shots from Understat | – |
+| `scripts/table_chapter4.py` | Section 4.8: the table of chapter 4's formulas for one example match, written into the chapter | `uv run python scripts/table_chapter4.py` |
 | `scripts/check_chapter5.py` | Chapter 5 and appendix A, checked against the simulator | `uv run python scripts/check_chapter5.py` |
 | `chapters.py`, `shot_counts.py`, `shot_quality.py` | `docs/design.md` and `docs/data-analysis.md`, from before the book | `uv run chapters`, `uv run shot-counts`, `uv run shot-quality` |
 
