@@ -1,5 +1,8 @@
 # 7. Fitting method
 
+> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> status table in [README.md](README.md).
+
 This chapter sets out how the parameters of chapter 4 and the drift spread of chapter 5 are fitted to real matches.
 The fit chooses the parameters whose predictions of real matches score best, with each match predicted before it is
 played. The chapter defines the error, says which parameters are trained and which are fixed by design, and gives

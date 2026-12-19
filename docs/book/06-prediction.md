@@ -1,5 +1,8 @@
 # 6. Prediction
 
+> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> status table in [README.md](README.md).
+
 This chapter shows how the skill distributions predict the next match. Inference (chapter 5) goes from matches to
 skill; prediction goes from skill to the next match. Before a match, each team's skill is held as the distribution
 $\pi_H$ or $\pi_A$, after the drift of section 5.7. From these the chapter predicts each team's number of shots, the

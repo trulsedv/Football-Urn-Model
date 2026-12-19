@@ -13,16 +13,19 @@ following it or pointing to it.
 | 1 | Introduction | – | Not started |
 | 2 | A theory of football | – | Not started |
 | 3 | From theory to model | – | Not started |
-| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | First draft |
-| 5 | Inference | [05-inference.md](05-inference.md) | First draft |
-| 6 | Prediction | [06-prediction.md](06-prediction.md) | First draft |
-| 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | First draft |
-| 8 | Fitting to real data | [08-fitting-to-real-data.md](08-fitting-to-real-data.md) | Stub: planned sections |
+| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Draft, not verified |
+| 5 | Inference | [05-inference.md](05-inference.md) | Draft, not verified |
+| 6 | Prediction | [06-prediction.md](06-prediction.md) | Draft, not verified |
+| 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Draft, not verified |
+| 8 | Fitting to real data | [08-fitting-to-real-data.md](08-fitting-to-real-data.md) | Draft, not verified (stub: planned sections) |
 | 9 | Use | – | Not started |
 | 10 | Known limitations | – | Not started |
-| A | Appendix: computation | [A-computation.md](A-computation.md) | First draft |
-| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | Stub: plan |
-| C | Appendix: symbols | [C-symbols.md](C-symbols.md) | First draft |
+| A | Appendix: computation | [A-computation.md](A-computation.md) | Draft, not verified |
+| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | Draft, not verified (stub: plan) |
+| C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft, not verified |
+
+Every chapter is an unverified draft until its milestone in [the milestone plan](../milestone-plan.md) is done: then
+every claim in it is backed by a figure or table that the code produced, and the status here becomes Verified.
 
 The order after chapter 4 was changed in [issue #4](https://github.com/trulsedv/football-urn-model/issues/4).
 Simulated matches cannot fit the model to real football, so the parameters are fitted to real data, and that has to

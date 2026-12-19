@@ -1,5 +1,8 @@
 # 5. Inference
 
+> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> status table in [README.md](README.md).
+
 This chapter shows how the red balls in each team's skill pool are inferred from observed matches. The model is only
 ever run forwards. For every possible pair of skill pools, chapter 4 gives the probability of the match that was
 observed; multiplied by what was believed before the match and normalised, this gives what is believed after it.
