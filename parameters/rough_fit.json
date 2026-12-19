@@ -1,0 +1,18 @@
+{
+    "skill_pool_size": 500,
+    "rounds": 100,
+    "tempo_urn_size": 100,
+    "who_shoots_draws": 6,
+    "ordinary_marked_red": 1,
+    "tempo_urn_red": 26,
+    "red_min": 97,
+    "red_max": 126,
+    "match_urn_size": 125,
+    "home_balls": 2,
+    "big_chance_margin": 3,
+    "attacker_draws": 48,
+    "defender_draws": 27,
+    "ordinary_marked_white": 51,
+    "big_chance_marked_red": 50,
+    "big_chance_marked_white": 2
+}
