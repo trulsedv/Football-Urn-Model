@@ -19,6 +19,7 @@ dependencies = [
 shot-counts = "football_urn_model.shot_counts:main"
 shot-quality = "football_urn_model.shot_quality:main"
 simulate = "football_urn_model.simulate:main"
+simulate-league = "football_urn_model.simulate_league:main"
 calibrate = "football_urn_model.calibrate:main"
 chapters = "football_urn_model.chapters:main"
 

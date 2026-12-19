@@ -96,9 +96,9 @@ def chapter_settings(settings: dict[str, int], fixtures: list[tuple[int, int]]) 
             "bin_width": 0.1,
             "decimals": 2,
             "parameters": [
-                ("k_w", "who_shoots_draws"),
+                ("K_s", "who_shoots_draws"),
                 ("M_u", "match_urn_size"),
-                ("m_h", "home_extra_red"),
+                ("x_H", "home_balls"),
                 ("M_s", "skill_pool_size"),
                 ("m_s from", "red_min"),
                 ("to", "red_max"),
@@ -142,7 +142,7 @@ def who_shoots_spread(fixtures: list[tuple[int, int]], settings: dict[str, int])
         q and its weight, both indexed by (red balls drawn into the home urn, red balls in the away urn).
 
     """
-    pool, urn, extra = settings["skill_pool_size"], settings["match_urn_size"], settings["home_extra_red"]
+    pool, urn, extra = settings["skill_pool_size"], settings["match_urn_size"], settings["home_balls"]
     q = np.array(
         [
             [
