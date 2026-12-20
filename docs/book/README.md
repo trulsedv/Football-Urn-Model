@@ -122,8 +122,8 @@ item below is to be decided or done as the chapters are written.
   match's tempo urn from a larger pool, as in `docs/considerations.md`, could. Kept as a known limitation for now.
 - [ ] **Check script for chapter 6.** Once the prediction code exists, check the predicted shot counts, xG and
   result probabilities of chapter 6 against many simulated matches, as `scripts/check_chapter5.py` does for chapter 5.
-- [ ] **Mark the finishing assumption.** Section 7.9 refers to "the assumption of section 4.6", that finishing is
-  chance given the xG, but section 4.6 states it as a rule without the "**Assumption**" marker. Part of marking
+- [ ] **Mark the finishing assumption.** Section 7.9 refers to "the assumption of section 4.7", that finishing is
+  chance given the xG, but section 4.7 states it as a rule without the "**Assumption**" marker. Part of marking
   chapters 3 and 4's assumptions (below); then 7.9 points to the marked paragraph.
 - [ ] **Update issue #4** when pull requests #5 and #6 are merged. Its "Changes needed" and the error-function item
   are done, and its chapter table still shows the old plan; replace it with the current order, with chapter 6 as

@@ -194,5 +194,5 @@ A single match says little, since a result is mostly chance. The comparison is t
 match over the held-out set, with its standard error, so that a real difference can be told from noise.
 
 Goals and results are used only here. The fit itself is on shots and xG, so the test also checks the assumption of
-section 4.6 that finishing is chance given the xG: if it holds, a model that predicts xG well also predicts results
+section 4.7 that finishing is chance given the xG: if it holds, a model that predicts xG well also predicts results
 well.

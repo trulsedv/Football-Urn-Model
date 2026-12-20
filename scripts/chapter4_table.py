@@ -94,9 +94,9 @@ def set_up_table() -> str:
         "M_t": "Balls in the tempo urn",
         "m_t": "Red balls among them",
         "K_s": "Balls each team draws to decide who shoots",
-        "b": "How many more red balls than the other team make a big chance",
-        "K_a": "Balls the shooting team draws for the shot urn",
-        "K_d": "Balls the defending team draws against them",
+        "b": "Red balls the shooting team must win by for a big chance",
+        "K_a": "Balls the shooting team draws for its shot urn",
+        "K_d": "Balls the defending team draws to remove red balls",
         "X_o": "Marked balls for an ordinary chance",
         "x_o": "Red balls among them",
         "X_b": "Marked balls for a big chance",
@@ -104,7 +104,7 @@ def set_up_table() -> str:
     }
     values = parameter_values("example")
     rows = [[meaning, f"${symbol}$", str(values[symbol])] for symbol, meaning in meanings.items()]
-    return markdown_table("The set-up", ["What it is", "Symbol", "Example"], rows)
+    return markdown_table("The parameters, with example values", ["Parameter", "Symbol", "Example"], rows)
 
 
 def rough_fit_parameters() -> str:
@@ -234,7 +234,7 @@ def simulation_sentence(columns: pd.DataFrame) -> str:
     gaps = (columns["simulation"] - columns["formulas"]).abs() / columns["simulation_error"]
     return (
         f"The formula lies inside the bars for {gaps.lt(2).sum()} of the {len(gaps)} values, {gaps.lt(2).mean():.0%}, "
-        "which is what chance alone would give."
+        "as expected from chance alone."
     )
 
 
