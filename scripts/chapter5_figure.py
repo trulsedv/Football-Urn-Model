@@ -91,11 +91,7 @@ def draw_season() -> None:
                 showlegend=is_first,
             )
             figure.add_trace(line, *place)
-    # The middle of both axes is the same share of red balls: 985 of 1500 and 119.5 of 182.
-    figure.update_yaxes(range=[900, 1070], secondary_y=False)
-    figure.update_yaxes(range=[94.5, 144.5], tickvals=[100, 120, 140], secondary_y=True)
-    figure.update_yaxes(showgrid=False, showticklabels=False, secondary_y=True)
-    figure.update_yaxes(title_text="Match urn", showticklabels=True, secondary_y=True, col=4)
+    line_up_axes(figure)
     save(figure, "5-season", height=1600)
 
 
@@ -129,11 +125,7 @@ def draw_season_average() -> None:
                 showlegend=number == 0,
             )
             figure.add_trace(line, *place)
-    # The axes are lined up: the same share of red balls is at the same height.
-    figure.update_yaxes(range=[900, 1070], secondary_y=False)
-    figure.update_yaxes(range=[900 * 182 / 1500, 1070 * 182 / 1500], tickvals=[110, 115, 120, 125], secondary_y=True)
-    figure.update_yaxes(showgrid=False, showticklabels=False, secondary_y=True)
-    figure.update_yaxes(title_text="Match urn", showticklabels=True, secondary_y=True, col=4)
+    line_up_axes(figure)
     save(figure, "5-season-average", height=1300)
 
 
@@ -167,6 +159,21 @@ def season_panels(teams: np.ndarray) -> go.Figure:
     figure.update_xaxes(title_text="Matches played", row=5)
     figure.update_yaxes(title_text="Skill pool", secondary_y=False, col=1)
     return figure
+
+
+def line_up_axes(figure: go.Figure) -> None:
+    """Show the skill pool on the left axis and the match urn on the right, with equal shares of red at equal heights.
+
+    Parameters
+    ----------
+    figure : go.Figure
+        The panels from `season_panels`.
+
+    """
+    figure.update_yaxes(range=[900, 1070], secondary_y=False)
+    figure.update_yaxes(range=[900 * 182 / 1500, 1070 * 182 / 1500], tickvals=[110, 115, 120, 125], secondary_y=True)
+    figure.update_yaxes(showgrid=False, showticklabels=False, secondary_y=True)
+    figure.update_yaxes(title_text="Match urn", showticklabels=True, secondary_y=True, col=4)
 
 
 def add_band(figure: go.Figure, estimates: pd.DataFrame, color: str, place: tuple[int, int], name: str) -> None:
