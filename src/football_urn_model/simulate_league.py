@@ -67,7 +67,8 @@ def skill_curves(teams: list[str], rounds: int, settings: dict[str, int], rng: n
         One row per team and round: team, round, red_balls.
 
     """
-    min_amplitude, max_amplitude = 1, 4  # red balls
+    skill_range = settings["red_max"] - settings["red_min"]
+    min_amplitude, max_amplitude = skill_range / 15, 4 * skill_range / 15  # red balls
     min_period, max_period = 38, 4 * 38  # rounds: from one season to four
     t = np.arange(rounds)
     rows = []
