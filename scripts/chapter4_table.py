@@ -18,8 +18,9 @@ def main() -> None:
     """Write the tables into the book."""
     columns = read_columns()
     checks = quantity_tables(columns, {"formulas": "formula", "simulation": "simulation"})
-    fits = quantity_tables(columns, {"premier_league": "real", "rough_fit": "fit"})
-    rough_fit = [rough_fit_parameters(), group_table(), *fits, gap_table(columns), xg_table()]
+    real = columns.dropna()  # the results are only in the Formula and Simulation columns
+    fits = quantity_tables(real, {"premier_league": "real", "rough_fit": "fit"})
+    rough_fit = [rough_fit_parameters(), group_table(), *fits, gap_table(real), xg_table()]
     write_between_markers([set_up_table()], "docs/book/04-model-mechanics.md", "table 4.2")
     write_between_markers([simulation_sentence(columns)], "docs/book/04-model-mechanics.md", "table 4.8")
     write_between_markers(rough_fit, "docs/book/B-starting-point-and-checks.md", "table B.1")
@@ -32,7 +33,8 @@ def read_columns() -> pd.DataFrame:
     Returns
     -------
     pd.DataFrame
-        One row per quantity, matchup and statistic, with each column's values and the two standard errors.
+        One row per quantity, matchup and statistic, with each column's values and the two standard errors. The results
+        have no Premier League or Rough fit values.
 
     """
     keys = ["quantity", "strength", "home_team", "statistic"]
@@ -40,7 +42,7 @@ def read_columns() -> pd.DataFrame:
     for name in ("simulation", "premier_league", "rough_fit"):
         column = pd.read_csv(f"results/chapter4/{name}.csv")
         column = column.rename(columns={"value": name, "standard_error": f"{name}_error"})
-        columns = columns.merge(column, on=keys, validate="one_to_one")
+        columns = columns.merge(column, on=keys, how="left", validate="one_to_one")
     return columns
 
 
@@ -157,13 +159,14 @@ def quantity_tables(columns: pd.DataFrame, sources: dict[str, str]) -> list[str]
         One Markdown table for each quantity.
 
     """
-    statistics = ["Mean", "Standard deviation", "Skewness"]
-    header = ["Combined strength", "Home team"]
-    short_names = ["Mean", "SD", "Skewness"]
-    header += [f"{statistic}, {name}" for statistic in short_names for name in sources.values()]
+    titles = quantity_titles()
     tables = []
-    for quantity, title in quantity_titles().items():
+    for quantity in columns["quantity"].unique():
         of_quantity = columns[columns["quantity"] == quantity]
+        statistics = of_quantity["statistic"].unique()
+        short_names = [statistic.replace("Standard deviation", "SD") for statistic in statistics]
+        header = ["Combined strength", "Home team"]
+        header += [f"{statistic}, {name}" for statistic in short_names for name in sources.values()]
         rows = []
         for (strength, home_team), matchup in of_quantity.groupby(["strength", "home_team"], sort=False):
             values = matchup.set_index("statistic")[list(sources)]
@@ -172,7 +175,7 @@ def quantity_tables(columns: pd.DataFrame, sources: dict[str, str]) -> list[str]
                 places = decimals(quantity, statistic)
                 cells += [f"{value:.{places}f}" for value in values.loc[statistic]]
             rows.append([strength, home_team, *cells])
-        tables.append(markdown_table(title, header, rows))
+        tables.append(markdown_table(titles[quantity], header, rows))
     return tables
 
 
@@ -184,7 +187,7 @@ def decimals(quantity: str, statistic: str) -> int:
     quantity : str
         The quantity.
     statistic : str
-        "Mean", "Standard deviation" or "Skewness".
+        "Mean", "Standard deviation" or "Skewness", or a result.
 
     Returns
     -------
@@ -194,7 +197,7 @@ def decimals(quantity: str, statistic: str) -> int:
     """
     if statistic == "Skewness":
         return 2
-    places = {"N": 1, "S": 3, "xG_H": 3, "xG_A": 3, "G_H": 2, "G_A": 2}
+    places = {"N": 1, "S": 3, "xG_H": 3, "xG_A": 3, "G_H": 2, "G_A": 2, "Result": 3}
     return places[quantity]
 
 
@@ -214,6 +217,7 @@ def quantity_titles() -> dict[str, str]:
         "xG_A": "xG of an away shot",
         "G_H": "Home goals",
         "G_A": "Away goals",
+        "Result": "Probability of the result",
     }
 
 
@@ -256,9 +260,10 @@ def gap_table(columns: pd.DataFrame) -> str:
     squared = columns.assign(squared=gaps**2)
     typical = np.sqrt(squared.groupby(["quantity", "statistic"])["squared"].mean())
     rows = []
-    for quantity, title in quantity_titles().items():
+    titles = quantity_titles()
+    for quantity in columns["quantity"].unique():
         values = [f"{typical[quantity, statistic]:.1f}" for statistic in ("Mean", "Standard deviation", "Skewness")]
-        rows.append([title, *values])
+        rows.append([titles[quantity], *values])
     title = "Typical gap between the rough fit and the Premier League, in standard errors"
     return markdown_table(title, ["Quantity", "Mean", "SD", "Skewness"], rows)
 

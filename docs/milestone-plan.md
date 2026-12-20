@@ -51,7 +51,7 @@ M1 to M4, except M1C and M1D, need no real data. M6 is where the project's end g
 
 ## M1. Model mechanics (chapter 4, appendices B.1 and B.4)
 
-The evidence is two sets of tables, one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot, goals), with its mean, standard deviation and skewness for nine kinds of matchup: three levels of the two teams' combined strength, each with the home team weaker, as strong and stronger. Section 4.8 shows the formulas (M1A) next to the simulation (M1B) in a figure, with the numbers in appendix B.4. Both use example parameters, and the two should agree. Appendix B.1 puts the Premier League (M1C) next to the formulas with the rough-fit parameters (M1D), and the two should roughly match.
+The evidence is two sets of tables, one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot, goals), with its mean, standard deviation and skewness (and for M1A and M1B also the probabilities of the result) for nine kinds of matchup: three levels of the two teams' combined strength, each with the home team weaker, as strong and stronger. Section 4.8 shows the formulas (M1A) next to the simulation (M1B) in a figure, with the numbers in appendix B.4. Both use example parameters, and the two should agree. Appendix B.1 puts the Premier League (M1C) next to the formulas with the rough-fit parameters (M1D), and the two should roughly match.
 
 - **M1A, formulas:** chapter 4's formulas, combined over the match urns that each matchup's skill pools can give,
   for the example parameters in `parameters/example.json`.
@@ -142,7 +142,7 @@ simulated matches.
 | --- | --- | --- | --- |
 | Run time | Each fit try runs the inference over several seasons, and the search needs many tries. If one try takes minutes, the search in chapter 7 is not feasible. Measured in M2 and M4. | High | Low |
 | Skill pool size | Set to 500 balls in M1D, about 30 skill levels for the fitted teams. More levels make the lookup table larger and every step slower; the cost is measured in M2. | Medium | Medium |
-| Shape of the xG distribution | The rough fit matches the moments of xG, but gives almost no shots between 0.2 and 0.5, where about 12% of real shots are (appendix B.1). The inference would find those shots almost impossible. Does not affect M2 to M4, which use simulated shots; to be solved before M5. | High | Medium |
+| Shape of the xG distribution | The rough fit matches the moments of xG, but gives almost no shots between 0.2 and 0.5, where about 12% of real shots are (appendix B.1). The inference would find those shots almost impossible. A trial shows that fitting can largely solve it, if the shape is part of the fit and the shot urn need not hold 100 balls. Does not affect M2 to M4, which use simulated shots; to be solved before M5. | High | Medium |
 | Seasons of xG data | Not yet checked how far back shot-level xG goes for the Premier League. Too few seasons limit both the fit (M5) and the final test (M6). Worth checking in M1C. | High | Low |
 | Method for the final test | How to compare the urn model with fixed rates and Elo is open. Without it, M6 has no clear point where it is done. | High | Low |
 | Test against fixed rates too weak | If the held-out matches are too few, even a real improvement over fixed rates may not show. Worked out on simulated seasons before M6. | High | Low |

@@ -17,6 +17,9 @@ G_H,Low,Weaker,Skewness,1.413244154,0.02308556895
 G_A,Low,Weaker,Mean,1.458,0.007858411198
 G_A,Low,Weaker,Standard deviation,1.519501892,0.007881175997
 G_A,Low,Weaker,Skewness,1.314438408,0.02325204062
+Result,Low,Weaker,Home win,0.34825,0.002382078596
+Result,Low,Weaker,Draw,0.202925,0.002010885653
+Result,Low,Weaker,Away win,0.448825,0.002486871123
 N,Low,Equal,Mean,25.004725,0.02224031053
 N,Low,Equal,Standard deviation,4.306901749,0.01508244838
 N,Low,Equal,Skewness,0.1015570274,0.01138370137
@@ -35,6 +38,9 @@ G_H,Low,Equal,Skewness,1.154694684,0.0203341491
 G_A,Low,Equal,Mean,0.9888,0.006507844478
 G_A,Low,Equal,Standard deviation,1.246685429,0.007515420624
 G_A,Low,Equal,Skewness,1.604834139,0.0201953386
+Result,Low,Equal,Home win,0.52655,0.002496473
+Result,Low,Equal,Draw,0.1946,0.001979462301
+Result,Low,Equal,Away win,0.27885,0.00224216791
 N,Low,Stronger,Mean,24.994725,0.0212823816
 N,Low,Stronger,Standard deviation,4.331050355,0.01516788139
 N,Low,Stronger,Skewness,0.108887508,0.01148383102
@@ -53,6 +59,9 @@ G_H,Low,Stronger,Skewness,0.9318566366,0.01578384203
 G_A,Low,Stronger,Mean,0.6025,0.004615078505
 G_A,Low,Stronger,Standard deviation,0.9540145439,0.00628596176
 G_A,Low,Stronger,Skewness,2.02593966,0.03058706251
+Result,Low,Stronger,Home win,0.696675,0.002298472016
+Result,Low,Stronger,Draw,0.1563,0.001815697593
+Result,Low,Stronger,Away win,0.147025,0.001770654183
 N,Middle,Weaker,Mean,24.976025,0.02117976359
 N,Middle,Weaker,Standard deviation,4.343932573,0.01547688901
 N,Middle,Weaker,Skewness,0.1043760891,0.01164602268
@@ -71,6 +80,9 @@ G_H,Middle,Weaker,Skewness,1.312879419,0.02330576624
 G_A,Middle,Weaker,Mean,1.698875,0.008358803129
 G_A,Middle,Weaker,Standard deviation,1.658025553,0.007888329268
 G_A,Middle,Weaker,Skewness,1.232834656,0.01952581823
+Result,Middle,Weaker,Home win,0.364275,0.002406131357
+Result,Middle,Weaker,Draw,0.1765,0.001906225
+Result,Middle,Weaker,Away win,0.459225,0.00249167313
 N,Middle,Equal,Mean,24.938375,0.02224316639
 N,Middle,Equal,Standard deviation,4.31732873,0.01562888288
 N,Middle,Equal,Skewness,0.1361981879,0.01205098432
@@ -89,6 +101,9 @@ G_H,Middle,Equal,Skewness,1.115746549,0.0190203639
 G_A,Middle,Equal,Mean,1.217125,0.00701476572
 G_A,Middle,Equal,Standard deviation,1.399153935,0.007399607383
 G_A,Middle,Equal,Skewness,1.481104404,0.02476190771
+Result,Middle,Equal,Home win,0.522625,0.002497439235
+Result,Middle,Equal,Draw,0.17425,0.001896621585
+Result,Middle,Equal,Away win,0.303125,0.00229804392
 N,Middle,Stronger,Mean,25.0095,0.02058892582
 N,Middle,Stronger,Standard deviation,4.299123137,0.01472516975
 N,Middle,Stronger,Skewness,0.1147670031,0.01212598249
@@ -107,6 +122,9 @@ G_H,Middle,Stronger,Skewness,0.9267305186,0.01557067218
 G_A,Middle,Stronger,Mean,0.815075,0.005723507107
 G_A,Middle,Stronger,Standard deviation,1.12679978,0.007033313902
 G_A,Middle,Stronger,Skewness,1.786596313,0.03029701626
+Result,Middle,Stronger,Home win,0.6799,0.002332573632
+Result,Middle,Stronger,Draw,0.146575,0.001768408673
+Result,Middle,Stronger,Away win,0.173525,0.001893502537
 N,High,Weaker,Mean,24.993675,0.02328944435
 N,High,Weaker,Standard deviation,4.322543811,0.01583641863
 N,High,Weaker,Skewness,0.1326463748,0.01226745708
@@ -125,6 +143,9 @@ G_H,High,Weaker,Skewness,1.259004778,0.01815660431
 G_A,High,Weaker,Mean,1.9268,0.008933828631
 G_A,High,Weaker,Standard deviation,1.784640513,0.008702048981
 G_A,High,Weaker,Skewness,1.169428816,0.02044023866
+Result,High,Weaker,Home win,0.3655,0.002407850442
+Result,High,Weaker,Draw,0.16095,0.001837424131
+Result,High,Weaker,Away win,0.47355,0.002496499537
 N,High,Equal,Mean,24.98995,0.02045126991
 N,High,Equal,Standard deviation,4.313316473,0.014584504
 N,High,Equal,Skewness,0.118013384,0.01269676859
@@ -143,6 +164,9 @@ G_H,High,Equal,Skewness,1.064232342,0.0163550869
 G_A,High,Equal,Mean,1.43145,0.007234899705
 G_A,High,Equal,Standard deviation,1.525385491,0.007572374158
 G_A,High,Equal,Skewness,1.356868735,0.02129588842
+Result,High,Equal,Home win,0.52095,0.002497804523
+Result,High,Equal,Draw,0.153575,0.001802704353
+Result,High,Equal,Away win,0.325475,0.002342760254
 N,High,Stronger,Mean,24.98995,0.02064878765
 N,High,Stronger,Standard deviation,4.333231934,0.01464480847
 N,High,Stronger,Skewness,0.114261827,0.01163663518
@@ -161,3 +185,6 @@ G_H,High,Stronger,Skewness,0.9227297877,0.01809421636
 G_A,High,Stronger,Mean,1.000375,0.006469326654
 G_A,High,Stronger,Standard deviation,1.260485962,0.006919967361
 G_A,High,Stronger,Skewness,1.610226879,0.02262176417
+Result,High,Stronger,Home win,0.66825,0.002354208665
+Result,High,Stronger,Draw,0.13485,0.001707816424
+Result,High,Stronger,Away win,0.1969,0.001988280601

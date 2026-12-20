@@ -24,11 +24,11 @@ def main() -> None:
         "rough_fit": "Rough fit",
     }
     draw_figure(columns, simulation, "4-formulas-and-simulation")
-    draw_figure(columns, premier_league, "B1-rough-fit")
+    draw_figure(columns.dropna(), premier_league, "B1-rough-fit")
 
 
 def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> None:
-    """Draw one panel for each quantity and statistic, and save the figure.
+    """Draw a row of panels for each quantity, one panel for each statistic, and save the figure.
 
     Parameters
     ----------
@@ -40,26 +40,35 @@ def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> No
         The file's name in docs/book/figures, without .png.
 
     """
-    statistics = ["Mean", "Standard deviation", "Skewness"]
     titles = quantity_titles()
+    statistics = {
+        quantity: columns.loc[columns["quantity"] == quantity, "statistic"].unique()
+        for quantity in columns["quantity"].unique()
+    }
+    panel_titles = [
+        statistic if quantity in {"N", "Result"} else ""
+        for quantity, names in statistics.items()
+        for statistic in names
+    ]
     figure = make_subplots(
-        rows=len(titles),
-        cols=len(statistics),
-        column_titles=statistics,
+        rows=len(statistics),
+        cols=3,
+        subplot_titles=panel_titles,
         shared_xaxes=True,
         vertical_spacing=0.025,
         horizontal_spacing=0.05,
     )
-    for row, (quantity, title) in enumerate(titles.items(), start=1):
-        for col, statistic in enumerate(statistics, start=1):
+    for row, (quantity, names) in enumerate(statistics.items(), start=1):
+        for col, statistic in enumerate(names, start=1):
             panel = columns[columns["quantity"].eq(quantity) & columns["statistic"].eq(statistic)]
             add_panel(figure, panel, sources, (row, col))
-        figure.update_yaxes(title_text=title, row=row, col=1)
+        figure.update_yaxes(title_text=titles[quantity], row=row, col=1)
     style(figure)
+    figure.update_xaxes(title_text="Home team, and <b>combined strength</b>", row=len(statistics))
 
     path = Path("docs/book/figures") / f"{name}.png"
     path.parent.mkdir(exist_ok=True)
-    figure.write_image(path, width=1500, height=1500)
+    figure.write_image(path, width=1500, height=250 * len(statistics))
     print(f"Wrote {path}")
 
 
@@ -125,7 +134,6 @@ def style(figure: go.Figure) -> None:
         showgrid=False,
         zeroline=False,
     )
-    figure.update_xaxes(title_text="Home team, and <b>combined strength</b>", row=6)
     figure.update_yaxes(gridcolor="#e8e8e8", zeroline=False, title_standoff=8)
     figure.update_layout(
         template="plotly_white",

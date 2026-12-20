@@ -13,7 +13,7 @@ following it or pointing to it.
 | 1 | Introduction | – | Not started |
 | 2 | A theory of football | – | Not started |
 | 3 | From theory to model | – | Not started |
-| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Draft, not verified |
+| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Verified |
 | 5 | Inference | [05-inference.md](05-inference.md) | Draft, not verified |
 | 6 | Prediction | [06-prediction.md](06-prediction.md) | Draft, not verified |
 | 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Draft, not verified |

@@ -19,13 +19,18 @@ def main() -> None:
     """Compute and save the Formula column."""
     s = load_parameters("example")
     given_urns = moments_given_match_urns(s)
+    results = result_given_match_urns(given_urns, s["rounds"])
 
     columns = []
     for (strength, home_team), (home_red, away_red) in example_matchups().items():
         home_urns = match_urn_probabilities(s, [home_red])
         away_urns = match_urn_probabilities(s, [away_red])
-        moments = average_over_match_urns(given_urns, home_urns.T @ away_urns)
+        weights = home_urns.T @ away_urns
+        moments = average_over_match_urns(given_urns, weights)
         columns.append(matchup_rows(moments, strength, home_team))
+        pair_weights = weights * given_urns["N"][0]
+        probabilities = (results * pair_weights).sum(axis=(1, 2)) / pair_weights.sum()
+        columns.append(result_rows(probabilities, strength, home_team))
 
     formulas = pd.concat(columns, ignore_index=True)
     save_column(formulas, "formulas")
@@ -255,6 +260,36 @@ def xg_values(s: dict[str, int], kind: str) -> np.ndarray:
     return (red + k_a - c) / (red + white + s["attacker_draws"] - c)
 
 
+def result_given_match_urns(given_urns: dict[str, tuple[np.ndarray, np.ndarray]], n: int) -> np.ndarray:
+    """Compute the probability of each result for every pair of match urns, as in appendix B.4.
+
+    Parameters
+    ----------
+    given_urns : dict
+        The result of `moments_given_match_urns`.
+    n : int
+        Rounds per match.
+
+    Returns
+    -------
+    np.ndarray
+        The probability of a home win, a draw and an away win, for every pair of match urns.
+
+    """
+    home_goal = given_urns["G_H"][1][0] / n
+    away_goal = given_urns["G_A"][1][0] / n
+    no_goal = 1 - home_goal - away_goal
+
+    # The probability of each goal difference, from -n to n, after one round more at a time.
+    difference = np.zeros((2 * n + 1, *home_goal.shape))
+    difference[n] = 1
+    for _ in range(n):
+        home_scores = home_goal * np.roll(difference, 1, axis=0)
+        away_scores = away_goal * np.roll(difference, -1, axis=0)
+        difference = no_goal * difference + home_scores + away_scores
+    return np.array([difference[n + 1 :].sum(axis=0), difference[n], difference[:n].sum(axis=0)])
+
+
 def home_share(n: int, p_t: float, q: np.ndarray) -> np.ndarray:
     """Sections 4.4 and 4.5: compute the moments of the home share of shots, for matches with at least one shot.
 
@@ -391,6 +426,31 @@ def matchup_rows(moments: dict[str, np.ndarray], strength: str, home_team: str) 
     rows = pd.DataFrame(moments, index=["Mean", "Standard deviation", "Skewness"])
     rows = rows.rename_axis("statistic").reset_index()
     rows = rows.melt(id_vars="statistic", var_name="quantity")
+    rows["strength"] = strength
+    rows["home_team"] = home_team
+    return rows[["quantity", "strength", "home_team", "statistic", "value"]]
+
+
+def result_rows(probabilities: np.ndarray, strength: str, home_team: str) -> pd.DataFrame:
+    """Lay out one matchup's results as rows of a column of the tables of appendix B.4.
+
+    Parameters
+    ----------
+    probabilities : np.ndarray
+        The probability of a home win, a draw and an away win.
+    strength : str
+        The teams' combined strength: "Low", "Middle" or "High".
+    home_team : str
+        The home team against the away team: "Weaker", "Equal" or "Stronger".
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per result.
+
+    """
+    rows = pd.DataFrame({"statistic": ["Home win", "Draw", "Away win"], "value": probabilities})
+    rows["quantity"] = "Result"
     rows["strength"] = strength
     rows["home_team"] = home_team
     return rows[["quantity", "strength", "home_team", "statistic", "value"]]

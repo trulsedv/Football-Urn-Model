@@ -1,7 +1,5 @@
 # 4. Model mechanics
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the status table in [README.md](README.md).
-
 This chapter describes the model as a game: a football match played with urns and red and white balls. Chance enters only when balls are drawn, so a match can be played by hand.
 
 Sections 4.1 and 4.2 give the rules and the number of balls to use. Sections 4.3 to 4.7 work out what the rules lead to, such as how many shots and goals to expect, and section 4.8 checks those formulas against simulated matches.
@@ -153,12 +151,14 @@ The remaining probability is that of an away win.
 
 To check the formulas, a computer played matches by the rules of section 4.1 with the example values of section 4.2. It played nine matchups 40,000 times each: the two teams together have low, middle or high strength, and the home team is weaker than, equal to or stronger than the away team.
 
-The figure shows the simulated matches next to the formulas. The formulas are averaged over all the match urns the two teams could draw, as explained in appendix B.4. The bars show how far a simulated value can be expected to miss by chance, so about 95% of the formulas should lie inside them. Each panel has its own scale, and the shots in the top row look scattered only because their scale is very fine.
+The figure shows the simulated matches next to the formulas. The formulas are averaged over all the match urns the two teams could draw, as explained in appendix B.4. The bars show how far a simulated value can be expected to miss by chance, so about 95% of the formulas should lie inside them.
 
 ![Formulas against simulated matches for nine matchups](figures/4-formulas-and-simulation.png)
 
 <!-- table 4.8 start -->
-The formula lies inside the bars for 154 of the 162 values, 95%, as expected from chance alone.
+The formula lies inside the bars for 181 of the 189 values, 96%, as expected from chance alone.
 <!-- table 4.8 end -->
 
-The formulas therefore agree with the rules. The probabilities of the results in section 4.7 are not part of this check. The check also does not say whether the model looks like real football, since the parameters are only examples. Appendix B.1 compares the model with the Premier League.
+The number of shots seems to fit worse than the rest, but the gaps are only luck in the simulation. The formula gives a mean of exactly 25 shots in every matchup. The simulated means are averages over 40,000 matches, and since the number of shots varies from match to match with a standard deviation of 4.3, such an average still misses by about $4.3 / \sqrt{40000} \approx 0.02$ shots. The other quantities have the same kind of luck, but it is hidden by the much larger differences between the matchups. For shots there are no such differences, so luck is all the panel shows. Two of the nine means miss by as much as 0.06 shots. When those two matchups were played again with 400,000 new matches each, both means came within 0.002 of 25.
+
+The formulas therefore agree with the rules. The check does not say whether the model looks like real football, since the parameters are only examples. Appendix B.1 compares the model with the Premier League.

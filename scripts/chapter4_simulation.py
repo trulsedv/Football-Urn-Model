@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.simulate import load_parameters, simulate_match
-from scripts.chapter4_formulas import central_moments, example_matchups, matchup_rows, save_column
+from scripts.chapter4_formulas import central_moments, example_matchups, matchup_rows, result_rows, save_column
 
 
 def main() -> None:
@@ -26,7 +26,9 @@ def main() -> None:
     columns = []
     for (strength, home_team), matchup_batches in zip(matchups, batched(played, batches), strict=True):
         matches = np.concatenate(matchup_batches)
-        columns.append(describe_matches(matches, strength, home_team))
+        moments = describe_matches(matches, strength, home_team)
+        results = describe_results(matches, strength, home_team)
+        columns.extend([moments, results])
     simulation = pd.concat(columns, ignore_index=True)
 
     save_column(simulation, "simulation")
@@ -123,6 +125,32 @@ def describe_matches(matches: np.ndarray, strength: str, home_team: str) -> pd.D
     rows = matchup_rows(dict(zip(quantities, values.T, strict=True)), strength, home_team)
     errors = matchup_rows(dict(zip(quantities, standard_errors.T, strict=True)), strength, home_team)
     rows["standard_error"] = errors["value"]
+    return rows
+
+
+def describe_results(matches: np.ndarray, strength: str, home_team: str) -> pd.DataFrame:
+    """Compute how often one matchup's matches end in a home win, a draw and an away win, with standard errors.
+
+    Parameters
+    ----------
+    matches : np.ndarray
+        The result of `match_sums` for every match.
+    strength : str
+        The teams' combined strength: "Low", "Middle" or "High".
+    home_team : str
+        The home team against the away team: "Weaker", "Equal" or "Stronger".
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per result, with its share of the matches and the standard error.
+
+    """
+    home_goals, away_goals = matches[:, 4, 1], matches[:, 5, 1]
+    results = np.array([home_goals > away_goals, home_goals == away_goals, home_goals < away_goals])
+    shares = results.mean(axis=1)
+    rows = result_rows(shares, strength, home_team)
+    rows["standard_error"] = np.sqrt(shares * (1 - shares) / len(matches))
     return rows
 
 
