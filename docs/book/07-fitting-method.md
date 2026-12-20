@@ -112,7 +112,7 @@ How many matches are left out is set in chapter 8.
 
 Most parameters are searched not as ball counts but as shares, so that each search direction changes one thing about
 the model. A share is turned back into balls by rounding, within the limits the rules of chapter 4 set: a draw cannot
-take more balls than its urn holds, and $x_H$ is at least 1. Parameters that only set a resolution are fixed by
+take more balls than its urn holds. Parameters that only set a resolution are fixed by
 design, since the fit would push them without limit.
 
 | Parameters | How they are fitted | Why |

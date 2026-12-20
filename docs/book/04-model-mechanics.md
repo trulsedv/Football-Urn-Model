@@ -36,7 +36,7 @@ The numbers below are the parameters of the model. They are the same whichever t
 | --- | --- | ---: |
 | Balls in a skill pool | $M_s$ | 100 |
 | Balls drawn from the skill pool into a match urn | $M_u$ | 20 |
-| Extra red balls for the home team, at least 1 | $x_H$ | 1 |
+| Extra red balls for the home team | $x_H$ | 1 |
 | Rounds in a match | $n$ | 100 |
 | Balls in the tempo urn | $M_t$ | 4 |
 | Red balls among them | $m_t$ | 1 |

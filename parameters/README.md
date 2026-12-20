@@ -14,7 +14,7 @@ The book's symbol for each name (section 4.2):
 | `skill_pool_size` | $M_s$ |
 | `red_min`, `red_max` | Not model parameters: the red balls of the teams with the fewest and the most final points in a season, with the rest placed between them |
 | `match_urn_size` | $M_u$ |
-| `home_balls` | $x_H$, at least 1 |
+| `home_balls` | $x_H$ |
 | `rounds` | $n$ |
 | `tempo_urn_size` | $M_t$ |
 | `tempo_urn_red` | $m_t$ |

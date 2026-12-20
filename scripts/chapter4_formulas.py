@@ -154,9 +154,8 @@ def moments_given_match_urns(s: dict[str, int]) -> dict[str, tuple[np.ndarray, n
     n, p_t = s["rounds"], s["tempo_urn_red"] / s["tempo_urn_size"]
     gamma = {team: p_t * attacks[team] * xg[team][0] for team in ("H", "A")}
 
-    # The pair in which both match urns are all red is left out.
-    counts = np.ones_like(attacks["H"])
-    counts[-1, -1] = 0
+    # The pairs in which who shoots is never decided are left out.
+    counts = np.where(attacks["H"] + attacks["A"] > 0, 1.0, 0.0)
     return {
         "N": (counts, binomial_moments(n, np.full_like(counts, p_t))),
         "S": (counts, home_share(n, p_t, attacks["H"])),
@@ -179,7 +178,7 @@ def who_shoots(s: dict[str, int]) -> tuple[dict[str, np.ndarray], dict[str, np.n
     -------
     tuple
         For each team ("H" and "A"), the probability that it attacks (q and 1 - q), and that the shot is its big
-        chance (beta_H and beta_A). Both are 0 when both match urns are all red.
+        chance (beta_H and beta_A). Both are 0 when every draw is a tie: both match urns all red, or both all white.
 
     """
     home, away = draw_probabilities(s, s["who_shoots_draws"])
@@ -189,6 +188,8 @@ def who_shoots(s: dict[str, int]) -> tuple[dict[str, np.ndarray], dict[str, np.n
 
     decided = 1 - home @ (margin == 0) @ away.T
     decided[-1, -1] = np.inf  # both match urns all red: every draw is a tie
+    if s["home_balls"] == 0:
+        decided[0, 0] = np.inf  # both match urns all white
     attacks = {"H": home @ (margin > 0) @ away.T / decided, "A": home @ (margin < 0) @ away.T / decided}
     big_chances = {"H": home @ (margin >= b) @ away.T / decided, "A": home @ (margin <= -b) @ away.T / decided}
     return attacks, big_chances

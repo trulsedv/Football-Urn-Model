@@ -89,7 +89,7 @@ def set_up_table() -> str:
     meanings = {
         "M_s": "Balls in a skill pool",
         "M_u": "Balls drawn from the skill pool into a match urn",
-        "x_H": "Extra red balls for the home team, at least 1",
+        "x_H": "Extra red balls for the home team",
         "n": "Rounds in a match",
         "M_t": "Balls in the tempo urn",
         "m_t": "Red balls among them",
