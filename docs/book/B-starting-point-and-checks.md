@@ -1,7 +1,6 @@
 # Appendix B. Starting point and checks on simulated data
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
-> status table in [README.md](README.md).
+> **Partly verified.** B.1 and B.4 are verified. B.2 and B.3 are plans. See the status table in [README.md](README.md).
 
 This appendix holds the work that supports the fit without being part of it: the rough fit that gives the starting
 point, two checks on simulated data, and the averages that the comparisons in this book are built on. Simulated matches come from the model itself, so they cannot fit it to real
