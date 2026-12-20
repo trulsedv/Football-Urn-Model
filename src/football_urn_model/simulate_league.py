@@ -1,8 +1,9 @@
 """Simulate a league of made-up teams whose skill changes over time, and store it in SQLite.
 
-The matches are played by the rules of chapter 4, with simulate_match from simulate.py. Each team's red balls follow
+The matches are played by the rules of chapter 4, with play_match from simulate.py. Each team's red balls follow
 its own sine curve over the rounds (section 4.1: skill changes only between matches). The database holds the same
-matches and shots tables that real data will go into, plus the true red balls, which only simulated data has.
+matches and shots tables that real data will go into, plus the true red balls and the red balls in the match urns, which
+only simulated data has.
 """
 
 import sqlite3
@@ -11,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from football_urn_model.simulate import model_settings, simulate_match
+from football_urn_model.simulate import model_settings, play_match
 
 
 def main() -> None:
@@ -67,7 +68,8 @@ def skill_curves(teams: list[str], rounds: int, settings: dict[str, int], rng: n
         One row per team and round: team, round, red_balls.
 
     """
-    min_amplitude, max_amplitude = 1, 4  # red balls
+    skill_range = settings["red_max"] - settings["red_min"]
+    min_amplitude, max_amplitude = skill_range / 15, 4 * skill_range / 15  # red balls
     min_period, max_period = 38, 4 * 38  # rounds: from one season to four
     t = np.arange(rounds)
     rows = []
@@ -90,19 +92,23 @@ def play_schedule(
     """Play every match with both teams' red balls in that round.
 
     Returns:
-        The schedule with home_goals and away_goals, and one row per shot: game_id, is_home, xg, is_goal.
+        The schedule with home_goals, away_goals and the red balls drawn into the match urns (home_urn_red and
+        away_urn_red, without the home team's extra balls), and one row per shot: game_id, is_home, xg, is_goal.
 
     """
     red_balls = true_skill.set_index(["team", "round"])["red_balls"]
-    rows = []
+    rows, urns = [], []
     for game_id, round_number, home_team, away_team in schedule.itertuples(index=False):
         home_red, away_red = red_balls[home_team, round_number], red_balls[away_team, round_number]
-        match_shots = simulate_match(int(home_red), int(away_red), settings, rng)
-        rows.extend({"game_id": game_id, **shot} for shot in match_shots)
+        steps = list(play_match(int(home_red), int(away_red), settings, rng))
+        urns.append([values[2] for step, *values in steps if step == "match urn"])
+        rows.extend([game_id, *values] for step, *values in steps if step == "goal")
 
-    shots = pd.DataFrame(rows)[["game_id", "is_home", "xg", "is_goal"]]
+    shots = pd.DataFrame(rows, columns=["game_id", "is_home", "is_big_chance", "xg", "is_goal"])
+    shots = shots.drop(columns="is_big_chance")
     goals = shots[shots["is_goal"]].groupby(["game_id", "is_home"]).size()
     matches = schedule.copy()
+    matches[["home_urn_red", "away_urn_red"]] = urns
     matches["home_goals"] = [goals.get((game_id, True), 0) for game_id in matches["game_id"]]
     matches["away_goals"] = [goals.get((game_id, False), 0) for game_id in matches["game_id"]]
     return matches, shots

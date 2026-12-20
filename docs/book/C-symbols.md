@@ -52,17 +52,16 @@ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 | ---------- | ------------------------------------ | ------ |
 | $D$ | The observed match, its list of shots | 5.1 |
 | $t_i$, $v_i$ | Team and xG of shot $i$ | 5.1 |
-| $j$, $k$ | Red balls in the home and the away team's match urn | 5.2 |
+| $j$, $k$ | Red balls drawn into the home and the away team's match urn, without the home team's extra balls | 5.2 |
 | $P_H^o$, $P_H^b$, $P_A^o$, $P_A^b$ | Probability of an xG value for a home or away ordinary or big chance, given the match urns | 5.2 |
 | $\ell_H(v \mid j, k)$, $\ell_A(v \mid j, k)$ | Probability that a shot is taken by the home or the away team and has xG $v$ | 5.2 |
 | $L(D \mid j, k)$ | Likelihood of the match given the match urns | 5.3 |
 | $L(D \mid m_{s,H}, m_{s,A})$ | Likelihood of the match given the skill pools | 5.4 |
 | $u_1, \dots, u_V$ | The sorted list of xG values the urns can produce | 5.5 |
 | $w$ | Weight of the lower neighbour when an observed xG is split | 5.5 |
-| $\pi_H$, $\pi_A$ | Home and away team's skill distribution before the match | 5.6 |
+| $\pi_H$, $\pi_A$ | Belief about the home and the away team's skill before the match | 5.6 |
 | $\pi_H'$, $\pi_A'$ | The same after the match | 5.6 |
 | $s$, $s_H$, $s_A$ | Red balls in a skill pool, as a value of the distribution | 5.6 |
-| $T$ | Number of teams in a league | 5.6 |
 | $G(s \mid s')$ | Drift: probability of moving from $s'$ to $s$ red balls between matches | 5.7 |
 | $\sigma$ | Drift spread, as a share of the skill pool | 5.7 |
 

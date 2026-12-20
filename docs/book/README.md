@@ -14,13 +14,13 @@ following it or pointing to it.
 | 2 | A theory of football | – | Not started |
 | 3 | From theory to model | – | Not started |
 | 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Verified |
-| 5 | Inference | [05-inference.md](05-inference.md) | Draft, not verified |
+| 5 | Inference | [05-inference.md](05-inference.md) | Draft, ready for review |
 | 6 | Prediction | [06-prediction.md](06-prediction.md) | Draft, not verified |
 | 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Draft, not verified |
 | 8 | Fitting to real data | [08-fitting-to-real-data.md](08-fitting-to-real-data.md) | Draft, not verified (stub: planned sections) |
 | 9 | Use | – | Not started |
 | 10 | Known limitations | – | Not started |
-| A | Appendix: computation | [A-computation.md](A-computation.md) | Draft, not verified |
+| A | Appendix: computation | [A-computation.md](A-computation.md) | A.1 and A.2 ready for review; A.3 draft |
 | B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.2 and B.3 are plans |
 | C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft, not verified |
 
@@ -42,11 +42,10 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
   values. Fitted values first appear in chapter 8. Chapter 4 also gives example values, so that the game can be played.
 - **What, not how.** The theory chapters say what is computed. How it is computed exactly and cheaply is in
   appendix A.
-- **Assumptions.** Each assumption is stated once, as a paragraph starting "**Assumption (name).**". Chapter 10 lists
+- **Assumptions.** Each assumption is stated once, in plain words in the text where it is made. Chapter 10 lists
   them all, with how each is checked.
 - **Every number is reproducible.** Every number in chapter 8 and the appendix comes from a command in the repo.
-  The equations of chapter 5 are checked by `uv run python scripts/check_chapter5.py`, which uses the parameters in
-  `model_settings()` and so reruns when they change.
+  The calculations of chapter 5 are checked by `uv run python -m scripts.chapter5_check`.
 - **A report, not a recipe.** The method is given in enough detail that a careful reader could reproduce it with some
   work, and every detail that can change a result is kept, such as how shares are rounded to balls or how many
   restarts were run. Details that cannot, such as run times or the order of steps in the code, are left to the code.
@@ -100,9 +99,7 @@ item below is to be decided or done as the chapters are written.
 
 - [x] **Rule for observed xG** (section 5.5). Decided: split between the two neighbouring values, weighted by
   distance; values outside the range count as the nearest end value.
-- [ ] **The simulated check** (appendix B.3). Needs inference code: the lookup table of appendix A, the update and
-  the drift. $\sigma$ is now trained with the other parameters (section 7.7), so the check only verifies it, and
-  tests the assumption of independent skills of section 5.6.
+- [ ] **The simulated check** (appendix B.3). The inference code is done in M2, and sections 5.9 to 5.11 test it with the rough-fit parameters and a chosen $\sigma$. What is left is to repeat it with the fitted parameters and the fitted $\sigma$.
 - [x] **What the error function measures** (chapter 7). Decided: the ranked probability score of each team's shot
   count and each shot's xG, predicted before the match, on fixed xG bins, with a weight $\lambda$ between the two
   tuned on results (sections 7.3 to 7.5 and 7.9).
@@ -121,16 +118,14 @@ item below is to be decided or done as the chapters are written.
 - [ ] **Tempo pool** (chapter 10). The fixed tempo urn cannot give a shot-count variance above the mean; drawing each
   match's tempo urn from a larger pool, as in `docs/considerations.md`, could. Kept as a known limitation for now.
 - [ ] **Check script for chapter 6.** Once the prediction code exists, check the predicted shot counts, xG and
-  result probabilities of chapter 6 against many simulated matches, as `scripts/check_chapter5.py` does for chapter 5.
+  result probabilities of chapter 6 against many simulated matches, as `scripts/chapter5_check.py` does for chapter 5.
 - [ ] **Mark the finishing assumption.** Section 7.9 refers to "the assumption of section 4.7", that finishing is
   chance given the xG, but section 4.7 states it as a rule without the "**Assumption**" marker. Part of marking
   chapters 3 and 4's assumptions (below); then 7.9 points to the marked paragraph.
 - [ ] **Update issue #4** when pull requests #5 and #6 are merged. Its "Changes needed" and the error-function item
   are done, and its chapter table still shows the old plan; replace it with the current order, with chapter 6 as
   Prediction and appendix B.
-- [ ] **Assumption list** (chapter 10). List every "**Assumption (name).**" paragraph of the book, with how each is
-  checked. Chapter 5 has four: observed xG, independent skills, drift and starting distribution. Chapters 3 and 4
-  should mark theirs the same way when they are revised.
+- [ ] **Assumption list** (chapter 10). List every assumption of the book, with how each is checked. Chapter 5 has four: observed xG (5.5), independent beliefs (5.6), drift (5.7) and the first belief (5.8).
 - [x] **Where resolution against variance goes.** Its own section in chapter 8. It is a design trade-off, so it is
   kept apart from the mismatch section, which takes the variance gaps found by the fit and feeds chapter 10.
 - [x] **xG for every two decimals.** Nearly done in the rough fit (appendix B.1): 1.3% of real shots have an xG that the model almost never gives. Set up the shot urns so that they can produce every two-decimal xG value within
