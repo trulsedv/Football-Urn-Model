@@ -100,12 +100,22 @@ def draw_season() -> None:
 
 
 def draw_season_average() -> None:
-    """Draw every team's true skill and its average estimate when the two seasons are played many times."""
+    """Draw every team's true skill, average match urn and average estimate when the seasons are played many times."""
     estimates = pd.read_csv("results/chapter5/season_average.csv")
     teams = estimates["team"].unique()
     figure = season_panels(teams)
     for number, team in enumerate(teams):
         of_team = estimates[estimates["team"] == team]
+        place = (number // 4 + 1, number % 4 + 1)
+        average_urn = go.Scatter(
+            x=of_team["matches"],
+            y=of_team["average_urn_red"],
+            mode="lines",
+            line={"color": "#1baf7a", "width": 1.5},
+            name="Average match urn (right axis)",
+            showlegend=number == 0,
+        )
+        figure.add_trace(average_urn, *place, secondary_y=True)
         for column, color, name in (
             ("average_middle", "#257de0", "Average estimate"),
             ("true", "#f47230", "True skill"),
@@ -118,8 +128,12 @@ def draw_season_average() -> None:
                 name=name,
                 showlegend=number == 0,
             )
-            figure.add_trace(line, number // 4 + 1, number % 4 + 1)
+            figure.add_trace(line, *place)
+    # The axes are lined up: the same share of red balls is at the same height.
     figure.update_yaxes(range=[900, 1070], secondary_y=False)
+    figure.update_yaxes(range=[900 * 182 / 1500, 1070 * 182 / 1500], tickvals=[110, 115, 120, 125], secondary_y=True)
+    figure.update_yaxes(showgrid=False, showticklabels=False, secondary_y=True)
+    figure.update_yaxes(title_text="Match urn", showticklabels=True, secondary_y=True, col=4)
     save(figure, "5-season-average", height=1300)
 
 

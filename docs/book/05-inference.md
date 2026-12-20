@@ -134,11 +134,13 @@ The large steps in the beginning come from starting with no knowledge: when ever
 
 The estimates do not follow the true skill exactly, and the green dots and lines show the main reason. The weakest team the parameters allow draws about 114 red balls into its match urn on average, and the strongest about 125. That is a difference of 11, but in a single match a team typically draws about 6 more or fewer than its skill would give. Even the average of five matches is typically off by almost 3. A team can therefore look better or worse than it is for weeks, and the estimate is pulled along. Team 5 gets worse at the start of the second season, but draws well for many matches, so its estimate stays too high. The inference cannot tell a good team from an ordinary team in good form until it has seen many matches. Luck with the shots adds to this.
 
-To see past the luck, the same twenty teams play the same two seasons 100 times, with the same true skills but new draws every time. The next figure shows the average of the estimates.
+To see past the luck, the same twenty teams play the same two seasons 100 times, with the same true skills but new draws every time. The next figure shows the average of the estimates and of the match urns. Here the two axes are lined up, so the green line can be compared directly with the others.
 
-![True skill and average estimate of twenty teams through two seasons](figures/5-season-average.png)
+![True skill, average match urn and average estimate of twenty teams through two seasons](figures/5-season-average.png)
 
-On average, the estimates find the true skill in the first season, and at the end of it they are less than one red ball away for a typical team. The misses in the single league are therefore bad luck, and not something the inference always gets wrong.
+The average match urn follows the true skill all the way, also when it changes. The changes are small compared with the luck of a single match: in the second season, Team 12 goes from 951 to 995 red balls in its skill pool, which gives only about 5 more in the match urn. That is why they are hard to see in the single league.
+
+On average, the estimates also find the true skill in the first season, and at the end of it they are less than one red ball away for a typical team. The misses in the single league are therefore bad luck, and not something the inference always gets wrong.
 
 When the skills start to change, the average follows with a delay. This is not luck, but the price of being careful: a few good or bad matches can just as well be form, so the inference waits for more of them before it moves far. Team 12 improves a lot in the second season, and at the end the average estimate is still about 20 red balls behind.
 
