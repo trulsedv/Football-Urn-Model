@@ -14,7 +14,7 @@ def main() -> None:
     """Write the table and the sentence into the chapter."""
     chapter = "docs/book/05-inference.md"
     write_between_markers([check_sentence()], chapter, "check 5.9")
-    write_between_markers([coverage_table()], chapter, "table 5.9")
+    write_between_markers([coverage_table()], chapter, "table 5.11")
 
 
 def check_sentence() -> str:
@@ -51,7 +51,15 @@ def coverage_table() -> str:
         inside = coverage[of_case].set_index("matches")["inside"]
         after = [f"{inside[matches]:.0%}" for matches in (1, 10, 38, 48, 76)]
         rows.append([names[skill], str(sigma), *after])
-    header = ["How skill changes", "Assumed $\\sigma$", "1 match", "10", "38", "48", "76 matches"]
+    header = [
+        "How skill changes",
+        "Assumed $\\sigma$",
+        "1 match",
+        "10 matches",
+        "38 matches",
+        "48 matches",
+        "76 matches",
+    ]
     return markdown_table("Share of true skills inside the 80% interval", header, rows)
 
 

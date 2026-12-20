@@ -73,7 +73,7 @@ simulated matches.
   right way towards the planted skills.
 - **M2B, two full seasons:** twenty teams whose red balls are constant in the first season and change over the second, with the season simulator's curves. Done when a
   figure per team shows the true red balls as a line and the estimate with its uncertainty band, and the true line
-  mostly sits inside the band. Section 5.9 also repeats the two seasons 100 times, to see how often the band holds the truth.
+  mostly sits inside the band. Section 5.11 also repeats the test 100 times, to see how often the band holds the truth.
 
 ## M3. Prediction (chapter 6, appendix A.3)
 

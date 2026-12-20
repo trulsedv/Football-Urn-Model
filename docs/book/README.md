@@ -99,7 +99,7 @@ item below is to be decided or done as the chapters are written.
 
 - [x] **Rule for observed xG** (section 5.5). Decided: split between the two neighbouring values, weighted by
   distance; values outside the range count as the nearest end value.
-- [ ] **The simulated check** (appendix B.3). The inference code is done in M2, and section 5.9 tests it with the rough-fit parameters and a chosen $\sigma$. What is left is to repeat it with the fitted parameters and the fitted $\sigma$.
+- [ ] **The simulated check** (appendix B.3). The inference code is done in M2, and sections 5.9 to 5.11 test it with the rough-fit parameters and a chosen $\sigma$. What is left is to repeat it with the fitted parameters and the fitted $\sigma$.
 - [x] **What the error function measures** (chapter 7). Decided: the ranked probability score of each team's shot
   count and each shot's xG, predicted before the match, on fixed xG bins, with a weight $\lambda$ between the two
   tuned on results (sections 7.3 to 7.5 and 7.9).
