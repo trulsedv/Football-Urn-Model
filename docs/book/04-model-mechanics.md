@@ -8,22 +8,22 @@ Sections 4.1 and 4.2 are the whole game: the rules, and how many balls to use. S
 
 ## 4.1 How to play
 
-A team's skill is the number of red balls in its **skill pool**. The more red balls, the better the team.
+A team's skill is the number of red balls in its *skill pool*. The more red balls, the better the team.
 
-**Before the match.** Each team draws balls from its skill pool into a **match urn**. This is the team's form on the day: a good team usually draws many red balls, but not always. The home team then adds a few extra red balls, which is its home advantage.
+Before the match, each team draws balls from its skill pool into a *match urn*. This is the team's form on the day: a good team usually draws many red balls, but not always. The home team then adds a few extra red balls, which is its home advantage.
 
-**The match** is played in rounds. Each round has up to four steps:
+The match is played in rounds. Each round has up to four steps:
 
-1. **Is there a shot?** Draw one ball from the **tempo urn**, which both teams share. Red is a shot. White ends the round.
-2. **Who shoots?** Each team draws a few balls from its match urn. The team with more red balls shoots, and the other team defends. If they are equal, put the balls back and draw again. If the shooting team won by a clear margin, the shot is a **big chance**. Otherwise it is an ordinary chance. Put all the balls back.
-3. **How good is the chance?** The shooting team draws new balls from its match urn, and so does the defending team. Each red ball the defending team draws removes one red ball from the shooting team's draw, as long as there are any left. The shooting team's remaining balls go into an empty **shot urn**, together with a fixed set of marked balls. There is one set for ordinary chances, and one with a larger share of red for big chances.
-4. **Is it a goal?** Draw one ball from the shot urn. Red is a goal. Then take out the marked balls, and put all the other balls back into the match urns they came from.
+1. Is there a shot? Draw one ball from the *tempo urn*, which both teams share. Red is a shot. White ends the round.
+2. Who shoots? Each team draws a few balls from its match urn. The team with more red balls shoots, and the other team defends. If they are equal, put the balls back and draw again. If the shooting team won by a clear margin, the shot is a *big chance*. Otherwise it is an ordinary chance. Put all the balls back.
+3. How good is the chance? The shooting team draws new balls from its match urn, and so does the defending team. Each red ball the defending team draws removes one red ball from the shooting team's draw, as long as there are any left. The shooting team's remaining balls go into an empty *shot urn*, together with a fixed set of marked balls. There is one set for ordinary chances, and one with a larger share of red for big chances.
+4. Is it a goal? Draw one ball from the shot urn. Red is a goal. Then take out the marked balls, and put all the other balls back into the match urns they came from.
 
-The share of red balls in the shot urn is the probability of a goal. In football this is called the shot's expected goals, or **xG**.
+The share of red balls in the shot urn is the probability of a goal. In football this is called the shot's expected goals, or *xG*.
 
-**After the match**, the team with more goals has won. The home team's extra balls are taken out, and the rest go back into the skill pools. Before the next match, red balls in a skill pool may be swapped for white ones, or the other way round, if a team has become worse or better.
+After the match, the team with more goals has won. The home team's extra balls are taken out, and the rest go back into the skill pools. Before the next match, red balls in a skill pool may be swapped for white ones, or the other way round, if a team has become worse or better.
 
-**One round, as an example.** The ball from the tempo urn is red, so there is a shot. The home team draws 2 red balls out of 3 and the away team 1 out of 3, so the home team shoots. It won by only one ball, so this is an ordinary chance. The home team now draws 5 balls, 2 of them red. The away team draws 1 ball, and it is red, so one of the home team's red balls is removed. Left are 4 balls, 1 of them red. They go into the shot urn with the 21 marked balls for an ordinary chance, 1 of them red. The shot urn now holds 25 balls, 2 of them red, so the xG is 2/25 = 0.08. The ball drawn from it is white: no goal.
+Here is how one round could go. The ball from the tempo urn is red, so there is a shot. The home team draws 2 red balls out of 3 and the away team 1 out of 3, so the home team shoots. It won by only one ball, so this is an ordinary chance. The home team now draws 5 balls, 2 of them red. The away team draws 1 ball, and it is red, so one of the home team's red balls is removed. Left are 4 balls, 1 of them red. They go into the shot urn with the 21 marked balls for an ordinary chance, 1 of them red. The shot urn now holds 25 balls, 2 of them red, so the xG is 2/25 = 0.08. The ball drawn from it is white: no goal.
 
 ## 4.2 The set-up
 
@@ -56,7 +56,7 @@ In the table, capital letters count balls, and the same small letter counts the 
 
 ## 4.3 Form on the day
 
-The rest of the chapter describes each step by three numbers. The **mean** is the average over many matches. The **variance** says how much the value varies around the mean; its square root is the standard deviation. The **skewness** says how lopsided the variation is, and is positive when a few values lie far above the rest.
+The rest of the chapter describes each step by three numbers. The *mean* is the average over many matches. The *variance* says how much the value varies around the mean; its square root is the standard deviation. The *skewness* says how lopsided the variation is, and is positive when a few values lie far above the rest.
 
 Most steps draw several balls at once and count the red ones. If $K$ balls are drawn from an urn with $M$ balls, $m$ of them red, the probability of getting exactly $i$ red balls is the number of ways to do so, divided by the number of ways to draw any $K$ balls:
 
@@ -112,29 +112,27 @@ Every shot in the match has the same probability $q$ of being the home team's. I
 
 ## 4.6 How good the chance is
 
-**The xG of one shot.** The attacking team draws $k_a$ red balls out of $K_a$, and the defending team $k_d$ out of $K_d$. The number of red balls removed is the smaller of the two, $c = \min(k_a, k_d)$. The marked set adds $X$ balls, $x$ of them red: $X_o$ and $x_o$ for an ordinary chance, $X_b$ and $x_b$ for a big chance. The shot's xG is the red share of the shot urn:
+Suppose the attacking team draws $k_a$ red balls out of $K_a$, and the defending team $k_d$ out of $K_d$. The defending team then removes $c = \min(k_a, k_d)$ red balls, the smaller of the two numbers. The marked set adds $X$ balls, $x$ of them red, which means $X_o$ and $x_o$ for an ordinary chance, and $X_b$ and $x_b$ for a big chance. The xG of the shot is the red share of the shot urn:
 
 $$
 g(k_a, k_d) = \frac{x + k_a - c}{X + K_a - c}
 $$
 
-In the example of section 4.1, $k_a = 2$ and $k_d = 1$, so $c = 1$ and the xG is $g(2, 1) = (1 + 2 - 1)/(21 + 5 - 1) = 0.08$.
+In the example of section 4.1, the attacking team drew 2 red balls and the defending team 1, which gives $g(2, 1) = (1 + 2 - 1)/(21 + 5 - 1) = 0.08$.
 
-**The average xG.** Before the balls are drawn, the xG is not known, since it depends on how many red balls each team gets. With the subscripts $a$ and $d$ for the match urns of the attacking and the defending team, the probability that the attacking team gets $i$ red balls and the defending team $j$ is
+Other draws would have given a different xG. The probability that the attacking team gets $i$ red balls and the defending team $j$ is
 
 $$
 P(i, j) = h(i \mid m_a, M_a, K_a) \thinspace h(j \mid m_d, M_d, K_d)
 $$
 
-The average xG, $\mu$, is found by taking the xG of every possible pair of draws, multiplying it by the probability of that pair, and adding it all up. It is the xG to expect from a chance before the balls are drawn. The variance $\sigma^2$ and the skewness say how the xG of single shots spreads around that average:
+where the subscripts $a$ and $d$ stand for the match urns of the attacking and the defending team. Weighting the xG of every possible pair of draws by its probability gives the average xG of the chance, $\mu$, which is the xG we expect before any balls are drawn. The variance $\sigma^2$ and the skewness describe how single shots spread around this average:
 
-- Mean (the average xG): $\mu = \sum_{i, j} P(i, j) \thinspace g(i, j)$
+- Mean: $\mu = \sum_{i, j} P(i, j) \thinspace g(i, j)$
 - Variance: $\sigma^2 = \sum_{i, j} P(i, j) \thinspace \big(g(i, j) - \mu\big)^2$
 - Skewness: $\sum_{i, j} P(i, j) \thinspace \big(g(i, j) - \mu\big)^3 / \sigma^3$
 
-These are worked out separately for ordinary and big chances, and for each team as the attacker, so a match has four average xG values.
-
-Two things follow from the rules. A team's red balls count both when it attacks and when it defends, and so does the home advantage. And since a goal depends only on the shot urn, no team is better than another at finishing the same chance.
+The average depends on which team attacks and on whether the chance is ordinary or big, so each match has four of them. A team's red balls help it both when it attacks and when it defends, and the same goes for the home advantage. Finishing is the same for everyone: once the shot urn is filled, it no longer matters which team is shooting.
 
 ## 4.7 Goals and result
 
