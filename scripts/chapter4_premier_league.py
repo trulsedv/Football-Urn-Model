@@ -1,7 +1,7 @@
 """M1C: the quantities of appendix B.4 in three Premier League seasons, with the matches in nine groups.
 
 Writes the Premier League column, results/chapter4/premier_league.csv, and what each group holds,
-results/chapter4/groups.csv:
+results/chapter4/groups.csv. How the shots are spread over ranges of xG goes to results/chapter4/xg_ranges.csv:
 
     uv run python -m scripts.chapter4_premier_league
 """
@@ -27,6 +27,7 @@ def main() -> None:
 
     save_column(pd.concat(columns, ignore_index=True), "premier_league")
     save_column(pd.DataFrame(groups), "groups")
+    save_column(xg_ranges(shots), "xg_ranges")
     print_totals(matches, shots)
 
 
@@ -105,6 +106,34 @@ def describe_group(group: pd.DataFrame, strength: str, home_team: str) -> dict[s
         "home_points": (group["points_sum"] + group["d"]).mean() / 2,
         "away_points": (group["points_sum"] - group["d"]).mean() / 2,
     }
+
+
+def xg_ranges(shots: pd.DataFrame) -> pd.DataFrame:
+    """Compute the share of the shots in ten ranges of xG, with standard errors.
+
+    Parameters
+    ----------
+    shots : pd.DataFrame
+        All shots except own goals.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per range: its lowest and highest xG in hundredths, the share of the shots and its standard error.
+
+    """
+    edges = [0, 5, 10, 15, 20, 30, 40, 50, 60, 70, 101]
+    hundredths = (100 * shots["xg"].astype(float)).round()
+    ranges = pd.cut(hundredths, edges, right=False, labels=False)
+    counts = pd.crosstab(shots["game_id"], ranges).to_numpy()
+
+    # Shots in the same match are not independent, so the standard error is computed from whole matches.
+    shots_per_match = counts.sum(axis=1, keepdims=True)
+    shares = counts.sum(axis=0) / counts.sum()
+    misses = counts - shares * shots_per_match
+    standard_errors = np.sqrt((misses**2).sum(axis=0)) / counts.sum()
+    highest = [edge - 1 for edge in edges[1:]]
+    return pd.DataFrame({"low": edges[:-1], "high": highest, "share": shares, "standard_error": standard_errors})
 
 
 def print_totals(matches: pd.DataFrame, shots: pd.DataFrame) -> None:

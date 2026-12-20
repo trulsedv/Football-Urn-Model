@@ -133,7 +133,7 @@ item below is to be decided or done as the chapters are written.
   should mark theirs the same way when they are revised.
 - [x] **Where resolution against variance goes.** Its own section in chapter 8. It is a design trade-off, so it is
   kept apart from the mismatch section, which takes the variance gaps found by the fit and feeds chapter 10.
-- [x] **xG for every two decimals.** Done in the rough fit (appendix B.1), but the values between 0.2 and 0.5 are almost never drawn. Set up the shot urns so that they can produce every two-decimal xG value within
+- [x] **xG for every two decimals.** Nearly done in the rough fit (appendix B.1): 1.3% of real shots have an xG that the model almost never gives. Set up the shot urns so that they can produce every two-decimal xG value within
   a range. Belongs with resolution against variance, and makes the rule of section 5.5 matter less.
 - [ ] **xG of 0.00** (chapter 8). Real data has many shots with an xG of 0.00, which the rule of section 5.5 counts
   as the lowest model value. Check how many there are, and make the model's list of values reach close to zero.

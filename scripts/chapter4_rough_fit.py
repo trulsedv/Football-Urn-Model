@@ -1,13 +1,15 @@
 """M1D: the rough fit of appendix B.1, and the formulas of appendix B.4 with its parameters.
 
-The fit makes the formulas' mean, standard deviation and skewness match the Premier League column. Writes the
-parameters, parameters/rough_fit.json, and the Rough fit column, results/chapter4/rough_fit.csv. Run
-chapter4_premier_league.py first:
+The fit makes the formulas' mean, standard deviation and skewness match the Premier League column, and spreads the shots
+over the xG values as in the Premier League. Writes the parameters, parameters/rough_fit.json, and the Rough fit column,
+results/chapter4/rough_fit.csv. Run chapter4_premier_league.py first:
 
     uv run python -m scripts.chapter4_rough_fit
 """
 
 import json
+from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 from pathlib import Path
 
 import numpy as np
@@ -33,12 +35,15 @@ def main() -> None:
     matches, shots = load_matches()
     matches = add_scaled_points(matches)
     premier_league = pd.read_csv("results/chapter4/premier_league.csv")
+    ranges = pd.read_csv("results/chapter4/xg_ranges.csv")
 
     # One ball more or less in the big-chance margin changes the model a lot, so each margin gets its own search.
     s = starting_parameters()
     s["tempo_urn_red"] = round(len(shots) / len(matches))  # the mean number of shots, since n = M_t
-    fits = [search({**s, "big_chance_margin": margin}, matches, premier_league) for margin in (2, 3, 4)]
-    s = min(fits, key=lambda fit: fit_error(fit, matches, premier_league))
+    starts = [{**s, "big_chance_margin": margin} for margin in (2, 3, 4)]
+    with ProcessPoolExecutor() as pool:
+        fits = list(pool.map(search, starts, repeat(matches), repeat(premier_league), repeat(ranges)))
+    s = min(fits, key=lambda fit: fit_error(fit, matches, premier_league, ranges))
 
     path = Path("parameters/rough_fit.json")
     path.write_text(json.dumps(s, indent=4) + "\n", encoding="utf-8")
@@ -84,28 +89,33 @@ def starting_parameters() -> dict[str, int]:
     """
     return {
         # Fixed by design.
-        "skill_pool_size": 500,
+        "skill_pool_size": 1500,
         "rounds": 100,
         "tempo_urn_size": 100,
         "who_shoots_draws": 6,
-        "ordinary_marked_red": 1,
         # Set from the mean number of shots.
         "tempo_urn_red": 25,
-        # Searched. The marked white balls fill the shot urn up to 100 balls, so that one red ball is 0.01 xG.
-        "red_min": 78,
-        "red_max": 100,
-        "match_urn_size": 120,
-        "home_balls": 2,
+        # Searched. The search starts from the result of trials with a pool of 500 balls.
+        "red_min": 990,
+        "red_max": 1089,
+        "match_urn_size": 112,
+        "home_balls": 4,
         "big_chance_margin": 3,
-        "attacker_draws": 44,
-        "defender_draws": 15,
-        "ordinary_marked_white": 55,
-        "big_chance_marked_red": 45,
-        "big_chance_marked_white": 11,
+        "attacker_draws": 32,
+        "defender_draws": 28,
+        "ordinary_marked_red": 1,
+        "ordinary_marked_white": 62,
+        "big_chance_marked_red": 6,
+        "big_chance_marked_white": 1,
     }
 
 
-def search(s: dict[str, int], matches: pd.DataFrame, premier_league: pd.DataFrame) -> dict[str, int]:
+def search(
+    s: dict[str, int],
+    matches: pd.DataFrame,
+    premier_league: pd.DataFrame,
+    ranges: pd.DataFrame,
+) -> dict[str, int]:
     """Change the parameters one move at a time for as long as the error falls.
 
     Parameters
@@ -116,6 +126,8 @@ def search(s: dict[str, int], matches: pd.DataFrame, premier_league: pd.DataFram
         The Premier League matches.
     premier_league : pd.DataFrame
         The Premier League column.
+    ranges : pd.DataFrame
+        The share of the Premier League shots in each range of xG.
 
     Returns
     -------
@@ -123,7 +135,7 @@ def search(s: dict[str, int], matches: pd.DataFrame, premier_league: pd.DataFram
         The fitted parameters.
 
     """
-    error = fit_error(s, matches, premier_league)
+    error = fit_error(s, matches, premier_league, ranges)
     improved = True
     while improved:
         improved = False
@@ -131,7 +143,7 @@ def search(s: dict[str, int], matches: pd.DataFrame, premier_league: pd.DataFram
             tried = {name: value + move.get(name, 0) for name, value in s.items()}
             if not is_allowed(tried):
                 continue
-            tried_error = fit_error(tried, matches, premier_league)
+            tried_error = fit_error(tried, matches, premier_league, ranges)
             if tried_error < error:
                 s, error, improved = tried, tried_error, True
     print(f"Error {error:.0f} with {s}")
@@ -139,7 +151,7 @@ def search(s: dict[str, int], matches: pd.DataFrame, premier_league: pd.DataFram
 
 
 def search_moves() -> list[dict[str, int]]:
-    """List the changes the search tries, each in steps of 1, 3 and 10 balls, up and down.
+    """List the changes the search tries, each in steps of 1, 3, 10 and 30 balls, up and down.
 
     Returns
     -------
@@ -154,23 +166,23 @@ def search_moves() -> list[dict[str, int]]:
         {"red_min": -1, "red_max": 1},
         {"match_urn_size": 1},
         {"home_balls": 1},
-        {"big_chance_margin": 1},
+        {"attacker_draws": 1},
         {"defender_draws": 1},
-        {"big_chance_marked_red": 1, "big_chance_marked_white": -1},
-        {"attacker_draws": 1, "ordinary_marked_white": -1, "big_chance_marked_white": -1},
-        {
-            "attacker_draws": 1,
-            "ordinary_marked_white": -1,
-            "big_chance_marked_red": 1,
-            "big_chance_marked_white": -2,
-        },
+        {"attacker_draws": 1, "defender_draws": 1},
+        {"ordinary_marked_red": 1},
+        {"ordinary_marked_white": 1},
+        {"big_chance_marked_red": 1},
+        {"big_chance_marked_white": 1},
+        {"big_chance_marked_red": 1, "big_chance_marked_white": 1},
+        {"match_urn_size": 10, "home_balls": 1},
+        {"attacker_draws": 3, "defender_draws": 3, "ordinary_marked_white": 6, "big_chance_marked_red": 1},
     ]
-    steps = [10, -10, 3, -3, 1, -1]
+    steps = [30, -30, 10, -10, 3, -3, 1, -1]
     return [{name: change * step for name, change in move.items()} for step in steps for move in moves]
 
 
 def is_allowed(s: dict[str, int]) -> bool:
-    """Check that the parameters follow chapter 4's rules, and leave no gap between ordinary and big chances' xG.
+    """Check that the parameters follow chapter 4's rules.
 
     Parameters
     ----------
@@ -183,18 +195,22 @@ def is_allowed(s: dict[str, int]) -> bool:
         Whether the search may use them.
 
     """
-    highest_ordinary = s["ordinary_marked_red"] + s["attacker_draws"]
+    largest_draw = max(s["who_shoots_draws"], s["attacker_draws"], s["defender_draws"])
     return (
         min(s.values()) >= 1
         and s["red_min"] < s["red_max"] < s["skill_pool_size"]
         and s["match_urn_size"] <= s["skill_pool_size"]
         and s["big_chance_margin"] <= s["who_shoots_draws"]
-        and s["defender_draws"] <= s["attacker_draws"] <= s["match_urn_size"]
-        and s["big_chance_marked_red"] <= highest_ordinary + 1
+        and largest_draw <= s["match_urn_size"]
     )
 
 
-def fit_error(s: dict[str, int], matches: pd.DataFrame, premier_league: pd.DataFrame) -> float:
+def fit_error(
+    s: dict[str, int],
+    matches: pd.DataFrame,
+    premier_league: pd.DataFrame,
+    ranges: pd.DataFrame,
+) -> float:
     """Measure how far the model is from the Premier League in the home share of shots and the xG of a shot.
 
     Shots are left out because the tempo urn is set directly, and goals because Understat's xG adds up to more than
@@ -208,16 +224,21 @@ def fit_error(s: dict[str, int], matches: pd.DataFrame, premier_league: pd.DataF
         The Premier League matches.
     premier_league : pd.DataFrame
         The Premier League column.
+    ranges : pd.DataFrame
+        The share of the Premier League shots in each range of xG.
 
     Returns
     -------
     float
-        The sum of the squared gaps in mean, standard deviation and skewness, each in the real value's standard errors.
+        The sum of the squared gaps in mean, standard deviation and skewness, and in the share of shots in each range
+        of xG, each in the real value's standard errors.
 
     """
     gap = (model_column(s, matches)["value"] - premier_league["value"]) / premier_league["standard_error"]
     fitted = premier_league["quantity"].isin(["S", "xG_H", "xG_A"])
-    return (gap[fitted] ** 2).sum()
+    share = np.add.reduceat(model_xg_shares(s, matches), ranges["low"])
+    share_gap = (share - ranges["share"]) / ranges["standard_error"]
+    return (gap[fitted] ** 2).sum() + (share_gap**2).sum()
 
 
 def model_column(s: dict[str, int], matches: pd.DataFrame) -> pd.DataFrame:
@@ -273,8 +294,39 @@ def match_urn_weights(s: dict[str, int], matches: pd.DataFrame) -> np.ndarray:
     return home_urns.T @ away_urns / len(matches)
 
 
+def model_xg_shares(s: dict[str, int], matches: pd.DataFrame) -> np.ndarray:
+    """Compute how the model's shots are spread over the xG values, over all the Premier League matches.
+
+    Parameters
+    ----------
+    s : dict
+        The parameters.
+    matches : pd.DataFrame
+        The Premier League matches.
+
+    Returns
+    -------
+    np.ndarray
+        The share of the shots with each xG, in whole hundredths from 0 to 1.
+
+    """
+    weights = match_urn_weights(s, matches)
+    attacks, big_chances = who_shoots(s)
+    home_attack, away_attack = draw_probabilities(s, s["attacker_draws"])
+    home_defence, away_defence = draw_probabilities(s, s["defender_draws"])
+
+    shares = np.zeros(101)
+    for kind in ("ordinary", "big_chance"):
+        takes_shot = big_chances if kind == "big_chance" else {team: attacks[team] - big_chances[team] for team in "HA"}
+        home_shots = home_attack.T @ (weights * takes_shot["H"]) @ away_defence
+        away_shots = away_attack.T @ (weights * takes_shot["A"]).T @ home_defence
+        hundredths = (100 * xg_values(s, kind)).round().astype(int)
+        np.add.at(shares, hundredths, home_shots + away_shots)
+    return shares / shares.sum()
+
+
 def xg_shares(s: dict[str, int], matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
-    """Compare how the model's and the Premier League's shots are spread over the xG values, which moments do not show.
+    """Compare how the model's and the Premier League's shots are spread over the xG values.
 
     Parameters
     ----------
@@ -289,28 +341,13 @@ def xg_shares(s: dict[str, int], matches: pd.DataFrame, shots: pd.DataFrame) -> 
     -------
     pd.DataFrame
         One row for each xG in whole hundredths from 0 to 1, with the share of shots in the Premier League and in the
-        model, and whether the shot urns can give the value.
+        model.
 
     """
-    weights = match_urn_weights(s, matches)
-    attacks, big_chances = who_shoots(s)
-    home_attack, away_attack = draw_probabilities(s, s["attacker_draws"])
-    home_defence, away_defence = draw_probabilities(s, s["defender_draws"])
-
-    model = np.zeros(101)
-    can_give = np.zeros(101, dtype=bool)
-    for kind in ("ordinary", "big_chance"):
-        takes_shot = big_chances if kind == "big_chance" else {team: attacks[team] - big_chances[team] for team in "HA"}
-        home_shots = home_attack.T @ (weights * takes_shot["H"]) @ away_defence
-        away_shots = away_attack.T @ (weights * takes_shot["A"]).T @ home_defence
-        hundredths = (100 * xg_values(s, kind)).round().astype(int)
-        np.add.at(model, hundredths, home_shots + away_shots)
-        can_give[hundredths] = True
-
     real = (100 * shots["xg"].astype(float)).round().astype(int).value_counts(normalize=True)
     real = real.reindex(range(101), fill_value=0)
     xg = np.arange(101) / 100
-    return pd.DataFrame({"xg": xg, "premier_league": real, "rough_fit": model / model.sum(), "can_give": can_give})
+    return pd.DataFrame({"xg": xg, "premier_league": real, "rough_fit": model_xg_shares(s, matches)})
 
 
 if __name__ == "__main__":

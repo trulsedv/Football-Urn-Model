@@ -61,7 +61,7 @@ The evidence is two sets of tables, one table for each observable step of chapte
   into the nine matchups by the teams' final points.
 - **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
   parameter choices are settled here: the skill pool size (today's values give only about 15 skill levels, which is
-  too few) and shot urns that can give every two-decimal xG. Done when the rough-fit column is filled and B.1's values
+  too few) and shot urns that can give nearly every xG of real shots. Done when the rough-fit column is filled and B.1's values
   come from one command and are written to `parameters/rough_fit.json`.
 
 ## M2. Inference (chapter 5, appendix A.1–A.2)
@@ -141,8 +141,8 @@ simulated matches.
 | Risk | Consequence | Value of acting | Cost |
 | --- | --- | --- | --- |
 | Run time | Each fit try runs the inference over several seasons, and the search needs many tries. If one try takes minutes, the search in chapter 7 is not feasible. Measured in M2 and M4. | High | Low |
-| Skill pool size | Set to 500 balls in M1D, about 30 skill levels for the fitted teams. More levels make the lookup table larger and every step slower; the cost is measured in M2. | Medium | Medium |
-| Shape of the xG distribution | The rough fit matches the moments of xG, but gives almost no shots between 0.2 and 0.5, where about 12% of real shots are (appendix B.1). The inference would find those shots almost impossible. A trial shows that fitting can largely solve it, if the shape is part of the fit and the shot urn need not hold 100 balls. Does not affect M2 to M4, which use simulated shots; to be solved before M5. | High | Medium |
+| Skill pool size | Set to 1500 balls in M1D, about 90 skill levels for the fitted teams. Elo ratings suggest at least about 60 (appendix B.1). More levels make the lookup table larger and every step slower; the cost is measured in M2. | Medium | Medium |
+| Shape of the xG distribution | Largely solved in M1D by including the shape in the rough fit: 1.3% of real shots have an xG the model almost never gives. Too few shots get an xG above 0.7, and the home share of shots fits somewhat worse than without the shape (appendix B.1). The fit of M5 has to weigh the two. | Medium | Medium |
 | Seasons of xG data | Not yet checked how far back shot-level xG goes for the Premier League. Too few seasons limit both the fit (M5) and the final test (M6). Worth checking in M1C. | High | Low |
 | Method for the final test | How to compare the urn model with fixed rates and Elo is open. Without it, M6 has no clear point where it is done. | High | Low |
 | Test against fixed rates too weak | If the held-out matches are too few, even a real improvement over fixed rates may not show. Worked out on simulated seasons before M6. | High | Low |

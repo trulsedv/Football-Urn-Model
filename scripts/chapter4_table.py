@@ -274,30 +274,20 @@ def xg_table() -> str:
     Returns
     -------
     str
-        The table as Markdown, and a sentence on the values the model cannot or hardly ever give.
+        The table as Markdown, and a sentence on the values the model hardly ever gives.
 
     """
     shares = pd.read_csv("results/chapter4/xg_shares.csv")
-    hundredths = (100 * shares["xg"]).round()
-    edges = [0, 5, 10, 15, 20, 30, 40, 50, 60, 70, 101]
-    ranges = pd.cut(hundredths, edges, right=False)
-    totals = shares.groupby(ranges, observed=True)[["premier_league", "rough_fit"]].sum()
+    ranges = pd.read_csv("results/chapter4/xg_ranges.csv")
+    model_shares = np.add.reduceat(shares["rough_fit"].to_numpy(), ranges["low"].to_numpy())
     rows = []
-    for low, high, (real, model) in zip(edges[:-1], edges[1:], totals.to_numpy(), strict=True):
-        rows.append([f"{low / 100:.2f} to {(high - 1) / 100:.2f}", f"{real:.1%}", f"{model:.1%}"])
+    for (low, high, real, _), model in zip(ranges.to_numpy(), model_shares, strict=True):
+        rows.append([f"{low / 100:.2f} to {high / 100:.2f}", f"{real:.1%}", f"{model:.1%}"])
     table = markdown_table("Share of shots by xG", ["xG", "Premier League", "Rough fit"], rows)
 
-    given = shares[shares["can_give"]]
-    in_range = shares["xg"].between(given["xg"].min(), given["xg"].max())
-    missing = in_range.sum() - len(given)
     one_in_a_million = 1e-6
     rare = shares.loc[shares["rough_fit"] < one_in_a_million, "premier_league"].sum()
-    lowest, highest = given["xg"].min(), given["xg"].max()
-    sentence = (
-        f"The shot urns can give xG from {lowest:.2f} to {highest:.2f}, with {missing} two-decimal values missing in "
-        f"between. But {rare:.1%} of the real shots have an xG that the model gives to fewer than one shot in a "
-        "million."
-    )
+    sentence = f"Of the real shots, {rare:.1%} have an xG that the model gives to fewer than one shot in a million."
     return f"{table}\n\n{sentence}"
 
 
