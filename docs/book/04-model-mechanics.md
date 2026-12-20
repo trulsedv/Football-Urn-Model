@@ -102,7 +102,7 @@ q = \frac{\sum_{i > j} P_s(i, j)}{\sum_{i \ne j} P_s(i, j)}, \qquad
 \beta_A = \frac{\sum_{j - i \ge b} P_s(i, j)}{\sum_{i \ne j} P_s(i, j)}
 $$
 
-The draws could be tied for ever only if both match urns held nothing but red balls. This is so unlikely that the model ignores it.
+The draws could be tied for ever if both match urns held nothing but red balls, or nothing but white balls ($x_H=0$). This is so unlikely that the model ignores it.
 
 Every shot in the match has the same probability $q$ of being the home team's. Its number of shots $N_H$ out of $N$ is therefore binomial. In a match with at least one shot, the home share of shots, $S = N_H / N$, has
 
@@ -112,23 +112,27 @@ Every shot in the match has the same probability $q$ of being the home team's. I
 
 ## 4.6 How good the chance is
 
-The attacking team draws $k_a$ red balls out of $K_a$, and the defending team $k_d$ out of $K_d$. The number of red balls removed is the smaller of the two, $c = \min(k_a, k_d)$. The marked set adds $X$ balls, $x$ of them red: $X_o$ and $x_o$ for an ordinary chance, $X_b$ and $x_b$ for a big chance. The red share of the shot urn is then
+**The xG of one shot.** The attacking team draws $k_a$ red balls out of $K_a$, and the defending team $k_d$ out of $K_d$. The number of red balls removed is the smaller of the two, $c = \min(k_a, k_d)$. The marked set adds $X$ balls, $x$ of them red: $X_o$ and $x_o$ for an ordinary chance, $X_b$ and $x_b$ for a big chance. The shot's xG is the red share of the shot urn:
 
 $$
 g(k_a, k_d) = \frac{x + k_a - c}{X + K_a - c}
 $$
 
-With the subscripts $a$ and $d$ for the match urns of the attacking and the defending team, the probability of the two draws is
+In the example of section 4.1, $k_a = 2$ and $k_d = 1$, so $c = 1$ and the xG is $g(2, 1) = (1 + 2 - 1)/(21 + 5 - 1) = 0.08$.
+
+**The average xG.** Before the balls are drawn, the xG is not known, since it depends on how many red balls each team gets. With the subscripts $a$ and $d$ for the match urns of the attacking and the defending team, the probability that the attacking team gets $i$ red balls and the defending team $j$ is
 
 $$
 P(i, j) = h(i \mid m_a, M_a, K_a) \thinspace h(j \mid m_d, M_d, K_d)
 $$
 
-There are only a limited number of possible draws, so the xG of one kind of chance can be worked out by adding them all up:
+The average xG, $\mu$, is found by taking the xG of every possible pair of draws, multiplying it by the probability of that pair, and adding it all up. It is the xG to expect from a chance before the balls are drawn. The variance $\sigma^2$ and the skewness say how the xG of single shots spreads around that average:
 
-- Mean: $\mu = \sum_{i, j} P(i, j) \thinspace g(i, j)$
+- Mean (the average xG): $\mu = \sum_{i, j} P(i, j) \thinspace g(i, j)$
 - Variance: $\sigma^2 = \sum_{i, j} P(i, j) \thinspace \big(g(i, j) - \mu\big)^2$
 - Skewness: $\sum_{i, j} P(i, j) \thinspace \big(g(i, j) - \mu\big)^3 / \sigma^3$
+
+These are worked out separately for ordinary and big chances, and for each team as the attacker, so a match has four average xG values.
 
 Two things follow from the rules. A team's red balls count both when it attacks and when it defends, and so does the home advantage. And since a goal depends only on the shot urn, no team is better than another at finishing the same chance.
 

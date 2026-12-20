@@ -40,7 +40,7 @@ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 | $X$, $x$ | Whichever marked set the shot uses | 4.6 |
 | $g(k_a, k_d)$ | xG of a shot given the attack and defence draws | 4.6 |
 | $P(i, j)$ | Probability of the attack and defence draws $k_a = i$, $k_d = j$ | 4.6 |
-| $\mu$, $\sigma^2$ | Mean and variance of the xG of one kind of shot | 4.6 |
+| $\mu$, $\sigma^2$ | Average xG of one kind of chance before the balls are drawn, and its variance | 4.6 |
 | $G_H$, $G_A$ | Goals of the home and the away team | 4.7 |
 | $\mu_{H,o}$, $\mu_{H,b}$, $\mu_{A,o}$, $\mu_{A,b}$ | Mean xG of a home or away ordinary or big chance, given the match urns | B.4 |
 | $\omega_r$ | Weight of part $r$ in an average over the match urns | B.4 |
