@@ -154,7 +154,7 @@ second peak, but within each kind of shot the values are still coarse. Accepted 
      is noise.
 - **Teams that outperform (or underperform) their xG.** Some teams score more, or concede fewer, goals than their
   xG says. The end goal is to account for it, through the correction above.
-- **Skill pool size $M_s$:** 100 is a convenient default; confirm or pick another.
+- **Skill pool size $M_s$ (settled for now):** 1500 balls in the rough fit, since 100 gives far too few skill levels (book, appendix B.1). Parameters fitted to real football may be impractical to play with; what matters is that the concept is playable.
 - **Per-team check of shot quality:** per team and season, correlate shots per match and mean xG per shot with a
   skill proxy (e.g. final table position). Partly answered by analysis 2.
 
