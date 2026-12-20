@@ -53,7 +53,7 @@ def draw_tiny_case() -> None:
 
 
 def draw_season() -> None:
-    """Draw every team's true skill and its estimate through one season."""
+    """Draw every team's true skill and its estimate through the two seasons."""
     estimates = pd.read_csv("results/chapter5/season.csv")
     teams = estimates["team"].unique()
     figure = make_subplots(
@@ -80,6 +80,8 @@ def draw_season() -> None:
                 showlegend=is_first,
             )
             figure.add_trace(line, *place)
+    figure.add_vline(x=38, line={"color": "#8a8a8a", "dash": "dot", "width": 1.5})  # between the seasons
+    figure.update_xaxes(tickvals=[0, 19, 38, 57, 76])
     figure.update_xaxes(title_text="Matches played", row=5)
     figure.update_yaxes(matches="y")
     figure.update_yaxes(title_text="Red balls", col=1)

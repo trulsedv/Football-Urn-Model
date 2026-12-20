@@ -1,8 +1,9 @@
-"""M2B: twenty teams whose skill changes play a season, and the inference follows their skill from the shots alone.
+"""M2B: twenty teams play two seasons, and the inference follows their skill from the shots alone.
 
-Uses the rough-fit parameters. In 100 seasons the skill follows the season simulator's curves, and in 100 it changes
-exactly as the inference assumes. Writes every season's share of true skills inside the 80% interval to
-results/chapter5/coverage.csv, and the first season's estimates to results/chapter5/season.csv:
+Uses the rough-fit parameters. In one case the skill is constant through the first season and follows the season
+simulator's curves through the second. In the other it changes exactly as the inference assumes. Each case is played
+100 times. Writes the share of true skills inside the 80% interval to results/chapter5/coverage.csv, and the estimates
+of the first time to results/chapter5/season.csv:
 
     uv run python -m scripts.chapter5_season
 """
@@ -26,12 +27,12 @@ from scripts.chapter5_inference import (
 
 
 def main() -> None:
-    """Play the seasons, and save the first one's estimates and how good all the estimates are."""
+    """Play the seasons, and save the first estimates and how good all the estimates are."""
     with ProcessPoolExecutor(max_workers=8) as pool:  # more workers only wait for each other's use of the memory
-        seasons = list(pool.map(play_season, range(100)))
-    estimates = pd.concat(seasons, ignore_index=True)
+        played = list(pool.map(play_seasons, range(100)))
+    estimates = pd.concat(played, ignore_index=True)
 
-    in_figure = estimates["season"].eq(0) & estimates["skill"].eq("Curves") & estimates["sigma"].eq(0.002)
+    in_figure = estimates["time"].eq(0) & estimates["skill"].eq("Curves") & estimates["sigma"].eq(0.002)
     save_results(estimates[in_figure], "season")
 
     estimates["inside"] = estimates["true"].between(estimates["low"], estimates["high"])
@@ -41,28 +42,28 @@ def main() -> None:
     save_results(coverage, "coverage")
 
 
-def play_season(season: int) -> pd.DataFrame:
-    """Play one season with each way for skill to change, and estimate the skill with different assumed drifts.
+def play_seasons(time: int) -> pd.DataFrame:
+    """Play two seasons with each way for skill to change, and estimate the skill with different assumed drifts.
 
     Parameters
     ----------
-    season : int
-        The season's number, which seeds the draws.
+    time : int
+        The number of this time, which seeds the draws.
 
     Returns
     -------
     pd.DataFrame
-        The results of `follow_skill`, with the season, how skill changes and the assumed drift.
+        The results of `follow_skill`, with the true skill, how it changes and the assumed drift.
 
     """
     s = load_parameters("rough_fit")
     table = lookup_table(s)
-    rng = np.random.default_rng(season)
+    rng = np.random.default_rng(time)
     teams = [f"Team {number:02d}" for number in range(1, 21)]
-    schedule = round_robin(teams, 1)
+    schedule = round_robin(teams, 2)
     rounds = schedule["round"].max() + 1
     cases = [
-        ("Curves", skill_curves(teams, rounds, s, rng), [0.001, 0.002, 0.003]),
+        ("Curves", constant_then_curves(teams, rounds // 2, s, rng), [0.001, 0.002, 0.003]),
         ("As assumed", skill_as_assumed(teams, rounds, s, 0.002, rng), [0.002]),
     ]
     results = []
@@ -74,11 +75,43 @@ def play_season(season: int) -> pd.DataFrame:
         ]
         for sigma in sigmas:
             estimates = follow_skill(schedule, likelihoods, s, table["match_urns"], sigma)
+            estimates["round"] = (estimates["matches"] - 1).clip(lower=0)
             estimates = estimates.merge(true_skill, on=["team", "round"])
-            results.append(estimates.assign(season=season, skill=skill, sigma=sigma))
+            results.append(estimates.assign(time=time, skill=skill, sigma=sigma))
     result = pd.concat(results).rename(columns={"red_balls": "true"})
-    result["matches"] = result["round"] + 1
-    return result[["season", "skill", "sigma", "team", "matches", "true", "low", "middle", "high"]]
+    return result[["time", "skill", "sigma", "team", "matches", "true", "low", "middle", "high"]]
+
+
+def constant_then_curves(
+    teams: list[str],
+    season_rounds: int,
+    s: dict[str, int],
+    rng: np.random.Generator,
+) -> pd.DataFrame:
+    """Keep each team's skill constant through the first season, and let it follow a curve from there in the second.
+
+    Parameters
+    ----------
+    teams : list
+        The teams.
+    season_rounds : int
+        Rounds in one season.
+    s : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per team and round: team, round, red_balls.
+
+    """
+    second_season = skill_curves(teams, season_rounds, s, rng)
+    start = second_season[second_season["round"] == 0]
+    first_season = [start.assign(round=round_number) for round_number in range(season_rounds)]
+    second_season["round"] += season_rounds
+    return pd.concat([*first_season, second_season], ignore_index=True)
 
 
 def skill_as_assumed(
@@ -95,7 +128,7 @@ def skill_as_assumed(
     teams : list
         The teams.
     rounds : int
-        Rounds in the season.
+        Rounds in the two seasons.
     s : dict
         The model parameters.
     sigma : float
@@ -127,7 +160,7 @@ def follow_skill(
     match_urns: np.ndarray,
     sigma: float,
 ) -> pd.DataFrame:
-    """Estimate every team's skill after each of its matches.
+    """Estimate every team's skill before its first match and after each match.
 
     Parameters
     ----------
@@ -145,22 +178,25 @@ def follow_skill(
     Returns
     -------
     pd.DataFrame
-        One row per team and round: the middle and the 80% interval of the estimate.
+        One row per team and number of matches played: the middle and the 80% interval of the estimate.
 
     """
     teams = sorted(schedule["home_team"].unique())
     drift = drift_matrix(s["skill_pool_size"], sigma)
     beliefs = np.array([even_belief(s)] * len(teams))
-    results = []
+    results = [summarise(beliefs)]
     for round_number in range(schedule["round"].max() + 1):
         matches = schedule[schedule["round"] == round_number]
         for match, home_team, away_team in zip(matches.index, matches["home_team"], matches["away_team"], strict=True):
             home, away = teams.index(home_team), teams.index(away_team)
             beliefs[[home, away]] = update(beliefs[home], beliefs[away], likelihoods[match], match_urns)
-        estimates = pd.DataFrame(summarise(beliefs), columns=["low", "middle", "high"])
-        results.append(estimates.assign(team=teams, round=round_number))
+        results.append(summarise(beliefs))
         beliefs @= drift
-    return pd.concat(results)
+    estimates = [
+        pd.DataFrame(result, columns=["low", "middle", "high"]).assign(team=teams, matches=matches_played)
+        for matches_played, result in enumerate(results)
+    ]
+    return pd.concat(estimates)
 
 
 if __name__ == "__main__":

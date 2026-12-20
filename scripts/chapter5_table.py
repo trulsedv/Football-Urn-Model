@@ -44,14 +44,14 @@ def coverage_table() -> str:
 
     """
     coverage = pd.read_csv("results/chapter5/coverage.csv")
-    names = {"As assumed": "As the inference assumes", "Curves": "Smooth curves"}
+    names = {"As assumed": "As the inference assumes", "Curves": "Constant, then curves"}
     rows = []
     for skill, sigma in coverage[["skill", "sigma"]].drop_duplicates().to_numpy():
         of_case = coverage["skill"].eq(skill) & coverage["sigma"].eq(sigma)
         inside = coverage[of_case].set_index("matches")["inside"]
-        after = [f"{inside[matches]:.0%}" for matches in (1, 10, 19, 38)]
-        rows.append([names[skill], str(sigma), *after, f"{inside.mean():.0%}"])
-    header = ["How skill changes", "Assumed $\\sigma$", "1 match", "10 matches", "19 matches", "38 matches", "All"]
+        after = [f"{inside[matches]:.0%}" for matches in (1, 10, 38, 48, 76)]
+        rows.append([names[skill], str(sigma), *after])
+    header = ["How skill changes", "Assumed $\\sigma$", "1 match", "10", "38", "48", "76 matches"]
     return markdown_table("Share of true skills inside the 80% interval", header, rows)
 
 

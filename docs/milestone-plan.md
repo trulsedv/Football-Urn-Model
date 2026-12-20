@@ -71,9 +71,9 @@ simulated matches.
 
 - **M2A, a tiny case:** two teams and a handful of simulated matches. Done when a figure shows the estimates moving the
   right way towards the planted skills.
-- **M2B, a full season:** twenty teams whose red balls change over the season, from the season simulator. Done when a
+- **M2B, two full seasons:** twenty teams whose red balls are constant in the first season and change over the second, with the season simulator's curves. Done when a
   figure per team shows the true red balls as a line and the estimate with its uncertainty band, and the true line
-  mostly sits inside the band. Section 5.9 also repeats the season 100 times, to see how often the band holds the truth.
+  mostly sits inside the band. Section 5.9 also repeats the two seasons 100 times, to see how often the band holds the truth.
 
 ## M3. Prediction (chapter 6, appendix A.3)
 

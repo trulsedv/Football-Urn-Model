@@ -124,25 +124,29 @@ In the second test, a weak team with 938 red balls and a strong one with 1029 pl
 
 In a single series, to the left, the estimates wander, because form and luck differ from match to match. After ten matches the strong team's true skill lies just above its interval, which should happen about one time in five. The averages over 1,000 series, to the right, move straight towards the true skills. They do not get all the way there, because ten matches are not enough to rule out that the teams are closer to each other.
 
-The third test is a league of twenty teams that plays a full season, where every team's skill follows its own smooth curve. Here $\sigma = 0.002$, which is 3 red balls between matches.
+The third test is a league of twenty teams that plays two seasons. Every team's skill is constant through the first season, and follows its own smooth curve through the second. The inference is not told any of this. It starts with the same even belief about every team, and assumes the same drift all the time, $\sigma = 0.002$, which is 3 red balls between matches.
 
 ![True and estimated skill of twenty teams through a season](figures/5-season.png)
 
-The estimates start out rough and settle after about ten matches. Mostly the true skill stays inside the interval, but the inference can be wrong for a long time, as for team 16. It also follows a change with some delay, as for team 12.
+The large steps in the beginning come from starting with no knowledge: when every skill is about equally likely, a single match moves the estimate a lot. After ten matches or so the estimates are steadier. In real use this happens only once, since later seasons start from what is already known.
 
-One season could be lucky, so the table counts how often the true skill lies inside the 80% interval over 100 seasons. If the inference is right about its own uncertainty, that should be about 80%.
+When the skills start to change, the estimates follow with a delay, because a few good or bad matches can just as well be form or luck. Team 12 improves a lot in the second season, and the estimate is still behind at the end.
+
+One league could be lucky or unlucky, so the table counts how often the true skill lies inside the 80% interval when the two seasons are played 100 times. If the inference is right about its own uncertainty, that should be about 80%.
 
 <!-- table 5.9 start -->
 **Share of true skills inside the 80% interval**
 
-| How skill changes | Assumed $\sigma$ | 1 match | 10 matches | 19 matches | 38 matches | All |
+| How skill changes | Assumed $\sigma$ | 1 match | 10 | 38 | 48 | 76 matches |
 | --- | ---: | --- | --- | --- | --- | --- |
-| As the inference assumes | 0.002 | 80% | 79% | 81% | 82% | 80% |
-| Smooth curves | 0.001 | 91% | 82% | 78% | 65% | 77% |
-| Smooth curves | 0.002 | 91% | 84% | 82% | 79% | 82% |
-| Smooth curves | 0.003 | 91% | 86% | 86% | 87% | 86% |
+| As the inference assumes | 0.002 | 80% | 80% | 82% | 82% | 82% |
+| Constant, then curves | 0.001 | 91% | 83% | 87% | 78% | 59% |
+| Constant, then curves | 0.002 | 91% | 84% | 92% | 87% | 79% |
+| Constant, then curves | 0.003 | 91% | 87% | 93% | 90% | 86% |
 <!-- table 5.9 end -->
 
-When skill changes exactly as the inference assumes, the share is close to 80% all the way. The method is therefore right, and treating the teams' beliefs as independent does no visible harm. When skill follows smooth curves instead, the result depends on $\sigma$. With 0.001 the inference becomes too sure of itself late in the season, and with 0.003 it is less sure than it could be. With 0.002 it is about right, although the curves are not what it assumes. The shares after one match are above 80% because few of the simulated teams lie near the ends of the range that the first belief covers.
+When skill changes exactly as the inference assumes, the share is close to 80% all the way. The method is therefore right, and treating the teams' beliefs as independent does no visible harm.
 
-Even at the end of a season, the 80% interval is about 33 red balls wide, which is about a third of the distance between the weakest and the strongest team. Form and luck change so much from match to match that 38 matches cannot pin the skill down more closely.
+When skill is first constant and then changes, no single $\sigma$ is right all the time. With 0.002 the inference is less sure than it could be in the first season, when nothing changes, and about right at the end of the second. With 0.001 it becomes far too sure of itself when the skills change. With 0.003 it is less sure than it could be in both seasons. The shares after one match are above 80% because few of the simulated teams lie near the ends of the range that the first belief covers.
+
+Even after two seasons, the 80% interval is about 33 red balls wide, which is about a third of the distance between the weakest and the strongest team. Form and luck change so much from match to match that the skill cannot be pinned down more closely, as long as it may also be changing.
