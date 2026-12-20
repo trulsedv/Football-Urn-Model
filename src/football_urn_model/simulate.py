@@ -115,14 +115,9 @@ def play_match(
 
     """
     # Phase 2: fill the match urns from the skill pools; the home team adds extra red balls. Urns are (red, size).
-    pool_size, urn_size, home_extra = (
-        settings["skill_pool_size"],
-        settings["match_urn_size"],
-        settings["home_balls"],
-    )
-    home_red = int(rng.hypergeometric(home_red_balls, pool_size - home_red_balls, urn_size))
+    urn_size, home_extra = settings["match_urn_size"], settings["home_balls"]
+    home_red, away_red = fill_match_urns(home_red_balls, away_red_balls, settings, rng)
     yield ("match urn", True, urn_size, home_red, home_extra)
-    away_red = int(rng.hypergeometric(away_red_balls, pool_size - away_red_balls, urn_size))
     yield ("match urn", False, urn_size, away_red, 0)
     urns = {True: (home_red + home_extra, urn_size + home_extra), False: (away_red, urn_size)}
 
@@ -146,6 +141,51 @@ def play_match(
         yield ("goal", is_home, is_big_chance, shot_urn_red / shot_urn_size, is_goal)
 
 
+def fill_match_urns(
+    home_red_balls: int,
+    away_red_balls: int,
+    settings: dict[str, int],
+    rng: np.random.Generator,
+) -> tuple[int, int]:
+    """Draw both match urns from the skill pools, and again if who shoots could never be decided between them.
+
+    That happens when both match urns, the home team's extra red balls included, are all white or both all red.
+
+    Parameters
+    ----------
+    home_red_balls : int
+        Red balls in the home team's skill pool.
+    away_red_balls : int
+        Red balls in the away team's skill pool.
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
+
+    Returns
+    -------
+    tuple
+        Red balls drawn by the home and the away team, without the home team's extra balls.
+
+    Raises
+    ------
+    ValueError
+        If no draw from these skill pools could decide who shoots.
+
+    """
+    pool_size, urn_size, home_extra = settings["skill_pool_size"], settings["match_urn_size"], settings["home_balls"]
+    all_white = home_red_balls + home_extra + away_red_balls == 0
+    all_red = home_red_balls + away_red_balls == 2 * pool_size
+    if all_white or all_red or settings["who_shoots_draws"] == 0:
+        message = "Who shoots can never be decided: all balls have the same colour, or none are drawn."
+        raise ValueError(message)
+    while True:
+        home_red = int(rng.hypergeometric(home_red_balls, pool_size - home_red_balls, urn_size))
+        away_red = int(rng.hypergeometric(away_red_balls, pool_size - away_red_balls, urn_size))
+        if 0 < home_red + home_extra + away_red < 2 * urn_size + home_extra:
+            return home_red, away_red
+
+
 def who_shoots(
     home_urn: tuple[int, int],
     away_urn: tuple[int, int],
@@ -160,14 +200,8 @@ def who_shoots(
     Returns:
         Whether the home team shoots, and the winning margin in red balls.
 
-    Raises:
-        ValueError: If every grab is a tie, so that the redraw would never end.
-
     """
     (home_red, home_size), (away_red, away_size) = home_urn, away_urn
-    if draws == 0 or (home_red, away_red) in {(0, 0), (home_size, away_size)}:
-        message = "Who shoots can never be decided: both match urns hold only red balls, or only white balls."
-        raise ValueError(message)
     while True:
         home_drawn = int(rng.hypergeometric(home_red, home_size - home_red, draws))
         yield ("grab", True, draws, home_drawn)
