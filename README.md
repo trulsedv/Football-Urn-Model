@@ -54,9 +54,14 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter4_skill_levels.py` | Appendix B.1, how many skill levels are needed, from Elo ratings (M1D) | `uv run python -m scripts.chapter4_skill_levels` |
 | `scripts/chapter4_table.py` | Joins the results into the tables of appendices B.1 and B.4 | `uv run python -m scripts.chapter4_table` |
 | `scripts/chapter4_figure.py` | The figures of section 4.8 and appendix B.1 | `uv run python -m scripts.chapter4_figure` |
-| `scripts/check_chapter5.py` | Chapter 5 and appendix A, checked against the simulator | `uv run python scripts/check_chapter5.py` |
+| `scripts/chapter5_inference.py` | Chapter 5 and appendix A.1 to A.2, the calculation | – |
+| `scripts/chapter5_check.py` | Section 5.9, the calculation against the simulator | `uv run python -m scripts.chapter5_check` |
+| `scripts/chapter5_tiny_case.py` | Section 5.9, two teams in ten matches (M2A) | `uv run python -m scripts.chapter5_tiny_case` |
+| `scripts/chapter5_season.py` | Section 5.9, twenty teams in a season (M2B) | `uv run python -m scripts.chapter5_season` |
+| `scripts/chapter5_table.py` | The table and numbers of section 5.9 | `uv run python -m scripts.chapter5_table` |
+| `scripts/chapter5_figure.py` | The figures of section 5.9 | `uv run python -m scripts.chapter5_figure` |
 
-The `chapter4` scripts each write their own files to `results/chapter4/`, and `chapter4_table.py` only joins them. The rough fit reads the Premier League column, so run that one first. `chapter4_figure.py` needs Chrome or Chromium on the computer to save the figure; if there is none, `uv run plotly_get_chrome` installs one.
+The `chapter4` and `chapter5` scripts write their results to `results/chapter4/` and `results/chapter5/`, and the table and figure scripts only read them. The rough fit reads the Premier League column, so run that one first. `chapter4_figure.py` needs Chrome or Chromium on the computer to save the figure; if there is none, `uv run plotly_get_chrome` installs one.
 
 ## Running
 

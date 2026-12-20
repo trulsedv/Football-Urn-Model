@@ -1,42 +1,35 @@
 # Appendix A. Computation
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
-> status table in [README.md](README.md).
+> **Draft, not verified.** A.1 and A.2 are ready for review. A.3 is a draft. See the status table in [README.md](README.md).
 
-This appendix shows how the likelihood of chapter 5 and the predictions of chapter 6 are computed. It adds nothing to
-the maths: every quantity here is defined in chapters 4 to 6, and the appendix only shows how they are computed
-exactly and cheaply.
+This appendix shows how the inference of chapter 5 and the predictions of chapter 6 are computed. It adds nothing to the maths. It only shows how to get the same numbers without doing the same work many times.
 
 ## A.1 The lookup table
 
-Everything the inference needs from chapter 4 fits in one table, computed once per set of parameters. The table has
-one cell for each pair of match urns $j$ and $k$, from 0 to $M_u$ red balls each, so $(M_u + 1)^2$ cells. Each cell
-holds $\ell_H(u \mid j, k)$ and $\ell_A(u \mid j, k)$ of section 5.2 for every value $u$ in the list of section 5.5.
-Each kind of shot gives at most one value for each pair of the attacker's red balls $k_a$ and the cancelled balls
-$c \le \min(k_a, K_d)$, so the list is short whatever the parameters.
+Everything the inference needs from chapter 4 fits in two tables. They depend on the parameters and not on the teams, so they are computed once and used for every match, until the parameters change.
 
-The cell where both match urns hold only red balls, $j = k = M_u$, is given a likelihood of zero (section 5.4).
+The first table holds $\ell_H(u \mid j, k)$ and $\ell_A(u \mid j, k)$ of section 5.2, for every pair of match urns and every value $u$ that the urns can give (section 5.5). With the rough-fit parameters of appendix B.1, that is 183 times 183 pairs of match urns and 862 values. Pairs of match urns that would tie for ever have probability 0 for every shot.
 
-A second table holds the hypergeometric probabilities of section 4.3, $W_{s j} = P(m_u = j \mid m_s = s)$, with one
-row for each possible skill pool and one column for each possible match urn.
-
-The tables depend on the parameters and not on the teams. They are recomputed whenever the parameters change, as
-they do during the fit of chapters 6 and 7.
+The second table, $W$, holds the probability of every match urn for every skill pool, $W_{s j} = h(j \mid s, M_s, M_u)$ from section 4.3. It has a row for each number of red balls in the skill pool and a column for each number in the match urn.
 
 ## A.2 One match
 
-A match is computed by lookups, products and two matrix products. For each shot, its two neighbours in the list and
-their weights (section 5.5) are found once, and the same weights are used in every cell. For each cell, the shots'
-factors are multiplied, which gives the matrix $\Lambda$ with $\Lambda_{j k} = L(D \mid j, k)$. The double sum of
-section 5.4 is then, for every pair of skill pools at once,
+For each shot, the two neighbours of its xG are looked up in the first table and weighted as in section 5.5. Multiplying over the shots gives a table $\Lambda$ with the likelihood of the match for every pair of match urns, $\Lambda_{j k} = L(D \mid j, k)$. The product of many small numbers becomes too small for a computer, so the logarithms are added instead, and $\Lambda$ is scaled so that its largest number is 1. The scale does not matter, since the beliefs are scaled to add up to 1 in the end.
+
+Section 5.6 writes the update as a sum over every pair of skill pools, which with 1501 possible skills for each team is more than two million pairs. That is not needed. What a team's belief says about its match urn is found first, by treating the beliefs as rows of numbers and multiplying by $W$:
 
 $$
-L = W\, \Lambda\, W^\mathsf{T}, \qquad L_{s_H s_A} = L(D \mid m_{s,H} = s_H,\, m_{s,A} = s_A)
+\omega_H = \pi_H W, \qquad \omega_A = \pi_A W
 $$
 
-The products of many small factors are taken as sums of logarithms. Before the matrix product, $\Lambda$ is scaled
-so that its largest entry is one; the scale cancels when the distribution after the match is normalised (section
-5.6).
+The new beliefs are then, up to the scale,
+
+$$
+\pi_H'(s) \propto \pi_H(s) \sum_{j} W_{s j} \sum_{k} \Lambda_{j k} \thinspace \omega_A(k), \qquad
+\pi_A'(s) \propto \pi_A(s) \sum_{k} W_{s k} \sum_{j} \Lambda_{j k} \thinspace \omega_H(j)
+$$
+
+This is the sum of section 5.6 in another order, so the result is the same. Computed both ways for a simulated match, the probabilities differ by less than $10^{-15}$. Three seasons, 1140 matches, take about 4 seconds on an ordinary computer.
 
 ## A.3 The predictions
 

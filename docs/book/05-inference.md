@@ -1,189 +1,148 @@
 # 5. Inference
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
-> status table in [README.md](README.md).
+> **Draft, ready for review.** See the status table in [README.md](README.md).
 
-This chapter shows how the red balls in each team's skill pool are inferred from observed matches. The model is only
-ever run forwards. For every possible pair of skill pools, chapter 4 gives the probability of the match that was
-observed; multiplied by what was believed before the match and normalised, this gives what is believed after it.
+Chapter 4 goes from skill to matches: it fills the urns and plays. This chapter goes the other way. A team's skill pool cannot be seen, but its matches can, and they tell something about how many red balls it holds.
+
+The idea is to keep a belief about each team: a probability for every number of red balls the skill pool could hold. After a match, the numbers that make the match likely gain probability, and the others lose some. A single match says little, since it also depends on form and luck, but over many matches the belief gathers around the true skill.
+
+Sections 5.1 to 5.5 work out how likely a match is for given skill pools. Sections 5.6 to 5.8 use that to update the beliefs, and section 5.9 tests whether the inference finds skills that are known.
 
 ## 5.1 What is observed
 
-A match is observed as its list of shots: for each shot, the team that took it and its xG. This is all the inference
-uses, and the rest of the match adds nothing, for two reasons that follow from chapter 4.
+A match is observed as a list of shots. For each shot we know which team took it and its xG. The inference uses nothing else, because the rest says nothing more about skill:
 
-The number of shots says nothing about skill. It comes from the tempo urn (section 4.4), which is the same for every
-pair of teams, so its probability is the same for every pair of skill pools and cancels when the result is
-normalised. Which team took each shot does carry information, and it enters through the probability $q$ of section
-4.5.
+- The number of shots comes from the tempo urn, which is the same whoever plays (section 4.4).
+- Whether a shot becomes a goal depends only on its xG (section 4.7). Once the xG is known, the goals and the result are luck.
 
-The goals say nothing about skill once the xG is known. A goal is a single draw that succeeds with probability xG
-(section 4.7), whoever the teams are. The goals, and the result, are outcomes of the model; they are not inputs to
-the inference.
+The observed match is written $D = (t_1, v_1), \dots, (t_N, v_N)$, where $t_i$ is $H$ or $A$ for the team that took shot $i$, and $v_i$ is the shot's xG.
 
-The observed match is written $D = \big((t_1, v_1), \dots, (t_N, v_N)\big)$, where $t_i$ is $H$ or $A$ for the team
-that took shot $i$ and $v_i$ is its xG. Real xG is a continuous number, while the urns produce only a few values;
-section 5.5 deals with the difference.
+## 5.2 One shot
 
-## 5.2 One shot, given the match urns
+Suppose for now that the match urns are known. The home team has drawn $j$ red balls into its match urn and the away team $k$. Chapter 4 then gives everything about a shot: the probability $q$ that the home team takes it, the probabilities $\beta_H$ and $\beta_A$ of a home and an away big chance (section 4.5), and the probability of each xG (section 4.6).
 
-Given the two match urns, every shot is drawn the same way and independently of the others. With $j$ red balls drawn
-into the home team's match urn and $k$ into the away team's (section 4.3), one shot has four possible kinds, with the
-probabilities $q$, $\beta_H$ and $\beta_A$ of section 4.5, all computed for the match urns $j$ and $k$.
-
-The probability of one observed shot combines the kind of shot with its xG. Let $P_H^o(v \mid j, k)$ and
-$P_H^b(v \mid j, k)$ be the probabilities from section 4.6 that a home ordinary chance and a home big chance have
-xG $v$, and $P_A^o$ and $P_A^b$ the same for the away team. The probability that a shot is taken by the home team and
-has xG $v$, and the same for the away team, are
+A home shot with xG $v$ is either an ordinary chance or a big chance. Let $P_H^o(v \mid j, k)$ and $P_H^b(v \mid j, k)$ be the probabilities that a home ordinary chance and a home big chance have xG $v$. Adding the two ways, the probability that a shot is the home team's and has xG $v$ is
 
 $$
-\ell_H(v \mid j, k) = (q - \beta_H)\, P_H^o(v \mid j, k) + \beta_H\, P_H^b(v \mid j, k)
+\ell_H(v \mid j, k) = (q - \beta_H) \thinspace P_H^o(v \mid j, k) + \beta_H \thinspace P_H^b(v \mid j, k)
 $$
 
-$$
-\ell_A(v \mid j, k) = (1 - q - \beta_A)\, P_A^o(v \mid j, k) + \beta_A\, P_A^b(v \mid j, k)
-$$
-
-Summed over every value $v$, the two add up to $q + (1 - q) = 1$. A value that only one kind of shot can produce gets
-its probability from that kind alone. If the marked sets keep the values of the two kinds apart, an observed xG
-also tells which kind of shot it was; if not, both kinds add to the same value.
-
-## 5.3 One match, given the match urns
-
-Given the match urns, the likelihood of the whole match is a product over its shots. The shots are independent given
-$j$ and $k$, and their order does not matter:
+and the same for the away team is
 
 $$
-L(D \mid j, k) = \prod_{i:\, t_i = H} \ell_H(v_i \mid j, k) \prod_{i:\, t_i = A} \ell_A(v_i \mid j, k)
+\ell_A(v \mid j, k) = (1 - q - \beta_A) \thinspace P_A^o(v \mid j, k) + \beta_A \thinspace P_A^b(v \mid j, k)
 $$
 
-The home share of shots needs no term of its own. Each home shot contributes a factor that sums to $q$ over its
-values and each away shot one that sums to $1 - q$, so the product holds the binomial of section 4.5 without its
-binomial coefficient, which is the same for every pair of match urns and cancels.
+## 5.3 All the shots of a match
 
-## 5.4 One match, given the skill pools
-
-The match urns are not observed, so the likelihood given the skill pools sums over every pair of match urns. The
-match urns are drawn once and used for every shot of the match. With $m_{s,H}$ and $m_{s,A}$ red balls in the two
-skill pools and the hypergeometric probabilities of section 4.3:
+The balls are put back after every shot, so with known match urns the shots do not affect each other. The probability of the whole list of shots is therefore the product of the probabilities of each:
 
 $$
-L(D \mid m_{s,H}, m_{s,A}) = \sum_{j} \sum_{k} P(m_{u,H} = j \mid m_{s,H})\, P(m_{u,A} = k \mid m_{s,A})\, L(D \mid j, k)
+L(D \mid j, k) = \prod_{i: t_i = H} \ell_H(v_i \mid j, k) \prod_{i: t_i = A} \ell_A(v_i \mid j, k)
 $$
 
-The order of the sum and the product matters. The product over the shots is taken inside each pair of match urns,
-and the sum over the pairs outside. Taking the sum inside, shot by shot, would give every shot its own match-day
-form, and the inference would treat form as noise that averages out within a match instead of something shared by
-all its shots. It would then be too sure of a team's skill after a single good or bad day.
+This is called the likelihood of the match. It takes in both how the shots were shared between the teams and how good they were.
 
-The likelihood is computed exactly from the equations of chapter 4, without simulation; appendix A shows how. One
-pair of match urns is left out. When both hold only red balls, who shoots is never decided (section 4.5), and that
-pair is given a likelihood of zero.
+## 5.4 From match urns to skill pools
 
-## 5.5 Observed xG and model xG
+The match urns are not seen either. They were drawn from the skill pools, so the likelihood for given skill pools is an average over every pair of match urns, each weighted by the probability of drawing it. With $m_{s,H}$ and $m_{s,A}$ red balls in the two skill pools, and $h$ from section 4.3:
 
-An observed xG has to be matched to the values the urns can produce before its probability can be found. Real xG is a
-continuous number, often given to two decimals, and the urns produce a finite set of values, so an observed xG of,
-say, 0.137 usually has no value of its own.
+$$
+L(D \mid m_{s,H}, m_{s,A}) = \sum_{j} \sum_{k} h(j \mid m_{s,H}, M_s, M_u) \thinspace h(k \mid m_{s,A}, M_s, M_u) \thinspace L(D \mid j, k)
+$$
 
-The values the urns can produce depend only on the parameters. They are set by the ball counts of section 4.6: the
-balls drawn and the x-marked balls of each kind of shot. The match urns only change how likely each value is, and a
-value that a weak match urn cannot reach has probability zero for those match urns. So the values form one sorted list,
-$u_1 < u_2 < \dots < u_V$, the same for both teams, every match and every pair of match urns. Ordinary and big chances
-share the list, since real data does not say which kind a shot was, and $\ell_H$ and $\ell_A$ already add the two
-kinds.
+The match urns are filled once and used for the whole match, so the average is taken over whole matches and not shot by shot. This is how the inference allows for form: a team that plays well all day may be a good team, or an ordinary team on a good day.
 
-An observed xG is split between its two neighbours in the list. With $u_r \le v \le u_{r+1}$, the shot counts as
-$u_r$ with weight $w$ and as $u_{r+1}$ with weight $1 - w$, where
+Pairs of match urns that would tie for ever (section 4.5) are left out, by giving them a likelihood of 0.
+
+## 5.5 Real xG and the model's xG
+
+The urns can only give certain xG values, $u_1 \lt u_2 \lt \dots \lt u_V$. With the rough-fit parameters of appendix B.1 there are 862 of them, from 0.01 to 0.97. A real xG can be any number, so it usually falls between two of them.
+
+Such a shot is split between its two neighbours, so that the nearest one counts most. If $v$ lies between $u_r$ and $u_{r+1}$, the shot counts as $u_r$ with weight
 
 $$
 w = \frac{u_{r+1} - v}{u_{r+1} - u_r}
 $$
 
-and its factor for match urns $j$ and $k$ is the weighted sum $w\,\ell_H(u_r \mid j, k) + (1 - w)\,\ell_H(u_{r+1}
-\mid j, k)$ for a home shot, and the same with $\ell_A$ for an away shot. An observed xG below $u_1$ counts as $u_1$,
-and one above $u_V$ as $u_V$.
+and as $u_{r+1}$ with weight $1 - w$. In the product of section 5.3, a home shot's factor is then $w \thinspace \ell_H(u_r \mid j, k) + (1 - w) \thinspace \ell_H(u_{r+1} \mid j, k)$, and an away shot's the same with $\ell_A$. The weights are chosen so that the average of the two values is the real xG. A real xG outside the range counts as the nearest end, $u_1$ or $u_V$.
 
-**Assumption (observed xG).** An observed xG is the model's xG, split between its two neighbouring values in the
-list, and counted as the end value when it falls outside the list.
+This is an assumption of the inference, and it costs little as long as the values lie close together and cover the real ones.
 
-The split keeps each shot's xG right on average, since $w\,u_r + (1 - w)\,u_{r+1} = v$. Counting a shot as its
-nearest value would throw away where it lies between the two. The split still widens the spread of xG a little, by
-spreading each shot over two values.
+## 5.6 Updating the beliefs after a match
 
-The larger distortion is at the ends of the list. A real xG far above the top of the list, counted as the top value,
-loses much of its size, and so does a real xG far below the bottom. The fit of chapter 8 should therefore make the
-list cover nearly all real xG. Setting up the urns so that they produce every two-decimal value within the range
-makes the split matter less, but the ends remain.
-
-## 5.6 The update after a match
-
-Before a match, each team's skill is held as a probability distribution over the red balls in its skill pool. Let
-$\pi_H(s)$ and $\pi_A(s)$ be the home and away team's distributions before the match, for $s$ from 0 to $M_s$.
-
-**Assumption (independent skills).** Before each match, the two teams' skill distributions are independent, so the
-probability of a pair of skill pools is their product.
-
-The distribution after the match follows from Bayes' rule. For each pair of skill pools, the probability before the
-match is multiplied by the likelihood of section 5.4 and the result is normalised:
+Let $\pi_H(s)$ be the belief about the home team before the match: the probability that its skill pool holds $s$ red balls, for every $s$ from 0 to $M_s$. Let $\pi_A(s)$ be the same for the away team. By Bayes' rule, the probability of a pair of skill pools after the match is its probability before the match times the likelihood of the match, scaled so that all pairs add up to 1:
 
 $$
-P(m_{s,H} = s_H,\, m_{s,A} = s_A \mid D) = \frac{\pi_H(s_H)\, \pi_A(s_A)\, L(D \mid s_H, s_A)}
-{\sum_{s_H'} \sum_{s_A'} \pi_H(s_H')\, \pi_A(s_A')\, L(D \mid s_H', s_A')}
+P(s_H, s_A \mid D) = \frac{\pi_H(s_H) \thinspace \pi_A(s_A) \thinspace L(D \mid s_H, s_A)}{\sum_{s} \sum_{s'} \pi_H(s) \thinspace \pi_A(s') \thinspace L(D \mid s, s')}
 $$
 
-Each team keeps only its own distribution, which is the sum over the other team's skill pool:
+The new belief about each team adds up the pairs over the other team's skill:
 
 $$
-\pi_H'(s_H) = \sum_{s_A} P(m_{s,H} = s_H,\, m_{s,A} = s_A \mid D), \qquad
-\pi_A'(s_A) = \sum_{s_H} P(m_{s,H} = s_H,\, m_{s,A} = s_A \mid D)
+\pi_H'(s_H) = \sum_{s_A} P(s_H, s_A \mid D), \qquad
+\pi_A'(s_A) = \sum_{s_H} P(s_H, s_A \mid D)
 $$
 
-Keeping only each team's own distribution is what the assumption of independent skills costs. After the match, a
-strong home team against a strong away team can explain the same shots as a weaker home team against a weaker away
-team, so the two teams' skills are correlated, and the next match starts as if they were not. The joint distribution
-of a whole league is not kept because it is too large: $T$ teams give $(M_s + 1)^T$ combinations. In a league the
-teams share opponents, so the correlations do not simply fade. The effect is expected to be small, and the check on
-simulated matches in appendix B tests it.
+In this way the opponent counts: the same shots say more about a team when they came against a side believed to be strong.
 
-## 5.7 Between matches: skill drift
+The inference assumes that the beliefs about two teams are independent before they meet. That is not quite true. After a match, the same shots can be explained by two strong teams or by two weak ones, which ties the two beliefs together, and that link is dropped. Keeping it for a whole league would take far too many combinations. Section 5.9 shows that dropping it does little harm.
 
-The red balls in a skill pool may change between matches (section 4.1), and the inference has to allow for it.
-Whoever runs the model sets how skill changes, while an observer of real matches does not know it. Before each
-match, the observer widens each team's distribution with an assumed drift: a probability $G(s \mid s')$ that a skill
-pool with $s'$ red balls has $s$ red balls at the next match:
+## 5.7 Skill changes between matches
+
+Teams get better and worse, so an old match says less about a team's skill today than a new one. Before each match, the belief about a team is therefore spread out a little:
 
 $$
-\pi(s) = \sum_{s'} G(s \mid s')\, \pi'(s')
+\pi(s) = \sum_{s'} G(s \mid s') \thinspace \pi'(s')
 $$
 
-The drift is a spread around the current count, since red balls may change by more than one between matches.
-
-**Assumption (drift).** Between two matches of a team, the red balls in its skill pool move by a rounded normal step
-with standard deviation $\sigma M_s$, kept inside the skill pool and normalised there:
+Here $G(s \mid s')$ is the probability that a skill pool with $s'$ red balls has $s$ at the next match. The inference assumes that the change follows a normal distribution around no change, with standard deviation $\sigma M_s$ red balls:
 
 $$
-G(s \mid s') = \frac{\exp\!\big(-(s - s')^2 / 2 (\sigma M_s)^2\big)}{\sum_{r=0}^{M_s} \exp\!\big(-(r - s')^2 / 2 (\sigma M_s)^2\big)},
-\qquad s = 0, \dots, M_s
+G(s \mid s') = \frac{e^{-(s - s')^2 / 2 (\sigma M_s)^2}}{\sum_{r=0}^{M_s} e^{-(r - s')^2 / 2 (\sigma M_s)^2}}
 $$
 
-The spread $\sigma$ is a constant, the same between every pair of matches, whatever the time between them. A longer
-gap, such as an international break, is by choice not given a wider spread. The spread is a share of the skill pool,
-so it keeps its meaning when $M_s$ changes. With $\sigma = 0$
-the distribution narrows with every match and in the end becomes as certain as one likes. With $\sigma > 0$ it
-stops narrowing at a width where the widening between matches balances what each match reveals.
-
-The drift is an assumption of the inference, not a part of the model, and it does not have to equal the change used
-when matches are simulated. Too little drift makes the inference slow to follow a real change in skill and too sure
-of an old estimate; too much makes it more uncertain than it needs to be. Choosing $\sigma$ is the main setting of
-the inference. It is fitted together with the parameters of chapter 4, by the error function of chapter 7. The check
-on simulated matches in appendix B verifies the fitted $\sigma$ and tests the assumption of independent skills.
+The drift $\sigma$ is a share of the skill pool, and it is the same between every pair of matches, whether they are three days or three weeks apart. It belongs to the inference and not to the game: the rules of chapter 4 do not say how skill changes. If $\sigma$ is too small, the inference trusts old matches too much and becomes too sure of itself. If it is too large, it forgets too fast and stays more uncertain than it has to. Its value is found in chapter 8, together with the parameters of the game.
 
 ## 5.8 Before the first match
 
-Before a team's first match, its distribution is a starting choice and not a result of the inference.
+Before a team's first match there is nothing to learn from, so the first belief has to be chosen. It can be spread evenly over a range of skill, or carried over from an earlier season. The choice matters less with every match the team plays.
 
-**Assumption (starting distribution).** Before its first match, a team's skill has a chosen distribution, for
-example spread evenly over a range of red balls, or carried over from an earlier season.
+## 5.9 Does the inference find the true skill?
 
-Its influence fades with each match the team plays, at a rate set by the drift of section 5.7.
+With real teams nobody knows the true skill, so the inference is tested on simulated matches, where it is known. All tests use the rough-fit parameters of appendix B.1, with 1500 balls in each skill pool. The inference sees only the shots.
+
+The first test is of the calculation itself. The probabilities of section 5.2 were compared with 400,000 simulated shots.
+
+<!-- check 5.9 start -->
+The simulated share lies within two standard errors of the calculated probability for 720 of 759 kinds of shot, 95%, as expected from chance alone.
+<!-- check 5.9 end -->
+
+In the second test, a weak team with 938 red balls and a strong one with 1029 play ten matches against each other. Their skill does not change, and $\sigma = 0$. Both start with the same belief, spread evenly from 914 to 1053 red balls. In the figure, the estimate is the middle of the belief, with as much probability above it as below, and the 80% interval holds the middle 80% of the belief.
+
+![Estimated skill of a weak and a strong team over ten matches](figures/5-tiny-case.png)
+
+In a single series, to the left, the estimates wander, because form and luck differ from match to match. After ten matches the strong team's true skill lies just above its interval, which should happen about one time in five. The averages over 1,000 series, to the right, move straight towards the true skills. They do not get all the way there, because ten matches are not enough to rule out that the teams are closer to each other.
+
+The third test is a league of twenty teams that plays a full season, where every team's skill follows its own smooth curve. Here $\sigma = 0.002$, which is 3 red balls between matches.
+
+![True and estimated skill of twenty teams through a season](figures/5-season.png)
+
+The estimates start out rough and settle after about ten matches. Mostly the true skill stays inside the interval, but the inference can be wrong for a long time, as for team 16. It also follows a change with some delay, as for team 12.
+
+One season could be lucky, so the table counts how often the true skill lies inside the 80% interval over 100 seasons. If the inference is right about its own uncertainty, that should be about 80%.
+
+<!-- table 5.9 start -->
+**Share of true skills inside the 80% interval**
+
+| How skill changes | Assumed $\sigma$ | 1 match | 10 matches | 19 matches | 38 matches | All |
+| --- | ---: | --- | --- | --- | --- | --- |
+| As the inference assumes | 0.002 | 80% | 79% | 81% | 82% | 80% |
+| Smooth curves | 0.001 | 91% | 82% | 78% | 65% | 77% |
+| Smooth curves | 0.002 | 91% | 84% | 82% | 79% | 82% |
+| Smooth curves | 0.003 | 91% | 86% | 86% | 87% | 86% |
+<!-- table 5.9 end -->
+
+When skill changes exactly as the inference assumes, the share is close to 80% all the way. The method is therefore right, and treating the teams' beliefs as independent does no visible harm. When skill follows smooth curves instead, the result depends on $\sigma$. With 0.001 the inference becomes too sure of itself late in the season, and with 0.003 it is less sure than it could be. With 0.002 it is about right, although the curves are not what it assumes. The shares after one match are above 80% because few of the simulated teams lie near the ends of the range that the first belief covers.
+
+Even at the end of a season, the 80% interval is about 33 red balls wide, which is about a third of the distance between the weakest and the strongest team. Form and luck change so much from match to match that 38 matches cannot pin the skill down more closely.
