@@ -102,7 +102,7 @@ q = \frac{\sum_{i > j} P_s(i, j)}{\sum_{i \ne j} P_s(i, j)}, \qquad
 \beta_A = \frac{\sum_{j - i \ge b} P_s(i, j)}{\sum_{i \ne j} P_s(i, j)}
 $$
 
-The teams could tie for ever only if both match urns held balls of a single colour, the same in both. They cannot both be all white, because the home team has at least one extra red ball. They can both be all red, but that is so unlikely that the model ignores it.
+The teams would tie for ever if both match urns held only red balls, or only white balls, which can happen if the home team gets no extra red balls ($x_H = 0$). The model ignores both cases.
 
 Since $q$ is the same for every shot in the match, the number of home shots $N_H$ among the $N$ shots is binomial too. In a match with at least one shot, the home share of shots, $S = N_H / N$, has
 
