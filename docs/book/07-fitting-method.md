@@ -112,7 +112,7 @@ How many matches are left out is set in chapter 8.
 
 Most parameters are searched not as ball counts but as shares, so that each search direction changes one thing about
 the model. A share is turned back into balls by rounding, within the limits the rules of chapter 4 set: a draw cannot
-take more balls than its urn holds, and $x_H$ is at least 1. Parameters that only set a resolution are fixed by
+take more balls than its urn holds. Parameters that only set a resolution are fixed by
 design, since the fit would push them without limit.
 
 | Parameters | How they are fitted | Why |
@@ -194,5 +194,5 @@ A single match says little, since a result is mostly chance. The comparison is t
 match over the held-out set, with its standard error, so that a real difference can be told from noise.
 
 Goals and results are used only here. The fit itself is on shots and xG, so the test also checks the assumption of
-section 4.6 that finishing is chance given the xG: if it holds, a model that predicts xG well also predicts results
+section 4.7 that finishing is chance given the xG: if it holds, a model that predicts xG well also predicts results
 well.

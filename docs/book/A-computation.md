@@ -17,7 +17,7 @@ $c \le \min(k_a, K_d)$, so the list is short whatever the parameters.
 
 The cell where both match urns hold only red balls, $j = k = M_u$, is given a likelihood of zero (section 5.4).
 
-A second table holds the hypergeometric probabilities of section 4.2, $W_{s j} = P(m_u = j \mid m_s = s)$, with one
+A second table holds the hypergeometric probabilities of section 4.3, $W_{s j} = P(m_u = j \mid m_s = s)$, with one
 row for each possible skill pool and one column for each possible match urn.
 
 The tables depend on the parameters and not on the teams. They are recomputed whenever the parameters change, as

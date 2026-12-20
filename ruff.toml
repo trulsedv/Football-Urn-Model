@@ -5,15 +5,11 @@ line-length = 120
 select = [
    "ALL"
 ]
+extend-select = ["undocumented-param"]
 ignore = [
    "missing-copyright-notice",
    "print",
    "p-print",
-   "undocumented-public-class",
-   "undocumented-public-function",
-   "undocumented-public-method",
-   "undocumented-public-module",
-   "undocumented-public-package",
    "unnecessary-assign",
 ]
 
@@ -22,4 +18,4 @@ ignore = [
 #max-args = 5
 
 [lint.pydocstyle]
-convention = "pep257"
+convention = "numpy"

@@ -12,13 +12,13 @@ observed; multiplied by what was believed before the match and normalised, this 
 A match is observed as its list of shots: for each shot, the team that took it and its xG. This is all the inference
 uses, and the rest of the match adds nothing, for two reasons that follow from chapter 4.
 
-The number of shots says nothing about skill. It comes from the tempo urn (section 4.3), which is the same for every
+The number of shots says nothing about skill. It comes from the tempo urn (section 4.4), which is the same for every
 pair of teams, so its probability is the same for every pair of skill pools and cancels when the result is
 normalised. Which team took each shot does carry information, and it enters through the probability $q$ of section
-4.4.
+4.5.
 
 The goals say nothing about skill once the xG is known. A goal is a single draw that succeeds with probability xG
-(section 4.6), whoever the teams are. The goals, and the result, are outcomes of the model; they are not inputs to
+(section 4.7), whoever the teams are. The goals, and the result, are outcomes of the model; they are not inputs to
 the inference.
 
 The observed match is written $D = \big((t_1, v_1), \dots, (t_N, v_N)\big)$, where $t_i$ is $H$ or $A$ for the team
@@ -28,11 +28,11 @@ section 5.5 deals with the difference.
 ## 5.2 One shot, given the match urns
 
 Given the two match urns, every shot is drawn the same way and independently of the others. With $j$ red balls drawn
-into the home team's match urn and $k$ into the away team's (section 4.2), one shot has four possible kinds, with the
-probabilities $q$, $\beta_H$ and $\beta_A$ of section 4.4, all computed for the match urns $j$ and $k$.
+into the home team's match urn and $k$ into the away team's (section 4.3), one shot has four possible kinds, with the
+probabilities $q$, $\beta_H$ and $\beta_A$ of section 4.5, all computed for the match urns $j$ and $k$.
 
 The probability of one observed shot combines the kind of shot with its xG. Let $P_H^o(v \mid j, k)$ and
-$P_H^b(v \mid j, k)$ be the probabilities from section 4.5 that a home ordinary chance and a home big chance have
+$P_H^b(v \mid j, k)$ be the probabilities from section 4.6 that a home ordinary chance and a home big chance have
 xG $v$, and $P_A^o$ and $P_A^b$ the same for the away team. The probability that a shot is taken by the home team and
 has xG $v$, and the same for the away team, are
 
@@ -58,14 +58,14 @@ L(D \mid j, k) = \prod_{i:\, t_i = H} \ell_H(v_i \mid j, k) \prod_{i:\, t_i = A}
 $$
 
 The home share of shots needs no term of its own. Each home shot contributes a factor that sums to $q$ over its
-values and each away shot one that sums to $1 - q$, so the product holds the binomial of section 4.4 without its
+values and each away shot one that sums to $1 - q$, so the product holds the binomial of section 4.5 without its
 binomial coefficient, which is the same for every pair of match urns and cancels.
 
 ## 5.4 One match, given the skill pools
 
 The match urns are not observed, so the likelihood given the skill pools sums over every pair of match urns. The
 match urns are drawn once and used for every shot of the match. With $m_{s,H}$ and $m_{s,A}$ red balls in the two
-skill pools and the hypergeometric probabilities of section 4.2:
+skill pools and the hypergeometric probabilities of section 4.3:
 
 $$
 L(D \mid m_{s,H}, m_{s,A}) = \sum_{j} \sum_{k} P(m_{u,H} = j \mid m_{s,H})\, P(m_{u,A} = k \mid m_{s,A})\, L(D \mid j, k)
@@ -77,7 +77,7 @@ form, and the inference would treat form as noise that averages out within a mat
 all its shots. It would then be too sure of a team's skill after a single good or bad day.
 
 The likelihood is computed exactly from the equations of chapter 4, without simulation; appendix A shows how. One
-pair of match urns is left out. When both hold only red balls, who shoots is never decided (section 4.4), and that
+pair of match urns is left out. When both hold only red balls, who shoots is never decided (section 4.5), and that
 pair is given a likelihood of zero.
 
 ## 5.5 Observed xG and model xG
@@ -86,7 +86,7 @@ An observed xG has to be matched to the values the urns can produce before its p
 continuous number, often given to two decimals, and the urns produce a finite set of values, so an observed xG of,
 say, 0.137 usually has no value of its own.
 
-The values the urns can produce depend only on the parameters. They are set by the ball counts of section 4.5: the
+The values the urns can produce depend only on the parameters. They are set by the ball counts of section 4.6: the
 balls drawn and the x-marked balls of each kind of shot. The match urns only change how likely each value is, and a
 value that a weak match urn cannot reach has probability zero for those match urns. So the values form one sorted list,
 $u_1 < u_2 < \dots < u_V$, the same for both teams, every match and every pair of match urns. Ordinary and big chances
@@ -148,7 +148,7 @@ simulated matches in appendix B tests it.
 
 ## 5.7 Between matches: skill drift
 
-The red balls in a skill pool may change between matches (section 4.2), and the inference has to allow for it.
+The red balls in a skill pool may change between matches (section 4.1), and the inference has to allow for it.
 Whoever runs the model sets how skill changes, while an observer of real matches does not know it. Before each
 match, the observer widens each team's distribution with an assumed drift: a probability $G(s \mid s')$ that a skill
 pool with $s'$ red balls has $s$ red balls at the next match:

@@ -1,209 +1,164 @@
 # 4. Model mechanics
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
-> status table in [README.md](README.md).
+This chapter describes the model as a game: a football match played with urns and red and white balls. Chance enters only when balls are drawn, so a match can be played by hand.
 
-This chapter defines the model: how a match is played with urns and balls, and how the mean, variance and skewness
-of each step follow from the step before.
+Sections 4.1 and 4.2 give the rules and the number of balls to use. Sections 4.3 to 4.7 work out what the rules lead to, such as how many shots and goals to expect, and section 4.8 checks those formulas against simulated matches.
 
-## 4.1 Containers and symbols
+## 4.1 How to play
 
-The model uses four kinds of urn and two kinds of marked ball, and every ball is red or white.
+A team's skill is the number of red balls in its *skill pool*. The more red balls, the better the team.
 
-| Container | What it holds | Lifetime |
-| --- | --- | --- |
-| Skill pool | One per team; its red balls are the team's skill | Changes only between matches |
-| Match urn | One per team, drawn from the skill pool; the home team's also holds h-marked balls | One match |
-| Tempo urn | One, shared by both teams | Fixed |
-| Shot urn | The attacking team's remaining balls and a set of x-marked balls | One shot |
+Before the match, each team draws balls from its skill pool into a *match urn*. This is the team's form on the day: a good team usually draws many red balls, but not always. The home team then adds a few extra red balls, which is its home advantage.
 
-The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls
-and the red balls a team draws, and $X$ and $x$ the marked balls and the red marked balls. The last column says
-whether a symbol is a parameter of the model, a team's skill, or drawn during a match. The chapter holds for any
-values of the parameters; chapter 8 fits them to real data.
+The match is played in rounds, and each round goes like this:
 
-| Symbol | Meaning | Kind |
-| --- | --- | --- |
-| $M_s$, $m_s$ | Balls and red balls in a skill pool | Parameter; $m_s$ is the team's skill |
-| $M_u$, $m_u$ | Balls drawn from the skill pool into a match urn, and red balls among them | Parameter; $m_u$ is drawn |
-| $M_t$, $m_t$ | Balls and red balls in the tempo urn | Parameters |
-| $n$ | Rounds per match | Parameter |
-| $N$, $N_H$, $N_A$ | Shots in a match: total, home, away | Drawn |
-| $K_s$, $k_s$ | Balls each team draws to decide who shoots, and red balls among them | Parameter; $k_s$ is drawn |
-| $b$ | Big-chance margin | Parameter |
-| $K_a$, $k_a$ | Balls drawn by the attacking team, and red balls among them | Parameter; $k_a$ is drawn |
-| $K_d$, $k_d$ | Balls drawn by the defending team, and red balls among them | Parameter; $k_d$ is drawn |
-| $c$ | Red balls cancelled, $c = \min(k_a, k_d)$ | Drawn |
-| $x_H$ | Red h-marked balls in the home team's match urn | Parameter, at least 1 |
-| $X_o$, $x_o$ | x-marked balls and red x-marked balls for an ordinary chance | Parameters |
-| $X_b$, $x_b$ | x-marked balls and red x-marked balls for a big chance | Parameters |
-| $X$, $x$ | Whichever x-marked set the shot uses | – |
+1. Draw one ball from the *tempo urn*, which both teams share, and put it back. If it is white, there is no shot and the round is over. If it is red, there is a shot.
+2. To decide who shoots, each team draws a few balls from its match urn. The team with more red balls shoots and the other team defends. If they have equally many, they put the balls back and draw again. If the shooting team wins by a clear margin, the shot is a *big chance*, otherwise it is an ordinary chance. All the balls are put back.
+3. To decide how good the chance is, both teams draw again from their match urns. Each red ball the defending team draws removes one red ball from the shooting team's draw, as long as there are any left. What remains of the shooting team's draw goes into a *shot urn*, together with a fixed set of marked balls. Big chances have their own set, with a larger share of red balls.
+4. Draw one ball from the shot urn. If it is red, the shot is a goal. The marked balls are then taken out, and all the other balls go back into the match urns they came from.
 
-The subscripts $H$ and $A$ mark the home and away team, for example $m_{u,H}$ and $m_{u,A}$ for the red balls each
-team draws into its match urn. The lowercase subscripts $a$ and $d$ mark the attacking and the defending team,
-whichever side each is on.
+The share of red balls in the shot urn is the probability of a goal. In football this is called the shot's expected goals, or *xG*.
 
-## 4.2 Before the match: skill pool and match urn
+Each team uses the same match urn when it attacks and when it defends, so both its skill and its home advantage count in both roles.
 
-Skill change is the first step of a match, and it is not random. Whoever runs the model may change the number of red
-balls in each team's skill pool between matches.
+The team with more goals wins. After the match, the home team's extra balls are taken out and the rest go back into the skill pools. If a team has become better or worse, some of the balls in its skill pool are then swapped for balls of the other colour.
 
-Each team then fills its match urn by drawing $M_u$ balls from its skill pool without replacement. The number of red
-balls $m_u$ in the match urn is hypergeometric. With $p_s = m_s / M_s$:
+## 4.2 The number of balls
+
+The numbers below are the parameters of the model. They are the same whichever teams play. The example values were chosen by hand; chapter 8 fits the parameters to real football.
+
+<!-- table 4.2 start -->
+**The parameters, with example values**
+
+| Parameter | Symbol | Example |
+| --- | --- | ---: |
+| Balls in a skill pool | $M_s$ | 100 |
+| Balls drawn from the skill pool into a match urn | $M_u$ | 20 |
+| Extra red balls for the home team | $x_H$ | 1 |
+| Rounds in a match | $n$ | 100 |
+| Balls in the tempo urn | $M_t$ | 4 |
+| Red balls among them | $m_t$ | 1 |
+| Balls each team draws to decide who shoots | $K_s$ | 3 |
+| Red balls the shooting team must win by for a big chance | $b$ | 2 |
+| Balls the shooting team draws for its shot urn | $K_a$ | 5 |
+| Balls the defending team draws to remove red balls | $K_d$ | 1 |
+| Marked balls for an ordinary chance | $X_o$ | 21 |
+| Red balls among them | $x_o$ | 1 |
+| Marked balls for a big chance | $X_b$ | 20 |
+| Red balls among them | $x_b$ | 8 |
+<!-- table 4.2 end -->
+
+A capital letter counts balls, and the same small letter counts the red ones among them, except for the rounds $n$ and the margin $b$.
+
+What differs between teams is their skill, $m_s$, the number of red balls among the $M_s$ in the skill pool. With the example values, a weak team could have 10 and a strong team 25.
+
+## 4.3 Form on the day
+
+From here on, each step is described by three numbers. The *mean* is the average if the step is repeated many times. The *variance* measures how much the outcome varies around the mean; its square root is the standard deviation. The *skewness* measures how lopsided that variation is, and is positive when a few outcomes lie far above the rest.
+
+Several of the steps draw a number of balls at once and count the red ones. If $K$ balls are drawn from an urn with $M$ balls, $m$ of them red, the number of red balls drawn follows the hypergeometric distribution. The probability of exactly $i$ red balls is the number of ways to draw them, divided by the number of ways to draw any $K$ balls:
 
 $$
-P(m_u = j) = \frac{\binom{m_s}{j}\binom{M_s - m_s}{M_u - j}}{\binom{M_s}{M_u}}
+h(i \mid m, M, K) = \frac{\binom{m}{i}\binom{M - m}{K - i}}{\binom{M}{K}}
 $$
 
-- Mean: $E[m_u] = M_u p_s$
-- Variance: $\mathrm{Var}(m_u) = M_u p_s (1 - p_s) \dfrac{M_s - M_u}{M_s - 1}$
+Filling the match urn is such a draw, with probability $h(i \mid m_s, M_s, M_u)$ of getting $i$ red balls. Writing $p_s = m_s / M_s$ for the red share of the skill pool, the number of red balls has
+
+- Mean: $M_u p_s$
+- Variance: $M_u p_s (1 - p_s) \dfrac{M_s - M_u}{M_s - 1}$
 - Skewness: $\dfrac{(M_s - 2 m_s)(M_s - 2 M_u)\sqrt{M_s - 1}}{(M_s - 2)\sqrt{M_u m_s (M_s - m_s)(M_s - M_u)}}$
 
-The home team then adds $x_H$ red h-marked balls to its match urn. Its match urn holds $M_u + x_H$ balls, of which
-$m_{u,H} + x_H$ are red; the away team's holds $M_u$ balls, of which $m_{u,A}$ are red. The h-marked balls are added, not drawn, so they add exactly $x_H$ to the home team's red balls:
-the mean becomes $M_u p_s + x_H$, and the variance and skewness stay as above.
+The home team's extra balls raise its mean by $x_H$ and change nothing else.
 
-The match urns stay the same for the whole match. Every ball drawn from a match urn during a round goes back before
-the next round.
+The sections below describe the rest of the match once the match urns are filled. The home team's match urn then holds $M_H = M_u + x_H$ balls, $m_H$ of them red, and the away team's holds $M_A = M_u$ balls, $m_A$ of them red.
 
-After the match the h-marked balls are taken out, and every other ball goes back into its skill pool. Each skill pool
-then holds $M_s$ balls, $m_s$ of them red, as before the match.
+## 4.4 Number of shots
 
-## 4.3 Each round: shot or not
-
-Each of the $n$ rounds starts with one draw from the tempo urn. A red ball means a shot; a white ball ends the round.
-The probability of a shot in a round is $p_t = m_t / M_t$, the same in every round, so the number of shots $N$ in a
-match is binomial:
+Every round has the same probability of a shot, $p_t = m_t / M_t$, whoever is playing. The number of shots $N$ in a match therefore follows the binomial distribution:
 
 $$
-P(N = j) = \binom{n}{j}\, p_t^{\,j} (1 - p_t)^{n - j}
+P(N = i) = \binom{n}{i} \thinspace p_t^i (1 - p_t)^{n - i}
 $$
 
-- Mean: $E[N] = n p_t$
-- Variance: $\mathrm{Var}(N) = n p_t (1 - p_t)$
+- Mean: $n p_t$
+- Variance: $n p_t (1 - p_t)$
 - Skewness: $\dfrac{1 - 2p_t}{\sqrt{n p_t (1 - p_t)}}$
 
-## 4.4 Who shoots
+## 4.5 Who shoots
 
-When there is a shot, each team draws $K_s$ balls from its match urn without replacement. The team that draws more
-red balls attacks and shoots; the other team defends.
-
-A tie is redrawn. If both teams draw the same number of red balls, all drawn balls go back into the match urns and
-both teams draw $K_s$ balls again, and this is repeated until one team draws more red balls than the other. That team
-attacks.
-
-The model takes the redraw to end. A tie repeats for ever only if both match urns hold balls of a single colour, the
-same in both. Only white cannot happen, because the home team's h-marked balls are red. Only red needs each team to
-draw only red balls from its skill pool; for any skill pool with far fewer red balls than the match urn holds, this
-is so unlikely that the model ignores it.
-
-The shot is a big chance if the attacking team drew at least $b$ more red balls than the defending team in the draw
-that decided who attacks; otherwise it is an ordinary chance. All drawn balls then go back into the match urns.
-
-The two draws are hypergeometric in the two match urns. With $k_{s,H}$ and $k_{s,A}$ the red balls the home and
-away team draw:
+When the teams draw $K_s$ balls each, the probability that the home team gets $i$ red balls and the away team $j$ is
 
 $$
-P(k_{s,H} = i) = \frac{\binom{m_{u,H} + x_H}{i}\binom{M_u - m_{u,H}}{K_s - i}}{\binom{M_u + x_H}{K_s}}, \qquad
-P(k_{s,A} = j) = \frac{\binom{m_{u,A}}{j}\binom{M_u - m_{u,A}}{K_s - j}}{\binom{M_u}{K_s}}
+P_s(i, j) = h(i \mid m_H, M_H, K_s) \thinspace h(j \mid m_A, M_A, K_s)
 $$
 
-Only a draw that is not a tie decides the shot. Every redraw is from the full match urns, so each draw has the same
-probabilities, and the outcome is that of a single draw given that it is not a tie. With the probability of a tie
-$P_\text{tie} = \sum_i P(k_{s,H} = i)\,P(k_{s,A} = i)$, the probability $q$ that the home team attacks, and the
-probabilities $\beta_H$ and $\beta_A$ that the shot is a home or an away big chance, are
+Ties are drawn again, so only the draws with $i \ne j$ count. The home team takes the shot with probability $q$. The shot is a big chance for the home team with probability $\beta_H$, and a big chance for the away team with probability $\beta_A$:
 
 $$
-q = \frac{1}{1 - P_\text{tie}} \sum_{i > j} P(k_{s,H} = i)\,P(k_{s,A} = j)
+q = \frac{\sum_{i > j} P_s(i, j)}{\sum_{i \ne j} P_s(i, j)}, \qquad
+\beta_H = \frac{\sum_{i - j \ge b} P_s(i, j)}{\sum_{i \ne j} P_s(i, j)}, \qquad
+\beta_A = \frac{\sum_{j - i \ge b} P_s(i, j)}{\sum_{i \ne j} P_s(i, j)}
 $$
 
-$$
-\beta_H = \frac{1}{1 - P_\text{tie}} \sum_{i - j \ge b} P(k_{s,H} = i)\,P(k_{s,A} = j), \qquad
-\beta_A = \frac{1}{1 - P_\text{tie}} \sum_{j - i \ge b} P(k_{s,H} = i)\,P(k_{s,A} = j)
-$$
+The teams would tie for ever if both match urns held only red balls, or only white balls, which can happen if the home team gets no extra red balls ($x_H = 0$). The model ignores both cases.
 
-Each shot is therefore, independently of the others, a home ordinary chance with probability $q - \beta_H$, a home
-big chance with probability $\beta_H$, an away ordinary chance with probability $1 - q - \beta_A$, or an away big
-chance with probability $\beta_A$.
+Since $q$ is the same for every shot in the match, the number of home shots $N_H$ among the $N$ shots is binomial too. In a match with at least one shot, the home share of shots, $S = N_H / N$, has
 
-Given the $N$ shots of section 4.3, the home team's shots $N_H$ are binomial, and the home share of shots is
-$S = N_H / N$:
-
-$$
-P(N_H = j) = \binom{N}{j}\, q^{\,j} (1 - q)^{N - j}
-$$
-
-- Mean: $E[S] = q$
-- Variance: $\mathrm{Var}(S) = q(1 - q) / N$
+- Mean: $q$
+- Variance: $q(1 - q) / N$
 - Skewness: $\dfrac{1 - 2q}{\sqrt{N q (1 - q)}}$
 
-## 4.5 The shot urn
+## 4.6 How good the chance is
 
-The attacking team draws $K_a$ balls from its match urn and gets $k_a$ red balls. The defending team draws $K_d$
-balls from its own match urn and gets $k_d$ red balls, then puts them back. Both draws are without replacement.
-
-The defending team's red balls cancel the attacking team's red balls. The attacking team takes $c = \min(k_a, k_d)$
-red balls out of its draw and puts the remaining $K_a - c$ balls, $k_a - c$ of them red, into the shot urn.
-
-The x-marked set for the kind of shot is added to the shot urn: $X_o$ balls, $x_o$ of them red, for an ordinary
-chance, and $X_b$ balls, $x_b$ of them red, for a big chance. The shot's xG is the red share of the shot urn:
+The xG of a shot is the red share of its shot urn. If the attacking team draws $k_a$ red balls out of $K_a$, and the defending team $k_d$ out of $K_d$, then $c = \min(k_a, k_d)$ red balls are removed. The marked set adds $X$ balls, $x$ of them red, where $X$ and $x$ stand for $X_o$ and $x_o$ in an ordinary chance and for $X_b$ and $x_b$ in a big chance. The xG is therefore
 
 $$
-\text{xG} = g(k_a, k_d) = \frac{x + k_a - c}{X + K_a - c}
+g(k_a, k_d) = \frac{x + k_a - c}{X + K_a - c}
 $$
 
-The two draws are hypergeometric in the two match urns. Let the attacking team's match urn hold $M_{u,a}$ balls,
-$m_{u,a}$ of them red, and the defending team's $M_{u,d}$ balls, $m_{u,d}$ of them red; for the home team these are
-$M_u + x_H$ and $m_{u,H} + x_H$, and for the away team $M_u$ and $m_{u,A}$. The balls from section 4.4 went back,
-so both draws are from full match urns. The h-marked balls count in both draws, so home advantage helps the home
-team when it defends as well as when it attacks, and this is intended:
+Let the attacking team's match urn hold $M_a$ balls, $m_a$ of them red, and the defending team's $M_d$ balls, $m_d$ of them red. The probability that the attacking team gets $i$ red balls and the defending team $j$ is
 
 $$
-P(k_a = i) = \frac{\binom{m_{u,a}}{i}\binom{M_{u,a} - m_{u,a}}{K_a - i}}{\binom{M_{u,a}}{K_a}}, \qquad
-P(k_d = j) = \frac{\binom{m_{u,d}}{j}\binom{M_{u,d} - m_{u,d}}{K_d - j}}{\binom{M_{u,d}}{K_d}}
+P(i, j) = h(i \mid m_a, M_a, K_a) \thinspace h(j \mid m_d, M_d, K_d)
 $$
 
-Given the kind of shot, the xG distribution is a finite sum over the two draws. With
-$P(i, j) = P(k_a = i)\,P(k_d = j)$ and $x$, $X$ the x-marked set for that kind of shot:
+Before the balls are drawn, the xG can take many values, depending on how many red balls each team gets. The average xG, $\mu$, is the sum of these values, each multiplied by its probability. For one kind of chance, the xG has
 
-- Distribution: $P(\text{xG} = v) = \sum_{g(i, j) = v} P(i, j)$
-- Mean: $\mu = \sum_{i, j} P(i, j)\,g(i, j)$
-- Variance: $\sigma^2 = \sum_{i, j} P(i, j)\,\big(g(i, j) - \mu\big)^2$
-- Skewness: $\sum_{i, j} P(i, j)\,\big(g(i, j) - \mu\big)^3 / \sigma^3$
+- Mean: $\mu = \sum_{i, j} P(i, j) \thinspace g(i, j)$
+- Variance: $\sigma^2 = \sum_{i, j} P(i, j) \thinspace \big(g(i, j) - \mu\big)^2$
+- Skewness: $\sum_{i, j} P(i, j) \thinspace \big(g(i, j) - \mu\big)^3 / \sigma^3$
 
-## 4.6 The goal
+The average xG is different for the two teams, and for ordinary and big chances.
 
-One ball is drawn from the shot urn, and a red ball is a goal. The x-marked balls are then taken out, and all of the
-attacking team's drawn balls, the cancelled ones included, go back into its match urn. For each shot the model
-records the round, the attacking team, the xG and whether it was a goal.
+## 4.7 Goals and result
 
-Given the shot's xG, the goal is a single draw that succeeds with probability xG:
+A shot is a goal with probability equal to its xG, whichever team takes it: in the model, no team is better than another at finishing the same chance. If the home team's shots have the values $\text{xG}_1, \text{xG}_2, \dots$, its number of goals $G_H$ has
 
-- Mean: $\text{xG}$
-- Variance: $\text{xG}\,(1 - \text{xG})$
-- Skewness: $\dfrac{1 - 2\,\text{xG}}{\sqrt{\text{xG}\,(1 - \text{xG})}}$
+- Mean: $\sum_j \text{xG}_j$
+- Variance: $V = \sum_j \text{xG}_j (1 - \text{xG}_j)$
+- Skewness: $\sum_j \text{xG}_j (1 - \text{xG}_j)(1 - 2 \thinspace \text{xG}_j) \thinspace / \thinspace V^{3/2}$
 
-A team's goals in a match add up these draws, one for each of its shots. With $\text{xG}_1, \dots, \text{xG}_{N_H}$
-the xG values of the home team's shots, its goals $G_H$ have the distribution given by the coefficients of $z^g$ in a
-product with one factor per shot:
+The away team's goals $G_A$ follow in the same way from its own shots. Once the xG of every shot is known, the goals of one team say nothing about the goals of the other. The probabilities of a home win and a draw are then found by adding up the scores that give them:
 
 $$
-\sum_g P(G_H = g)\, z^g = \prod_{j=1}^{N_H} \big(1 - \text{xG}_j + \text{xG}_j\, z\big)
+P(\text{home win}) = \sum_{i > j} P(G_H = i) \thinspace P(G_A = j), \qquad
+P(\text{draw}) = \sum_i P(G_H = i) \thinspace P(G_A = i)
 $$
 
-- Mean: $E[G_H] = \sum_j \text{xG}_j$
-- Variance: $\mathrm{Var}(G_H) = \sum_j \text{xG}_j (1 - \text{xG}_j)$
-- Skewness: $\sum_j \text{xG}_j (1 - \text{xG}_j)(1 - 2\,\text{xG}_j) \,/\, \mathrm{Var}(G_H)^{3/2}$
+The remaining probability is that of an away win.
 
-The away team's goals $G_A$ are the same over its $N_A$ shots.
+## 4.8 Checking the formulas
 
-## 4.7 The result
+To check the formulas, a computer played matches by the rules of section 4.1 with the example values of section 4.2. It played nine matchups 40,000 times each: the two teams together have low, middle or high strength, and the home team is weaker than, equal to or stronger than the away team.
 
-The result follows from the goals of the two teams. Given the xG values of both teams' shots, every shot's goal
-draw is separate, so $G_H$ and $G_A$ are independent:
+The figure shows the simulated matches next to the formulas. The formulas are averaged over all the match urns the two teams could draw, as explained in appendix B.4. The bars show how far a simulated value can be expected to miss by chance, so about 95% of the formulas should lie inside them.
 
-$$
-P(\text{home win}) = \sum_{i > j} P(G_H = i)\,P(G_A = j), \qquad
-P(\text{draw}) = \sum_i P(G_H = i)\,P(G_A = i), \qquad
-P(\text{away win}) = \sum_{i < j} P(G_H = i)\,P(G_A = j)
-$$
+![Formulas against simulated matches for nine matchups](figures/4-formulas-and-simulation.png)
+
+<!-- table 4.8 start -->
+The formula lies inside the bars for 181 of the 189 values, 96%, as expected from chance alone.
+<!-- table 4.8 end -->
+
+The number of shots seems to fit worse than the rest, but the gaps are only luck in the simulation. The formula gives a mean of exactly 25 shots in every matchup. The simulated means are averages over 40,000 matches, and since the number of shots varies from match to match with a standard deviation of 4.3, such an average still misses by about $4.3 / \sqrt{40000} \approx 0.02$ shots. The other quantities have the same kind of luck, but it is hidden by the much larger differences between the matchups. For shots there are no such differences, so luck is all the panel shows. Two of the nine means miss by as much as 0.06 shots. When those two matchups were played again with 400,000 new matches each, both means came within 0.002 of 25.
+
+The formulas therefore agree with the rules. The check does not say whether the model looks like real football, since the parameters are only examples. Appendix B.1 compares the model with the Premier League.

@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "kaleido>=1.5.2",
     "numpy>=2.5.4",
     "pandas>=3.0.6",
     "plotly>=7.1.0",
@@ -16,12 +17,8 @@ dependencies = [
 ]
 
 [project.scripts]
-shot-counts = "football_urn_model.shot_counts:main"
-shot-quality = "football_urn_model.shot_quality:main"
 simulate = "football_urn_model.simulate:main"
 simulate-league = "football_urn_model.simulate_league:main"
-calibrate = "football_urn_model.calibrate:main"
-chapters = "football_urn_model.chapters:main"
 
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]

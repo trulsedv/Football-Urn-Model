@@ -138,6 +138,15 @@ second peak, but within each kind of shot the values are still coarse. Accepted 
 
 ## Open
 
+- **Understat's xG is higher than the goals scored.** We may come back to this. It was first thought that one season is too little data to say that Understat is off, but three seasons all point the same way, and by far more than luck would give (own goals left out, penalties included):
+
+  | Season | xG | Goals from shots | Luck (one standard deviation) | Gap / luck |
+  | --- | ---: | ---: | ---: | ---: |
+  | 2023/24 | 1306 | 1196 | 29 | 3.8 |
+  | 2024/25 | 1237 | 1081 | 28 | 5.5 |
+  | 2025/26 | 1184 | 1004 | 28 | 6.5 |
+
+  Luck is how much the goals would vary if every shot's xG were its true chance of scoring. The numbers are printed by `uv run python -m scripts.chapter4_premier_league`. They do not say why the xG is too high. For now the model is fitted to Understat's xG as it is, so it will predict too many goals. This does not affect milestone M2, but it matters by M6, where results are predicted. The remedy would be a filter on the xG, outside the model (next point).
 - **Form of the xG correction.** Possible parts:
   1. League-wide calibration, e.g. logit P(goal) = a + b·logit(x).
   2. A skill effect: model xG should depend more strongly on skill than Understat's xG does.
@@ -145,7 +154,7 @@ second peak, but within each kind of shot the values are still coarse. Accepted 
      is noise.
 - **Teams that outperform (or underperform) their xG.** Some teams score more, or concede fewer, goals than their
   xG says. The end goal is to account for it, through the correction above.
-- **Skill pool size $M_s$:** 100 is a convenient default; confirm or pick another.
+- **Skill pool size $M_s$ (settled for now):** 1500 balls in the rough fit, since 100 gives far too few skill levels (book, appendix B.1). Parameters fitted to real football may be impractical to play with; what matters is that the concept is playable.
 - **Per-team check of shot quality:** per team and season, correlate shots per match and mean xG per shot with a
   skill proxy (e.g. final table position). Partly answered by analysis 2.
 

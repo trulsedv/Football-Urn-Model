@@ -1,11 +1,22 @@
-- GENERAL GUIDANCE, NOT LAWS: all the following preferences should be count as general guidance that should be followed unless a good reason can be given.
-- START WITH MAIN FUNCTION: all files should start with a "main" function can quickly be read to understand the logic of the module.
-- MINIMAL CODING: do not implement something for the future. If its not used remove it. Do not generalize if not needed. Do not assume that everything has to be handled.
-- SKIMABLE CODING: the logic of the code should be skimmable. So not too complex lines and clearly readable logic.
-- AVOID IMPORTS IF POSSIBLE: basic packages as json, pandas, numpy etc are fine.
-- AVOID INSTALLS/ADDS IF POSSILBE: basic packages as pandas, numpy etc are fine.
-- AVOID GLOBAL VARIABLE: do not use global variables. Rather use local constants if only used once, or use "settings-functions" that return the settings that would else be global variables.
-- AVOID SHORT FUNCTIONS: avoid very short functions. They may make the lines where they are used more reabable, but they make the file look more complex than it is.
-- USE UV: use uv to manage packages (uv add, uv sync etc.)
-- USE RUFF AND TY: fix all ruff and ty problems. Do not change ruff.toml, and do not ignore problems unless a reason can be given.
-- README: README.md has to at minimum include a consice explaination of how to run the main script with the exact commands.
+- STRONG GUIDANCE: the following preferences are strong guidance. If one needs to be broken, discuss it with someone first.
+- AVOID WORKAROUNDS: do not add workarounds. If a problem seems to need one, discuss with someone how to solve it.
+- START WITH MAIN FUNCTION: if a module has a "main" function, it comes first and reads as an outline of the module. Short steps may be written directly in main, as long as the rest still reads as an outline.
+- USE MAIN GUARD: modules with a "main" function end with `if __name__ == "__main__": main()`.
+- MINIMAL CODING: do not implement something for the future. If it is not used, remove it. Do not generalize if not needed.
+- NO DEFENSIVE CODING: only add error handling or checks for cases that have happened or are certain to happen.
+- HARDCODE VALUES: functions do not take parameters for values that never change. Those values are hardcoded inside the function that uses them.
+- NARROW CHANGES: keep each commit to one feature or fix, so it is easy to review.
+- SKIMMABLE CODING: code should be easy to skim, with simple lines and clearly readable logic.
+- SETTINGS: settings used across functions go in main for small scripts, or in a "settings-function" that returns them for larger scripts/apps. No global variables.
+- SCRIPT INPUTS: scripts that people run by hand take no command-line arguments. Settings are edited in main instead.
+- AVOID SHORT FUNCTIONS: very short functions may make the lines where they are used more readable, but they make the file look more complex than it is. When a function is too complex, split it into significant functions, not small ones.
+- FAMILIAR PACKAGES: prefer the standard library, then project packages, then a new well-known package. Discuss before adding one; never work around it.
+- USE UV: use uv to manage packages (uv add, uv sync etc.). Dependencies go in pyproject.toml.
+- USE RUFF AND TY: fix all ruff and ty problems in the code. Do not change ruff.toml or add ignore comments; if a fix seems impossible, discuss it.
+- ASSIGN RESULTS: assign the result of each transformation to a variable. Overwriting the previous version is fine.
+- AVOID NESTING: each line should have one clear purpose.
+- GROUP COMPUTATIONS: do each piece of logic as its own step and assign the result to a variable. Group related computations together so they are readable, even if that puts them further from where the results are used.
+- HTML FIGURES: interactive HTML figures are committed only at milestones, so the git history stays small. Between milestones, only the PNGs are committed.
+- PORTABLE PYTHON: code must run on Windows, Linux and macOS after `uv sync`. Do not call system tools such as tar or 7z; use Python packages.
+- CONFLICTING RULES: if following one preference would break another, stop and discuss it.
+- DOCUMENT PARAMETERS: functions and methods with parameters other than self or cls shall have a NumPy-style Parameters section.

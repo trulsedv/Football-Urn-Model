@@ -13,7 +13,7 @@ following it or pointing to it.
 | 1 | Introduction | – | Not started |
 | 2 | A theory of football | – | Not started |
 | 3 | From theory to model | – | Not started |
-| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Draft, not verified |
+| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Verified |
 | 5 | Inference | [05-inference.md](05-inference.md) | Draft, not verified |
 | 6 | Prediction | [06-prediction.md](06-prediction.md) | Draft, not verified |
 | 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Draft, not verified |
@@ -21,7 +21,7 @@ following it or pointing to it.
 | 9 | Use | – | Not started |
 | 10 | Known limitations | – | Not started |
 | A | Appendix: computation | [A-computation.md](A-computation.md) | Draft, not verified |
-| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | Draft, not verified (stub: plan) |
+| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.2 and B.3 are plans |
 | C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft, not verified |
 
 Every chapter is an unverified draft until its milestone in [the milestone plan](../milestone-plan.md) is done: then
@@ -34,12 +34,12 @@ the prediction, from skill to the next match: each team's shot count, the xG of 
 the method of the fit, which scores the predictions: the error function and how to minimise it. Chapter 8 runs it on real data and reports the numbers. Appendix B holds the rough
 fit of the mean, variance and skewness of each step, which is the starting point (B.1), a test on simulated data of
 which parameters the fit can recover (B.2), and the check of the inference on simulated matches, run with the fitted
-parameters (B.3).
+parameters (B.3). It also holds the averages of chapter 4's formulas over the match urns, with the numbers behind the figure of section 4.8 (B.4).
 
 ## Conventions
 
-- **No values in the theory.** Chapters 4 to 7 are written in symbols and hold for any parameter values. Concrete
-  values first appear in chapter 8, where they are fitted.
+- **No values in the theory.** The formulas of chapters 4 to 7 are written in symbols and hold for any parameter
+  values. Fitted values first appear in chapter 8. Chapter 4 also gives example values, so that the game can be played.
 - **What, not how.** The theory chapters say what is computed. How it is computed exactly and cheaply is in
   appendix A.
 - **Assumptions.** Each assumption is stated once, as a paragraph starting "**Assumption (name).**". Chapter 10 lists
@@ -84,10 +84,7 @@ item below is to be decided or done as the chapters are written.
   match urns of products over the shots (sections 5.3 and 5.4). Open: whether closed-form combined equations are
   needed anywhere else, for the rough fit of appendix B.1, or whether combining
   numerically is enough everywhere. If numerically is enough, drop the list of closed forms under chapter 8 below.
-- [ ] **Rerun `uv run calibrate` after the redraw rule.** The redraw raises the big-chance share (about 1.7 times
-  in the former running example of chapter 4, commit `2481745`), which moves xG and goals per
-  match, and `calibrate` fits `marked_white` against goals per match. `uv run chapters` can wait: the figures it gives `docs/design.md` (total shots, home share
-  of shots) barely move, so rerun it when the xG and goal chapters are filled in.
+- [x] **Rerun the rough fit after the redraw rule.** Done by the rough fit of appendix B.1.
 - [ ] **Notation.** Chapter 4 uses a revised set of symbols: $K$ and $k$ for drawn balls and the red among them, $X$
   and $x$ for marked balls, subscripts $s$, $a$ and $d$ for the shot, attack and defence draws, $N$ for shots, $p_t$
   for the shot probability per round, and $H$ and $A$ for home and away. Rename the symbols in the README,
@@ -110,10 +107,8 @@ item below is to be decided or done as the chapters are written.
   count and each shot's xG, predicted before the match, on fixed xG bins, with a weight $\lambda$ between the two
   tuned on results (sections 7.3 to 7.5 and 7.9).
 - [ ] **Code for the proper fit** (chapter 7, run in chapter 8). The predictions of chapter 6, the score, and the
-  search of section 7.8 on top of the inference code. `calibrate.py` stays as the rough fit of appendix B.1.
-- [ ] **Rerun the rough fit** (appendix B.1). Replace the values in `model_settings()` with the output of
-  `uv run calibrate`, so that B.2 and chapter 8 start from it. B.1's table of values is produced by a command, not
-  typed in.
+  search of section 7.8 on top of the inference code. The rough fit of appendix B.1 is its starting point.
+- [x] **Rerun the rough fit** (appendix B.1). Done by `scripts/chapter4_rough_fit.py`, which writes `parameters/rough_fit.json`. `model_settings()` still reads the example values.
 - [ ] **Choose $M_t$** (chapter 8). It sets the step $n / M_t$ in which the mean shot count can be fitted (section
   7.7).
 - [ ] **Trainability study** (appendix B.2). Simulate as many matches as the real data has from B.1's values, fit
@@ -127,8 +122,8 @@ item below is to be decided or done as the chapters are written.
   match's tempo urn from a larger pool, as in `docs/considerations.md`, could. Kept as a known limitation for now.
 - [ ] **Check script for chapter 6.** Once the prediction code exists, check the predicted shot counts, xG and
   result probabilities of chapter 6 against many simulated matches, as `scripts/check_chapter5.py` does for chapter 5.
-- [ ] **Mark the finishing assumption.** Section 7.9 refers to "the assumption of section 4.6", that finishing is
-  chance given the xG, but section 4.6 states it as a rule without the "**Assumption**" marker. Part of marking
+- [ ] **Mark the finishing assumption.** Section 7.9 refers to "the assumption of section 4.7", that finishing is
+  chance given the xG, but section 4.7 states it as a rule without the "**Assumption**" marker. Part of marking
   chapters 3 and 4's assumptions (below); then 7.9 points to the marked paragraph.
 - [ ] **Update issue #4** when pull requests #5 and #6 are merged. Its "Changes needed" and the error-function item
   are done, and its chapter table still shows the old plan; replace it with the current order, with chapter 6 as
@@ -138,7 +133,7 @@ item below is to be decided or done as the chapters are written.
   should mark theirs the same way when they are revised.
 - [x] **Where resolution against variance goes.** Its own section in chapter 8. It is a design trade-off, so it is
   kept apart from the mismatch section, which takes the variance gaps found by the fit and feeds chapter 10.
-- [ ] **xG for every two decimals.** Set up the shot urns so that they can produce every two-decimal xG value within
+- [x] **xG for every two decimals.** Nearly done in the rough fit (appendix B.1): 1.3% of real shots have an xG that the model almost never gives. Set up the shot urns so that they can produce every two-decimal xG value within
   a range. Belongs with resolution against variance, and makes the rule of section 5.5 matter less.
 - [ ] **xG of 0.00** (chapter 8). Real data has many shots with an xG of 0.00, which the rule of section 5.5 counts
   as the lowest model value. Check how many there are, and make the model's list of values reach close to zero.

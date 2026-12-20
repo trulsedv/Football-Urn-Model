@@ -20,6 +20,7 @@ not a goal, because it would take more seasons of xG data than exist.
   not before.
 - **Review:** reviewing a milestone means reading the chapter and looking at the evidence next to it. Every "done when"
   item is something you can see, not something you have to judge.
+- **Pull request:** names, for each figure and table, the script that produced it and the command that runs it.
 - **Merged:** everything is merged to main before the next milestone starts, so open work is never stacked more than
   one pull request deep.
 - **MVP:** the smallest version that proves the point.
@@ -29,7 +30,7 @@ not a goal, because it would take more seasons of xG data than exist.
 | # | Milestone | Book | What you look at when it is done |
 | --- | --- | --- | --- |
 | M0 | Clear the stack | – | Main holds all work; every chapter marked as a draft |
-| M1 | Model mechanics | Ch. 4, B.1 | One table: formula, simulation and Premier League side by side |
+| M1 | Model mechanics | Ch. 4, B.1, B.4 | Formula next to simulation, and the Premier League next to the rough fit |
 | M2 | Inference | Ch. 5, A.1–A.2 | Each team's true red balls against the estimate and its band |
 | M3 | Prediction | Ch. 6, A.3 | Formula against simulation for a few matchups; calibration on simulated seasons |
 | M4 | Fitting method | Ch. 7, B.2 | True parameters against the fitted ones, from many starts |
@@ -48,19 +49,20 @@ M1 to M4, except M1C and M1D, need no real data. M6 is where the project's end g
 - **Done when:** main holds chapters 4–7, appendices A–C and the season simulator, every chapter carries the draft
   mark, main is the only branch, and no pull requests are open.
 
-## M1. Model mechanics (chapter 4, appendix B.1)
+## M1. Model mechanics (chapter 4, appendices B.1 and B.4)
 
-The evidence is one table with three columns for each quantity of chapter 4 (shots, shot share, xG and so on):
-formula, simulation and Premier League. Each step fills one column.
+The evidence is two sets of tables, one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot, goals), with its mean, standard deviation and skewness (and for M1A and M1B also the probabilities of the result) for nine kinds of matchup: three levels of the two teams' combined strength, each with the home team weaker, as strong and stronger. Section 4.8 shows the formulas (M1A) next to the simulation (M1B) in a figure, with the numbers in appendix B.4. Both use example parameters, and the two should agree. Appendix B.1 puts the Premier League (M1C) next to the formulas with the rough-fit parameters (M1D), and the two should roughly match.
 
-- **M1A, formulas:** chapter 4's formulas, evaluated for example parameters, give the predicted values. Chapter 4's open
-  to-dos are settled here: the notation, how the combined equations are handled, shot urns that can give every
-  two-decimal xG, and the skill pool size (today's values give only about 15 skill levels, which is too few).
-- **M1B, simulation:** the simulator plays the same parameters many times. Done when the simulated column matches the
+- **M1A, formulas:** chapter 4's formulas, combined over the match urns that each matchup's skill pools can give,
+  for the example parameters in `parameters/example.json`.
+- **M1B, simulation:** the simulator plays the same example parameters many times. Done when the simulated column matches the
   formula column within the simulation's own wobble.
-- **M1C, Premier League data:** the real values of the same quantities, from Understat.
-- **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. Done when
-  the table shows the three columns and B.1's values come from one command and are in `model_settings()`.
+- **M1C, Premier League data:** the real values of the same quantities, from Understat, with the matches grouped
+  into the nine matchups by the teams' final points.
+- **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
+  parameter choices are settled here: the skill pool size (today's values give only about 15 skill levels, which is
+  too few) and shot urns that can give nearly every xG of real shots. Done when the rough-fit column is filled and B.1's values
+  come from one command and are written to `parameters/rough_fit.json`.
 
 ## M2. Inference (chapter 5, appendix A.1–A.2)
 
@@ -139,7 +141,8 @@ simulated matches.
 | Risk | Consequence | Value of acting | Cost |
 | --- | --- | --- | --- |
 | Run time | Each fit try runs the inference over several seasons, and the search needs many tries. If one try takes minutes, the search in chapter 7 is not feasible. Measured in M2 and M4. | High | Low |
-| Skill pool size | About 15 levels is too coarse for real teams, but more levels make the lookup table larger and every step slower. Settled in M1A. | High | Medium |
+| Skill pool size | Set to 1500 balls in M1D, about 90 skill levels for the fitted teams. Elo ratings suggest at least about 60 (appendix B.1). More levels make the lookup table larger and every step slower; the cost is measured in M2. | Medium | Medium |
+| Shape of the xG distribution | Largely solved in M1D by including the shape in the rough fit: 1.3% of real shots have an xG the model almost never gives. Too few shots get an xG above 0.7, and the home share of shots fits somewhat worse than without the shape (appendix B.1). The fit of M5 has to weigh the two. | Medium | Medium |
 | Seasons of xG data | Not yet checked how far back shot-level xG goes for the Premier League. Too few seasons limit both the fit (M5) and the final test (M6). Worth checking in M1C. | High | Low |
 | Method for the final test | How to compare the urn model with fixed rates and Elo is open. Without it, M6 has no clear point where it is done. | High | Low |
 | Test against fixed rates too weak | If the held-out matches are too few, even a real improvement over fixed rates may not show. Worked out on simulated seasons before M6. | High | Low |
