@@ -126,9 +126,9 @@ In a single series, to the left, the estimates wander, because form and luck dif
 
 The third test is a league of twenty teams that plays two seasons. Every team's skill is constant through the first season, and follows its own smooth curve through the second. The inference is not told any of this. It starts with the same even belief about every team, and assumes the same drift all the time, $\sigma = 0.002$, which is 3 red balls between matches.
 
-![True and estimated skill of twenty teams through a season](figures/5-season.png)
+![True and estimated skill of twenty teams through two seasons](figures/5-season.png)
 
-The large steps in the beginning come from starting with no knowledge: when every skill is about equally likely, a single match moves the estimate a lot. After ten matches or so the estimates are steadier. In real use this happens only once, since later seasons start from what is already known.
+The large steps in the beginning come from starting with no knowledge: when every skill is about equally likely, a single match moves the estimate a lot. After ten matches or so the estimates are steadier. In real use this happens only when a team is new to the model, for example after promotion. The other teams start a season from what is already known.
 
 When the skills start to change, the estimates follow with a delay, because a few good or bad matches can just as well be form or luck. Team 12 improves a lot in the second season, and the estimate is still behind at the end.
 
