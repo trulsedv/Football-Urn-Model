@@ -58,6 +58,7 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter5_check.py` | Section 5.9, the calculation against the simulator | `uv run python -m scripts.chapter5_check` |
 | `scripts/chapter5_tiny_case.py` | Section 5.9, two teams in ten matches (M2A) | `uv run python -m scripts.chapter5_tiny_case` |
 | `scripts/chapter5_season.py` | Section 5.9, twenty teams in two seasons (M2B) | `uv run python -m scripts.chapter5_season` |
+| `scripts/chapter5_season_average.py` | Section 5.9, the same two seasons played 100 times (M2B) | `uv run python -m scripts.chapter5_season_average` |
 | `scripts/chapter5_table.py` | The table and numbers of section 5.9 | `uv run python -m scripts.chapter5_table` |
 | `scripts/chapter5_figure.py` | The figures of section 5.9 | `uv run python -m scripts.chapter5_figure` |
 

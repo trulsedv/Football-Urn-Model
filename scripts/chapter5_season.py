@@ -3,7 +3,7 @@
 Uses the rough-fit parameters. In one case the skill is constant through the first season and follows the season
 simulator's curves through the second. In the other it changes exactly as the inference assumes. Each case is played
 100 times. Writes the share of true skills inside the 80% interval to results/chapter5/coverage.csv, and the estimates
-of the first time to results/chapter5/season.csv:
+and match urns of the first time to results/chapter5/season.csv:
 
     uv run python -m scripts.chapter5_season
 """
@@ -68,7 +68,8 @@ def play_seasons(time: int) -> pd.DataFrame:
     ]
     results = []
     for skill, true_skill, sigmas in cases:
-        _, shots = play_schedule(schedule, true_skill, s, rng)
+        matches, shots = play_schedule(schedule, true_skill, s, rng)
+        urns = match_urns_per_team(matches)
         likelihoods = [
             match_likelihood(match["is_home"].to_numpy(), match["xg"].to_numpy(), table)
             for _, match in shots.groupby("game_id")
@@ -77,9 +78,10 @@ def play_seasons(time: int) -> pd.DataFrame:
             estimates = follow_skill(schedule, likelihoods, s, table["match_urns"], sigma)
             estimates["round"] = (estimates["matches"] - 1).clip(lower=0)
             estimates = estimates.merge(true_skill, on=["team", "round"])
+            estimates = estimates.merge(urns, on=["team", "matches"], how="left")  # no match urn before the first match
             results.append(estimates.assign(time=time, skill=skill, sigma=sigma))
     result = pd.concat(results).rename(columns={"red_balls": "true"})
-    return result[["time", "skill", "sigma", "team", "matches", "true", "low", "middle", "high"]]
+    return result[["time", "skill", "sigma", "team", "matches", "true", "urn_red", "low", "middle", "high"]]
 
 
 def constant_then_curves(
@@ -151,6 +153,27 @@ def skill_as_assumed(
             rows.append([team, round_number, red_balls])
             red_balls = rng.choice(levels, p=drift[red_balls])
     return pd.DataFrame(rows, columns=["team", "round", "red_balls"])
+
+
+def match_urns_per_team(matches: pd.DataFrame) -> pd.DataFrame:
+    """List the red balls every team drew into its match urns.
+
+    Parameters
+    ----------
+    matches : pd.DataFrame
+        The matches from `play_schedule`.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per team and match: team, matches (how many it has played, this one included) and urn_red.
+
+    """
+    home = matches[["round", "home_team", "home_urn_red"]].set_axis(["round", "team", "urn_red"], axis=1)
+    away = matches[["round", "away_team", "away_urn_red"]].set_axis(["round", "team", "urn_red"], axis=1)
+    urns = pd.concat([home, away])
+    urns["matches"] = urns["round"] + 1
+    return urns[["team", "matches", "urn_red"]]
 
 
 def follow_skill(

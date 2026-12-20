@@ -1,4 +1,4 @@
-"""Draw chapter 5's figures: the tiny case (M2A) and the season (M2B).
+"""Draw chapter 5's figures: the tiny case (M2A), and the season and its average (M2B).
 
 Reads what the other chapter5 scripts wrote to results/chapter5, and writes the figures to docs/book/figures. Saving a
 PNG needs Chrome or Chromium on the computer:
@@ -8,15 +8,17 @@ PNG needs Chrome or Chromium on the computer:
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 
 def main() -> None:
-    """Draw the two figures."""
+    """Draw the three figures."""
     draw_tiny_case()
     draw_season()
+    draw_season_average()
 
 
 def draw_tiny_case() -> None:
@@ -53,23 +55,32 @@ def draw_tiny_case() -> None:
 
 
 def draw_season() -> None:
-    """Draw every team's true skill and its estimate through the two seasons."""
+    """Draw every team's true skill, the red balls in its match urns and its estimate through the two seasons."""
     estimates = pd.read_csv("results/chapter5/season.csv")
     teams = estimates["team"].unique()
-    figure = make_subplots(
-        rows=5,
-        cols=4,
-        subplot_titles=teams,
-        shared_xaxes=True,
-        shared_yaxes=True,
-        vertical_spacing=0.035,
-        horizontal_spacing=0.02,
-    )
+    figure = season_panels(teams)
     for number, team in enumerate(teams):
         place = (number // 4 + 1, number % 4 + 1)
         of_team = estimates[estimates["team"] == team]
         is_first = number == 0
         add_band(figure, of_team, "#d3e5f9", place, name="80% interval" if is_first else "")
+        form = go.Scatter(
+            x=of_team["matches"],
+            y=of_team["urn_red"],
+            mode="markers",
+            marker={"color": "#1baf7a", "size": 5, "opacity": 0.3},
+            name="Match urn, each match (right axis)",
+            showlegend=is_first,
+        )
+        average_form = go.Scatter(
+            x=of_team["matches"],
+            y=of_team["urn_red"].rolling(5).mean(),
+            mode="lines",
+            line={"color": "#1baf7a", "width": 1.5},
+            name="Match urn, average of five matches (right axis)",
+            showlegend=is_first,
+        )
+        figure.add_traces([form, average_form], rows=place[0], cols=place[1], secondary_ys=[True, True])
         for column, color, name in (("middle", "#257de0", "Estimate"), ("true", "#f47230", "True skill")):
             line = go.Scatter(
                 x=of_team["matches"],
@@ -80,12 +91,68 @@ def draw_season() -> None:
                 showlegend=is_first,
             )
             figure.add_trace(line, *place)
-    figure.add_vline(x=38, line={"color": "#8a8a8a", "dash": "dot", "width": 1.5})  # between the seasons
-    figure.update_xaxes(tickvals=[0, 19, 38, 57, 76])
+    # The middle of both axes is the same share of red balls: 985 of 1500 and 119.5 of 182.
+    figure.update_yaxes(range=[900, 1070], secondary_y=False)
+    figure.update_yaxes(range=[94.5, 144.5], tickvals=[100, 120, 140], secondary_y=True)
+    figure.update_yaxes(showgrid=False, showticklabels=False, secondary_y=True)
+    figure.update_yaxes(title_text="Match urn", showticklabels=True, secondary_y=True, col=4)
+    save(figure, "5-season", height=1600)
+
+
+def draw_season_average() -> None:
+    """Draw every team's true skill and its average estimate when the two seasons are played many times."""
+    estimates = pd.read_csv("results/chapter5/season_average.csv")
+    teams = estimates["team"].unique()
+    figure = season_panels(teams)
+    for number, team in enumerate(teams):
+        of_team = estimates[estimates["team"] == team]
+        for column, color, name in (
+            ("average_middle", "#257de0", "Average estimate"),
+            ("true", "#f47230", "True skill"),
+        ):
+            line = go.Scatter(
+                x=of_team["matches"],
+                y=of_team[column],
+                mode="lines",
+                line={"color": color, "width": 2.5},
+                name=name,
+                showlegend=number == 0,
+            )
+            figure.add_trace(line, number // 4 + 1, number % 4 + 1)
+    figure.update_yaxes(range=[900, 1070], secondary_y=False)
+    save(figure, "5-season-average", height=1300)
+
+
+def season_panels(teams: np.ndarray) -> go.Figure:
+    """Make one empty panel per team, with the matches of the two seasons along the x-axis.
+
+    Parameters
+    ----------
+    teams : np.ndarray
+        The names of the twenty teams.
+
+    Returns
+    -------
+    go.Figure
+        Five rows of four panels.
+
+    """
+    figure = make_subplots(
+        rows=5,
+        cols=4,
+        subplot_titles=teams,
+        specs=[[{"secondary_y": True}] * 4] * 5,
+        shared_xaxes=True,
+        shared_yaxes=True,
+        vertical_spacing=0.035,
+        horizontal_spacing=0.02,
+    )
+    between_seasons = {"color": "#8a8a8a", "dash": "dot", "width": 1.5}
+    figure.add_vline(x=38, line=between_seasons, exclude_empty_subplots=False)
+    figure.update_xaxes(tickvals=[0, 19, 38, 57, 76], range=[-1, 77])
     figure.update_xaxes(title_text="Matches played", row=5)
-    figure.update_yaxes(matches="y")
-    figure.update_yaxes(title_text="Red balls", col=1)
-    save(figure, "5-season", height=1300)
+    figure.update_yaxes(title_text="Skill pool", secondary_y=False, col=1)
+    return figure
 
 
 def add_band(figure: go.Figure, estimates: pd.DataFrame, color: str, place: tuple[int, int], name: str) -> None:
