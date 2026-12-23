@@ -25,11 +25,12 @@ Then play n rounds. In each round:
    all balls go back and both teams grab $k_w$ balls again, until one team has more red balls. If the shooting team
    had at least $b$ more red balls in the grab that decided it, the shot is a big chance. Put all balls back in the
    match urn.
-5. **Shot urn:** the shooting team draws $k_c$ balls and the defending team $k_d$ balls from their match urns. The
-   shooting team removes as many red balls as the defender drew (at most all its own red balls) and puts the rest of
-   its balls in a shot urn. If a big chance, $M_{xb}$ x-marked balls are also placed in the shot urn, $m_{xb}$ of them red. If not a big chance, $M_{xo}$ x-marked balls are placed in the shot urn, $m_{xo}$ of them red. The shot urn's red share is the shot's xG. The defender puts its ball back in its match urn.
-6. **Goal or not:** draw one ball from the shot urn; red is a goal. Take the marked balls out and put the rest back
-   into the match urns.
+5. **Shot urn:** the shooting team draws $k_c$ balls and the defending team $k_d$ balls from their match urns. Count
+   the red balls and put all of them back. Then fill the shot urn from a box of spare balls. It always gets the same
+   number of balls, and a few of them are red to begin with. For each red ball the shooting team drew more than the
+   defending team, one more ball is red. The rest are white, and there is always at least one white ball. Big chances
+   have their own shot urn, with a larger share of red balls to begin with. The shot urn's red share is the shot's xG.
+6. **Goal or not:** draw one ball from the shot urn; red is a goal. Empty the shot urn back into the box.
 
 Record for each shot: the round, the shooting team, its xG and whether it was a goal.
 

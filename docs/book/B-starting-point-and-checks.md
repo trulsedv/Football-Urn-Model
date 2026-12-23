@@ -32,20 +32,20 @@ The figure shows the same values as the tables below it. The bars are two standa
 | Parameter | Value |
 | --- | ---: |
 | $M_s$ | 1500 |
-| $M_u$ | 182 |
-| $x_H$ | 5 |
+| $M_u$ | 113 |
+| $x_H$ | 3 |
 | $n$ | 100 |
 | $M_t$ | 100 |
 | $m_t$ | 26 |
 | $K_s$ | 6 |
 | $b$ | 3 |
-| $K_a$ | 32 |
-| $K_d$ | 28 |
-| $X_o$ | 64 |
-| $x_o$ | 1 |
-| $X_b$ | 7 |
+| $K_a$ | 30 |
+| $K_d$ | 26 |
+| $X_o$ | 94 |
+| $x_o$ | 2 |
+| $X_b$ | 21 |
 | $x_b$ | 6 |
-| $m_s$ of each season's lowest and highest team | 938 and 1029 |
+| $m_s$ of each season's lowest and highest team | 939 and 1032 |
 
 **The nine groups of Premier League matches**
 
@@ -79,104 +79,104 @@ The figure shows the same values as the tables below it. The bars are two standa
 
 | Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.448 | 0.472 | 0.166 | 0.131 | 0.12 | 0.04 |
-| Low | Equal | 0.532 | 0.518 | 0.126 | 0.130 | -0.51 | -0.03 |
-| Low | Stronger | 0.648 | 0.564 | 0.131 | 0.130 | -0.51 | -0.10 |
-| Middle | Weaker | 0.480 | 0.476 | 0.165 | 0.132 | -0.26 | 0.03 |
-| Middle | Equal | 0.553 | 0.518 | 0.133 | 0.130 | -0.10 | -0.03 |
-| Middle | Stronger | 0.598 | 0.559 | 0.159 | 0.131 | -0.23 | -0.09 |
-| High | Weaker | 0.443 | 0.473 | 0.167 | 0.131 | 0.31 | 0.04 |
-| High | Equal | 0.560 | 0.517 | 0.124 | 0.131 | -0.01 | -0.03 |
-| High | Stronger | 0.669 | 0.560 | 0.137 | 0.130 | -0.31 | -0.09 |
+| Low | Weaker | 0.448 | 0.470 | 0.166 | 0.148 | 0.12 | 0.06 |
+| Low | Equal | 0.532 | 0.517 | 0.126 | 0.147 | -0.51 | -0.03 |
+| Low | Stronger | 0.648 | 0.564 | 0.131 | 0.147 | -0.51 | -0.12 |
+| Middle | Weaker | 0.480 | 0.475 | 0.165 | 0.149 | -0.26 | 0.04 |
+| Middle | Equal | 0.553 | 0.517 | 0.133 | 0.148 | -0.10 | -0.03 |
+| Middle | Stronger | 0.598 | 0.559 | 0.159 | 0.148 | -0.23 | -0.11 |
+| High | Weaker | 0.443 | 0.472 | 0.167 | 0.148 | 0.31 | 0.05 |
+| High | Equal | 0.560 | 0.516 | 0.124 | 0.148 | -0.01 | -0.03 |
+| High | Stronger | 0.669 | 0.561 | 0.137 | 0.147 | -0.31 | -0.12 |
 
 **xG of a home shot**
 
 | Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.112 | 0.108 | 0.158 | 0.148 | 2.40 | 2.11 |
-| Low | Equal | 0.128 | 0.123 | 0.170 | 0.159 | 2.14 | 1.97 |
-| Low | Stronger | 0.133 | 0.139 | 0.179 | 0.170 | 2.21 | 1.81 |
-| Middle | Weaker | 0.119 | 0.110 | 0.167 | 0.151 | 2.42 | 2.13 |
-| Middle | Equal | 0.121 | 0.123 | 0.167 | 0.160 | 2.34 | 1.99 |
-| Middle | Stronger | 0.128 | 0.138 | 0.174 | 0.171 | 2.38 | 1.86 |
-| High | Weaker | 0.120 | 0.109 | 0.163 | 0.151 | 2.36 | 2.18 |
-| High | Equal | 0.135 | 0.123 | 0.173 | 0.161 | 2.08 | 2.04 |
-| High | Stronger | 0.132 | 0.139 | 0.173 | 0.172 | 2.26 | 1.88 |
+| Low | Weaker | 0.112 | 0.114 | 0.158 | 0.154 | 2.40 | 2.33 |
+| Low | Equal | 0.128 | 0.128 | 0.170 | 0.168 | 2.14 | 2.17 |
+| Low | Stronger | 0.133 | 0.145 | 0.179 | 0.183 | 2.21 | 2.00 |
+| Middle | Weaker | 0.119 | 0.114 | 0.167 | 0.155 | 2.42 | 2.35 |
+| Middle | Equal | 0.121 | 0.127 | 0.167 | 0.167 | 2.34 | 2.20 |
+| Middle | Stronger | 0.128 | 0.142 | 0.174 | 0.180 | 2.38 | 2.05 |
+| High | Weaker | 0.120 | 0.112 | 0.163 | 0.152 | 2.36 | 2.39 |
+| High | Equal | 0.135 | 0.125 | 0.173 | 0.165 | 2.08 | 2.24 |
+| High | Stronger | 0.132 | 0.141 | 0.173 | 0.179 | 2.26 | 2.08 |
 
 **xG of an away shot**
 
 | Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.138 | 0.127 | 0.181 | 0.161 | 2.13 | 1.93 |
-| Low | Equal | 0.121 | 0.111 | 0.166 | 0.150 | 2.36 | 2.09 |
-| Low | Stronger | 0.106 | 0.098 | 0.155 | 0.139 | 2.63 | 2.24 |
-| Middle | Weaker | 0.132 | 0.126 | 0.169 | 0.162 | 2.10 | 1.97 |
-| Middle | Equal | 0.122 | 0.112 | 0.172 | 0.151 | 2.40 | 2.11 |
-| Middle | Stronger | 0.108 | 0.100 | 0.152 | 0.142 | 2.76 | 2.25 |
-| High | Weaker | 0.133 | 0.127 | 0.175 | 0.164 | 2.28 | 2.00 |
-| High | Equal | 0.119 | 0.112 | 0.157 | 0.153 | 2.40 | 2.15 |
-| High | Stronger | 0.122 | 0.099 | 0.166 | 0.142 | 2.32 | 2.30 |
+| Low | Weaker | 0.138 | 0.133 | 0.181 | 0.172 | 2.13 | 2.12 |
+| Low | Equal | 0.121 | 0.117 | 0.166 | 0.157 | 2.36 | 2.29 |
+| Low | Stronger | 0.106 | 0.104 | 0.155 | 0.144 | 2.63 | 2.45 |
+| Middle | Weaker | 0.132 | 0.130 | 0.169 | 0.170 | 2.10 | 2.17 |
+| Middle | Equal | 0.122 | 0.116 | 0.172 | 0.156 | 2.40 | 2.32 |
+| Middle | Stronger | 0.108 | 0.105 | 0.152 | 0.145 | 2.76 | 2.46 |
+| High | Weaker | 0.133 | 0.130 | 0.175 | 0.169 | 2.28 | 2.19 |
+| High | Equal | 0.119 | 0.115 | 0.157 | 0.155 | 2.40 | 2.36 |
+| High | Stronger | 0.122 | 0.103 | 0.166 | 0.143 | 2.32 | 2.51 |
 
 **Home goals**
 
 | Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 1.03 | 1.33 | 0.93 | 1.29 | 0.57 | 1.16 |
-| Low | Equal | 1.58 | 1.66 | 1.25 | 1.44 | 0.63 | 1.05 |
-| Low | Stronger | 2.05 | 2.04 | 1.12 | 1.62 | 0.21 | 0.96 |
-| Middle | Weaker | 1.14 | 1.37 | 1.09 | 1.31 | 0.61 | 1.15 |
-| Middle | Equal | 1.47 | 1.66 | 1.17 | 1.44 | 0.69 | 1.04 |
-| Middle | Stronger | 1.99 | 2.01 | 1.36 | 1.61 | 0.39 | 0.98 |
-| High | Weaker | 1.12 | 1.35 | 1.06 | 1.29 | 0.93 | 1.15 |
-| High | Equal | 2.02 | 1.66 | 1.45 | 1.44 | 0.58 | 1.05 |
-| High | Stronger | 2.29 | 2.02 | 1.36 | 1.61 | 0.47 | 0.96 |
+| Low | Weaker | 1.03 | 1.39 | 0.93 | 1.40 | 0.57 | 1.32 |
+| Low | Equal | 1.58 | 1.72 | 1.25 | 1.58 | 0.63 | 1.21 |
+| Low | Stronger | 2.05 | 2.13 | 1.12 | 1.78 | 0.21 | 1.11 |
+| Middle | Weaker | 1.14 | 1.41 | 1.09 | 1.42 | 0.61 | 1.32 |
+| Middle | Equal | 1.47 | 1.71 | 1.17 | 1.57 | 0.69 | 1.21 |
+| Middle | Stronger | 1.99 | 2.06 | 1.36 | 1.76 | 0.39 | 1.14 |
+| High | Weaker | 1.12 | 1.37 | 1.06 | 1.39 | 0.93 | 1.32 |
+| High | Equal | 2.02 | 1.68 | 1.45 | 1.56 | 0.58 | 1.21 |
+| High | Stronger | 2.29 | 2.05 | 1.36 | 1.74 | 0.47 | 1.12 |
 
 **Away goals**
 
 | Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 2.05 | 1.74 | 1.43 | 1.49 | 0.94 | 1.03 |
-| Low | Equal | 1.29 | 1.39 | 1.05 | 1.32 | 0.56 | 1.13 |
-| Low | Stronger | 0.85 | 1.11 | 0.87 | 1.17 | 0.76 | 1.25 |
-| Middle | Weaker | 1.86 | 1.71 | 1.26 | 1.48 | 0.69 | 1.06 |
-| Middle | Equal | 1.19 | 1.40 | 1.04 | 1.32 | 0.76 | 1.13 |
-| Middle | Stronger | 1.13 | 1.15 | 1.00 | 1.19 | 0.85 | 1.24 |
-| High | Weaker | 1.82 | 1.74 | 1.33 | 1.49 | 0.87 | 1.03 |
-| High | Equal | 1.22 | 1.41 | 0.99 | 1.32 | 0.67 | 1.12 |
-| High | Stronger | 0.92 | 1.13 | 0.88 | 1.18 | 0.87 | 1.24 |
+| Low | Weaker | 2.05 | 1.83 | 1.43 | 1.64 | 0.94 | 1.19 |
+| Low | Equal | 1.29 | 1.47 | 1.05 | 1.44 | 0.56 | 1.28 |
+| Low | Stronger | 0.85 | 1.18 | 0.87 | 1.27 | 0.76 | 1.40 |
+| Middle | Weaker | 1.86 | 1.78 | 1.26 | 1.62 | 0.69 | 1.21 |
+| Middle | Equal | 1.19 | 1.46 | 1.04 | 1.44 | 0.76 | 1.28 |
+| Middle | Stronger | 1.13 | 1.20 | 1.00 | 1.29 | 0.85 | 1.40 |
+| High | Weaker | 1.82 | 1.78 | 1.33 | 1.61 | 0.87 | 1.19 |
+| High | Equal | 1.22 | 1.45 | 0.99 | 1.43 | 0.67 | 1.28 |
+| High | Stronger | 0.92 | 1.17 | 0.88 | 1.27 | 0.87 | 1.40 |
 
 **Typical gap between the rough fit and the Premier League, in standard errors**
 
 | Quantity | Mean | SD | Skewness |
 | --- | ---: | ---: | ---: |
 | Shots in a match, N | 1.0 | 4.2 | 1.7 |
-| Home share of shots, S | 4.5 | 2.4 | 1.5 |
-| xG of a home shot | 1.7 | 1.8 | 3.4 |
-| xG of an away shot | 2.1 | 2.5 | 2.4 |
-| Home goals | 2.1 | 4.7 | 3.2 |
-| Away goals | 2.1 | 3.8 | 2.1 |
+| Home share of shots, S | 4.5 | 2.0 | 1.4 |
+| xG of a home shot | 1.9 | 1.2 | 1.7 |
+| xG of an away shot | 1.3 | 1.7 | 1.1 |
+| Home goals | 2.4 | 6.5 | 4.1 |
+| Away goals | 2.4 | 5.3 | 2.9 |
 
 **Share of shots by xG**
 
 | xG | Premier League | Rough fit |
 | --- | --- | --- |
-| 0.00 to 0.04 | 37.4% | 38.3% |
-| 0.05 to 0.09 | 32.8% | 31.8% |
-| 0.10 to 0.14 | 11.5% | 12.3% |
-| 0.15 to 0.19 | 1.3% | 1.3% |
-| 0.20 to 0.29 | 2.3% | 1.7% |
-| 0.30 to 0.39 | 4.9% | 4.3% |
-| 0.40 to 0.49 | 3.8% | 4.0% |
-| 0.50 to 0.59 | 2.6% | 4.0% |
-| 0.60 to 0.69 | 1.4% | 1.7% |
-| 0.70 to 1.00 | 1.9% | 0.5% |
+| 0.00 to 0.04 | 37.4% | 37.1% |
+| 0.05 to 0.09 | 32.8% | 33.2% |
+| 0.10 to 0.14 | 11.5% | 12.9% |
+| 0.15 to 0.19 | 1.3% | 0.6% |
+| 0.20 to 0.29 | 2.3% | 3.2% |
+| 0.30 to 0.39 | 4.9% | 3.1% |
+| 0.40 to 0.49 | 3.8% | 3.6% |
+| 0.50 to 0.59 | 2.6% | 3.1% |
+| 0.60 to 0.69 | 1.4% | 1.9% |
+| 0.70 to 1.00 | 1.9% | 1.2% |
 
-Of the real shots, 1.3% have an xG that the model gives to fewer than one shot in a million.
+In the rough fit, the xG of an ordinary chance moves in steps of 1/94, or 0.011, and that of a big chance in steps of 1/21, or 0.048.
 <!-- table B.1 end -->
 
-The model spreads the shots over the xG values much like the Premier League does. The main gap is at the top: the model gives too few shots above 0.7, where penalties are, and too many between 0.5 and 0.6. The mean xG of a shot fits fairly well, but its standard deviation and skewness are somewhat too low, for the same reason.
+The model spreads the shots over the xG values much like the Premier League does. The main gaps are among the big chances: the model gives too few shots between 0.3 and 0.4 and above 0.7, where penalties are, and too many between 0.2 and 0.3. The mean, standard deviation and skewness of the xG of a shot all fit fairly well.
 
-The big chances make this spread possible. Their marked set has only 7 balls, 6 of them red, so the balls the teams draw decide most of the xG, and it varies a lot from one big chance to the next.
+The big chances make this spread possible. Their shot urn holds only 21 balls, so each red ball in the shooting team's surplus raises the xG by almost 0.05, and the xG varies a lot from one big chance to the next.
 
 The home share of shots fits less well. It moves less with the teams' strength in the model than in the Premier League, because the same red balls also decide the xG, which moves less with strength.
 
@@ -276,69 +276,69 @@ The tables give the numbers. A matchup is given by the red balls in the two skil
 
 | Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.099 | 0.099 | 0.098 | 0.098 | 2.10 | 2.11 |
-| Low | Equal | 0.113 | 0.113 | 0.108 | 0.108 | 1.77 | 1.77 |
-| Low | Stronger | 0.127 | 0.127 | 0.116 | 0.116 | 1.50 | 1.51 |
-| Middle | Weaker | 0.117 | 0.117 | 0.111 | 0.111 | 1.68 | 1.68 |
-| Middle | Equal | 0.131 | 0.131 | 0.118 | 0.119 | 1.44 | 1.43 |
-| Middle | Stronger | 0.145 | 0.145 | 0.126 | 0.125 | 1.23 | 1.23 |
-| High | Weaker | 0.133 | 0.133 | 0.120 | 0.120 | 1.40 | 1.40 |
-| High | Equal | 0.147 | 0.147 | 0.126 | 0.126 | 1.20 | 1.21 |
-| High | Stronger | 0.161 | 0.161 | 0.132 | 0.132 | 1.03 | 1.03 |
+| Low | Weaker | 0.112 | 0.111 | 0.125 | 0.124 | 2.21 | 2.22 |
+| Low | Equal | 0.129 | 0.128 | 0.138 | 0.138 | 1.86 | 1.86 |
+| Low | Stronger | 0.146 | 0.145 | 0.149 | 0.149 | 1.58 | 1.59 |
+| Middle | Weaker | 0.133 | 0.133 | 0.141 | 0.141 | 1.77 | 1.77 |
+| Middle | Equal | 0.150 | 0.150 | 0.152 | 0.152 | 1.52 | 1.51 |
+| Middle | Stronger | 0.167 | 0.167 | 0.162 | 0.161 | 1.30 | 1.30 |
+| High | Weaker | 0.152 | 0.152 | 0.153 | 0.153 | 1.48 | 1.48 |
+| High | Equal | 0.169 | 0.169 | 0.162 | 0.162 | 1.28 | 1.28 |
+| High | Stronger | 0.187 | 0.186 | 0.171 | 0.171 | 1.09 | 1.10 |
 
 **xG of an away shot**
 
 | Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.111 | 0.111 | 0.107 | 0.107 | 1.82 | 1.82 |
-| Low | Equal | 0.098 | 0.098 | 0.097 | 0.097 | 2.15 | 2.16 |
-| Low | Stronger | 0.085 | 0.084 | 0.086 | 0.085 | 2.59 | 2.61 |
-| Middle | Weaker | 0.128 | 0.128 | 0.118 | 0.118 | 1.48 | 1.48 |
-| Middle | Equal | 0.115 | 0.115 | 0.110 | 0.109 | 1.73 | 1.74 |
-| Middle | Stronger | 0.102 | 0.101 | 0.101 | 0.100 | 2.03 | 2.04 |
-| High | Weaker | 0.145 | 0.145 | 0.126 | 0.126 | 1.24 | 1.23 |
-| High | Equal | 0.131 | 0.131 | 0.119 | 0.119 | 1.44 | 1.43 |
-| High | Stronger | 0.118 | 0.118 | 0.112 | 0.112 | 1.66 | 1.66 |
+| Low | Weaker | 0.126 | 0.126 | 0.136 | 0.136 | 1.92 | 1.92 |
+| Low | Equal | 0.110 | 0.110 | 0.124 | 0.123 | 2.26 | 2.27 |
+| Low | Stronger | 0.094 | 0.094 | 0.109 | 0.108 | 2.73 | 2.74 |
+| Middle | Weaker | 0.147 | 0.147 | 0.151 | 0.151 | 1.56 | 1.56 |
+| Middle | Equal | 0.130 | 0.130 | 0.140 | 0.140 | 1.82 | 1.83 |
+| Middle | Stronger | 0.114 | 0.114 | 0.128 | 0.128 | 2.13 | 2.14 |
+| High | Weaker | 0.166 | 0.167 | 0.162 | 0.162 | 1.31 | 1.31 |
+| High | Equal | 0.150 | 0.150 | 0.152 | 0.153 | 1.52 | 1.51 |
+| High | Stronger | 0.134 | 0.134 | 0.142 | 0.142 | 1.75 | 1.75 |
 
 **Home goals**
 
 | Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 1.17 | 1.15 | 1.31 | 1.30 | 1.41 | 1.41 |
-| Low | Equal | 1.69 | 1.68 | 1.58 | 1.58 | 1.15 | 1.15 |
-| Low | Stronger | 2.27 | 2.25 | 1.82 | 1.80 | 0.95 | 0.93 |
-| Middle | Weaker | 1.37 | 1.38 | 1.45 | 1.45 | 1.34 | 1.31 |
-| Middle | Equal | 1.89 | 1.88 | 1.70 | 1.70 | 1.11 | 1.12 |
-| Middle | Stronger | 2.47 | 2.46 | 1.93 | 1.92 | 0.93 | 0.93 |
-| High | Weaker | 1.55 | 1.55 | 1.56 | 1.56 | 1.28 | 1.26 |
-| High | Equal | 2.07 | 2.08 | 1.80 | 1.81 | 1.08 | 1.06 |
-| High | Stronger | 2.66 | 2.65 | 2.02 | 2.02 | 0.91 | 0.92 |
+| Low | Weaker | 1.32 | 1.30 | 1.44 | 1.42 | 1.40 | 1.41 |
+| Low | Equal | 1.92 | 1.91 | 1.74 | 1.74 | 1.14 | 1.13 |
+| Low | Stronger | 2.60 | 2.59 | 2.02 | 2.01 | 0.94 | 0.91 |
+| Middle | Weaker | 1.56 | 1.57 | 1.60 | 1.59 | 1.33 | 1.29 |
+| Middle | Equal | 2.16 | 2.16 | 1.89 | 1.90 | 1.10 | 1.12 |
+| Middle | Stronger | 2.85 | 2.84 | 2.15 | 2.13 | 0.92 | 0.90 |
+| High | Weaker | 1.78 | 1.77 | 1.73 | 1.73 | 1.27 | 1.25 |
+| High | Equal | 2.39 | 2.40 | 2.01 | 2.02 | 1.07 | 1.06 |
+| High | Stronger | 3.08 | 3.07 | 2.26 | 2.26 | 0.90 | 0.91 |
 
 **Away goals**
 
 | Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 1.46 | 1.46 | 1.52 | 1.52 | 1.30 | 1.31 |
-| Low | Equal | 0.98 | 0.99 | 1.24 | 1.25 | 1.61 | 1.60 |
-| Low | Stronger | 0.60 | 0.60 | 0.95 | 0.95 | 2.03 | 2.03 |
-| Middle | Weaker | 1.70 | 1.70 | 1.66 | 1.66 | 1.22 | 1.23 |
-| Middle | Equal | 1.21 | 1.22 | 1.39 | 1.40 | 1.48 | 1.48 |
-| Middle | Stronger | 0.81 | 0.82 | 1.12 | 1.13 | 1.80 | 1.79 |
-| High | Weaker | 1.93 | 1.93 | 1.77 | 1.78 | 1.16 | 1.17 |
-| High | Equal | 1.42 | 1.43 | 1.52 | 1.53 | 1.38 | 1.36 |
-| High | Stronger | 1.00 | 1.00 | 1.26 | 1.26 | 1.66 | 1.61 |
+| Low | Weaker | 1.66 | 1.65 | 1.68 | 1.68 | 1.29 | 1.31 |
+| Low | Equal | 1.11 | 1.11 | 1.36 | 1.36 | 1.61 | 1.58 |
+| Low | Stronger | 0.67 | 0.67 | 1.03 | 1.03 | 2.03 | 2.00 |
+| Middle | Weaker | 1.95 | 1.94 | 1.84 | 1.85 | 1.21 | 1.21 |
+| Middle | Equal | 1.38 | 1.38 | 1.54 | 1.55 | 1.47 | 1.46 |
+| Middle | Stronger | 0.91 | 0.92 | 1.23 | 1.23 | 1.80 | 1.79 |
+| High | Weaker | 2.21 | 2.21 | 1.98 | 1.99 | 1.14 | 1.17 |
+| High | Equal | 1.63 | 1.64 | 1.69 | 1.70 | 1.37 | 1.35 |
+| High | Stronger | 1.14 | 1.14 | 1.39 | 1.39 | 1.65 | 1.59 |
 
 **Probability of the result**
 
 | Combined strength | Home team | Home win, formula | Home win, simulation | Draw, formula | Draw, simulation | Away win, formula | Away win, simulation |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.352 | 0.348 | 0.203 | 0.203 | 0.445 | 0.449 |
-| Low | Equal | 0.528 | 0.527 | 0.194 | 0.195 | 0.278 | 0.279 |
-| Low | Stronger | 0.698 | 0.697 | 0.157 | 0.156 | 0.146 | 0.147 |
-| Middle | Weaker | 0.361 | 0.364 | 0.178 | 0.176 | 0.461 | 0.459 |
-| Middle | Equal | 0.523 | 0.523 | 0.172 | 0.174 | 0.304 | 0.303 |
-| Middle | Stronger | 0.681 | 0.680 | 0.144 | 0.147 | 0.175 | 0.174 |
-| High | Weaker | 0.367 | 0.365 | 0.161 | 0.161 | 0.472 | 0.474 |
-| High | Equal | 0.520 | 0.521 | 0.157 | 0.154 | 0.324 | 0.325 |
-| High | Stronger | 0.668 | 0.668 | 0.134 | 0.135 | 0.198 | 0.197 |
+| Low | Weaker | 0.361 | 0.356 | 0.181 | 0.183 | 0.458 | 0.460 |
+| Low | Equal | 0.545 | 0.544 | 0.172 | 0.171 | 0.283 | 0.285 |
+| Low | Stronger | 0.719 | 0.718 | 0.136 | 0.136 | 0.145 | 0.146 |
+| Middle | Weaker | 0.369 | 0.373 | 0.158 | 0.156 | 0.473 | 0.471 |
+| Middle | Equal | 0.538 | 0.538 | 0.152 | 0.152 | 0.310 | 0.310 |
+| Middle | Stronger | 0.700 | 0.699 | 0.125 | 0.126 | 0.175 | 0.175 |
+| High | Weaker | 0.375 | 0.374 | 0.141 | 0.141 | 0.484 | 0.485 |
+| High | Equal | 0.533 | 0.533 | 0.138 | 0.135 | 0.329 | 0.332 |
+| High | Stronger | 0.687 | 0.685 | 0.116 | 0.117 | 0.198 | 0.198 |
 <!-- table B.4 end -->

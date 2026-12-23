@@ -72,10 +72,10 @@ def parameter_values(name: str) -> dict[str, int]:
         "b": s["big_chance_margin"],
         "K_a": s["attacker_draws"],
         "K_d": s["defender_draws"],
-        "X_o": s["ordinary_marked_red"] + s["ordinary_marked_white"],
-        "x_o": s["ordinary_marked_red"],
-        "X_b": s["big_chance_marked_red"] + s["big_chance_marked_white"],
-        "x_b": s["big_chance_marked_red"],
+        "X_o": s["ordinary_urn_size"],
+        "x_o": s["ordinary_urn_red"],
+        "X_b": s["big_chance_urn_size"],
+        "x_b": s["big_chance_urn_red"],
     }
 
 
@@ -97,12 +97,12 @@ def set_up_table() -> str:
         "m_t": "Red balls among them",
         "K_s": "Balls each team draws to decide who shoots",
         "b": "Red balls the shooting team must win by for a big chance",
-        "K_a": "Balls the shooting team draws for its shot urn",
-        "K_d": "Balls the defending team draws to remove red balls",
-        "X_o": "Marked balls for an ordinary chance",
-        "x_o": "Red balls among them",
-        "X_b": "Marked balls for a big chance",
-        "x_b": "Red balls among them",
+        "K_a": "Balls the shooting team draws to decide how good the chance is",
+        "K_d": "Balls the defending team draws against it",
+        "X_o": "Balls in the shot urn for an ordinary chance",
+        "x_o": "Red balls among them to begin with",
+        "X_b": "Balls in the shot urn for a big chance",
+        "x_b": "Red balls among them to begin with",
     }
     values = parameter_values("example")
     rows = [[meaning, f"${symbol}$", str(values[symbol])] for symbol, meaning in meanings.items()]
@@ -274,7 +274,7 @@ def xg_table() -> str:
     Returns
     -------
     str
-        The table as Markdown, and a sentence on the values the model hardly ever gives.
+        The table as Markdown, and a sentence on the steps between the model's xG values.
 
     """
     shares = pd.read_csv("results/chapter4/xg_shares.csv")
@@ -285,9 +285,13 @@ def xg_table() -> str:
         rows.append([f"{low / 100:.2f} to {high / 100:.2f}", f"{real:.1%}", f"{model:.1%}"])
     table = markdown_table("Share of shots by xG", ["xG", "Premier League", "Rough fit"], rows)
 
-    one_in_a_million = 1e-6
-    rare = shares.loc[shares["rough_fit"] < one_in_a_million, "premier_league"].sum()
-    sentence = f"Of the real shots, {rare:.1%} have an xG that the model gives to fewer than one shot in a million."
+    s = parameter_values("rough_fit")
+    ordinary_step = f"1/{s['X_o']}, or {1 / s['X_o']:.3f}"
+    big_chance_step = f"1/{s['X_b']}, or {1 / s['X_b']:.3f}"
+    sentence = (
+        f"In the rough fit, the xG of an ordinary chance moves in steps of {ordinary_step}, "
+        f"and that of a big chance in steps of {big_chance_step}."
+    )
     return f"{table}\n\n{sentence}"
 
 

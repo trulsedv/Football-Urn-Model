@@ -253,11 +253,11 @@ def xg_values(s: dict[str, int], kind: str) -> np.ndarray:
         The values g(k_a, k_d), with k_a as rows and k_d as columns.
 
     """
-    red, white = s[f"{kind}_marked_red"], s[f"{kind}_marked_white"]
+    size, red = s[f"{kind}_urn_size"], s[f"{kind}_urn_red"]
     k_a = np.arange(s["attacker_draws"] + 1)[:, np.newaxis]
     k_d = np.arange(s["defender_draws"] + 1)
-    c = np.minimum(k_a, k_d)
-    return (red + k_a - c) / (red + white + s["attacker_draws"] - c)
+    surplus = np.maximum(k_a - k_d, 0)
+    return np.minimum(red + surplus, size - 1) / size
 
 
 def result_given_match_urns(given_urns: dict[str, tuple[np.ndarray, np.ndarray]], n: int) -> np.ndarray:
