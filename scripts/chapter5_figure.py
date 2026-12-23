@@ -1,4 +1,4 @@
-"""Draw chapter 5's figures: the tiny case (M2A), and the season and its average (M2B).
+"""Draw chapter 5's figures: the tiny case (M2A), the season and its average (M2B), and the figure of appendix B.5.
 
 Reads what the other chapter5 scripts wrote to results/chapter5, and writes the figures to docs/book/figures. Saving a
 PNG needs Chrome or Chromium on the computer:
@@ -15,10 +15,11 @@ from plotly.subplots import make_subplots
 
 
 def main() -> None:
-    """Draw the three figures."""
+    """Draw the four figures."""
     draw_tiny_case()
     draw_season()
     draw_season_average()
+    draw_signals()
 
 
 def draw_tiny_case() -> None:
@@ -127,6 +128,42 @@ def draw_season_average() -> None:
             figure.add_trace(line, *place)
     line_up_axes(figure)
     save(figure, "5-season-average", height=1300)
+
+
+def draw_signals() -> None:
+    """Draw one team's true skill and estimate through ten seasons, with its points and expected points."""
+    signals = pd.read_csv("results/chapter5/signals.csv")
+    matches = signals["matches"]
+    figure = make_subplots(specs=[[{"secondary_y": True}]])
+    add_band(figure, signals, "#b9d4f5", (1, 1), name="Estimate, 80% interval")
+
+    points = [
+        ("points", "#404040", "Points"),
+        ("shot_points", "#c2347a", "Expected points from shots and estimate"),
+        ("urn_points", "#1baf7a", "Expected points from match urn"),
+    ]
+    for column, color, name in points:
+        each = go.Scatter(x=matches, y=signals[column], mode="markers", showlegend=False)
+        each.marker = {"color": color, "size": 6, "opacity": 0.2}
+        average = go.Scatter(x=matches, y=signals[column].rolling(5).mean(), mode="lines", name=name)
+        average.line = {"color": color, "width": 1.5}
+        figure.add_traces([each, average], secondary_ys=[True, True])
+    for column, color, width, name in (("middle", "#257de0", 4, "Estimate"), ("true", "#f47230", 5, "True skill")):
+        line = go.Scatter(x=matches, y=signals[column], mode="lines", line={"color": color, "width": width}, name=name)
+        figure.add_trace(line)
+
+    for season in range(1, 10):
+        figure.add_vline(x=38 * season, line={"color": "#8a8a8a", "dash": "dot", "width": 1})
+    middle_of_season = [38 * season + 19 for season in range(10)]
+    figure.update_xaxes(tickvals=middle_of_season, ticktext=list(range(1, 11)), range=[-2, 382])
+    figure.update_xaxes(title_text="Season (dots: each match; thin lines: average of five matches)")
+
+    # Equal heights mean equal skill: against an average team, 900 red balls give 0.68 points and 1070 give 2.19.
+    figure.update_yaxes(title_text="Red balls in the skill pool", range=[812, 1177], secondary_y=False)
+    figure.update_yaxes(title_text="Points per match", range=[-0.12, 3.12], dtick=1, secondary_y=True)
+    figure.update_yaxes(showgrid=False, secondary_y=True)
+    figure.update_layout(legend_traceorder="reversed")
+    save(figure, "B5-signals", height=850)
 
 
 def season_panels(teams: np.ndarray) -> go.Figure:
