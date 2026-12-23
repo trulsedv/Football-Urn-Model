@@ -95,18 +95,18 @@ def starting_parameters() -> dict[str, int]:
         "who_shoots_draws": 6,
         # Set from the mean number of shots.
         "tempo_urn_red": 25,
-        # Searched. The search starts from the result of trials with a pool of 500 balls.
-        "red_min": 990,
-        "red_max": 1089,
-        "match_urn_size": 112,
-        "home_balls": 4,
+        # Searched. The search starts from the result of trials.
+        "red_min": 940,
+        "red_max": 1030,
+        "match_urn_size": 110,
+        "home_balls": 3,
         "big_chance_margin": 3,
-        "attacker_draws": 32,
-        "defender_draws": 28,
-        "ordinary_marked_red": 1,
-        "ordinary_marked_white": 62,
-        "big_chance_marked_red": 6,
-        "big_chance_marked_white": 1,
+        "attacker_draws": 30,
+        "defender_draws": 26,
+        "ordinary_urn_size": 90,
+        "ordinary_urn_red": 2,
+        "big_chance_urn_size": 20,
+        "big_chance_urn_red": 5,
     }
 
 
@@ -169,20 +169,21 @@ def search_moves() -> list[dict[str, int]]:
         {"attacker_draws": 1},
         {"defender_draws": 1},
         {"attacker_draws": 1, "defender_draws": 1},
-        {"ordinary_marked_red": 1},
-        {"ordinary_marked_white": 1},
-        {"big_chance_marked_red": 1},
-        {"big_chance_marked_white": 1},
-        {"big_chance_marked_red": 1, "big_chance_marked_white": 1},
+        {"ordinary_urn_size": 1},
+        {"ordinary_urn_red": 1},
+        {"ordinary_urn_size": 30, "ordinary_urn_red": 1},
+        {"big_chance_urn_size": 1},
+        {"big_chance_urn_red": 1},
+        {"big_chance_urn_size": 1, "big_chance_urn_red": 1},
         {"match_urn_size": 10, "home_balls": 1},
-        {"attacker_draws": 3, "defender_draws": 3, "ordinary_marked_white": 6, "big_chance_marked_red": 1},
+        {"attacker_draws": 1, "defender_draws": 1, "ordinary_urn_size": 3, "big_chance_urn_size": 1},
     ]
     steps = [30, -30, 10, -10, 3, -3, 1, -1]
     return [{name: change * step for name, change in move.items()} for step in steps for move in moves]
 
 
 def is_allowed(s: dict[str, int]) -> bool:
-    """Check that the parameters follow chapter 4's rules.
+    """Check that the parameters keep the limits of section 4.2.
 
     Parameters
     ----------
@@ -202,6 +203,10 @@ def is_allowed(s: dict[str, int]) -> bool:
         and s["match_urn_size"] <= s["skill_pool_size"]
         and s["big_chance_margin"] <= s["who_shoots_draws"]
         and largest_draw <= s["match_urn_size"]
+        and s["ordinary_urn_red"] < s["ordinary_urn_size"]
+        and s["big_chance_urn_red"] < s["big_chance_urn_size"]
+        # The big chance's shot urn has the larger share of red balls.
+        and s["ordinary_urn_red"] * s["big_chance_urn_size"] < s["big_chance_urn_red"] * s["ordinary_urn_size"]
     )
 
 

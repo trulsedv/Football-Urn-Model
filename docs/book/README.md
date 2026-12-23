@@ -86,20 +86,22 @@ item below is to be decided or done as the chapters are written.
   numerically is enough everywhere. If numerically is enough, drop the list of closed forms under chapter 8 below.
 - [x] **Rerun the rough fit after the redraw rule.** Done by the rough fit of appendix B.1.
 - [ ] **Notation.** Chapter 4 uses a revised set of symbols: $K$ and $k$ for drawn balls and the red among them, $X$
-  and $x$ for marked balls, subscripts $s$, $a$ and $d$ for the shot, attack and defence draws, $N$ for shots, $p_t$
+  and $x$ for the balls in a shot urn, subscripts $s$, $a$ and $d$ for the shot, attack and defence draws, $N$ for shots, $p_t$
   for the shot probability per round, and $H$ and $A$ for home and away. Rename the symbols in the README,
   `design.md`, `considerations.md` and the code comments to match, or drop them there. Chapter 5 adds $D$, $\ell_H$,
   $\ell_A$, $L$, $\pi$, $u_r$, $w$, $G$ and $\sigma$, and appendix A adds $W$ and $\Lambda$; include them in the
   sweep. The drift kernel is $G$, so that it does not clash with $K_s$, $K_a$ and $K_d$. Appendix C lists every symbol of
   chapters 4 to 7; keep it up to date, and resolve its clashes: $G$ for both the drift and the goals, $\sigma$ and
   $\mu$ for both the drift spread or mean shot count and the xG moments of 4.5, $g$ for both the xG function of 4.5
-  and the home goals of 6.4, $c$ for both the cancelled balls and a shot count in 6.2, and $b$ for both the big-chance
-  margin and a bin in 7.4.
+  and the home goals of 6.4, and $b$ for both the big-chance margin and a bin in 7.4.
 
 ## To do: open points from chapter 5 onwards
 
 - [x] **Rule for observed xG** (section 5.5). Decided: split between the two neighbouring values, weighted by
   distance; values outside the range count as the nearest end value.
+- [ ] **Rule for observed xG, one kind of chance at a time** (section 5.5). With the shot urn of fixed size, the values
+  of ordinary and big chances lie on two separate scales that overlap. Compare a real xG with each scale on its own,
+  and add the two probabilities, instead of taking the two nearest values of both scales mixed together.
 - [ ] **The simulated check** (appendix B.3). Needs inference code: the lookup table of appendix A, the update and
   the drift. $\sigma$ is now trained with the other parameters (section 7.7), so the check only verifies it, and
   tests the assumption of independent skills of section 5.6.
@@ -122,6 +124,17 @@ item below is to be decided or done as the chapters are written.
   match's tempo urn from a larger pool, as in `docs/considerations.md`, could. Kept as a known limitation for now.
 - [ ] **Check script for chapter 6.** Once the prediction code exists, check the predicted shot counts, xG and
   result probabilities of chapter 6 against many simulated matches, as `scripts/check_chapter5.py` does for chapter 5.
+- [ ] **Live probabilities** (chapter 6). The probability of each result while a match is being played, from the score,
+  the time left and the two teams' estimated skill. It is the calculation of section 6.4, started from the current goal
+  difference and run over the rounds that are left. The shots so far in the match are not used to update the skill or
+  the form on the day; that is outside the scope of this project.
+- [ ] **Known limitations to write up** (chapter 10), in addition to those listed in `docs/report-outline.md`:
+  - A goal does not change how the teams play. A team that is behind often attacks more in real football, and the
+    inference reads its extra shots as higher skill.
+  - Every shot is a separate draw. In real football several shots can come from the same attack, where a goal from one
+    would have prevented the next. The model counts each of them in full.
+  - Skill is expected to change at random from match to match. If a team keeps getting better or worse for a long time,
+    the estimate falls behind and its interval is too narrow.
 - [ ] **Mark the finishing assumption.** Section 7.9 refers to "the assumption of section 4.7", that finishing is
   chance given the xG, but section 4.7 states it as a rule without the "**Assumption**" marker. Part of marking
   chapters 3 and 4's assumptions (below); then 7.9 points to the marked paragraph.
@@ -133,8 +146,8 @@ item below is to be decided or done as the chapters are written.
   should mark theirs the same way when they are revised.
 - [x] **Where resolution against variance goes.** Its own section in chapter 8. It is a design trade-off, so it is
   kept apart from the mismatch section, which takes the variance gaps found by the fit and feeds chapter 10.
-- [x] **xG for every two decimals.** Nearly done in the rough fit (appendix B.1): 1.3% of real shots have an xG that the model almost never gives. Set up the shot urns so that they can produce every two-decimal xG value within
-  a range. Belongs with resolution against variance, and makes the rule of section 5.5 matter less.
+- [x] **xG for every two decimals.** Replaced by the shot urn of fixed size (section 4.6): the xG of each kind of chance
+  moves in equal steps, given in appendix B.1, so there are no gaps to fill.
 - [ ] **xG of 0.00** (chapter 8). Real data has many shots with an xG of 0.00, which the rule of section 5.5 counts
   as the lowest model value. Check how many there are, and make the model's list of values reach close to zero.
 

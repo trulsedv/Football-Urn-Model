@@ -22,7 +22,7 @@ The book's symbol for each name (section 4.2):
 | `attacker_draws` | $K_a$ |
 | `defender_draws` | $K_d$ |
 | `big_chance_margin` | $b$ |
-| `ordinary_marked_red` | $x_o$ |
-| `ordinary_marked_white` | $X_o - x_o$ |
-| `big_chance_marked_red` | $x_b$ |
-| `big_chance_marked_white` | $X_b - x_b$ |
+| `ordinary_urn_size` | $X_o$ |
+| `ordinary_urn_red` | $x_o$ |
+| `big_chance_urn_size` | $X_b$ |
+| `big_chance_urn_red` | $x_b$ |
