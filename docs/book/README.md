@@ -124,6 +124,17 @@ item below is to be decided or done as the chapters are written.
   match's tempo urn from a larger pool, as in `docs/considerations.md`, could. Kept as a known limitation for now.
 - [ ] **Check script for chapter 6.** Once the prediction code exists, check the predicted shot counts, xG and
   result probabilities of chapter 6 against many simulated matches, as `scripts/check_chapter5.py` does for chapter 5.
+- [ ] **Live probabilities** (chapter 6). The probability of each result while a match is being played, from the score,
+  the time left and the two teams' estimated skill. It is the calculation of section 6.4, started from the current goal
+  difference and run over the rounds that are left. The shots so far in the match are not used to update the skill or
+  the form on the day; that is outside the scope of this project.
+- [ ] **Known limitations to write up** (chapter 10), in addition to those listed in `docs/report-outline.md`:
+  - A goal does not change how the teams play. A team that is behind often attacks more in real football, and the
+    inference reads its extra shots as higher skill.
+  - Every shot is a separate draw. In real football several shots can come from the same attack, where a goal from one
+    would have prevented the next. The model counts each of them in full.
+  - Skill is expected to change at random from match to match. If a team keeps getting better or worse for a long time,
+    the estimate falls behind and its interval is too narrow.
 - [ ] **Mark the finishing assumption.** Section 7.9 refers to "the assumption of section 4.7", that finishing is
   chance given the xG, but section 4.7 states it as a rule without the "**Assumption**" marker. Part of marking
   chapters 3 and 4's assumptions (below); then 7.9 points to the marked paragraph.
