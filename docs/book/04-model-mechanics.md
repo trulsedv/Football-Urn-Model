@@ -50,7 +50,7 @@ The numbers below are the parameters of the model. They are the same whichever t
 
 A capital letter counts balls, and the same small letter counts the red ones among them, except for the rounds $n$ and the margin $b$.
 
-The parameters must keep these limits, so that every step can be played:
+The parameters must keep these limits, so that the game works as section 4.1 describes:
 
 - No draw takes more balls than its urn holds: $M_u \le M_s$, and $K_s$, $K_a$ and $K_d$ are at most $M_u$.
 - The margin can be reached: $1 \le b \le K_s$.
