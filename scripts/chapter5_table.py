@@ -1,4 +1,4 @@
-"""Write chapter 5's table and the numbers of its checks into the book.
+"""Write chapter 5's table, the numbers of its checks and the table of appendix B.5 into the book.
 
 Computes no model values itself: it only reads what the other chapter5 scripts wrote to results/chapter5:
 
@@ -11,10 +11,11 @@ from scripts.chapter4_table import markdown_table, write_between_markers
 
 
 def main() -> None:
-    """Write the table and the sentence into the chapter."""
+    """Write the tables and the sentence into the book."""
     chapter = "docs/book/05-inference.md"
     write_between_markers([check_sentence()], chapter, "check 5.9")
     write_between_markers([coverage_table()], chapter, "table 5.11")
+    write_between_markers([places_table()], "docs/book/B-starting-point-and-checks.md", "table B.5")
 
 
 def check_sentence() -> str:
@@ -61,6 +62,21 @@ def coverage_table() -> str:
         "76 matches",
     ]
     return markdown_table("Share of true skills inside the 80% interval", header, rows)
+
+
+def places_table() -> str:
+    """Lay out the team's place in the league in each season of appendix B.5.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    places = pd.read_csv("results/chapter5/places.csv").round(0).astype(int)
+    header = ["Season", "Points", "Points its skill would give", "Place by points", "Place by true skill"]
+    rows = places.astype(str).to_numpy().tolist()
+    return markdown_table("The team's ten seasons", header, rows)
 
 
 if __name__ == "__main__":

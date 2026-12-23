@@ -21,7 +21,7 @@ following it or pointing to it.
 | 9 | Use | – | Not started |
 | 10 | Known limitations | – | Not started |
 | A | Appendix: computation | [A-computation.md](A-computation.md) | A.1 and A.2 ready for review; A.3 draft |
-| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.2 and B.3 are plans |
+| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.5 ready for review; B.2 and B.3 are plans |
 | C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft, not verified |
 
 Every chapter is an unverified draft until its milestone in [the milestone plan](../milestone-plan.md) is done: then

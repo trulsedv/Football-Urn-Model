@@ -1,12 +1,12 @@
 # Appendix B. Starting point and checks on simulated data
 
-> **Partly verified.** B.1 and B.4 are verified. B.2 and B.3 are plans. See the status table in [README.md](README.md).
+> **Partly verified.** B.1 and B.4 are verified. B.5 is ready for review. B.2 and B.3 are plans. See the status table in [README.md](README.md).
 
 This appendix holds the work that supports the fit without being part of it: the rough fit that gives the starting
 point, two checks on simulated data, and the averages that the comparisons in this book are built on. Simulated matches come from the model itself, so they cannot fit it to real
 football. They can show what the method recovers when the model is right by construction.
 
-Sections B.1 and B.4 are written. For B.2 and B.3 only the plan is given, and the to-dos are in `docs/book/README.md`.
+Sections B.1, B.4 and B.5 are written. For B.2 and B.3 only the plan is given, and the to-dos are in `docs/book/README.md`.
 
 ## B.1 The rough fit
 
@@ -342,3 +342,46 @@ The tables give the numbers. A matchup is given by the red balls in the two skil
 | High | Equal | 0.520 | 0.521 | 0.157 | 0.154 | 0.324 | 0.325 |
 | High | Stronger | 0.668 | 0.668 | 0.134 | 0.135 | 0.198 | 0.197 |
 <!-- table B.4 end -->
+
+## B.5 How noisy the signals of skill are
+
+This section shows how much luck there is in everything that tells us about a team's skill. One team is followed through ten simulated seasons, where its true skill is known. The estimate comes from the inference of chapter 5, with the rough-fit parameters and $\sigma = 0.002$.
+
+The team's skill is constant in the first season, and then rises and falls twice. It goes between 1024 and 948 red balls, which is about 3rd and 17th place among the other nineteen teams. Their skill changes too, along the same kind of curves as in section 5.10.
+
+The estimate and the true skill are compared with three signals:
+
+- **Points** are what the team got.
+- **Expected points from the match urn** are what the two match urns of a match would give on average, by the formulas of B.4. They include the luck of the day's form, but no luck in the match itself. Nobody can see them in real football.
+- **Expected points from the shots and the estimate** remove the luck of whether a shot goes in. The real match is followed shot by shot. With the probability given by its xG, each shot could have ended the other way. Then the match would have continued differently, so the later shots no longer count. The rest of that match is filled in with the goals that the two teams' estimates from before the match lead us to expect, Poisson distributed over the time left. The expected points are the average over the real match and all these alternatives.
+
+![One team's true skill, estimate, points and expected points through ten seasons](figures/B5-signals.png)
+
+Orange is the true skill and blue is the estimate, read on the left axis. The signals are read on the right axis. The axes are lined up so that equal heights mean equal skill: a team with that many red balls would average that many points against an average team.
+
+Points are by far the noisiest signal. Over five matches, the team averages anything from 0 to 3 points per match. Not even a whole season is enough to even out the luck, as the table shows. In season 3 the team has the third best skill but finishes eighth, and in season 10 it has the twelfth best and finishes fifth.
+
+<!-- table B.5 start -->
+**The team's ten seasons**
+
+| Season | Points | Points its skill would give | Place by points | Place by true skill |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 66 | 53 | 7 | 9 |
+| 2 | 54 | 62 | 10 | 6 |
+| 3 | 59 | 64 | 8 | 3 |
+| 4 | 49 | 49 | 13 | 13 |
+| 5 | 46 | 41 | 13 | 18 |
+| 6 | 64 | 54 | 7 | 10 |
+| 7 | 81 | 65 | 1 | 2 |
+| 8 | 67 | 58 | 5 | 9 |
+| 9 | 44 | 42 | 16 | 17 |
+| 10 | 60 | 46 | 5 | 12 |
+<!-- table B.5 end -->
+
+Even the match urn is a noisy signal. In a single match, its expected points are typically 0.64 away from what the true skill would give, against 1.35 for the points. In the first season the skill never changes, and still the average over five matches moves between 0.9 and 2.2, while the changing opponents alone would only move it between 1.1 and 1.7. In this model, a run of good or bad form can be nothing but luck.
+
+Expected points from the shots and the estimate are calmer, but late. They are typically only 0.36 away from what the true skill would give. That is not because the shots say more than the match urn, but because the estimate builds on all the earlier matches. For the same reason they fall behind when the skill changes: on average they are 0.06 too low while it rises, and 0.10 too high while it falls. The match urn has no such delay.
+
+The estimate has the same two faults, an error and a delay. The error comes from the luck in the signals: in the first season it is on average 21 red balls too high, because the team happens to draw good match urns. The delay comes from the inference being careful. A few good matches can just as well be luck, so it has to see more of them before it moves far. On average the estimate is 8 red balls too low while the skill rises, and 10 too high while it falls.
+
+The estimate can therefore never follow the true skill exactly. A larger $\sigma$ would shorten the delay, but the estimate would then follow more of the luck. The 80% interval holds the true skill in 73% of the matches here. That is less than it should be, because the inference expects skill to change at random from match to match, while this team's skill keeps moving the same way for more than two seasons at a time.
