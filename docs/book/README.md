@@ -53,6 +53,24 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
 - **Theory, then doing.** Chapter 7 decides how the fit works and which parameters are fixed by design; chapter 8
   only runs it, states the fixed values and reports the numbers.
 
+## To do: Premier League data split by game state
+
+Before the model gets a rule for the score, the Premier League data must show whether it needs one. Splitting each of
+the nine groups of matches in appendix B.1 by whether the home team leads, the score is level or the away team leads
+gives 27 cells.
+
+Three figures show a histogram for each cell: the shots of both teams per minute, the home team's share of the shots,
+and the xG of a shot, separately for each team. A table gives the mean, variance and skewness of each histogram, and
+the matches, minutes and shots behind it.
+
+The figures should answer three questions. Do the shots per minute fall when the stronger team leads and rise when the
+weaker team leads? Does the leading team's share of the shots fall, and less so for a stronger team? Does the xG of a
+shot change?
+
+Two choices come first: how to compare periods of different length, since the variance and skewness of a shot count
+depend on the length, and whether to include penalties, which form a separate spike in the xG. Own goals must count in
+the score, but `load_season` removes them.
+
 ## To do: revise the documentation around the book
 
 The documentation was written before the book existed, so parts of it duplicate the book or disagree with it. Each
