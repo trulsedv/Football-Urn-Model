@@ -33,15 +33,34 @@ whether the score improves the predictions.
 
 M4, M5 and M6 are also changed to follow the note on [training, validation and test](training-validation-test.md).
 
+The way of working is changed too, so that the project moves faster. The next section describes it.
+
+## How the work is done
+
+The agent carries out M1 to M6 in order, without waiting for a review of each milestone. It makes the choices the
+milestones leave open, and gives each choice and its reason in the milestone's pull request. When a milestone is done,
+the agent merges its pull request and goes on to the next. If a milestone cannot be completed as described, the pull
+request says what was tried and what the result was. The agent then goes on if the next milestones still make sense
+without it, and otherwise stops and asks.
+
+The work stops before the test season is used. At that point the parameters are fitted, and the comparison of M6 has
+been run on the validation season, so the whole method can be seen working. The agent writes a short summary of the
+results, the choices made and anything that did not work.
+
+The author reviews the results first, then the method and the code, and the agent makes the changes that follow. Only
+then is the final test run, once. If the test season had been used before the review, changes made after seeing its
+result would be fitted to it, and it would no longer show how the model predicts matches it has not seen.
+
+M7 and M8 follow after the final test.
+
 ## What every milestone delivers
 
 - **Book:** the milestone's chapter, where every claim is backed by a figure or table that the code produced.
 - **Code:** the code implements those sections, its docstrings cite them, and it is listed in the code map.
 - **Check:** a script, run with one command, confirms that the numbers in the chapter are the ones the code produces.
-- **Status:** every chapter starts marked "Draft, not verified". It is marked verified when its milestone is done, and
-  not before.
-- **Review:** reviewing a milestone means reading the chapter and looking at the evidence next to it. Every "done when"
-  item is something you can see, not something you have to judge.
+- **Status:** a chapter is marked as a draft until its milestone is done, and then as done.
+- **Review:** the evidence stands next to the claims in the chapter. Every "done when" item is something you can see, not
+  something you have to judge.
 - **Pull request:** names, for each figure and table, the script that produced it and the command that runs it.
 - **Merged:** everything is merged to main before the next milestone starts, so open work is never stacked more than
   one pull request deep.
@@ -133,13 +152,14 @@ simulated matches.
 - **Book:** the test on results, comparing three prediction models: fixed league-wide result rates, Elo, and the urn
   model.
 - **Code:** the two simpler models, then predictions for the test season, 2025/26, each made only from what came
-  before the match.
+  before the match. All of it is first run on the validation season, 2024/25, and on the test season only after the
+  review.
 - **Calibration:** for each model, every home, draw and away probability goes into a bin, and the share of those events
   that happened is compared with the bin.
 - **Comparison with fixed rates and Elo:** the mean difference in log score per match and its accuracy $d$, as defined
   in the note on [training, validation and test](training-validation-test.md).
-- **Done when:** a calibration figure shows that the calibration holds, and a table shows the mean difference, $d$ and
-  the conclusion, once against fixed rates and once against Elo.
+- **Done when:** for the test season, a calibration figure shows that the calibration holds, and a table shows the mean
+  difference, $d$ and the conclusion, once against fixed rates and once against Elo.
 
 ## M7. The complete book
 
@@ -147,7 +167,7 @@ simulated matches.
   introduction. There is no chapter on use. Known limitations becomes chapter 9, with the list of assumptions.
   Appendix C final. The material in `docs/design.md`, `docs/considerations.md` and the other old docs is either moved
   into the book or removed.
-- **Done when:** every chapter is marked verified and no old document duplicates the book.
+- **Done when:** every chapter is marked as done and no old document duplicates the book.
 - **Note:** chapters 1–3 do not depend on code, so they can be written alongside any earlier milestone.
 
 ## M8. A usable library

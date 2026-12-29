@@ -1,6 +1,6 @@
 # Appendix C. Symbols
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> **Draft.** The claims in this chapter are not yet backed by figures or tables from the code. See the
 > status table in [README.md](README.md).
 
 This appendix lists every symbol used in chapters 4 to 7 and appendices A and B, with the section where it is

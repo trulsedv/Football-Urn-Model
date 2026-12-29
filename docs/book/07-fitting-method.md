@@ -1,6 +1,6 @@
 # 7. Fitting method
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> **Draft.** The claims in this chapter are not yet backed by figures or tables from the code. See the
 > status table in [README.md](README.md).
 
 This chapter sets out how the parameters of chapter 4 and the drift spread of chapter 5 are fitted to real matches.
