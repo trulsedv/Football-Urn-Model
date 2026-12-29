@@ -18,7 +18,7 @@ normalised. Which team took each shot does carry information, and it enters thro
 4.5.
 
 The goals say nothing about skill once the xG is known. A goal is a single draw that succeeds with probability xG
-(section 4.7), whoever the teams are. The goals, and the result, are outcomes of the model; they are not inputs to
+(section 4.8), whoever the teams are. The goals, and the result, are outcomes of the model; they are not inputs to
 the inference.
 
 The observed match is written $D = \big((t_1, v_1), \dots, (t_N, v_N)\big)$, where $t_i$ is $H$ or $A$ for the team

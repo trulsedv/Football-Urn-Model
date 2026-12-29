@@ -153,7 +153,7 @@ Some links remain. The margin share removes most of the dependence of $b$ on $K_
 make the difference in red balls less noisy. A strong who-shoots draw with little match-day form can look a little
 like a weak draw with more form, though $M_u$ also affects the xG, which should tell them apart.
 
-Appendix B.2 tests, on simulated data, which of these parameters the data can pin down. A parameter it cannot recover
+Appendix B.4 tests, on simulated data, which of these parameters the data can pin down. A parameter it cannot recover
 is fixed by design as well.
 
 ## 7.8 The search
@@ -161,7 +161,7 @@ is fixed by design as well.
 The error is minimised by a search over whole steps, since most parameters are ball counts and the error has no
 gradient. Each try rebuilds the tables of appendix A and runs the inference through every match.
 
-The search starts from the rough fit of appendix B.1. In each round, every parameter of the table in section 7.7 is
+The search starts from the rough fit of appendix B.3. In each round, every parameter of the table in section 7.7 is
 tried one step up and one step down. The best single step is kept, unless moving every parameter that improved at
 once lowers the error more, in which case that combined step is kept. A step of a share is the smallest change that
 moves a ball. When no step lowers the error, the step for $\sigma$ is made smaller and the search goes on; it stops
@@ -195,5 +195,5 @@ A single match says little, since a result is mostly chance. The comparison is t
 match over the held-out set, with its standard error, so that a real difference can be told from noise.
 
 Goals and results are used only here. The fit itself is on shots and xG, so the test also checks the assumption of
-section 4.7 that finishing is chance given the xG: if it holds, a model that predicts xG well also predicts results
+section 4.8 that finishing is chance given the xG: if it holds, a model that predicts xG well also predicts results
 well.
