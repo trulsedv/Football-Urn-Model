@@ -105,6 +105,8 @@ item below is to be decided or done as the chapters are written.
 
 ## To do: open points from chapter 5 onwards
 
+- [ ] **Training, validation and test** (chapters 7 and 8, appendix B.2). Rewrite the sections named in
+  [the note](../training-validation-test.md). The bookmaker odds below are then no longer needed.
 - [x] **Rule for observed xG** (section 5.5). Decided: split between the two neighbouring values, weighted by
   distance; values outside the range count as the nearest end value.
 - [ ] **The simulated check** (appendix B.3). Needs inference code: the lookup table of appendix A, the update and
