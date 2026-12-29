@@ -12,7 +12,7 @@ The first two are for shots, and have one number for every pair of match urns. O
 
 The third table, $W$, holds the probability of every match urn for every skill pool, $W_{s j} = h(j \mid s, M_s, M_u)$ from section 4.3. It has a row for each number of red balls in the skill pool, $s$, and a column for each number in the match urn, $j$.
 
-Not every match urn is needed. Numbers of red balls that no team could draw with a probability above $10^{-9}$ are left out. Among the rest, two neighbouring numbers give nearly the same result, since everything changes smoothly from one to the next. It is therefore enough to use some of them, a third of a standard deviation of the draw apart, and let each count for its neighbours too. With the rough-fit parameters of appendix B.3, this means every third number.
+Not every match urn is needed. Numbers of red balls that no team could draw with a probability above $10^{-9}$ are left out. Among the rest, two neighbouring numbers give nearly the same result, since everything changes smoothly from one to the next. It is therefore enough to use some of them, two thirds of a standard deviation of the draw apart, and let each count for its neighbours too. With the rough-fit parameters of appendix B.3, this means every sixth number.
 
 ## A.2 One match
 
@@ -34,13 +34,13 @@ $$
 This is the sum of section 5.6 taken in another order, so the result is the same.
 
 <!-- check A.2 start -->
-As a check, a simulated match was also computed without the shortcuts of this appendix, with every match urn and every pair of skill pools. The probabilities differ by less than $10^{-8}$ of the largest one.
+As a check, a simulated match was also computed without the shortcuts of this appendix, with every match urn and every pair of skill pools. The probabilities differ by less than $10^{-7}$ of the largest one.
 <!-- check A.2 end -->
 
-The last step is the drift of section 5.7. The probability of a change of a certain size is the same wherever on the scale it happens, except near the ends. The new belief is therefore the old one smoothed with a fixed bell shape, which takes little time. For ten seasons, 3,800 matches, all of this takes about 5 seconds on an ordinary computer.
+The last step is the drift of section 5.7. The probability of a change of a certain size is the same wherever on the scale it happens, except near the ends. The new belief is therefore the old one smoothed with a fixed bell shape, which takes little time. For ten seasons, 3,800 matches, all of this takes less than a second on an ordinary computer.
 
 ## A.3 The predictions
 
 Every prediction of chapter 6 is an average over pairs of match urns, $\sum_{j, k} \omega(j, k) \thinspace Q_{j k}$, where $Q$ is what chapter 4 gives when the match urns are known. This $Q$ does not depend on the teams. It is therefore computed once, with a table for each number of shots, for the xG of a shot in each game state and for each result. After that, a prediction only needs the weights $\omega_H = \pi_H W$ and $\omega_A = \pi_A W$, with $W$ from A.1.
 
-The match is followed shot by shot for all pairs of match urns at the same time. Goal differences beyond 7 are counted as 7 when shots are counted, and beyond 15 as 15 for the result, since what matters is who leads. All the tables together take about 1 second to compute for one set of parameters.
+The match is followed shot by shot for all pairs of match urns at the same time. Goal differences beyond 7 are counted as 7 when shots are counted, and beyond 15 as 15 for the result, since what matters is who leads. All the tables together take less than half a second to compute for one set of parameters.

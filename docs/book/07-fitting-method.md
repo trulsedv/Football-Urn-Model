@@ -1,199 +1,137 @@
 # 7. Fitting method
 
-> **Draft.** The claims in this chapter are not yet backed by figures or tables from the code. See the
-> status table in [README.md](README.md).
+> **Done.** See the status table in [README.md](README.md).
 
-This chapter sets out how the parameters of chapter 4 and the drift spread of chapter 5 are fitted to real matches.
-The fit chooses the parameters whose predictions of real matches score best, with each match predicted before it is
-played. The chapter defines the error, says which parameters are trained and which are fixed by design, and gives
-the search that minimises the error. Chapter 8 runs the method on real data.
+This chapter shows how the parameters of the model are found from real matches. The idea is simple: good parameters give good predictions. Every match is predicted before it is played, the predictions are compared with what happened, and the parameters that give the smallest error are chosen. The chapter defines the error, says which parameters are fitted, and describes the search. Appendix B.4 tests the method on simulated matches, where the right answer is known, and chapter 8 uses it on the Premier League.
 
 ## 7.1 Two levels
 
-The fit works on two levels. The outer level chooses the parameters shared by all teams: the ball counts of chapter
-4 and the drift spread $\sigma$ of section 5.7, the only parameter of the inference. The inner level runs the
-inference of chapter 5 through every match, for the parameters being tried, and gives the error.
+The fit works on two levels. The outer level chooses the parameters that all teams share: the ball counts of chapter 4, the drift $\sigma$ of section 5.7 and the starting beliefs of section 7.6. The inner level runs the inference of chapter 5 through all the matches with the parameters being tried, and gives the error.
 
-The teams' skills are not parameters of the fit. Each team's red balls $m_s$ come out of the inference for whatever
-parameters are being tried, and so does the range they fall in. If the other parameters change, the red balls needed
-to produce real-looking shots change with them, and the inferred skills move to wherever fits. The starting
-distribution of section 5.8 only has to be wide enough to cover where they end up.
+The skills of the teams are not parameters of the fit. They come out of the inference, whatever parameters are tried.
 
 ## 7.2 What is predicted
 
-Each match is predicted from the skill distributions as they stand just before it, and only then used to update
-them. The inference runs through the matches in time order. Before each match it widens both teams' distributions by
-the drift (section 5.7), predicts the match (chapter 6), scores the prediction against what happened, and updates the
-distributions with the match (section 5.6). Every prediction therefore uses only earlier matches.
+Each match is predicted from the beliefs about the two teams just before it, so every prediction uses earlier matches only. Going through the matches in the order they were played, the inference widens the beliefs by the drift (section 5.7), predicts the match (chapter 6), and then updates the beliefs with what happened (section 5.6).
 
-Two of the predictions of chapter 6 are scored: each team's number of shots (section 6.2) and the xG of each shot
-(section 6.3). Goals and results are not part of the fit. They are much noisier than shots and xG, and they are used
-to tune and test the fit instead (section 7.9).
+Two things are predicted: the number of shots of each team (section 6.2), and the xG of each shot, given the team that takes it and the game state (section 6.3). Goals and results are left out of the error. They hold much more luck than shots and xG, and they are needed later, to choose between fits and to test the final model (section 7.9).
 
-Each shot is scored against $P_H$ or $P_A$ on its own, although the shots of one match share their match urns. That
-suits a score, since it asks only how well each shot was foreseen.
+The shots of a match share the same match urns, but each shot is still compared with the prediction on its own. The error only asks how well each of them was foreseen.
 
-## 7.3 Bins
+## 7.3 A common scale for xG
 
-The predictions are scored on fixed bins of xG, the same for every set of parameters. The values the urns can
-produce depend on the parameters (section 5.5), so two sets of parameters would otherwise be scored on different
-values, and a set with finer values would spread its probability thinner and look worse for that reason alone. The bins
-cover the whole range of xG, from 0 to 1, with a width chosen in chapter 8, so they depend neither on the model nor on
-the data. The model's probability of a bin is the sum of $P_H(v)$ over the model values $v$ in it, and each real shot
-falls into one bin.
+Predictions made with different parameters must be compared on the same scale. The urns can only give certain values of xG, and which ones depends on the parameters, while a real xG can be any number. Section 5.5 solved this by letting an xG between two of the urn's values count partly as each of them. Seen from the other side, each value $v$ of the urn is spread over a triangle, which is highest at $v$ and falls to zero at the urn's next value on either side.
 
-A bin that holds no model value gets probability zero, and the score of the next section handles this without any
-special rule. The shot counts need no bins of their own: each count, from 0 to $n$, is its own bin.
+The scale itself is the same for all parameters: it has an edge at every hundredth, $e_1 = 0.01, e_2 = 0.02, \dots, e_{99} = 0.99$. For each edge, the model gives the probability that the xG is at most $e_b$. It is the sum, over the values the urns can give, of the probability of the value (section 6.3) times the part of its triangle that lies below the edge.
 
-The bins are used only for scoring. The update after the match still uses the split of section 5.5, which matches
-each observed xG to the model's own values.
+The triangles also help the search. Without them, the error would jump each time a small change of a parameter moved one of the urn's values past an edge.
 
 ## 7.4 The ranked probability score
 
-Each prediction is scored by the ranked probability score, which compares the predicted and the observed cumulative
-distribution over ordered bins. With bins $1, \dots, B$ in order, predicted probabilities $P_1, \dots, P_B$, and the
-observation in bin $o$:
+Each prediction is scored with the *ranked probability score*. It compares what was predicted with what happened at every edge of the scale. Let $F_b$ be the predicted probability that the value is at most $e_b$. Let $O_b$ be 1 if the observed value was at most $e_b$, and 0 if it was not. The score is
 
 $$
-\mathrm{RPS} = \sum_{b=1}^{B} \big(F_b - O_b\big)^2, \qquad F_b = \sum_{i \le b} P_i, \qquad
-O_b = \begin{cases} 0 & b < o \\ 1 & b \ge o \end{cases}
+\mathrm{RPS} = \sum_b \big(F_b - O_b\big)^2
 $$
 
-$F_b$ is the predicted probability of landing in bin $b$ or lower, and $O_b$ the same for what happened. A lower
-score is better.
+and lower is better. For the number of shots, the edges are the whole numbers 0, 1, 2 and so on.
 
-The score has three properties the fit needs:
+The score has three properties that the fit needs. First, it rewards honest predictions. Suppose that the value is at most $e_b$ with the true probability $p$. The expected contribution from this edge is then
 
-- **It rewards honest probabilities.** Over many predictions, the lowest expected score goes to the distribution
-  that matches how often each bin really occurs, so the fit cannot gain by being overconfident.
-- **A near miss costs less than a far miss.** The bins are ordered, and probability placed next to the observed bin
-  lowers the score more than probability placed far from it. A score that treats the bins as unrelated, such as the
-  Brier score, gives every miss the same cost.
-- **It is bounded.** A bin the model gave probability zero raises the score by a finite amount, at most $B - 1$ for
-  one prediction.
+$$
+p \thinspace (F_b - 1)^2 + (1 - p) \thinspace F_b^2 = (F_b - p)^2 + p \thinspace (1 - p)
+$$
 
-The last property is the reason the logarithmic score is not used. The logarithmic score, minus the log of the
-probability given to what happened, is infinite for an observation the model gave probability zero, and very large
-for one it gave very little. The structure of chapter 4 has known limits, such as its range of xG and the spread of
-its shot counts (chapter 10). Under the logarithmic score, the few shots the structure can barely produce would steer
-the parameters at the cost of fitting the common shots worse. The ranked probability score fits the parameters to
-what the structure can describe, and leaves the rest to the known limitations.
+which is smallest when $F_b = p$. Second, a near miss costs less than a far miss, since it is wrong at fewer edges. Third, the score of a prediction has an upper limit, which the log of the probability has not. An observation that the model says is impossible would give an infinite log score, and a few shots that the urns can hardly give would then decide the parameters for all the others.
 
 ## 7.5 The error
 
-The error of one match adds the scores of its two shot counts and of its shots:
+The error of a match adds up the scores of the two numbers of shots and of the xG of the $N$ shots:
 
 $$
 E_{\text{match}} = \mathrm{RPS}(N_H) + \mathrm{RPS}(N_A) + \lambda \sum_{i=1}^{N} \mathrm{RPS}(v_i)
 $$
 
-where each $\mathrm{RPS}(v_i)$ scores shot $i$ against $P_H$ or $P_A$, by the team that took it. The home and away
-counts together carry which team shot, so who shoots needs no term of its own. The two counts are scored each on its
-own: given the match urns they compete for the same $n$ rounds, so they are not independent, and the sum of their
-two scores is not the score of their joint distribution. The error of the fit is the sum over
-the matches that count (section 7.6).
+The error of the fit, $E$, is the sum over all the matches in the training seasons.
 
-The weight $\lambda$ sets how much the xG of the shots counts against the shot counts. The two kinds of score are not
-parts of one probability, so nothing in the scores themselves fixes their balance. $\lambda$ is a hyperparameter: a
-setting of the fit that the error cannot choose, since the error depends on it. It is tuned on the results (section
-7.9). Held-out shots and xG cannot tune it, since they would be scored by the same weighted sum, which depends on
-$\lambda$ itself; the results are scored without it.
+The weight $\lambda$ sets how much the xG counts against the number of shots. The error cannot choose it, since the error itself depends on it. Such a setting is called a *hyperparameter*, and section 7.9 shows how it is chosen.
 
-## 7.6 The starting distribution
+The error can be computed faster than shot by shot. All shots of the same team in the same match and game state have the same prediction. If there are $y$ of them, and a share $\bar{O}_b$ of them had an xG of at most $e_b$, the scores at this edge add up to
 
-The starting distribution of section 5.8 is a choice, not a result, and it should not pull the fit. A team's first
-matches are predicted mostly from that choice, so their scores say more about the choice than about the parameters.
+$$
+\sum_{i=1}^{y} (F_b - O_{ib})^2 = y \thinspace (F_b - \bar{O}_b)^2 + y \thinspace \bar{O}_b \thinspace (1 - \bar{O}_b)
+$$
 
-The error therefore leaves out each team's first matches, or the inference starts a season before the matches the
-error counts. Either way, the matches the error counts are predicted from distributions the data has already shaped.
-How many matches are left out is set in chapter 8.
+The last term does not depend on the prediction, so it is the same for all parameters and is left out.
 
-## 7.7 What is trained and what is fixed
+## 7.6 The starting beliefs
 
-Most parameters are searched not as ball counts but as shares, so that each search direction changes one thing about
-the model. A share is turned back into balls by rounding, within the limits the rules of chapter 4 set: a draw cannot
-take more balls than its urn holds, and the others in section 4.2. Parameters that only set a resolution are fixed by
-design, since the fit would push them without limit.
+Before a team's first match, nothing is known about it except where it comes from. The twenty teams of the first season all start with the same belief, a normal distribution over the red balls in the skill pool with mean $\mu_1$ and standard deviation $\tau_1$. Teams that are promoted later are usually weaker, so they share another one, with mean $\mu_2$ and standard deviation $\tau_2$. A team that is relegated and comes back counts as a new team, since much may have happened in the meantime.
 
-| Parameters | How they are fitted | Why |
+These four numbers are parameters like the others. All matches therefore count in the error, also the first ones of each team.
+
+## 7.7 What is fitted and what is fixed
+
+Seventeen parameters are fitted: twelve ball counts of the rules in section 4.2, the red share of the tempo urn, the drift, and three of the four starting beliefs. The other five are fixed, because the data cannot determine them.
+
+| Fixed | Value | Why |
 | --- | --- | --- |
-| $n$ | Fixed by design | The fit would push it without limit (below) |
-| $M_s$ | Fixed by design | It sets the number of skill levels, and the fit would push it without limit |
-| $M_t$, $m_t$ | $M_t$ fixed by design; $m_t$ trained, as the mean shot count $n p_t$ | One ball is drawn and put back, so only $p_t$ matters |
-| $M_u$ | Trained directly | It sets match-day form |
-| $x_H$ | Trained as the home share $x_H / M_u$ | Its effect depends on $M_u$ |
-| $K_s$ | Trained directly | It sets how strongly skill decides who shoots |
-| $b$ | Trained as the share $b / K_s$ | Its effect depends on $K_s$ |
-| $K_a$ | Trained directly | It sets the resolution of xG, bounded by $M_u$ |
-| $K_d$ | Trained as the share $K_d / K_a$ | It acts only through the attacking team's surplus of red balls |
-| $X_o$, $x_o$ | Trained as the red share $x_o / X_o$ and the ratio $K_a / X_o$ | Level and sensitivity of xG |
-| $X_b$, $x_b$ | The same, for a big chance | Level and sensitivity of xG |
-| $\sigma$ | Trained directly | It sets how fast the inference follows a change in skill |
+| $n$ | 900 | More rounds always fit slightly better (below) |
+| $M_t$, $M_c$ | 9000, 1000 | Only the red share of these urns matters |
+| $M_s$ | 1500 | It only sets how finely skill is divided (appendix B.3) |
+| $\mu_1$ | 670 | Matches show how strong teams are compared with each other, not the level of the whole league (below) |
 
-**The rounds.** With the mean shot count $\mu = n p_t$ held fixed, the variance of the shot count is
-$\mu (1 - \mu / n)$, which grows with $n$ towards the ceiling $\mu$. Real shot counts vary more than their mean, so the
-fit would push $n$ towards infinity and $p_t$ towards zero. The rounds are kept, since the game is played round by
-round, and fixed at a value chosen in chapter 8; near the ceiling, a larger value changes the shot counts little. The size
-of the tempo urn $M_t$ does not change the spread, but it sets how finely the mean shot count can be fitted: $m_t$
-moves in whole balls, so $\mu$ moves in steps of $n / M_t$.
+The number of rounds would grow without limit in a fit. With $p_t$ as the red share of the tempo urn, the number of shots has mean $n p_t$ and variance $n p_t (1 - p_t)$. For a given mean, the variance grows with $n$ and approaches the mean. The number of shots in real matches varies more than that, so a fit would always ask for more rounds. With 900 rounds, there is almost nothing left to gain.
 
-**The skill pool.** A larger skill pool gives more skill levels, and slightly more match-day form, since the match
-urn is drawn from it without replacement. Both make the fit a little better, so it would grow without limit. Fixing
-it also bounds the rest: $M_u$ cannot exceed $M_s$, and $K_s$, $K_a$ and $K_d$ cannot exceed $M_u$.
-
-**The shot urns.** The red share a shot urn begins with sets the lowest xG. Its size matters too, unlike the tempo
-urn's, because each red ball in the attacking team's surplus raises the xG by one ball's share of the urn: the ratio
-of the attacking team's draw to the urn's size sets how much a team's skill moves the xG. Searched as red balls and
-all balls, a level and a sensitivity are mixed in every step, and the error forms long valleys along which many
-combinations score nearly the same. Searched as the red share and the ratio, they are separate directions. With both
-fixed, $K_a$ mostly sets how fine the xG values are, which the fixed bins of section 7.3 do not reward for its own
-sake.
-
-Some links remain. The margin share removes most of the dependence of $b$ on $K_s$ but not all, since more draws also
-make the difference in red balls less noisy. A strong who-shoots draw with little match-day form can look a little
-like a weak draw with more form, though $M_u$ also affects the xG, which should tell them apart.
-
-Appendix B.4 tests, on simulated data, which of these parameters the data can pin down. A parameter it cannot recover
-is fixed by design as well.
+The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by drawing fewer balls. Appendix B.4 shows that ten seasons leave $\mu_1$ uncertain by about 175 red balls, which is more than twice the distance between the best and the worst team. It is therefore fixed at the middle of the rough fit, and all other skills are measured from there.
 
 ## 7.8 The search
 
-The error is minimised by a search over whole steps, since most parameters are ball counts and the error has no
-gradient. Each try rebuilds the tables of appendix A and runs the inference through every match.
+The error is a sum of squares, and this makes the search efficient. Write it as $E = \sum_k r_k^2$, where each *gap* $r_k$ is the difference between prediction and observation at one edge, for one match, times $\sqrt{\lambda y}$ for the xG. If parameter $i$ is moved by $\delta_i$ steps, each gap changes by nearly the same amount for every step. Call this change $J_{ki}$. It is found by moving one parameter at a time a little and running through all the matches again. After a move of all the parameters, the error is about
 
-The search starts from the rough fit of appendix B.3. In each round, every parameter of the table in section 7.7 is
-tried one step up and one step down. The best single step is kept, unless moving every parameter that improved at
-once lowers the error more, in which case that combined step is kept. A step of a share is the smallest change that
-moves a ball. When no step lowers the error, the step for $\sigma$ is made smaller and the search goes on; it stops
-when no step lowers the error and the step for $\sigma$ is at its smallest size.
+$$
+E(\delta) \approx \sum_k \Big( r_k + \sum_i J_{ki} \thinspace \delta_i \Big)^2
+$$
 
-A search by single steps stops wherever no single step helps, even if two parameters moved together would. The
-search is therefore run from several starting points. If they end in the same place, local minima do not matter in
-practice. If they do not, diagonal steps, in which two parameters move together, are added for the pairs of section
-7.7 that are still linked.
+The lowest point is where the derivative with respect to every $\delta_i$ is zero:
 
-## 7.9 Tuning and testing on results
+$$
+\sum_j \Big( \sum_k J_{ki} \thinspace J_{kj} \Big) \delta_j = - \sum_k J_{ki} \thinspace r_k
+$$
 
-The matches are split in time order into three sets: one to train on, one to tune the weight $\lambda$, and one held
-out for the final test. The inference runs through all three in order, so the skills keep updating, but the
-parameters are fitted on the first set alone.
+This is one linear equation for each parameter, and solving them gives the best move of all the parameters at the same time. The search makes this move, finds new $J_{ki}$ there, and goes on until no move lowers the error. This is known as the Gauss–Newton method.
 
-**Tuning.** For each value of $\lambda$ on a grid, the parameters are fitted on the training set. Each match of the
-tuning set is then predicted as a result, home win, draw or away win, from the skill distributions before it
-(section 6.4), and scored by the ranked probability score over those three ordered outcomes. The value of $\lambda$
-with the lowest total score is kept.
+Two things are added to make it work here. The first is caution. Far from the lowest point the approximation is poor, and a long move can make the error larger. The sum $\sum_k J_{ki}^2$ in equation $i$ is therefore multiplied by $1 + c$, which makes the moves shorter. When a move fails, $c$ is made ten times larger and the move is tried again. When it succeeds, $c$ is made ten times smaller. The second is whole balls. The moves have to be whole numbers, but rounding all of them at once can give a poor point, since parameters often have to move together. They are therefore rounded one at a time, starting with the one where a single ball matters most. After each rounding, the equations are solved again for those that are left.
 
-**Testing.** The fitted model predicts the results of the held-out set, scored the same way, and is compared with two
-baselines on the same matches:
+The search stops when a move lowers the error by less than 1, which is about what is gained when a parameter that is one standard error off is put right.
 
-- **Bookmaker odds.** One over each of the three odds, scaled so the three add up to one, which removes the
-  bookmaker's margin. This is a strong benchmark; coming close to it is already a good result.
-- **League averages.** The share of home wins, draws and away wins in the training set, the same for every match.
-  This shows whether the model beats guessing.
+The search can end in a place that is only the lowest nearby. The reason is the small whole numbers, above all the red balls $x_o$ that an ordinary shot urn starts with. A search that arrives at $x_o = 4$ when 3 is best can make up for most of it with a larger urn and larger draws. To get to 3, all of them would have to change by a third at once, and the small moves near the lowest point never do that. The search is therefore run from many starting points, and the end point with the lowest error is kept.
 
-A single match says little, since a result is mostly chance. The comparison is the difference in mean score per
-match over the held-out set, with its standard error, so that a real difference can be told from noise.
+## 7.9 Training, validation and test
 
-Goals and results are used only here. The fit itself is on shots and xG, so the test also checks the assumption of
-section 4.8 that finishing is chance given the xG: if it holds, a model that predicts xG well also predicts results
-well.
+The seasons are split in three, in the order they were played. The last season is the *test season*, the one before it is the *validation season*, and all the earlier ones are the *training seasons*. The parameters are fitted on the training seasons only. The inference then runs on through the other two with these parameters, so the beliefs about the teams are always up to date.
+
+The validation season chooses $\lambda$ and judges changes to the model, because the training error cannot do so. The test season is used once, at the end.
+
+Validation and test use the results of the matches. Each match is predicted as a home win, a draw or an away win (section 6.4), and the score is the log of the probability given to what happened. Here nothing is close to impossible, so the log is safe, and it also has the property that the best expected score goes to the true probabilities.
+
+The urn model is compared with two others, which are fitted on the same training seasons:
+
+- *Fixed rates* give every match the shares of home wins, draws and away wins in the training seasons. They know nothing about the teams.
+- *Elo* gives each team a rating that rises when it does better than expected and falls when it does worse. It knows only the results.
+
+With ratings $R_H$ and $R_A$ and a home advantage $a$, Elo here uses the strength $w = 10^{(R_H - R_A + a)/800}$ and gives a home win, a draw and an away win probabilities in proportion to $w$, $\nu$ and $1/w$. After the match, the home team's rating changes by $K_E$ times the difference between its result, counted as 1, ½ or 0, and what was expected. The away team's rating changes by the same amount in the other direction. The numbers $a$, $\nu$, $K_E$ and the first rating of promoted teams are chosen to give the best average log score in the training seasons.
+
+Two models are compared match by match. The difference between their scores is
+
+$$
+\Delta = \log p_{\text{urn}} - \log p_{\text{other}}
+$$
+
+which is positive when the urn model gave the higher probability to what happened. The result is the mean of $\Delta$ over the $R = 380$ matches of the season. Its accuracy is
+
+$$
+d = z \thinspace \frac{s_\Delta}{\sqrt{R}}
+$$
+
+where $s_\Delta$ is the standard deviation of $\Delta$ over the matches. With $z = 1$, the mean lies within $d$ of its expected value with a probability of 68%. That is enough for an indication, which is all that one season can give. A mean above $d$ indicates that the urn model is better, and a mean below $-d$ that the other model is. In between, the season cannot tell them apart.
