@@ -11,10 +11,9 @@ over from one set to the next.
 The parameters are fitted on the training set, and the training error keeps the ranked probability score (sections 7.4
 and 7.5). The starting distributions are fitted too, so all first matches count in the error.
 
-The starting distributions add parameters to those of section 7.7. The 20 teams of the first season share one standard
-deviation, and each team's mean is one of three values: high, mid or low. The three values are fitted, and so is which
-of them each team gets: the search of section 7.8 moves a team one value up or down at a time. The teams promoted later
-share one mean and one standard deviation of their own.
+The starting distributions add four parameters to those of section 7.7: a mean and a standard deviation shared by the 20
+teams of the first season, and a mean and a standard deviation shared by the teams promoted later. The teams of the
+first season thus start out equal, and the inference separates them as matches are played.
 
 The validation set is used to choose the hyperparameters and to judge changes to the model. The weight $\lambda$ is
 chosen by the same score as in the test.
