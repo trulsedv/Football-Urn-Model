@@ -59,10 +59,10 @@ Everything is kept as small as possible, so that the author has no more to revie
 what a reader needs to understand the model and trust its results, and the code only what the book and the library use.
 Text, results and scripts that are no longer needed are removed.
 
-The most important thing about the text of the book is that it is complete, consistent and without redundancies. It is
-written as concise, proper prose, and the agent revises it before it is merged. The first sentence of each paragraph
-tells the reader what to expect, so the text can be skimmed. Explanations of the mathematics give every step of the
-argument and no more concepts than necessary.
+The most important thing about the text of the book is that it is complete, consistent and without redundancies. It
+follows one line of argument in a natural order: each conclusion is argued for, and what comes next builds on it.
+Explanations of the mathematics give every step and no more concepts than necessary. The text is concise, proper prose,
+where the first sentence of each paragraph tells the reader what to expect. The agent revises it before it is merged.
 
 The code follows [the coding preferences](../preferences.md) as far as possible. Where they say to discuss something
 first, the agent does not stop. If it has to break a preference, it chooses the simplest solution and lists it in the
