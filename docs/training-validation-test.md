@@ -35,15 +35,17 @@ $$
 d = z \, \frac{s_\Delta}{\sqrt{R}},
 $$
 
-where $s_\Delta$ is the standard deviation of $\Delta$ over the same matches and $z$ sets the confidence level; for
-example, $z = 1.96$ gives 95%. The urn model is significantly better if the mean is above $d$, and significantly worse if
-it is below $-d$. In between, the test cannot tell the two models apart.
+where $s_\Delta$ is the standard deviation of $\Delta$ over the same matches, and $s_\Delta / \sqrt{R}$ is the standard
+deviation of the mean. $z$ is the number of standard deviations of the mean that $d$ spans, and it sets the confidence
+level; for example, $z = 1.96$ gives 95%.
+
+The urn model is significantly better if the mean is above $d$, and significantly worse if it is below $-d$. In between,
+the test cannot tell the two models apart.
 
 ## Results (chapter 8)
 
 Chapter 8 reports the result of the test: the mean of $\Delta$, its standard deviation $s_\Delta$, the accuracy $d$ and
-the conclusion, once against Elo and once against the fixed
-rates.
+the conclusion, once against Elo and once against the fixed rates.
 
 ## Trainability study (appendix B.2)
 
