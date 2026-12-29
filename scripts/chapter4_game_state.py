@@ -1,6 +1,6 @@
 """Split Premier League matches by game state: the home team leads, the score is level or the away team leads.
 
-The nine groups of matches and the three game states give the 27 cells of appendix B.6. Writes to results/chapter4 the
+The nine groups of matches and the three game states give the 27 cells of appendix B.2. Writes to results/chapter4 the
 values of every cell, game_state_cells.csv, the change from a level score to a lead, game_state_lead.csv, the
 histograms, game_state_histograms.csv, and a check of the data, game_state_checks.csv:
 
@@ -10,26 +10,20 @@ histograms, game_state_histograms.csv, and a check of the data, game_state_check
 import numpy as np
 import pandas as pd
 
-from football_urn_model.archive import load_archive
 from scripts.chapter4_formulas import save_column
+from scripts.chapter4_premier_league import load_matches
 
 
 def main() -> None:
     """Cut the matches into segments, and save the values, changes, histograms and check."""
-    matches, shots = load_archive(seasons=range(2014, 2024))
-    shots = add_game_state(matches, shots)
+    matches, shots = load_matches()
+    shots = add_game_state(shots)
     save_column(check_seasons(matches, shots), "game_state_checks")
 
     segments = cut_into_segments(matches, shots)
     shots = shots[~shots["is_own_goal"]]
     segments = count_shots(segments, shots)
-
-    # The groups are made as in chapter4_premier_league.
-    matches["strength"] = pd.qcut(matches["points_sum"], 3, labels=["Low", "Middle", "High"])
-    matches["home_team_is"] = pd.qcut(matches["d"], 3, labels=["Weaker", "Equal", "Stronger"])
-    groups = matches[["game_id", "strength", "home_team_is"]]
-    segments = segments.merge(groups, on="game_id")
-    shots = shots.merge(groups, on="game_id")
+    segments = segments.merge(matches[["game_id", "strength", "home_team_is"]], on="game_id")
 
     cells = describe_cells(segments, shots)
     save_column(cells, "game_state_cells")
@@ -37,39 +31,25 @@ def main() -> None:
     save_column(all_histograms(segments, shots), "game_state_histograms")
 
 
-def add_game_state(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
+def add_game_state(shots: pd.DataFrame) -> pd.DataFrame:
     """Find the game state at every shot, and number the segments of each match from 0.
 
-    An own goal counts for the other team. The goal that changes the game state belongs to the segment it ends.
-    The shots are put in order by their id and not by their minute, since added time in the first half has the same
-    minutes as the start of the second half.
+    The goal that changes the game state belongs to the segment it ends.
 
     Parameters
     ----------
-    matches : pd.DataFrame
-        The matches of `load_archive`.
     shots : pd.DataFrame
-        The shots of `load_archive`.
+        The shots of `load_matches`.
 
     Returns
     -------
     pd.DataFrame
-        The shots in order of time, with the columns is_home, is_own_goal, lead_after (home goals minus away goals),
-        state (1 if the home team leads, 0 if level, -1 if the away team leads), state_after and segment.
+        The shots with the columns state (1 if the home team leads, 0 if level, -1 if the away team leads), state_after
+        and segment.
 
     """
-    shots = shots.merge(matches[["game_id", "home_team_id"]], on="game_id")
-    shots = shots.sort_values(["game_id", "shot_id"], ignore_index=True)
-    shots["is_home"] = shots["team_id"].eq(shots["home_team_id"])
-    shots["is_own_goal"] = shots["result"].eq("Own Goal")
-
-    is_goal = shots["result"].isin(["Goal", "Own Goal"])
-    is_for_home = shots["is_home"] != shots["is_own_goal"]
-    goal = np.where(is_for_home, 1, -1) * is_goal
-    shots["lead_after"] = goal.groupby(shots["game_id"]).cumsum()
-    shots["state"] = np.sign(shots["lead_after"] - goal)
+    shots["state"] = np.sign(shots["lead"])
     shots["state_after"] = np.sign(shots["lead_after"])
-
     changes_state = shots["state"].ne(shots["state_after"]).astype(int)
     shots["segment"] = changes_state.groupby(shots["game_id"]).cumsum() - changes_state
     return shots
