@@ -81,14 +81,18 @@ The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an
 
 | Symbol | Meaning | Section |
 | ---------- | ------------------------------------ | ------ |
-| $B$ | Number of bins | 7.4 |
-| $P_b$, $F_b$ | Predicted probability of bin $b$, and of bin $b$ or lower | 7.4 |
-| $O_b$ | 1 if the observation is in bin $b$ or lower, else 0 | 7.4 |
-| $o$ | Bin of the observation | 7.4 |
-| $\mathrm{RPS}$ | Ranked probability score | 7.4 |
-| $E_\text{match}$ | Error of one match | 7.5 |
-| $\lambda$ | Weight of the xG scores against the shot-count scores; a hyperparameter | 7.5 |
-| $\mu$ | Mean shot count, $n p_t$ | 7.7 |
+| $e_b$ | Edge number $b$ on the scale for xG | 7.3 |
+| $F_b$, $O_b$ | Predicted probability that a value is at most $e_b$, and 1 or 0 for whether it was | 7.4 |
+| $\lambda$ | Weight of the xG in the error | 7.5 |
+| $E$ | Error of the fit | 7.5 |
+| $\mu_1$, $\tau_1$ | Mean and standard deviation of the starting belief, teams of the first season | 7.6 |
+| $\mu_2$, $\tau_2$ | The same for teams that are promoted later | 7.6 |
+| $r_k$ | Gap between prediction and observation | 7.8 |
+| $J_{ki}$ | Change of gap $k$ per step of parameter $i$ | 7.8 |
+| $\delta_i$ | Number of steps that parameter $i$ is moved | 7.8 |
+| $c$ | Caution of the search | 7.8 |
+| $\Delta$ | Difference between the log scores of two models in a match | 7.9 |
+| $s_\Delta$, $R$, $d$ | Standard deviation of $\Delta$, number of matches, and accuracy of the mean | 7.9 |
 
 ## Computation (appendix A)
 

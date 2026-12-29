@@ -14,11 +14,11 @@ This folder holds the book, one file per chapter. It is the source of truth for 
 | 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Done |
 | 5 | Inference | [05-inference.md](05-inference.md) | Done |
 | 6 | Prediction | [06-prediction.md](06-prediction.md) | Done |
-| 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Draft, from before the game state |
+| 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Done |
 | 8 | Fitting to real data | [08-fitting-to-real-data.md](08-fitting-to-real-data.md) | Draft (stub: planned sections) |
 | 9 | Known limitations | – | Not started |
 | A | Appendix: computation | [A-computation.md](A-computation.md) | Done |
-| B | Appendix: data and checks | [B-data-and-checks.md](B-data-and-checks.md) | B.1 to B.3 and B.5 done |
+| B | Appendix: data and checks | [B-data-and-checks.md](B-data-and-checks.md) | Done |
 | C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft |
 
 Every chapter is a draft until its milestone in [the milestone plan](../milestone-plan.md) is done. Then every claim in it is backed by a figure or table that the code produced, and the status here becomes Done.
