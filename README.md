@@ -47,7 +47,7 @@ module below names the part of the book it implements, and docstrings cite secti
 | `simulate_league.py` | Chapter 4: made-up teams whose skill changes over time, stored in SQLite (data for appendix B) | `uv run simulate-league` |
 | `app.py` | Chapter 4, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
 | `data.py` | Real Premier League matches and shots from Understat | – |
-| `archive.py` | The same from an archive of Understat, while Understat is down | – |
+| `archive.py` | Matches and shots from an archive of Understat, while Understat is down | – |
 | `scripts/chapter4_formulas.py` | Appendix B.4, formula columns (M1A) | `uv run python -m scripts.chapter4_formulas` |
 | `scripts/chapter4_simulation.py` | Appendix B.4, simulation columns (M1B) | `uv run python -m scripts.chapter4_simulation` |
 | `scripts/chapter4_premier_league.py` | Appendix B.1, Premier League columns (M1C) | `uv run python -m scripts.chapter4_premier_league` |

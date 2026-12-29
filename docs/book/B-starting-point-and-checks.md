@@ -350,37 +350,39 @@ This section looks at how the shots in the Premier League change with the score,
 
 ### Method
 
-The data is all 3,800 matches from 2014/15 to 2023/24, with shots and xG from Understat. Understat is down, so they are taken from the archive worldfootballR_data, where these are the complete seasons. In every match, the goals among the shots, own goals included, add up to the final score.
+The data is all 3,800 matches from 2014/15 to 2023/24, with shots and xG from Understat. Understat is down, so they come from the archive worldfootballR_data, which has these ten seasons complete. In every match, the goals among the shots, own goals included, add up to the final score.
 
 The matches are put in nine groups as in B.1, with final points standing in for skill: three levels of the two teams' combined strength, and in each of them the home team is weaker, equal or stronger. Each group is then split by game state: the home team leads, the score is level or the away team leads. This gives 27 cells.
 
-A match can visit several cells. It is therefore cut into segments, with a new one each time the game state changes, and each segment belongs to one cell. The goal that changes the game state belongs to the segment it ends.
+A match can visit several cells, so it is cut into segments, with a new one each time the game state changes. The goal that changes the game state belongs to the segment it ends.
 
-Four quantities are measured in each cell. The shots per minute are the cell's shots divided by its minutes. Only the first 90 minutes count here, since Understat does not say when a match ended. The home share of shots is the home team's shots divided by all shots. The xG of a home shot and of an away shot are the averages over those shots, penalties included.
-
-Each quantity has a figure with a histogram for each cell. The shots per minute and the home share have one value per segment, and the xG has one per shot. Of the 10,228 segments, 341 have no whole minute among the first 90 and 267 have no shots. They have no value to show in the first and the second figure, and nothing to add to those means. The mean of a cell is not the average of its segments: it divides the sums, so long segments count more than short ones.
+Four quantities are measured in each cell. The shots per minute are the cell's shots divided by its minutes, in the first 90 minutes, since Understat does not say when a match ended. The home share of shots is the home team's shots divided by all shots. The xG of a home shot and of an away shot are the averages over those shots, penalties included. Long segments therefore count more than short ones in the first two.
 
 Each mean has a standard error, which shows how much it would vary with another set of matches. The cell's matches are drawn again at random with replacement 2,000 times, and the standard error is the standard deviation of the mean over these draws.
 
-The background of a cell is darker the higher its mean, on a scale that is separate for each figure. An arrow points from a cell to its neighbour when the neighbour's mean is higher by more than two standard errors of the difference, $\sqrt{s_1^2 + s_2^2}$, where $s_1$ and $s_2$ are the standard errors of the two means. Cells above each other are only compared within the same combined strength, so that only one thing changes at a time. Each figure has 36 comparisons, so one or two arrows can be expected by chance.
+Each quantity has a figure with a histogram for each cell. The shots per minute and the home share have one value per segment, and the xG has one per shot. Of the 10,228 segments, 341 have no whole minute among the first 90 and 267 have no shots, so they are missing from the first and the second of these.
+
+The background of a cell is darker the higher its mean, on a scale of its own for each figure. An arrow points from a cell to its neighbour when the neighbour's mean is higher by more than two standard errors of the difference, $\sqrt{s_1^2 + s_2^2}$, where $s_1$ and $s_2$ are the standard errors of the two means. Cells above each other are only compared within the same combined strength, so that only one thing changes at a time. Each figure has 36 comparisons, so one or two arrows can be expected by chance.
 
 ### Findings
 
-**The home share of shots depends on both the teams and the score.** It rises when the home team is stronger, and falls when the home team leads. Of the 36 arrows that could be drawn, 33 are, and every arrow between game states points away from the leading team. From a level score to a lead, the leading team's share falls by 5 to 10 percentage points. Stronger teams show no sign of losing less than weaker teams.
+**The home share of shots depends on both the teams and the score.** It rises when the home team is stronger, and falls when the home team leads. Of the 36 possible arrows, 33 are drawn, and every arrow between game states points away from the leading team. Averaged over the combined strength, the leading team's share is 5 to 10 percentage points lower than when the score is level. Stronger teams show no sign of losing less than weaker teams.
 
 ![Home share of shots in the 27 cells](figures/B6-home-share.png)
 
-**The number of shots hardly changes.** There are only 6 arrows, and just two of them are between game states. Both point to a stronger home team that is behind. Two things hide in these means: shots do not come equally often in every minute of a match, and there are few shots in the two minutes after a goal, while play restarts. With both taken out, the shots per minute change by between -6% and +5% from a level score to a lead. The clearest change is the fall of 6% when a stronger home team leads.
+**The number of shots hardly changes.** Only 6 arrows are drawn, and two of them are between game states. Both point to a stronger home team that is behind. Two other things affect these means: shots do not come equally often in every minute of a match, and there are few shots in the two minutes after a goal, while play restarts. With both taken out, the shots per minute change by between -6% and +5% from a level score to a lead. The clearest change is the fall of 6% when a stronger home team leads.
 
 ![Shots per minute in the 27 cells](figures/B6-shots-per-minute.png)
 
-**The leading team gets better shots.** The xG of a home shot is higher when the home team leads than when the score is level in all nine groups, and the xG of an away shot is higher when the away team leads in eight of nine. The rise is 0.023 to 0.031. The team that is behind gets slightly worse shots, but the difference is clear in only one group for home shots and three for away shots.
+**The leading team gets better shots.** In all nine groups, the xG of a home shot is clearly higher when the home team leads than when the score is level. The same holds for an away shot when the away team leads, in eight of the nine. On average the xG is 0.023 to 0.031 higher. The team that is behind gets slightly worse shots, but the difference is only clear in one group for home shots and three for away shots.
 
 ![xG of a home shot in the 27 cells](figures/B6-home-xg.png)
 
 ![xG of an away shot in the 27 cells](figures/B6-away-xg.png)
 
-**The score itself is the likely cause.** The other explanation is that a team having a good day both leads more often and has more and better shots. That would raise the leading team's share of the shots, but the share falls. It would raise the xG, but hardly by this much: the rise is about twice the whole difference between a stronger and a weaker team at a level score, which is 0.013. The data does not show red cards, which can also change both the score and the shots.
+**The score itself is the likely cause.** The main other explanation is form: a team having a good day both leads more often and has more and better shots. Form would raise the leading team's share of the shots, but the share falls. Form would raise the xG, but hardly by this much. At a level score, the xG of a stronger team's shots is only 0.013 higher than a weaker team's, and the leading team gains about twice that.
+
+The mean xG of a shot also rises over the ten seasons, from 0.099 to 0.125. This does not explain the difference, since the game states are spread evenly over the seasons. Red cards can change both the score and the shots, but the data does not show them.
 
 ### Conclusion
 
@@ -388,7 +390,7 @@ The model should take the score into account, in two of its mechanics. The draw 
 
 ### Variance and skewness of the xG
 
-The means are printed in the figures. The tables give the variance and skewness of the xG, which a rule for the score should also reproduce. They are not given for the other two quantities, where they would depend on how many short segments a cell has.
+The means are printed in the figures. These tables give the variance and skewness of the xG, which the new mechanics should also reproduce. The other two quantities have none, since theirs would depend on how many short segments a cell has.
 
 <!-- table B.6 start -->
 **xG of a home shot**

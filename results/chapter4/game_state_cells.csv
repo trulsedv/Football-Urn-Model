@@ -108,32 +108,59 @@ Size,High,Stronger,Home team leads,Segments,463,
 Size,High,Stronger,Home team leads,Minutes,21050,
 Size,High,Stronger,Home team leads,Shots,6163,
 Shots per minute,Low,Weaker,Away team leads,Mean,0.2680719992,0.005571744631
+Shots per minute,Low,Weaker,Away team leads,Relative to expected,0.9907732684,0.02199139238
 Shots per minute,Low,Weaker,Level,Mean,0.2584030731,0.004672474707
+Shots per minute,Low,Weaker,Level,Relative to expected,0.9847196015,0.01885737858
 Shots per minute,Low,Weaker,Home team leads,Mean,0.2682390566,0.007824339203
+Shots per minute,Low,Weaker,Home team leads,Relative to expected,0.973163679,0.02864405101
 Shots per minute,Low,Equal,Away team leads,Mean,0.2690278824,0.004957623145
+Shots per minute,Low,Equal,Away team leads,Relative to expected,0.9794983561,0.0189375181
 Shots per minute,Low,Equal,Level,Mean,0.2630687479,0.003159157583
+Shots per minute,Low,Equal,Level,Relative to expected,1.002788735,0.01236382612
 Shots per minute,Low,Equal,Home team leads,Mean,0.26247141,0.004332336451
+Shots per minute,Low,Equal,Home team leads,Relative to expected,0.9578042379,0.01626816418
 Shots per minute,Low,Stronger,Away team leads,Mean,0.2911576498,0.008384680199
+Shots per minute,Low,Stronger,Away team leads,Relative to expected,1.06502323,0.032626601
 Shots per minute,Low,Stronger,Level,Mean,0.2589855072,0.005250189695
+Shots per minute,Low,Stronger,Level,Relative to expected,0.9874341741,0.020483098
 Shots per minute,Low,Stronger,Home team leads,Mean,0.2641671437,0.005159831148
+Shots per minute,Low,Stronger,Home team leads,Relative to expected,0.9645982189,0.01961136435
 Shots per minute,Middle,Weaker,Away team leads,Mean,0.2597448121,0.00396672314
+Shots per minute,Middle,Weaker,Away team leads,Relative to expected,0.9471147891,0.01522324555
 Shots per minute,Middle,Weaker,Level,Mean,0.2657009303,0.003524895343
+Shots per minute,Middle,Weaker,Level,Relative to expected,1.011419985,0.01361972339
 Shots per minute,Middle,Weaker,Home team leads,Mean,0.2625958035,0.0066834224
+Shots per minute,Middle,Weaker,Home team leads,Relative to expected,0.9713509564,0.02559554002
 Shots per minute,Middle,Equal,Away team leads,Mean,0.2753175421,0.007211075619
+Shots per minute,Middle,Equal,Away team leads,Relative to expected,1.01274692,0.02828122576
 Shots per minute,Middle,Equal,Level,Mean,0.2584067115,0.004921869126
+Shots per minute,Middle,Equal,Level,Relative to expected,0.9847556298,0.0190284497
 Shots per minute,Middle,Equal,Home team leads,Mean,0.2585876644,0.006143662926
+Shots per minute,Middle,Equal,Home team leads,Relative to expected,0.9467641794,0.02354306136
 Shots per minute,Middle,Stronger,Away team leads,Mean,0.2948108332,0.007946602781
+Shots per minute,Middle,Stronger,Away team leads,Relative to expected,1.082059989,0.0293045077
 Shots per minute,Middle,Stronger,Level,Mean,0.2802722471,0.00425106877
+Shots per minute,Middle,Stronger,Level,Relative to expected,1.075743334,0.01665741201
 Shots per minute,Middle,Stronger,Home team leads,Mean,0.2699809834,0.004210777822
+Shots per minute,Middle,Stronger,Home team leads,Relative to expected,0.9866078849,0.01567892195
 Shots per minute,High,Weaker,Away team leads,Mean,0.2684643912,0.00454983908
+Shots per minute,High,Weaker,Away team leads,Relative to expected,0.9863549264,0.01779872184
 Shots per minute,High,Weaker,Level,Mean,0.2615376964,0.003835020214
+Shots per minute,High,Weaker,Level,Relative to expected,1.001394728,0.01499954531
 Shots per minute,High,Weaker,Home team leads,Mean,0.270410499,0.007244720863
+Shots per minute,High,Weaker,Home team leads,Relative to expected,0.9990745689,0.02743944167
 Shots per minute,High,Equal,Away team leads,Mean,0.2732525629,0.007632764539
+Shots per minute,High,Equal,Away team leads,Relative to expected,1.003934371,0.02862694782
 Shots per minute,High,Equal,Level,Mean,0.2577432761,0.004859396188
+Shots per minute,High,Equal,Level,Relative to expected,0.9834064204,0.01903815993
 Shots per minute,High,Equal,Home team leads,Mean,0.2625833142,0.006241903887
+Shots per minute,High,Equal,Home team leads,Relative to expected,0.9677588724,0.02404568509
 Shots per minute,High,Stronger,Away team leads,Mean,0.3071079761,0.009124297067
+Shots per minute,High,Stronger,Away team leads,Relative to expected,1.152426994,0.03549282701
 Shots per minute,High,Stronger,Level,Mean,0.2791281991,0.004512551479
+Shots per minute,High,Stronger,Level,Relative to expected,1.08156934,0.01776222655
 Shots per minute,High,Stronger,Home team leads,Mean,0.2723990499,0.003874517828
+Shots per minute,High,Stronger,Home team leads,Relative to expected,1.001138319,0.01469482876
 Home share of shots,Low,Weaker,Away team leads,Mean,0.532651715,0.01352917241
 Home share of shots,Low,Weaker,Level,Mean,0.4845228959,0.01111077654
 Home share of shots,Low,Weaker,Home team leads,Mean,0.4179415855,0.01678477849

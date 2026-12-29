@@ -1,9 +1,8 @@
 """Split Premier League matches by game state: the home team leads, the score is level or the away team leads.
 
-Each match is cut into segments, a new one starting whenever the game state changes. The nine groups of matches and the
-three game states give 27 cells. Writes to results/chapter4 the values of every cell, game_state_cells.csv, what changes
-when a team takes the lead, game_state_lead.csv, the histograms, game_state_histograms.csv, checks of every
-season, game_state_checks.csv, and the shots in every minute, game_state_minutes.csv:
+The nine groups of matches and the three game states give the 27 cells of appendix B.6. Writes to results/chapter4 the
+values of every cell, game_state_cells.csv, the change from a level score to a lead, game_state_lead.csv, the
+histograms, game_state_histograms.csv, and a check of the data, game_state_checks.csv:
 
     uv run python -m scripts.chapter4_game_state
 """
@@ -11,57 +10,31 @@ season, game_state_checks.csv, and the shots in every minute, game_state_minutes
 import numpy as np
 import pandas as pd
 
-from football_urn_model.archive import load_archived_season
+from football_urn_model.archive import load_archive
 from scripts.chapter4_formulas import save_column
-from scripts.chapter4_premier_league import load_matches
 
 
 def main() -> None:
-    """Cut the matches into segments, and save the values, histograms and checks."""
-    matches, shots = load_matches(game_state_seasons(), load_archived_season)
+    """Cut the matches into segments, and save the values, changes, histograms and check."""
+    matches, shots = load_archive(seasons=range(2014, 2024))
     shots = add_game_state(matches, shots)
     save_column(check_seasons(matches, shots), "game_state_checks")
 
-    segments, shots = split_by_game_state(matches, shots)
-    save_column(describe_cells(segments, shots), "game_state_cells")
-    save_column(effects_of_lead(segments, shots), "game_state_lead")
-    save_column(all_histograms(segments, shots), "game_state_histograms")
-    save_column(shots["minute"].value_counts().sort_index().reset_index(), "game_state_minutes")
-
-
-def game_state_seasons() -> tuple[str, ...]:
-    """List the seasons used: the complete ones in the archive of Understat.
-
-    Returns
-    -------
-    tuple
-        The first year of every season, 2014 to 2023.
-
-    """
-    return tuple(str(year) for year in range(2014, 2024))
-
-
-def split_by_game_state(matches: pd.DataFrame, shots: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Cut the matches into segments, and give every segment and shot its group of matches.
-
-    Parameters
-    ----------
-    matches : pd.DataFrame
-        The matches, with their group in the columns strength and home_team_is.
-    shots : pd.DataFrame
-        The result of `add_game_state`.
-
-    Returns
-    -------
-    tuple
-        The segments and the shots without own goals.
-
-    """
     segments = cut_into_segments(matches, shots)
     shots = shots[~shots["is_own_goal"]]
     segments = count_shots(segments, shots)
+
+    # The groups are made as in chapter4_premier_league.
+    matches["strength"] = pd.qcut(matches["points_sum"], 3, labels=["Low", "Middle", "High"])
+    matches["home_team_is"] = pd.qcut(matches["d"], 3, labels=["Weaker", "Equal", "Stronger"])
     groups = matches[["game_id", "strength", "home_team_is"]]
-    return segments.merge(groups, on="game_id"), shots.merge(groups, on="game_id")
+    segments = segments.merge(groups, on="game_id")
+    shots = shots.merge(groups, on="game_id")
+
+    cells = describe_cells(segments, shots)
+    save_column(cells, "game_state_cells")
+    save_column(changes_with_lead(cells), "game_state_lead")
+    save_column(all_histograms(segments, shots), "game_state_histograms")
 
 
 def add_game_state(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
@@ -74,9 +47,9 @@ def add_game_state(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
     Parameters
     ----------
     matches : pd.DataFrame
-        The matches of `load_matches`.
+        The matches of `load_archive`.
     shots : pd.DataFrame
-        The shots of `load_matches`.
+        The shots of `load_archive`.
 
     Returns
     -------
@@ -87,9 +60,8 @@ def add_game_state(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
     """
     shots = shots.merge(matches[["game_id", "home_team_id"]], on="game_id")
     shots = shots.sort_values(["game_id", "shot_id"], ignore_index=True)
-    shots["xg"] = shots["xg"].astype(float)
-    shots["is_home"] = shots["team_id"].eq(shots["home_team_id"]).astype(bool)
-    shots["is_own_goal"] = shots["result"].eq("Own Goal").astype(bool)
+    shots["is_home"] = shots["team_id"].eq(shots["home_team_id"])
+    shots["is_own_goal"] = shots["result"].eq("Own Goal")
 
     is_goal = shots["result"].isin(["Goal", "Own Goal"])
     is_for_home = shots["is_home"] != shots["is_own_goal"]
@@ -164,7 +136,7 @@ def list_minutes(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
     last_goal = pd.DataFrame(
         {
             "game_id": goals["game_id"],
-            "minute": goals.groupby("game_id")["minute"].cummax().astype("int64"),
+            "minute": goals.groupby("game_id")["minute"].cummax(),
             "segment": goals["segment"] + changes_state,
         },
     )
@@ -187,7 +159,7 @@ def list_minutes(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
 
 
 def check_seasons(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
-    """Check that the goals among the shots add up to every match's result, and that the seasons are alike.
+    """Check that the goals among the shots add up to every match's result, and compare the seasons.
 
     Parameters
     ----------
@@ -273,6 +245,7 @@ def describe_cells(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
             ("Size", "Minutes", minutes, np.nan),
             ("Size", "Shots", len(cell_shots), np.nan),
             ("Shots per minute", "Mean", *ratio_of_sums(cell_segments, "timed_shots", "minutes")),
+            ("Shots per minute", "Relative to expected", *ratio_of_sums(cell_segments, "open_shots", "expected_shots")),
             ("Home share of shots", "Mean", *ratio_of_sums(cell_segments, "home_shots", "shots")),
         ]
         for quantity, xg_shots in {"xG of a home shot": home_xg, "xG of an away shot": away_xg}.items():
@@ -323,93 +296,50 @@ def ratio_of_sums(rows: pd.DataFrame, numerator: str, denominator: str) -> tuple
     return above / below, standard_error
 
 
-def effects_of_lead(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
-    """Compare the shots when a team leads with the shots when the score is level.
+def changes_with_lead(cells: pd.DataFrame) -> pd.DataFrame:
+    """Compute how the shots change from a level score to a lead.
 
-    The change from level is found in each of the nine groups of matches, and averaged over the three levels of combined
-    strength. For the shots per minute, the open shots are first divided by the expected shots of `list_minutes`. The
-    standard error is found as in `ratio_of_sums`, with the same matches drawn for both game states.
+    The change is found in each of the nine groups of matches, and averaged over the three levels of combined strength.
+    The change in shots per minute is found from the open shots relative to the expected shots of `list_minutes`.
 
     Parameters
     ----------
-    segments : pd.DataFrame
-        The result of `count_shots`, with the columns strength and home_team_is.
-    shots : pd.DataFrame
-        The shots without own goals, with the same two columns.
+    cells : pd.DataFrame
+        The result of `describe_cells`.
 
     Returns
     -------
     pd.DataFrame
-        One row per leading team, home or away and weaker, equal or stronger, with the change in each quantity.
+        One row per leading team, with the relative change in shots per minute, and the changes in the leader's share of
+        the shots and in the mean xG of its shots.
 
     """
-    xg = shots.assign(
-        home_xg=shots["xg"].where(shots["is_home"], 0),
-        away_xg=shots["xg"].where(~shots["is_home"], 0),
-    )
-    sums = pd.concat([segments, xg[["strength", "home_team_is", "game_id", "state", "home_xg", "away_xg"]]])
-    sums = sums.pivot_table(
-        index=["strength", "home_team_is", "game_id"],
-        columns="state",
-        values=["open_shots", "expected_shots", "home_shots", "shots", "home_xg", "away_xg"],
-        aggfunc="sum",
-        fill_value=0,
+    values = cells.pivot_table(
+        index=["home_team", "strength"],
+        columns=["quantity", "statistic", "game_state"],
+        values="value",
         observed=True,
     )
-
-    rng = np.random.default_rng(1)
-    changes = {}
-    for (_, home_team), group in sums.groupby(["strength", "home_team_is"], observed=True):
-        matches = len(group)
-        times_drawn = rng.multinomial(matches, np.full(matches, 1 / matches), size=2000)
-        all_once = np.ones((1, matches))
-        drawn = pd.DataFrame(np.vstack([all_once, times_drawn]) @ group.to_numpy(), columns=group.columns)
-        for leader, opponent, state in [("home", "away", 1), ("away", "home", -1)]:
-            changes.setdefault((leader, home_team), []).append(changes_from_level(drawn, leader, opponent, state))
-
-    opposite = {"Weaker": "Stronger", "Equal": "Equal", "Stronger": "Weaker"}
-    rows = []
-    for (leader, home_team), of_strengths in changes.items():
-        average = sum(of_strengths) / len(of_strengths)
-        row = {"leader": leader, "leader_is": home_team if leader == "home" else opposite[home_team]}
-        for quantity in average.columns:
-            row[quantity] = average[quantity].iloc[0]
-            row[f"{quantity}_standard_error"] = average[quantity].iloc[1:].std(ddof=0)
-        rows.append(row)
-    return pd.DataFrame(rows).sort_values("leader", ascending=False, kind="stable")
-
-
-def changes_from_level(sums: pd.DataFrame, leader: str, opponent: str, state: int) -> pd.DataFrame:
-    """Compute how the quantities change from a level score to a lead.
-
-    Parameters
-    ----------
-    sums : pd.DataFrame
-        Sums over matches, with a column for each count and game state.
-    leader : str
-        The leading team: "home" or "away".
-    opponent : str
-        The other team.
-    state : int
-        The game state in which the leader leads.
-
-    Returns
-    -------
-    pd.DataFrame
-        The relative change in shots per minute, and the changes in the leader's share of the shots and in the mean xG
-        of both teams' shots, for each row of sums.
-
-    """
-    sums = sums.copy()
-    for each_state in (state, 0):
-        sums["away_shots", each_state] = sums["shots", each_state] - sums["home_shots", each_state]
-        sums["rate", each_state] = sums["open_shots", each_state] / sums["expected_shots", each_state]
-        sums["share", each_state] = sums[f"{leader}_shots", each_state] / sums["shots", each_state]
-        for name, team in {"leader_xg": leader, "opponent_xg": opponent}.items():
-            sums[name, each_state] = sums[f"{team}_xg", each_state] / sums[f"{team}_shots", each_state]
-    changes = {name: sums[name, state] - sums[name, 0] for name in ("share", "leader_xg", "opponent_xg")}
-    relative_rate = sums["rate", state] / sums["rate", 0] - 1
-    return pd.DataFrame({"rate": relative_rate, **changes})
+    rate = values["Shots per minute", "Relative to expected"]
+    home_share = values["Home share of shots", "Mean"]
+    home_xg = values["xG of a home shot", "Mean"]
+    away_xg = values["xG of an away shot", "Mean"]
+    home_leads = pd.DataFrame(
+        {
+            "rate": rate["Home team leads"] / rate["Level"] - 1,
+            "share": home_share["Home team leads"] - home_share["Level"],
+            "xg": home_xg["Home team leads"] - home_xg["Level"],
+        },
+    )
+    away_leads = pd.DataFrame(
+        {
+            "rate": rate["Away team leads"] / rate["Level"] - 1,
+            "share": home_share["Level"] - home_share["Away team leads"],
+            "xg": away_xg["Away team leads"] - away_xg["Level"],
+        },
+    )
+    changes = pd.concat({"Home": home_leads, "Away": away_leads}, names=["leading_team"])
+    return changes.groupby(["leading_team", "home_team"], observed=True, sort=False).mean().reset_index()
 
 
 def all_histograms(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:

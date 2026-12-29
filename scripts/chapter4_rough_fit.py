@@ -32,8 +32,7 @@ from scripts.chapter4_premier_league import load_matches
 
 def main() -> None:
     """Fit the parameters, and save them and the Rough fit column."""
-    matches, shots = load_matches(("2023", "2024", "2025"))
-    shots = shots[shots["result"] != "Own Goal"]
+    matches, shots = load_matches()
     matches = add_scaled_points(matches)
     premier_league = pd.read_csv("results/chapter4/premier_league.csv")
     ranges = pd.read_csv("results/chapter4/xg_ranges.csv")
