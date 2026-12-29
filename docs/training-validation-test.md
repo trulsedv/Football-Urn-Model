@@ -9,10 +9,12 @@ and all earlier seasons are the training set. The inference runs through all thr
 over from one set to the next.
 
 The parameters are fitted on the training set, and the training error keeps the ranked probability score (sections 7.4
-and 7.5). The starting distributions are fitted too, so their means and standard deviations are added to the parameters
-of section 7.7. This applies both to the 20 teams of the first season and to the teams promoted later, which all share
-one starting distribution of their own. All first matches count in the error, since they say the most about the starting
-distributions.
+and 7.5). The starting distributions are fitted too, so all first matches count in the error.
+
+The starting distributions add parameters to those of section 7.7. The 20 teams of the first season share one standard
+deviation, and each team's mean is one of three values: high, mid or low. The search of section 7.8 fits which of the
+three a team gets, by moving it one value up or down at a time. The teams promoted later share one mean and one standard
+deviation of their own.
 
 The validation set is used to choose the hyperparameters and to judge changes to the model. The weight $\lambda$ is
 chosen by the same score as in the test.
@@ -64,4 +66,4 @@ longer open, the test set is one season, and the test gives an indication instea
 
 ## Open
 
-One point is not decided: whether the 20 teams of the first season share one starting distribution or get one each.
+One point is not decided: whether the three values of the mean are fitted or fixed by design.
