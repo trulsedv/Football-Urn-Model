@@ -53,6 +53,8 @@ the agent merges its pull request and goes on to the next. If a milestone cannot
 request says what was tried and what the result was. The agent then goes on if the next milestones still make sense
 without it, and otherwise stops and asks.
 
+Quality comes before speed. No result is cut short to save time.
+
 Everything is kept as small as possible, so that the author has no more to review than necessary. The book holds only
 what a reader needs to understand the model and trust its results, and the code only what the book and the library use.
 Text, results and scripts that are no longer needed are removed.
