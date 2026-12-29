@@ -76,6 +76,11 @@ summary for the review.
 The rules of the model must be possible to play by hand with urns and balls. The parameter values need not be practical
 to play with, so they are chosen by how well the model fits, even when that means drawing many balls.
 
+The parameters of the model are fitted and not locked. This also applies to values that today's code and book treat as
+fixed, such as the 6 balls each team draws to decide who shoots. The only exception is a parameter that the data cannot
+determine, such as the number of rounds, which the fit would increase without limit. Such a parameter is fixed, and the
+book and the summary say which ones are fixed and why.
+
 Nothing is hidden from the author. Weak results, failed attempts, doubts and known errors are reported as plainly as the
 good results, and so is everything that was removed or left out. The summary mentions each of them in a sentence, with a
 link to the pull request that has the details.
@@ -139,9 +144,8 @@ The evidence is two sets of tables, one table for each observable step of chapte
   into the nine matchups by the teams' final points. The seasons are the training seasons, 2014/15 to 2023/24.
 - **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
   parameter choices are settled here: how much the game state changes, the skill pool size and shot urns that can give
-  nearly every xG of real shots. The number of balls drawn to decide who shoots is fitted too, and is no longer fixed at
-  6. Done when the rough-fit column is filled, the rough fit is shown next to the 27 cells, and B.1's values come from
-  one command and are written to `parameters/rough_fit.json`.
+  nearly every xG of real shots. Done when the rough-fit column is filled, the rough fit is shown next to the 27 cells,
+  and B.1's values come from one command and are written to `parameters/rough_fit.json`.
 
 ## M2. Inference (chapter 5, appendix A.1–A.2)
 
