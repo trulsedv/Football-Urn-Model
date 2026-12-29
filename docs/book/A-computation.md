@@ -1,6 +1,6 @@
 # Appendix A. Computation
 
-> **Draft.** A.1 and A.2 are done. A.3 belongs to chapter 6. See the status table in [README.md](README.md).
+> **Done.** See the status table in [README.md](README.md).
 
 This appendix shows how the inference of chapter 5 and the predictions of chapter 6 are computed. It adds nothing to the model. It only shows how to get the same numbers without doing the same work many times.
 
@@ -41,16 +41,6 @@ The last step is the drift of section 5.7. The probability of a change of a cert
 
 ## A.3 The predictions
 
-The predictions of chapter 6 use the same tables. The weights of section 6.1 are the vectors
-$\omega_H = \pi_H^\mathsf{T} W$ and $\omega_A = \pi_A^\mathsf{T} W$, and every prediction has the form
+Every prediction of chapter 6 is an average over pairs of match urns, $\sum_{j, k} \omega(j, k) \thinspace Q_{j k}$, where $Q$ is what chapter 4 gives when the match urns are known. This $Q$ does not depend on the teams. It is therefore computed once, with a table for each number of shots, for the xG of a shot in each game state and for each result. After that, a prediction only needs the weights $\omega_H = \pi_H W$ and $\omega_A = \pi_A W$, with $W$ from A.1.
 
-$$
-\frac{\omega_H\, Q\, \omega_A^\mathsf{T}}{\omega_H\, I'\, \omega_A^\mathsf{T}}
-$$
-
-where $Q$ holds one number for each pair of match urns and $I'$ is a matrix of ones. Both are zero in the all-red
-cell. The denominator is then the total weight of the pairs that count, so the quotient is the mixture over the scaled
-weights $\omega(j, k)$ of section 6.1. For a shot count, $Q$ holds the binomial
-probabilities of section 6.2; for the xG of a shot, $\ell_H(v \mid j, k)$ in the numerator and $q(j, k)$ in the
-denominator in place of $I'$ (section 6.3); for a result, its probability given the match urns (section 6.4). These
-entries depend only on the parameters, so they are tabulated with the lookup table and reused for every match.
+The match is followed shot by shot for all pairs of match urns at the same time. Goal differences beyond 7 are counted as 7 when shots are counted, and beyond 15 as 15 for the result, since what matters is who leads. All the tables together take about 1 second to compute for one set of parameters.

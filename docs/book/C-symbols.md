@@ -72,10 +72,10 @@ The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an
 | Symbol | Meaning | Section |
 | ---------- | ------------------------------------ | ------ |
 | $\omega_H(j)$, $\omega_A(k)$ | Probability of a match urn before the match | 6.1 |
-| $\omega(j, k)$ | Probability of a pair of match urns, with the all-red pair left out | 6.1 |
-| $P_H(v)$, $P_A(v)$ | Predicted xG distribution of one home or away shot | 6.3 |
-| $\gamma_H$, $\gamma_A$ | Probability of a home or an away goal in one round, given the match urns | 6.4 |
-| $g$, $h$ | Goals of the home and the away team, as values | 6.4 |
+| $\omega(j, k)$ | Probability of a pair of match urns before the match | 6.1 |
+| $C_i(d, y)$ | Probability that after $i$ shots the home team is $d$ goals ahead and has taken $y$ shots | 6.2 |
+| $N_A$ | Away shots in a match | 6.2 |
+| $P_H(v \mid g)$, $P_A(v \mid g)$ | Predicted probability that a home or away shot in game state $g$ has xG $v$ | 6.3 |
 
 ## Fitting method (chapter 7)
 
@@ -94,8 +94,6 @@ The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an
 
 | Symbol | Meaning | Section |
 | ---------- | ------------------------------------ | ------ |
-| $W$ | Hypergeometric probabilities, $W_{sj} = P(m_u = j \mid m_s = s)$ | A.1 |
+| $W$ | Hypergeometric probabilities, $W_{sj} = h(j \mid s, M_s, M_u)$ | A.1 |
 | $\Lambda$ | Likelihood of the match for every pair of match urns, $\Lambda_{jk} = L(D \mid j, k)$ | A.2 |
-| $L$ | Likelihood of the match for every pair of skill pools | A.2 |
 | $Q$ | One number per pair of match urns, for a prediction | A.3 |
-| $I'$ | Matrix of ones, zero in the all-red cell | A.3 |
