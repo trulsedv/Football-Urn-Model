@@ -45,18 +45,20 @@ def summarise(beliefs: np.ndarray) -> np.ndarray:
     return np.stack([(cumulative < share).sum(axis=1) for share in (0.1, 0.5, 0.9)], axis=1)
 
 
-def save_results(results: pd.DataFrame, name: str) -> None:
-    """Write one of chapter 5's result files.
+def save_results(results: pd.DataFrame, name: str, chapter: int = 5) -> None:
+    """Write one of a chapter's result files.
 
     Parameters
     ----------
     results : pd.DataFrame
         The results.
     name : str
-        The file's name in results/chapter5, without .csv.
+        The file's name in the chapter's folder in results, without .csv.
+    chapter : int
+        The chapter.
 
     """
-    folder = Path("results/chapter5")
+    folder = Path(f"results/chapter{chapter}")
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{name}.csv"
     results.to_csv(path, index=False, float_format="%.10g")
