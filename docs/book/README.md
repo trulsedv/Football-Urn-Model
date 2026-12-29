@@ -55,21 +55,32 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
 
 ## To do: Premier League data split by game state
 
-Before the model gets a rule for the score, the Premier League data must show whether it needs one. Splitting each of
-the nine groups of matches in appendix B.1 by whether the home team leads, the score is level or the away team leads
-gives 27 cells.
+Before the model gets a rule for the score, the Premier League data must show whether it needs one. The nine groups of
+matches in appendix B.1 are each split by game state: the home team leads, the score is level or the away team leads.
+This gives 27 cells. Each match is cut into segments where the game state changes, and each segment belongs to one
+cell. The goal that changes the game state belongs to the segment it ends.
 
-Three figures show a histogram for each cell: the shots of both teams per minute, the home team's share of the shots,
-and the xG of a shot, separately for each team. A table gives the mean, variance and skewness of each histogram, and
-the matches, minutes and shots behind it.
+Four quantities are measured in each cell: the shots per minute, the home team's share of the shots, the xG of a home
+shot and the xG of an away shot. Each quantity gets a figure with a histogram for each cell. A table gives the mean,
+variance and skewness, and the segments, minutes and shots behind them.
+
+The shots per minute and the home share have one value per segment in the histograms. A segment that ends before full
+time ends with a goal, nearly always from a shot, so short segments give high rates. The mean and variance use every
+segment. The mean is the cell's shots divided by its minutes. Multiplied by a segment's minutes, it gives the
+segment's expected shots. The variance is the sum of the squared differences between actual and expected shots,
+divided by the sum of the expected shots. The home share is treated the same way, with home shots in place of shots
+and shots in place of minutes.
+
+The xG has one value per shot, so the length of the segments does not matter. The mean, variance and skewness are
+taken directly from the shots, and the histograms use bins of 0.05.
 
 The figures should answer three questions. Do the shots per minute fall when the stronger team leads and rise when the
 weaker team leads? Does the leading team's share of the shots fall, and less so for a stronger team? Does the xG of a
 shot change?
 
-Two choices come first: how to compare periods of different length, since the variance and skewness of a shot count
-depend on the length, and whether to include penalties, which form a separate spike in the xG. Own goals must count in
-the score, but `load_season` removes them.
+Three choices are open: whether the shortest segments are left out of the histograms, whether penalties are included
+in the xG, and how to measure the skewness of the shots per minute and the home share, since cutting matches at goals
+changes it. Own goals must count in the score, but `load_season` removes them.
 
 ## To do: revise the documentation around the book
 
