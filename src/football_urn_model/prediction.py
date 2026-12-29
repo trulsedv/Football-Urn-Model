@@ -77,16 +77,44 @@ def count_table(s: dict[str, int], tables: Tables) -> np.ndarray:
         The probability by team (home, away), number of shots, home m_u and away m_u.
 
     """
+    home_goal, away_goal = goal_chances(s, tables)
+    of_number = shot_counts(s)
+
+    # One home match urn at a time keeps the arrays small, which is much faster than all at once.
+    of_home_urns = [
+        follow_counts(of_number, tables.shooter[:, :, urn], np.stack([home_goal[:, urn], away_goal[:, urn]]))
+        for urn in range(len(tables.urns))
+    ]
+    return np.stack(of_home_urns, axis=2)
+
+
+def follow_counts(of_number: np.ndarray, shooter: np.ndarray, goal: np.ndarray) -> np.ndarray:
+    """Section 6.2: follow the goal difference and the number of home shots together through the match.
+
+    Parameters
+    ----------
+    of_number : np.ndarray
+        The probability of each number of shots in the match.
+    shooter : np.ndarray
+        The probability that the next shot is by each team (home, away), by team, game state and away m_u.
+    goal : np.ndarray
+        The probability that the next shot is a goal by each team, in the same form.
+
+    Returns
+    -------
+    np.ndarray
+        The probability by team, number of shots and away m_u.
+
+    """
     largest = 7  # further goals hardly ever change who leads
     state = np.sign(np.arange(-largest, largest + 1))
-    home_goal, away_goal = [chance[state] for chance in goal_chances(s, tables)]
-    home_miss, away_miss = tables.shooter[0][state] - home_goal, tables.shooter[1][state] - away_goal
-    of_number = shot_counts(s)
+    home_goal, away_goal = goal[:, state]
+    home_miss, away_miss = (shooter - goal)[:, state]
 
     # The first axis is the number of home shots, and the second the goal difference.
     together = np.zeros((1, *home_goal.shape))
     together[0, largest] = 1
-    counts = np.zeros((2, len(of_number), *home_goal.shape[1:]))
+    counts = np.zeros((2, len(of_number), home_goal.shape[1]))
     counts[:, 0] = of_number[0]
     for shot in range(1, len(of_number)):
         after = np.zeros((shot + 1, *home_goal.shape))

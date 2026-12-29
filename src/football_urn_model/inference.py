@@ -64,7 +64,7 @@ def lookup_tables(s: dict[str, int], beliefs: np.ndarray) -> Tables:
     # Neighbouring numbers of red balls give nearly the same result, so it is enough to use some of them.
     red_share = (beliefs @ skills).mean() / pool
     spread = np.sqrt(size * red_share * (1 - red_share) * (pool - size) / (pool - 1))
-    step = max(round(spread / 3), 1)
+    step = max(round(spread / 1.5), 1)
     urns = possible[::step]
 
     home_shot = home_shot_probability(s, urns)
@@ -137,16 +137,20 @@ def match_likelihoods(s: dict[str, int], tables: Tables, shots: pd.DataFrame) ->
     log_likelihood = np.zeros((shots["match"].max() + 1, pairs))
     for team, side in enumerate((True, False)):
         of_team = shots[shots["is_home"] == side]
-        state = np.sign(of_team["lead"].to_numpy())
-        leads = state == (1 if side else -1)
-        of_surplus = tables.surplus[team].reshape(-1, pairs)
-        densities = xg_weights(s, of_team["xg"].to_numpy(), leads) @ of_surplus
-        densities *= tables.shooter[team].reshape(3, pairs)[state]
 
-        matches, first_shots = np.unique(of_team["match"], return_index=True)
+        # Many shots have the same xG and game state, and each such kind of shot is computed once.
+        columns = np.stack([of_team["xg"], np.sign(of_team["lead"])])
+        (xg, state), kinds = np.unique(columns, axis=1, return_inverse=True)
+        state = state.astype(int)
+        leads = state == (1 if side else -1)
+        densities = xg_weights(s, xg, leads) @ tables.surplus[team].reshape(-1, pairs)
+        densities *= tables.shooter[team].reshape(3, pairs)[state]
         smallest = 1e-300  # keeps the logarithm finite for a shot that a pair of match urns cannot give
         logs = np.log(densities.clip(smallest))
-        log_likelihood[matches] += np.add.reduceat(logs, first_shots)
+
+        matches, first_shots = np.unique(of_team["match"], return_index=True)
+        for match, kinds_in_match in zip(matches, np.split(kinds, first_shots[1:]), strict=True):
+            log_likelihood[match] += logs[kinds_in_match].sum(axis=0)
     scaled = np.exp(log_likelihood - log_likelihood.max(axis=1, keepdims=True))
     return scaled.reshape(-1, len(tables.urns), len(tables.urns))
 
