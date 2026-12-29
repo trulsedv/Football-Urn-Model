@@ -1,0 +1,149 @@
+"""Draw the histograms of the 27 cells, one figure for each quantity.
+
+Reads what chapter4_game_state wrote to results/chapter4, and writes the figures to docs/book/figures. Saving a PNG
+needs Chrome or Chromium on the computer:
+
+    uv run python -m scripts.chapter4_game_state_figure
+"""
+
+from pathlib import Path
+
+import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+
+def main() -> None:
+    """Draw the four figures."""
+    keys = ["quantity", "strength", "home_team", "game_state"]
+    histograms = pd.read_csv("results/chapter4/game_state_histograms.csv")
+    cells = pd.read_csv("results/chapter4/game_state_real.csv")
+    means = cells[cells["statistic"] == "Mean"].set_index(keys)
+    names = {
+        "Shots per minute": ("shots-per-minute", "segments"),
+        "Home share of shots": ("home-share", "segments"),
+        "xG of a home shot": ("home-xg", "shots"),
+        "xG of an away shot": ("away-xg", "shots"),
+    }
+    for quantity, (name, unit) in names.items():
+        histogram = histograms[histograms["quantity"] == quantity]
+        draw_figure(histogram, means.loc[quantity], unit, f"B-game-state-{name}")
+
+
+def draw_figure(histograms: pd.DataFrame, means: pd.DataFrame, unit: str, name: str) -> None:
+    """Draw a row of panels for each group of matches, one panel for each game state, and save the figure.
+
+    Parameters
+    ----------
+    histograms : pd.DataFrame
+        One quantity's rows of game_state_histograms.csv.
+    means : pd.DataFrame
+        The quantity's means, by strength, home team and game state.
+    unit : str
+        What a histogram counts: "segments" or "shots".
+    name : str
+        The file's name in docs/book/figures, without .png.
+
+    """
+    groups = histograms[["strength", "home_team"]].drop_duplicates()
+    game_states = ["Home team leads", "Level", "Away team leads"]
+    figure = make_subplots(
+        rows=len(groups),
+        cols=3,
+        column_titles=game_states,
+        shared_xaxes=True,
+        shared_yaxes=True,
+        vertical_spacing=0.012,
+        horizontal_spacing=0.02,
+    )
+    for row, (strength, home_team) in enumerate(groups.itertuples(index=False), start=1):
+        in_group = histograms["strength"].eq(strength) & histograms["home_team"].eq(home_team)
+        for col, game_state in enumerate(game_states, start=1):
+            histogram = histograms[in_group & histograms["game_state"].eq(game_state)]
+            mean = means.loc[strength, home_team, game_state]
+            add_panel(figure, histogram, mean, unit, (row, col))
+        figure.update_yaxes(title_text=f"<b>{strength}</b><br>{home_team}", row=row, col=1)
+    style(figure, histograms, unit)
+
+    path = Path("docs/book/figures") / f"{name}.png"
+    figure.write_image(path, width=1200, height=1500)
+    print(f"Wrote {path}")
+
+
+def add_panel(figure: go.Figure, histogram: pd.DataFrame, mean: pd.Series, unit: str, place: tuple[int, int]) -> None:
+    """Draw one cell's histogram, with its mean as a line and in writing.
+
+    Parameters
+    ----------
+    figure : go.Figure
+        The figure to draw in.
+    histogram : pd.DataFrame
+        The cell's rows of the histogram.
+    mean : pd.Series
+        The cell's mean and standard error.
+    unit : str
+        What the histogram counts.
+    place : tuple
+        The panel's row and column.
+
+    """
+    row, col = place
+    width = histogram["high"] - histogram["low"]
+    bars = go.Bar(
+        x=histogram["low"] + width / 2,
+        y=histogram["share"],
+        width=0.9 * width,
+        marker_color="#257de0",
+        showlegend=False,
+    )
+    figure.add_trace(bars, row=row, col=col)
+    figure.add_vline(x=mean["value"], line={"color": "#191919", "width": 2}, row=row, col=col)
+    figure.add_annotation(
+        text=f"Mean {mean['value']:.3f} ± {mean['standard_error']:.3f}<br>{histogram['count'].sum():,} {unit}",
+        x=0.98,
+        y=0.95,
+        xref="x domain",
+        yref="y domain",
+        xanchor="right",
+        yanchor="top",
+        align="right",
+        showarrow=False,
+        bgcolor="rgba(255, 255, 255, 0.8)",
+        row=row,
+        col=col,
+    )
+
+
+def style(figure: go.Figure, histograms: pd.DataFrame, unit: str) -> None:
+    """Set the axes and the fonts.
+
+    Parameters
+    ----------
+    figure : go.Figure
+        The finished panels.
+    histograms : pd.DataFrame
+        The figure's histograms.
+    unit : str
+        What the histograms count.
+
+    """
+    quantity = histograms["quantity"].iloc[0]
+    highest = histograms["share"].max()
+    figure.update_xaxes(range=[0, histograms["high"].max()], showgrid=False, zeroline=False, dtick=0.25)
+    figure.update_yaxes(range=[0, 1.5 * highest], tickformat=".0%", nticks=4, gridcolor="#e8e8e8", zeroline=False)
+    figure.update_xaxes(title_text=quantity, row=9)
+    if quantity == "Shots per minute":
+        figure.update_xaxes(tickvals=[0, 0.25, 0.5, 0.75, 1.025], ticktext=["0", "0.25", "0.5", "0.75", "1+"])
+    title = (
+        f"Share of the {unit}, by <b>combined strength</b> and home team. The line is the mean, ± one standard error"
+    )
+    figure.update_layout(
+        template="plotly_white",
+        font={"family": "Arial, sans-serif", "size": 14, "color": "#191919"},
+        title={"text": title, "font_size": 16, "x": 0.01},
+        margin={"l": 100, "r": 20, "t": 90, "b": 60},
+    )
+
+
+if __name__ == "__main__":
+    main()
