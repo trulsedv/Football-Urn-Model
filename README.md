@@ -56,7 +56,6 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter4_table.py` | Joins the results into the tables of appendices B.1 and B.4 | `uv run python -m scripts.chapter4_table` |
 | `scripts/chapter4_figure.py` | The figures of section 4.8 and appendix B.1 | `uv run python -m scripts.chapter4_figure` |
 | `scripts/chapter4_game_state.py` | Appendix B.6, the Premier League split by game state | `uv run python -m scripts.chapter4_game_state` |
-| `scripts/chapter4_game_state_model.py` | Appendix B.6, the same matches played by the model | `uv run python -m scripts.chapter4_game_state_model` |
 | `scripts/chapter4_game_state_table.py` | The tables of appendix B.6 | `uv run python -m scripts.chapter4_game_state_table` |
 | `scripts/chapter4_game_state_figure.py` | The figures of appendix B.6 | `uv run python -m scripts.chapter4_game_state_figure` |
 | `scripts/check_chapter5.py` | Chapter 5 and appendix A, checked against the simulator | `uv run python scripts/check_chapter5.py` |

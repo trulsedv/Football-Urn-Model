@@ -1,8 +1,8 @@
 """Split Premier League matches by game state: the home team leads, the score is level or the away team leads.
 
 Each match is cut into segments, a new one starting whenever the game state changes. The nine groups of matches and the
-three game states give 27 cells. Writes to results/chapter4 the values of every cell, game_state_real.csv, what changes
-when a team takes the lead, game_state_lead_real.csv, the histograms, game_state_histograms.csv, checks of every
+three game states give 27 cells. Writes to results/chapter4 the values of every cell, game_state_cells.csv, what changes
+when a team takes the lead, game_state_lead.csv, the histograms, game_state_histograms.csv, checks of every
 season, game_state_checks.csv, and the shots in every minute, game_state_minutes.csv:
 
     uv run python -m scripts.chapter4_game_state
@@ -23,8 +23,8 @@ def main() -> None:
     save_column(check_seasons(matches, shots), "game_state_checks")
 
     segments, shots = split_by_game_state(matches, shots)
-    save_column(describe_cells(segments, shots), "game_state_real")
-    save_column(effects_of_lead(segments, shots), "game_state_lead_real")
+    save_column(describe_cells(segments, shots), "game_state_cells")
+    save_column(effects_of_lead(segments, shots), "game_state_lead")
     save_column(all_histograms(segments, shots), "game_state_histograms")
     save_column(shots["minute"].value_counts().sort_index().reset_index(), "game_state_minutes")
 

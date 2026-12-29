@@ -1,6 +1,6 @@
 """Write the tables of appendix B.6.
 
-Reads what chapter4_game_state and chapter4_game_state_model wrote to results/chapter4:
+Reads what chapter4_game_state wrote to results/chapter4:
 
     uv run python -m scripts.chapter4_game_state_table
 """
@@ -15,20 +15,15 @@ def main() -> None:
     chapter = "docs/book/B-starting-point-and-checks.md"
     write_between_markers([lead_table()], chapter, "table B.6 lead")
 
-    real = pd.read_csv("results/chapter4/game_state_real.csv")
-    model = pd.read_csv("results/chapter4/game_state_model.csv")
-    tables = [size_table(real), means_table(real, "Shots per minute", "Shots per minute")]
-    for quantity in ("Home share of shots", "xG of a home shot", "xG of an away shot"):
-        tables += [
-            means_table(real, quantity, f"{quantity}, mean, Premier League"),
-            means_table(model, quantity, f"{quantity}, mean, model"),
-        ]
-    tables += [spread_table(real, "xG of a home shot"), spread_table(real, "xG of an away shot")]
+    cells = pd.read_csv("results/chapter4/game_state_cells.csv")
+    tables = [size_table(cells), means_table(cells, "Shots per minute"), means_table(cells, "Home share of shots")]
+    for quantity in ("xG of a home shot", "xG of an away shot"):
+        tables += [means_table(cells, quantity), spread_table(cells, quantity)]
     write_between_markers(tables, chapter, "table B.6 cells")
 
 
 def lead_table() -> str:
-    """Lay out what changes from a level score to a lead, in the Premier League and in the model.
+    """Lay out what changes from a level score to a lead.
 
     Returns
     -------
@@ -36,30 +31,22 @@ def lead_table() -> str:
         The table.
 
     """
-    real = pd.read_csv("results/chapter4/game_state_lead_real.csv")
-    model = pd.read_csv("results/chapter4/game_state_lead_model.csv")
+    changes = pd.read_csv("results/chapter4/game_state_lead.csv")
     quantities = {
         "Shots per minute": ("rate", 100, 1, "%"),
         "Leader's share of shots, percentage points": ("share", 100, 1, ""),
         "xG of the leader's shots": ("leader_xg", 1, 3, ""),
         "xG of the opponent's shots": ("opponent_xg", 1, 3, ""),
     }
-    header = ["Leading team"]
-    rows = [
-        [f"{leader.capitalize()}, {strength.lower()}"] for leader, strength in real[["leader", "leader_is"]].to_numpy()
-    ]
-    for title, (name, scale, decimals, unit) in quantities.items():
-        header += [f"{title}, real", f"{title}, model"]
-        for row, change, error, model_change in zip(
-            rows,
-            scale * real[name],
-            scale * real[f"{name}_standard_error"],
-            scale * model[name],
-            strict=True,
-        ):
-            row.append(f"{change:+.{decimals}f}{unit} ± {error:.{decimals}f}")
-            row.append(f"{model_change:+.{decimals}f}{unit}")
-    return markdown_table("Change from a level score to a lead", header, rows)
+    rows = []
+    for change in changes.to_dict("records"):
+        row = [f"{change['leader'].capitalize()}, {change['leader_is'].lower()}"]
+        for name, scale, decimals, unit in quantities.values():
+            value = scale * change[name]
+            standard_error = scale * change[f"{name}_standard_error"]
+            row.append(f"{value:+.{decimals}f}{unit} ± {standard_error:.{decimals}f}")
+        rows.append(row)
+    return markdown_table("Change from a level score to a lead", ["Leading team", *quantities], rows)
 
 
 def size_table(cells: pd.DataFrame) -> str:
@@ -80,17 +67,15 @@ def size_table(cells: pd.DataFrame) -> str:
     return cell_table(cells, texts, "Size", ["Matches", "Segments", "Minutes", "Shots"], "Size of the cells")
 
 
-def means_table(cells: pd.DataFrame, quantity: str, title: str) -> str:
+def means_table(cells: pd.DataFrame, quantity: str) -> str:
     """Lay out one quantity's means, with their standard errors.
 
     Parameters
     ----------
     cells : pd.DataFrame
-        The values of every cell, real or from the model.
+        The values of every cell.
     quantity : str
         The quantity.
-    title : str
-        The table's title.
 
     Returns
     -------
@@ -99,7 +84,7 @@ def means_table(cells: pd.DataFrame, quantity: str, title: str) -> str:
 
     """
     texts = cells["value"].map("{:.3f}".format) + " ± " + cells["standard_error"].map("{:.3f}".format)
-    return cell_table(cells, texts, quantity, ["Mean"], title)
+    return cell_table(cells, texts, quantity, ["Mean"], f"{quantity}, mean")
 
 
 def spread_table(cells: pd.DataFrame, quantity: str) -> str:
@@ -121,7 +106,7 @@ def spread_table(cells: pd.DataFrame, quantity: str) -> str:
     texts = (
         cells["value"].map("{:.4f}".format).where(cells["statistic"] == "Variance", cells["value"].map("{:.2f}".format))
     )
-    title = f"{quantity}, variance and skewness, Premier League"
+    title = f"{quantity}, variance and skewness"
     return cell_table(cells, texts, quantity, ["Variance", "Skewness"], title)
 
 

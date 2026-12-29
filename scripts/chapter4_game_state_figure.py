@@ -17,7 +17,7 @@ def main() -> None:
     """Draw the four figures."""
     keys = ["quantity", "strength", "home_team", "game_state"]
     histograms = pd.read_csv("results/chapter4/game_state_histograms.csv")
-    cells = pd.read_csv("results/chapter4/game_state_real.csv")
+    cells = pd.read_csv("results/chapter4/game_state_cells.csv")
     means = cells[cells["statistic"] == "Mean"].set_index(keys)
     names = {
         "Shots per minute": ("shots-per-minute", "segments"),
@@ -98,15 +98,19 @@ def add_panel(figure: go.Figure, histogram: pd.DataFrame, mean: pd.Series, unit:
     )
     figure.add_trace(bars, row=row, col=col)
     figure.add_vline(x=mean["value"], line={"color": "#191919", "width": 2}, row=row, col=col)
+
+    # The label goes on the side of the panel without the mean.
+    middle = 0.5
+    side, label_x = ("left", 0.02) if mean["value"] > middle else ("right", 0.98)
     figure.add_annotation(
         text=f"Mean {mean['value']:.3f} ± {mean['standard_error']:.3f}<br>{histogram['count'].sum():,} {unit}",
-        x=0.98,
+        x=label_x,
         y=0.95,
         xref="x domain",
         yref="y domain",
-        xanchor="right",
+        xanchor=side,
         yanchor="top",
-        align="right",
+        align=side,
         showarrow=False,
         bgcolor="rgba(255, 255, 255, 0.8)",
         row=row,

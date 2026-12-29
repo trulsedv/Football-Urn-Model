@@ -3,8 +3,8 @@
 > **Partly verified.** B.1 and B.4 are verified. B.2 and B.3 are plans. B.6 is written, but not verified. See the status table in [README.md](README.md).
 
 This appendix holds the work that supports the fit without being part of it: the rough fit that gives the starting
-point, two checks on simulated data, the averages that the comparisons in this book are built on, and a test of whether
-the score changes how teams play. Simulated matches come from the model itself, so they cannot fit it to real
+point, two checks on simulated data, the averages that the comparisons in this book are built on, and how the shots in
+the Premier League change with the score. Simulated matches come from the model itself, so they cannot fit it to real
 football. They can show what the method recovers when the model is right by construction.
 
 Sections B.1, B.4 and B.6 are written. For B.2 and B.3 only the plan is given, and the to-dos are in `docs/book/README.md`.
@@ -346,7 +346,7 @@ The tables give the numbers. A matchup is given by the red balls in the two skil
 
 ## B.6 Shots and the score
 
-This section tests the model's assumption that teams play the same whatever the score is. It does not hold in the Premier League. The leading team takes a smaller share of the shots than when the score is level, while the leading team in the model takes a larger share. The number of shots changes less, and depends on who leads.
+This section shows how the shots in the Premier League change with the score. The leading team takes a smaller share of the shots than when the score is level. The number of shots changes less, and depends on who leads.
 
 The data is all 3,800 matches from 2014/15 to 2023/24. Understat is down, so its shots come from the archive worldfootballR_data, where these are the complete seasons. In every match, the goals among the shots, own goals included, add up to the final score.
 
@@ -358,30 +358,30 @@ Every value has a standard error, which shows how much it would vary with anothe
 
 The first table shows what changes when a team takes the lead. The changes are found within each of the nine groups and averaged over the three levels of combined strength. For the shots per minute, two things other than the score are taken out. Shots do not come equally often in every minute of a match, so the shots are compared with the average for the same minutes. Play also has to restart after a goal, so the two minutes after every goal are left out.
 
-The model's column comes from playing the same matches 10 times with the rough fit of B.1. The score changes nothing in the model, but the team with more red balls in its match urn both leads more often and has more and better shots. The leading team's share and xG therefore rise in the model too. A sign that the score matters is a real change that differs from the model's.
-
 <!-- table B.6 lead start -->
 **Change from a level score to a lead**
 
-| Leading team | Shots per minute, real | Shots per minute, model | Leader's share of shots, percentage points, real | Leader's share of shots, percentage points, model | xG of the leader's shots, real | xG of the leader's shots, model | xG of the opponent's shots, real | xG of the opponent's shots, model |
-| --- | --- | --- | --- | --- | --- | --- | --- | ---: |
-| Home, weaker | -1.8% ± 1.8 | +0.5% | -6.0 ± 1.0 | +4.5 | +0.023 ± 0.004 | +0.014 | -0.015 ± 0.003 | -0.015 |
-| Home, equal | -3.3% ± 1.6 | +1.2% | -9.8 ± 0.9 | +4.3 | +0.031 ± 0.004 | +0.016 | -0.008 ± 0.003 | -0.015 |
-| Home, stronger | -6.0% ± 1.3 | -0.7% | -6.8 ± 0.8 | +4.1 | +0.025 ± 0.003 | +0.015 | -0.005 ± 0.003 | -0.013 |
-| Away, stronger | -2.4% ± 1.3 | +0.0% | -4.6 ± 0.9 | +4.7 | +0.029 ± 0.003 | +0.016 | -0.002 ± 0.003 | -0.012 |
-| Away, equal | +0.9% ± 1.7 | +0.8% | -4.6 ± 1.1 | +4.4 | +0.028 ± 0.004 | +0.014 | -0.002 ± 0.003 | -0.013 |
-| Away, weaker | +5.0% ± 2.1 | -0.5% | -5.8 ± 1.1 | +5.0 | +0.027 ± 0.006 | +0.014 | -0.007 ± 0.003 | -0.018 |
+| Leading team | Shots per minute | Leader's share of shots, percentage points | xG of the leader's shots | xG of the opponent's shots |
+| --- | --- | --- | --- | --- |
+| Home, weaker | -1.8% ± 1.8 | -6.0 ± 1.0 | +0.023 ± 0.004 | -0.015 ± 0.003 |
+| Home, equal | -3.3% ± 1.6 | -9.8 ± 0.9 | +0.031 ± 0.004 | -0.008 ± 0.003 |
+| Home, stronger | -6.0% ± 1.3 | -6.8 ± 0.8 | +0.025 ± 0.003 | -0.005 ± 0.003 |
+| Away, stronger | -2.4% ± 1.3 | -4.6 ± 0.9 | +0.029 ± 0.003 | -0.002 ± 0.003 |
+| Away, equal | +0.9% ± 1.7 | -4.6 ± 1.1 | +0.028 ± 0.004 | -0.002 ± 0.003 |
+| Away, weaker | +5.0% ± 2.1 | -5.8 ± 1.1 | +0.027 ± 0.006 | -0.007 ± 0.003 |
 <!-- table B.6 lead end -->
 
-**The leading team's share of the shots falls**, by 5 to 10 percentage points for every kind of leader, where the model's rises by 4 to 5. This does not depend on the rough fit: with less match-day form the model's rise would be smaller, but it would not become a fall. There is no sign that a stronger team loses less of its share than a weaker team.
+**The leading team's share of the shots falls**, by 5 to 10 percentage points for every kind of leader. There is no sign that a stronger team loses less of its share than a weaker team.
 
 **The number of shots depends on who leads.** It falls by 6.0% when a stronger home team leads, and rises by 5.0% when a weaker away team leads, though this rise is only 2.4 standard errors. For the other leaders, the change is about two standard errors or less.
 
-**The leading team's shots get better**, by 0.023 to 0.031 xG, against 0.014 to 0.016 in the model. The opponent's shots get worse, mostly by less than in the model. How much of this comes from the score is uncertain, since the model's changes depend on how much match-day form the rough fit has.
+**The leading team's shots get better**, by 0.023 to 0.031 xG. The opponent's shots get worse, by 0.002 to 0.015 xG.
+
+Not every difference has to come from the score itself. A team that has a good day both leads more often and has more and better shots. That can explain some of the rise in the leader's xG, but not the fall in its share of the shots.
 
 The data does not show red cards, which can change both the score and the shots.
 
-The figures show the histograms of the 27 cells. The shots per minute and the home share have one value per segment, and the xG has one value per shot. A segment that ends before full time ends with a goal, nearly always from a shot, so short segments give high rates. The variance and skewness of the values per segment would depend on how many short segments a cell has, so the tables below only give them for the xG.
+The figures show the histograms of the 27 cells. The shots per minute and the home share have one value per segment, and the xG has one value per shot. A segment that ends before full time ends with a goal, nearly always from a shot, so short segments give high rates. A segment that no whole minute of the first 90 belongs to has no shots per minute, and a segment without shots has no home share. These 341 and 267 of the 10,228 segments are missing from the histograms, but have nothing to add to the means. The variance and skewness of the values per segment would depend on how many short segments a cell has, so the tables below only give them for the xG.
 
 ![Shots per minute in the 27 cells](figures/B6-shots-per-minute.png)
 
@@ -406,7 +406,7 @@ The figures show the histograms of the 27 cells. The shots per minute and the ho
 | High | Equal | 185 | 298 | 139 | 223 | 458 | 156 | 8702 | 12753 | 5365 | 2415 | 3396 | 1622 |
 | High | Stronger | 406 | 465 | 115 | 463 | 647 | 124 | 21050 | 17114 | 3686 | 6163 | 4884 | 1197 |
 
-**Shots per minute**
+**Shots per minute, mean**
 
 | Combined strength | Home team | Home team leads | Level | Away team leads |
 | --- | --- | --- | --- | --- |
@@ -420,7 +420,7 @@ The figures show the histograms of the 27 cells. The shots per minute and the ho
 | High | Equal | 0.263 ± 0.006 | 0.258 ± 0.005 | 0.273 ± 0.008 |
 | High | Stronger | 0.272 ± 0.004 | 0.279 ± 0.005 | 0.307 ± 0.009 |
 
-**Home share of shots, mean, Premier League**
+**Home share of shots, mean**
 
 | Combined strength | Home team | Home team leads | Level | Away team leads |
 | --- | --- | --- | --- | --- |
@@ -434,21 +434,7 @@ The figures show the histograms of the 27 cells. The shots per minute and the ho
 | High | Equal | 0.484 ± 0.015 | 0.577 ± 0.012 | 0.580 ± 0.019 |
 | High | Stronger | 0.653 ± 0.009 | 0.726 ± 0.009 | 0.766 ± 0.020 |
 
-**Home share of shots, mean, model**
-
-| Combined strength | Home team | Home team leads | Level | Away team leads |
-| --- | --- | --- | --- | --- |
-| Low | Weaker | 0.527 ± 0.004 | 0.489 ± 0.003 | 0.439 ± 0.004 |
-| Low | Equal | 0.556 ± 0.003 | 0.518 ± 0.002 | 0.476 ± 0.003 |
-| Low | Stronger | 0.594 ± 0.003 | 0.551 ± 0.003 | 0.497 ± 0.005 |
-| Middle | Weaker | 0.523 ± 0.003 | 0.474 ± 0.002 | 0.433 ± 0.003 |
-| Middle | Equal | 0.562 ± 0.004 | 0.515 ± 0.003 | 0.467 ± 0.004 |
-| Middle | Stronger | 0.598 ± 0.003 | 0.556 ± 0.003 | 0.511 ± 0.004 |
-| High | Weaker | 0.518 ± 0.003 | 0.471 ± 0.002 | 0.422 ± 0.003 |
-| High | Equal | 0.555 ± 0.004 | 0.512 ± 0.003 | 0.469 ± 0.004 |
-| High | Stronger | 0.601 ± 0.002 | 0.561 ± 0.003 | 0.510 ± 0.004 |
-
-**xG of a home shot, mean, Premier League**
+**xG of a home shot, mean**
 
 | Combined strength | Home team | Home team leads | Level | Away team leads |
 | --- | --- | --- | --- | --- |
@@ -462,49 +448,7 @@ The figures show the histograms of the 27 cells. The shots per minute and the ho
 | High | Equal | 0.146 ± 0.005 | 0.108 ± 0.004 | 0.107 ± 0.005 |
 | High | Stronger | 0.144 ± 0.003 | 0.116 ± 0.003 | 0.104 ± 0.005 |
 
-**xG of a home shot, mean, model**
-
-| Combined strength | Home team | Home team leads | Level | Away team leads |
-| --- | --- | --- | --- | --- |
-| Low | Weaker | 0.124 ± 0.002 | 0.111 ± 0.001 | 0.098 ± 0.001 |
-| Low | Equal | 0.136 ± 0.001 | 0.119 ± 0.001 | 0.109 ± 0.001 |
-| Low | Stronger | 0.149 ± 0.002 | 0.134 ± 0.001 | 0.116 ± 0.002 |
-| Middle | Weaker | 0.122 ± 0.001 | 0.109 ± 0.001 | 0.096 ± 0.001 |
-| Middle | Equal | 0.135 ± 0.002 | 0.121 ± 0.001 | 0.108 ± 0.002 |
-| Middle | Stronger | 0.152 ± 0.001 | 0.135 ± 0.001 | 0.116 ± 0.001 |
-| High | Weaker | 0.120 ± 0.001 | 0.106 ± 0.001 | 0.094 ± 0.001 |
-| High | Equal | 0.138 ± 0.002 | 0.121 ± 0.001 | 0.106 ± 0.002 |
-| High | Stronger | 0.155 ± 0.001 | 0.139 ± 0.001 | 0.124 ± 0.002 |
-
-**xG of an away shot, mean, Premier League**
-
-| Combined strength | Home team | Home team leads | Level | Away team leads |
-| --- | --- | --- | --- | --- |
-| Low | Weaker | 0.099 ± 0.005 | 0.111 ± 0.004 | 0.145 ± 0.005 |
-| Low | Equal | 0.095 ± 0.003 | 0.097 ± 0.002 | 0.127 ± 0.005 |
-| Low | Stronger | 0.088 ± 0.005 | 0.097 ± 0.004 | 0.115 ± 0.009 |
-| Middle | Weaker | 0.093 ± 0.004 | 0.110 ± 0.003 | 0.137 ± 0.004 |
-| Middle | Equal | 0.102 ± 0.005 | 0.110 ± 0.004 | 0.129 ± 0.007 |
-| Middle | Stronger | 0.091 ± 0.003 | 0.098 ± 0.004 | 0.126 ± 0.008 |
-| High | Weaker | 0.098 ± 0.005 | 0.115 ± 0.003 | 0.143 ± 0.004 |
-| High | Equal | 0.099 ± 0.004 | 0.113 ± 0.004 | 0.147 ± 0.007 |
-| High | Stronger | 0.101 ± 0.003 | 0.101 ± 0.004 | 0.137 ± 0.010 |
-
-**xG of an away shot, mean, model**
-
-| Combined strength | Home team | Home team leads | Level | Away team leads |
-| --- | --- | --- | --- | --- |
-| Low | Weaker | 0.107 ± 0.001 | 0.119 ± 0.001 | 0.137 ± 0.002 |
-| Low | Equal | 0.095 ± 0.001 | 0.110 ± 0.001 | 0.125 ± 0.001 |
-| Low | Stronger | 0.088 ± 0.001 | 0.102 ± 0.001 | 0.117 ± 0.002 |
-| Middle | Weaker | 0.110 ± 0.001 | 0.124 ± 0.001 | 0.140 ± 0.001 |
-| Middle | Equal | 0.096 ± 0.001 | 0.110 ± 0.001 | 0.129 ± 0.002 |
-| Middle | Stronger | 0.086 ± 0.001 | 0.100 ± 0.001 | 0.114 ± 0.002 |
-| High | Weaker | 0.112 ± 0.001 | 0.128 ± 0.001 | 0.145 ± 0.001 |
-| High | Equal | 0.100 ± 0.001 | 0.116 ± 0.001 | 0.125 ± 0.002 |
-| High | Stronger | 0.088 ± 0.001 | 0.099 ± 0.001 | 0.111 ± 0.002 |
-
-**xG of a home shot, variance and skewness, Premier League**
+**xG of a home shot, variance and skewness**
 
 | Combined strength | Home team | Variance, home team leads | Variance, level | Variance, away team leads | Skewness, home team leads | Skewness, level | Skewness, away team leads |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -518,7 +462,21 @@ The figures show the histograms of the 27 cells. The shots per minute and the ho
 | High | Equal | 0.0316 | 0.0250 | 0.0245 | 1.93 | 2.69 | 2.61 |
 | High | Stronger | 0.0332 | 0.0290 | 0.0234 | 2.13 | 2.50 | 2.68 |
 
-**xG of an away shot, variance and skewness, Premier League**
+**xG of an away shot, mean**
+
+| Combined strength | Home team | Home team leads | Level | Away team leads |
+| --- | --- | --- | --- | --- |
+| Low | Weaker | 0.099 ± 0.005 | 0.111 ± 0.004 | 0.145 ± 0.005 |
+| Low | Equal | 0.095 ± 0.003 | 0.097 ± 0.002 | 0.127 ± 0.005 |
+| Low | Stronger | 0.088 ± 0.005 | 0.097 ± 0.004 | 0.115 ± 0.009 |
+| Middle | Weaker | 0.093 ± 0.004 | 0.110 ± 0.003 | 0.137 ± 0.004 |
+| Middle | Equal | 0.102 ± 0.005 | 0.110 ± 0.004 | 0.129 ± 0.007 |
+| Middle | Stronger | 0.091 ± 0.003 | 0.098 ± 0.004 | 0.126 ± 0.008 |
+| High | Weaker | 0.098 ± 0.005 | 0.115 ± 0.003 | 0.143 ± 0.004 |
+| High | Equal | 0.099 ± 0.004 | 0.113 ± 0.004 | 0.147 ± 0.007 |
+| High | Stronger | 0.101 ± 0.003 | 0.101 ± 0.004 | 0.137 ± 0.010 |
+
+**xG of an away shot, variance and skewness**
 
 | Combined strength | Home team | Variance, home team leads | Variance, level | Variance, away team leads | Skewness, home team leads | Skewness, level | Skewness, away team leads |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

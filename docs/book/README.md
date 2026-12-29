@@ -34,7 +34,7 @@ the prediction, from skill to the next match: each team's shot count, the xG of 
 the method of the fit, which scores the predictions: the error function and how to minimise it. Chapter 8 runs it on real data and reports the numbers. Appendix B holds the rough
 fit of the mean, variance and skewness of each step, which is the starting point (B.1), a test on simulated data of
 which parameters the fit can recover (B.2), and the check of the inference on simulated matches, run with the fitted
-parameters (B.3). It also holds the averages of chapter 4's formulas over the match urns, with the numbers behind the figure of section 4.8 (B.4), and a test of whether the score changes how teams play (B.6).
+parameters (B.3). It also holds the averages of chapter 4's formulas over the match urns, with the numbers behind the figure of section 4.8 (B.4), and how the shots in the Premier League change with the score (B.6).
 
 ## Conventions
 
@@ -55,8 +55,7 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
 
 ## To do: the score
 
-- [ ] **Decide on a rule for the score.** Appendix B.6 shows that the leading team takes a smaller share of the shots,
-  which the model does not reproduce.
+- [ ] **Decide on a rule for the score.** Appendix B.6 shows that the leading team takes a smaller share of the shots.
 - [ ] **Go back to Understat when it is up again.** `archive.py` and the package `pyreadr` are only there to read the
   archive.
 
