@@ -55,8 +55,8 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
 
 ## To do: the game state
 
-- [ ] **Change who shoots and the xG with the game state.** When a team leads, its share of the shots should fall and the
-  xG of its shots rise. The match urns and the tempo urn stay as they are (appendix B.6).
+- [ ] **Change who shoots and the xG with the game state.** The rules are in the revision of 29 December 2026 in [the
+  milestone plan](../milestone-plan.md).
 - [ ] **Go back to Understat when it is up again.** `archive.py` and the package `pyreadr` are only there to read the
   archive.
 

@@ -18,11 +18,21 @@ model. M1 was done, and M2 was written but not merged. Appendix B.6 then showed 
 with the game state: the leading team takes a smaller share of the shots, and its shots have a higher xG. The number of
 shots hardly changes. The new shot urn of #14, merged the same day, also has to be carried into M2.
 
-M1 now has to choose how the game state affects who shoots and the xG, by comparing the model with the 27 cells of
-appendix B.6. The team in the lead has often drawn a good match urn, which raises both its share of the shots and its xG
-without any new rule. The comparison must include this, and it decides whether the xG needs a rule of its own. Chapter
-4, its simulator and appendices B.1 and B.4 are then redone in a new pull request. The rough fit moves to the training
-seasons, 2014/15 to 2023/24, so that the validation season, 2024/25, and the test season, 2025/26, stay unseen.
+M1 now adds the game state to the rules of chapter 4 in two places. When the teams draw to decide who shoots, the
+leading team draws a few balls fewer than the other team. Whether the shot is a big or an ordinary chance is then
+decided by one ball from a new urn, the *chance urn*, where a red ball gives a big chance. If the shooting team leads,
+the chance urn holds some extra red balls. The margin in the draw for who shoots no longer decides this. The number of
+balls fewer, the chance urn's red balls and the extra red balls are parameters to be fitted. The tempo urn, the match
+urns and the shot urn are used as before.
+
+These rules were chosen by fitting several sets of rules roughly to the 27 cells of appendix B.6 and to the spread of
+the xG values. The three sets without a split between big and ordinary chances could not give a realistic spread. The
+team in the lead has often drawn a good match urn, which also raises its share of the shots and its xG, so the
+comparison with the 27 cells must include this.
+
+Chapter 4, its simulator and appendices B.1 and B.4 are redone with these rules in a new pull request. The rough fit
+moves to the training seasons, 2014/15 to 2023/24, so that the validation season, 2024/25, and the test season, 2025/26,
+stay unseen.
 
 M2 is redone after M1 is merged. The inference must take the game state at each shot into account, and all its tests are
 run again. This is done in #12, and #13 (appendix B.5) is then updated to match.
@@ -109,7 +119,7 @@ The evidence is two sets of tables, one table for each observable step of chapte
 - **M1C, Premier League data:** the real values of the same quantities, from Understat, with the matches grouped
   into the nine matchups by the teams' final points. The seasons are the training seasons, 2014/15 to 2023/24.
 - **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
-  parameter choices are settled here: the rules for the game state, the skill pool size and shot urns that can give
+  parameter choices are settled here: how much the game state changes, the skill pool size and shot urns that can give
   nearly every xG of real shots. Done when the rough-fit column is filled, the rough fit is shown next to the 27 cells,
   and B.1's values come from one command and are written to `parameters/rough_fit.json`.
 
