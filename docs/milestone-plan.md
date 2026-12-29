@@ -39,8 +39,8 @@ M2 is redone after M1 is merged. The inference must take the game state at each 
 run again. This is done in #12, and #13 (appendix B.5) is then updated to match.
 
 The later milestones follow from this. The formulas of M3 must follow the game state through the match, and any new
-parameters are included in M4 and M5. The model without the game state is kept, so that the validation season can show
-whether the game state improves the predictions.
+parameters are included in M4 and M5. The game state is a fixed part of the model, so no version without it is made or
+compared.
 
 M4, M5 and M6 are also changed to follow the note on [training, validation and test](training-validation-test.md).
 
@@ -194,8 +194,8 @@ simulated matches.
 ## M5. Fit to real data (chapter 8, first part)
 
 - **Work:** the search of M4 on the real Premier League seasons, giving the actual parameters, including σ. The
-  parameters are fitted on the training seasons, and the validation season chooses λ and shows whether the game state
-  improves the predictions. The handling of shots with an xG of 0.00 is settled here.
+  parameters are fitted on the training seasons, and the validation season chooses λ. The handling of shots with an xG
+  of 0.00 is settled here.
 - **Data:** Understat is down, so its shots come from copies made by others. These are the known ones:
   - [worldfootballR_data](https://github.com/JaseZiv/worldfootballR_data), the archive used today: 2014/15 to 2023/24,
     and the first half of 2024/25.
