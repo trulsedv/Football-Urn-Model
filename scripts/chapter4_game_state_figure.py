@@ -6,6 +6,7 @@ needs Chrome or Chromium on the computer:
     uv run python -m scripts.chapter4_game_state_figure
 """
 
+from math import hypot
 from pathlib import Path
 
 import pandas as pd
@@ -54,8 +55,8 @@ def draw_figure(histograms: pd.DataFrame, means: pd.DataFrame, unit: str, name: 
         column_titles=game_states,
         shared_xaxes=True,
         shared_yaxes=True,
-        vertical_spacing=0.012,
-        horizontal_spacing=0.02,
+        vertical_spacing=0.03,
+        horizontal_spacing=0.05,
     )
     lowest, highest = means["value"].min(), means["value"].max()
     height = (means["value"] - lowest) / (highest - lowest)
@@ -67,10 +68,11 @@ def draw_figure(histograms: pd.DataFrame, means: pd.DataFrame, unit: str, name: 
             mean = means.loc[strength, home_team, game_state]
             add_panel(figure, histogram, mean, unit, (row, col))
         figure.update_yaxes(title_text=f"<b>{strength}</b><br>{home_team}", row=row, col=1)
+    add_arrows(figure, means)
     style(figure, histograms, unit)
 
     path = Path("docs/book/figures") / f"{name}.png"
-    figure.write_image(path, width=1200, height=1500)
+    figure.write_image(path, width=1200, height=1700)
     print(f"Wrote {path}")
 
 
@@ -135,6 +137,82 @@ def add_panel(figure: go.Figure, histogram: pd.DataFrame, mean: pd.Series, unit:
     )
 
 
+def add_arrows(figure: go.Figure, means: pd.DataFrame) -> None:
+    """Draw an arrow between two neighbouring cells whose means differ, towards the higher mean.
+
+    Two means differ if the gap between them is more than two standard errors of the gap. Cells above each other are
+    only compared when the combined strength is the same. A line separates the levels of combined strength.
+
+    Parameters
+    ----------
+    figure : go.Figure
+        The figure with its panels.
+    means : pd.DataFrame
+        The quantity's means, by strength, home team and game state.
+
+    """
+    by_cell = means.reset_index().pivot_table(
+        index=["strength", "home_team"],
+        columns="game_state",
+        values=["value", "standard_error"],
+        sort=False,
+    )
+    game_states = ["Home team leads", "Level", "Away team leads"]
+    values = by_cell["value"][game_states].to_numpy()
+    errors = by_cell["standard_error"][game_states].to_numpy()
+
+    beside = [((row, col), (row, col + 1)) for row in range(9) for col in range(2)]
+    below = [((row, col), (row + 1, col)) for row in (0, 1, 3, 4, 6, 7) for col in range(3)]
+    for first, second in beside + below:
+        gap = values[second] - values[first]
+        if gap > 2 * hypot(errors[first], errors[second]):
+            draw_arrow(figure, first, second)
+        if gap < -2 * hypot(errors[first], errors[second]):
+            draw_arrow(figure, second, first)
+
+    for row in (3, 6):
+        lowest_above = figure.get_subplot(row, 1).yaxis.domain[0]
+        highest_below = figure.get_subplot(row + 1, 1).yaxis.domain[1]
+        y = (lowest_above + highest_below) / 2
+        figure.add_shape(type="line", xref="paper", yref="paper", x0=-0.08, x1=1, y0=y, y1=y, line_color="#8c8c8c")
+
+
+def draw_arrow(figure: go.Figure, start: tuple[int, int], end: tuple[int, int]) -> None:
+    """Draw an arrow in the space between two neighbouring panels.
+
+    Parameters
+    ----------
+    figure : go.Figure
+        The figure to draw in.
+    start : tuple
+        The row and column, from 0, of the panel the arrow points from.
+    end : tuple
+        The row and column of the panel it points to.
+
+    """
+    panels = [figure.get_subplot(row + 1, col + 1) for row, col in (start, end)]
+    middle_x = sum(sum(panel.xaxis.domain) for panel in panels) / 4
+    middle_y = sum(sum(panel.yaxis.domain) for panel in panels) / 4
+    right = 30 * (end[1] - start[1])
+    down = 30 * (end[0] - start[0])
+    figure.add_annotation(
+        x=middle_x,
+        y=middle_y,
+        xref="paper",
+        yref="paper",
+        xshift=right / 2,
+        yshift=-down / 2,
+        ax=-right,
+        ay=-down,
+        text="",
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1.2,
+        arrowwidth=3,
+        arrowcolor="#191919",
+    )
+
+
 def style(figure: go.Figure, histograms: pd.DataFrame, unit: str) -> None:
     """Set the axes and the fonts.
 
@@ -155,13 +233,16 @@ def style(figure: go.Figure, histograms: pd.DataFrame, unit: str) -> None:
     figure.update_xaxes(title_text=quantity, row=9)
     if quantity == "Shots per minute":
         figure.update_xaxes(tickvals=[0, 0.25, 0.5, 0.75, 1.025], ticktext=["0", "0.25", "0.5", "0.75", "1+"])
-    mean_explanation = "The line is the mean, ± one standard error. A darker background is a higher mean"
-    title = f"Share of the {unit}, by <b>combined strength</b> and home team. {mean_explanation}"
+    title = (
+        f"Share of the {unit}, by <b>combined strength</b> and home team. The line is the mean, ± one standard "
+        "error.<br>A darker background is a higher mean. An arrow points to a mean that is higher by more than two "
+        "standard errors"
+    )
     figure.update_layout(
         template="plotly_white",
         font={"family": "Arial, sans-serif", "size": 14, "color": "#191919"},
         title={"text": title, "font_size": 16, "x": 0.01},
-        margin={"l": 100, "r": 20, "t": 90, "b": 60},
+        margin={"l": 100, "r": 20, "t": 115, "b": 60},
     )
 
 
