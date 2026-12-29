@@ -33,19 +33,18 @@ def hypergeometric(red: int, total: int, draws: int) -> list[float]:
     return [comb(red, i) * comb(total - red, draws - i) / comb(total, draws) for i in range(draws + 1)]
 
 
-def xg_distribution(attack: tuple[int, int], defence: tuple[int, int], marked: tuple[int, int], s: dict) -> Counter:
+def xg_distribution(attack: tuple[int, int], defence: tuple[int, int], shot_urn: tuple[int, int], s: dict) -> Counter:
     """Return the xG distribution of one kind of shot (section 4.6), for urns given as (red, size).
 
     Returns:
         xG value to probability.
 
     """
-    marked_red, marked_size = marked
+    red, size = shot_urn
     out: Counter = Counter()
     for k_a, p_a in enumerate(hypergeometric(*attack, s["attacker_draws"])):
         for k_d, p_d in enumerate(hypergeometric(*defence, s["defender_draws"])):
-            c = min(k_a, k_d)
-            out[Fraction(marked_red + k_a - c, marked_size + s["attacker_draws"] - c)] += p_a * p_d
+            out[Fraction(min(red + max(k_a - k_d, 0), size - 1), size)] += p_a * p_d
     return out
 
 
@@ -66,8 +65,8 @@ def per_shot(j: int, k: int, s: dict) -> Counter:
     q = sum(p for a, b, p in pairs if a > b) / (1 - tie)
     beta_h = sum(p for a, b, p in pairs if a - b >= margin) / (1 - tie)
     beta_a = sum(p for a, b, p in pairs if b - a >= margin) / (1 - tie)
-    ordinary = (s["ordinary_marked_red"], s["ordinary_marked_red"] + s["ordinary_marked_white"])
-    big = (s["big_chance_marked_red"], s["big_chance_marked_red"] + s["big_chance_marked_white"])
+    ordinary = (s["ordinary_urn_red"], s["ordinary_urn_size"])
+    big = (s["big_chance_urn_red"], s["big_chance_urn_size"])
     out: Counter = Counter()
     for team, att, dfn, total, share in (("H", home, away, q, beta_h), ("A", away, home, 1 - q, beta_a)):
         for v, p in xg_distribution(att, dfn, ordinary, s).items():

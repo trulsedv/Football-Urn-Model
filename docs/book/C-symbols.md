@@ -8,7 +8,7 @@ defined. Summation indices such as $i$ and $r$ are left out, and so are symbols 
 whose text defines them there.
 
 The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls
-and the red balls a team draws, and $X$ and $x$ the marked balls and the red marked balls. The subscripts $H$ and $A$
+and the red balls a team draws, and $X$ and $x$ the balls in a shot urn and the red balls it begins with. The subscripts $H$ and $A$
 mark the home and away team, and $a$ and $d$ the attacking and defending team.
 
 ## Model (chapter 4)
@@ -34,10 +34,9 @@ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 | $S$ | Home share of shots, $N_H / N$ | 4.5 |
 | $K_a$, $k_a$ | Balls drawn by the attacking team, and red balls among them | 4.6 |
 | $K_d$, $k_d$ | Balls drawn by the defending team, and red balls among them | 4.6 |
-| $c$ | Red balls removed, $\min(k_a, k_d)$ | 4.6 |
-| $X_o$, $x_o$ | Marked balls and red marked balls for an ordinary chance | 4.6 |
-| $X_b$, $x_b$ | Marked balls and red marked balls for a big chance | 4.6 |
-| $X$, $x$ | Whichever marked set the shot uses | 4.6 |
+| $X_o$, $x_o$ | Balls in the shot urn of an ordinary chance, and the red balls it begins with | 4.6 |
+| $X_b$, $x_b$ | Balls in the shot urn of a big chance, and the red balls it begins with | 4.6 |
+| $X$, $x$ | The same for whichever kind of chance the shot is | 4.6 |
 | $g(k_a, k_d)$ | xG of a shot given the attack and defence draws | 4.6 |
 | $P(i, j)$ | Probability of the attack and defence draws $k_a = i$, $k_d = j$ | 4.6 |
 | $\mu$, $\sigma^2$ | Average xG of one kind of chance before the balls are drawn, and its variance | 4.6 |

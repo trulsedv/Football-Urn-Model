@@ -136,7 +136,7 @@ def play_match(
             is_home=is_home,
             is_big_chance=is_big_chance,
         )
-        # Phase 6: one ball from the shot urn; red is a goal. Unmarked balls then go back into the match urns.
+        # Phase 6: one ball from the shot urn; red is a goal. The shot urn is then emptied into the box.
         is_goal = bool(rng.integers(shot_urn_size) < shot_urn_red)
         yield ("goal", is_home, is_big_chance, shot_urn_red / shot_urn_size, is_goal)
 
@@ -220,10 +220,10 @@ def build_shot_urn(
     is_home: bool,
     is_big_chance: bool,
 ) -> Generator[tuple, None, tuple[int, int]]:
-    """Phase 5: the defender's red balls cancel red chance balls, and the marked balls for the kind of shot are added.
+    """Phase 5: both teams draw and put back; the shot urn gets one more red ball for each the shooter had more.
 
     Yields:
-        The shooter's draw of chance balls, then the defender's draw with the shot urn it leaves (red, size).
+        The shooter's draw, then the defender's draw with the shot urn (red, size).
 
     Returns:
         The shot urn as (red, size); its red share is the shot's xG.
@@ -233,12 +233,9 @@ def build_shot_urn(
     chance_red = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, settings["attacker_draws"]))
     yield ("chance balls", is_home, settings["attacker_draws"], chance_red, is_big_chance)
     defender_drawn = int(rng.hypergeometric(defender_red, defender_size - defender_red, settings["defender_draws"]))
-    cancelled = min(chance_red, defender_drawn)
-    if is_big_chance:
-        marked_red, marked_white = settings["big_chance_marked_red"], settings["big_chance_marked_white"]
-    else:
-        marked_red, marked_white = settings["ordinary_marked_red"], settings["ordinary_marked_white"]
-    shot_urn_red = chance_red - cancelled + marked_red
-    shot_urn_size = settings["attacker_draws"] - cancelled + marked_red + marked_white
+    kind = "big_chance" if is_big_chance else "ordinary"
+    shot_urn_size = settings[f"{kind}_urn_size"]
+    surplus = max(chance_red - defender_drawn, 0)
+    shot_urn_red = min(settings[f"{kind}_urn_red"] + surplus, shot_urn_size - 1)  # at least one ball is white
     yield ("defender balls", not is_home, settings["defender_draws"], defender_drawn, shot_urn_red, shot_urn_size)
     return shot_urn_red, shot_urn_size  # ruff: ignore[return-in-generator] - read by play_match with yield from
