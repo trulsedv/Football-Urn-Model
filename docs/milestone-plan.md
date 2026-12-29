@@ -139,8 +139,9 @@ The evidence is two sets of tables, one table for each observable step of chapte
   into the nine matchups by the teams' final points. The seasons are the training seasons, 2014/15 to 2023/24.
 - **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
   parameter choices are settled here: how much the game state changes, the skill pool size and shot urns that can give
-  nearly every xG of real shots. Done when the rough-fit column is filled, the rough fit is shown next to the 27 cells,
-  and B.1's values come from one command and are written to `parameters/rough_fit.json`.
+  nearly every xG of real shots. The number of balls drawn to decide who shoots is fitted too, and is no longer fixed at
+  6. Done when the rough-fit column is filled, the rough fit is shown next to the 27 cells, and B.1's values come from
+  one command and are written to `parameters/rough_fit.json`.
 
 ## M2. Inference (chapter 5, appendix A.1–A.2)
 
