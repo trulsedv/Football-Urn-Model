@@ -72,6 +72,10 @@ depend on how many short segments a cell has, so they are left out.
 The xG gets a mean, variance and skewness for each cell. It has one value per shot, so the length of the segments does
 not matter. The histograms use bins of 0.05.
 
+Every mean gets a standard error, to judge whether a difference between two cells can be luck. The cell's matches are
+drawn at random with replacement, as many as the cell has, and the mean is calculated again. The standard error is the
+standard deviation of the mean over many such draws.
+
 The comparison should answer three questions. Do the shots per minute fall when the stronger team leads and rise when
 the weaker team leads? Does the leading team's share of the shots fall, and less so for a stronger team? Does the xG
 of a shot change?
