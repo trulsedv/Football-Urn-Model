@@ -381,7 +381,7 @@ Not every difference has to come from the score itself. A team that has a good d
 
 The data does not show red cards, which can change both the score and the shots.
 
-The figures show the histograms of the 27 cells. The shots per minute and the home share have one value per segment, and the xG has one value per shot. A segment that ends before full time ends with a goal, nearly always from a shot, so short segments give high rates. A segment that no whole minute of the first 90 belongs to has no shots per minute, and a segment without shots has no home share. These 341 and 267 of the 10,228 segments are missing from the histograms, but have nothing to add to the means. The variance and skewness of the values per segment would depend on how many short segments a cell has, so the tables below only give them for the xG.
+The figures show the histograms of the 27 cells. The background is darker the higher the mean of the cell. Each figure has its own colour scale, so the colours cannot be compared between figures. The shots per minute and the home share have one value per segment, and the xG has one value per shot. A segment that ends before full time ends with a goal, nearly always from a shot, so short segments give high rates. A segment that no whole minute of the first 90 belongs to has no shots per minute, and a segment without shots has no home share. These 341 and 267 of the 10,228 segments are missing from the histograms, but have nothing to add to the means. The variance and skewness of the values per segment would depend on how many short segments a cell has, so the tables below only give them for the xG.
 
 ![Shots per minute in the 27 cells](figures/B6-shots-per-minute.png)
 

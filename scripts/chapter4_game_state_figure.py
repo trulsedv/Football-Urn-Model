@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.colors import sample_colorscale
 from plotly.subplots import make_subplots
 
 
@@ -56,6 +57,9 @@ def draw_figure(histograms: pd.DataFrame, means: pd.DataFrame, unit: str, name: 
         vertical_spacing=0.012,
         horizontal_spacing=0.02,
     )
+    lowest, highest = means["value"].min(), means["value"].max()
+    height = (means["value"] - lowest) / (highest - lowest)
+    means = means.assign(color=sample_colorscale(["#ffffff", "#f7a878"], height))
     for row, (strength, home_team) in enumerate(groups.itertuples(index=False), start=1):
         in_group = histograms["strength"].eq(strength) & histograms["home_team"].eq(home_team)
         for col, game_state in enumerate(game_states, start=1):
@@ -71,7 +75,7 @@ def draw_figure(histograms: pd.DataFrame, means: pd.DataFrame, unit: str, name: 
 
 
 def add_panel(figure: go.Figure, histogram: pd.DataFrame, mean: pd.Series, unit: str, place: tuple[int, int]) -> None:
-    """Draw one cell's histogram, with its mean as a line and in writing.
+    """Draw one cell's histogram, with its mean as a line, in writing and as the background colour.
 
     Parameters
     ----------
@@ -80,7 +84,7 @@ def add_panel(figure: go.Figure, histogram: pd.DataFrame, mean: pd.Series, unit:
     histogram : pd.DataFrame
         The cell's rows of the histogram.
     mean : pd.Series
-        The cell's mean and standard error.
+        The cell's mean, standard error and background colour.
     unit : str
         What the histogram counts.
     place : tuple
@@ -97,6 +101,20 @@ def add_panel(figure: go.Figure, histogram: pd.DataFrame, mean: pd.Series, unit:
         showlegend=False,
     )
     figure.add_trace(bars, row=row, col=col)
+    figure.add_shape(
+        type="rect",
+        xref="x domain",
+        yref="y domain",
+        x0=0,
+        x1=1,
+        y0=0,
+        y1=1,
+        fillcolor=mean["color"],
+        line_width=0,
+        layer="below",
+        row=row,
+        col=col,
+    )
     figure.add_vline(x=mean["value"], line={"color": "#191919", "width": 2}, row=row, col=col)
 
     # The label goes on the side of the panel without the mean.
@@ -112,7 +130,6 @@ def add_panel(figure: go.Figure, histogram: pd.DataFrame, mean: pd.Series, unit:
         yanchor="top",
         align=side,
         showarrow=False,
-        bgcolor="rgba(255, 255, 255, 0.8)",
         row=row,
         col=col,
     )
@@ -138,9 +155,8 @@ def style(figure: go.Figure, histograms: pd.DataFrame, unit: str) -> None:
     figure.update_xaxes(title_text=quantity, row=9)
     if quantity == "Shots per minute":
         figure.update_xaxes(tickvals=[0, 0.25, 0.5, 0.75, 1.025], ticktext=["0", "0.25", "0.5", "0.75", "1+"])
-    title = (
-        f"Share of the {unit}, by <b>combined strength</b> and home team. The line is the mean, ± one standard error"
-    )
+    mean_explanation = "The line is the mean, ± one standard error. A darker background is a higher mean"
+    title = f"Share of the {unit}, by <b>combined strength</b> and home team. {mean_explanation}"
     figure.update_layout(
         template="plotly_white",
         font={"family": "Arial, sans-serif", "size": 14, "color": "#191919"},
