@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from football_urn_model.simulate import load_parameters, simulate_match
+from football_urn_model.simulate import load_parameters, play_match
 
 
 def main() -> None:
@@ -90,7 +90,8 @@ def skill_curves(teams: list[str], rounds: int, settings: dict[str, int], rng: n
         One row per team and round: team, round, red_balls.
 
     """
-    min_amplitude, max_amplitude = 1, 4  # red balls
+    skill_range = settings["red_max"] - settings["red_min"]
+    min_amplitude, max_amplitude = skill_range / 15, 4 * skill_range / 15  # red balls
     min_period, max_period = 38, 4 * 38  # rounds: from one season to four
     t = np.arange(rounds)
     rows = []
@@ -126,19 +127,24 @@ def play_schedule(
     Returns
     -------
     tuple
-        The schedule with home_goals and away_goals, and one row per shot with the values of `simulate_match`.
+        The schedule with home_goals, away_goals and the red balls drawn into the match urns (home_urn_red and
+        away_urn_red, without the home team's extra balls), and one row per shot: game_id, lead (the home team's goals
+        minus the away team's before the shot), is_home, xg and is_goal.
 
     """
     red_balls = true_skill.set_index(["team", "round"])["red_balls"]
-    rows = []
+    rows, urns = [], []
     for game_id, round_number, home_team, away_team in schedule.itertuples(index=False):
         home_red, away_red = red_balls[home_team, round_number], red_balls[away_team, round_number]
-        match_shots = simulate_match(int(home_red), int(away_red), settings, rng)
-        rows.extend({"game_id": game_id, **shot} for shot in match_shots)
+        steps = list(play_match(int(home_red), int(away_red), settings, rng))
+        urns.append([values[2] for step, *values in steps if step == "match urn"])
+        rows.extend([game_id, *values] for step, *values in steps if step == "goal")
 
-    shots = pd.DataFrame(rows)
+    shots = pd.DataFrame(rows, columns=["game_id", "lead", "is_home", "is_big_chance", "xg", "is_goal"])
+    shots = shots.drop(columns="is_big_chance")
     goals = shots[shots["is_goal"]].groupby(["game_id", "is_home"]).size()
     matches = schedule.copy()
+    matches[["home_urn_red", "away_urn_red"]] = urns
     matches["home_goals"] = [goals.get((game_id, True), 0) for game_id in matches["game_id"]]
     matches["away_goals"] = [goals.get((game_id, False), 0) for game_id in matches["game_id"]]
     return matches, shots

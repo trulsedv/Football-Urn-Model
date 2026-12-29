@@ -249,7 +249,7 @@ simulated matches.
 
 | Risk | Consequence | Value of acting | Cost |
 | --- | --- | --- | --- |
-| Run time | Each fit try runs the inference over several seasons, and the search needs many tries. If one try takes minutes, the search in chapter 7 is not feasible. Measured in M2 and M4. | High | Low |
+| Run time | Measured in M2: the inference over ten seasons takes about 5 seconds for one set of parameters, on one processor core. The predictions and the scoring come on top, and are measured in M4. | High | Low |
 | Skill pool size | Set to 1500 balls, about 90 skill levels for the fitted teams, where Elo ratings suggested at least about 60 (appendix B.1). It is chosen again in M1D, since those ratings used the validation and test seasons. More levels make the lookup table larger and every step slower; the cost is measured in M2. | Medium | Medium |
 | Shape of the xG distribution | Largely solved in M1D by including the shape in the rough fit: 1.3% of real shots have an xG the model almost never gives. Too few shots get an xG above 0.7, and the home share of shots fits somewhat worse than without the shape (appendix B.1). The fit of M5 has to weigh the two. | Medium | Medium |
 | Final test too weak | One test season may be too short to tell the urn model from fixed rates or Elo, even if it is better. Worked out on simulated seasons in M4. | High | Low |

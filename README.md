@@ -32,6 +32,13 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter4_rough_fit.py` | Appendix B.3, the rough fit | `uv run python -m scripts.chapter4_rough_fit` |
 | `scripts/chapter4_table.py` | Writes the tables of chapter 4 and appendices B.1 to B.3 into the book | `uv run python -m scripts.chapter4_table` |
 | `scripts/chapter4_figure.py` | The figures of section 4.9 and appendix B.3 | `uv run python -m scripts.chapter4_figure` |
+| `inference.py` | Chapter 5 and appendix A.1 to A.2 | – |
+| `scripts/chapter5_check.py` | Section 5.9, the calculation against the simulator, and the evidence of section 5.5 | `uv run python -m scripts.chapter5_check` |
+| `scripts/chapter5_tiny_case.py` | Section 5.9, two teams in ten matches | `uv run python -m scripts.chapter5_tiny_case` |
+| `scripts/chapter5_season.py` | Sections 5.10 and 5.11, twenty teams in two seasons | `uv run python -m scripts.chapter5_season` |
+| `scripts/chapter5_season_average.py` | Section 5.10, the same two seasons played 100 times | `uv run python -m scripts.chapter5_season_average` |
+| `scripts/chapter5_table.py` | Writes the numbers of 5.9 and A.2 and the table of 5.11 into the book | `uv run python -m scripts.chapter5_table` |
+| `scripts/chapter5_figure.py` | The figures of chapter 5 | `uv run python -m scripts.chapter5_figure` |
 
 The scripts write their results to `results/`, and the table and figure scripts only read them. They are listed in the order they have to run. The figures need Chrome or Chromium on the computer; if there is none, `uv run plotly_get_chrome` installs one.
 
