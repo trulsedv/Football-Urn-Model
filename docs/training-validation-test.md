@@ -10,8 +10,9 @@ over from one set to the next.
 
 The parameters are fitted on the training set, and the training error keeps the ranked probability score (sections 7.4
 and 7.5). The starting distributions are fitted too, so their means and standard deviations are added to the parameters
-of section 7.7. The 20 teams of the first season get theirs, and every team promoted later gets the same one. All first
-matches count in the error, since they say the most about the starting distributions.
+of section 7.7. This applies both to the 20 teams of the first season and to the teams promoted later, which all share
+one starting distribution of their own. All first matches count in the error, since they say the most about the starting
+distributions.
 
 The validation set is used to choose the hyperparameters and to judge changes to the model. The weight $\lambda$ is
 chosen by the same score as in the test.
