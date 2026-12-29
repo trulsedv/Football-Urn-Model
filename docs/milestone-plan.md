@@ -57,6 +57,9 @@ Everything is kept as small as possible, so that the author has no more to revie
 what a reader needs to understand the model and trust its results, and the code only what the book and the library use.
 Text, results and scripts that are no longer needed are removed.
 
+The rules of the model must be possible to play by hand with urns and balls. The parameter values need not be practical
+to play with, so they are chosen by how well the model fits, even when that means drawing many balls.
+
 Nothing is hidden from the author. Weak results, failed attempts, doubts and known errors are reported as plainly as the
 good results, and so is everything that was removed or left out. The summary mentions each of them in a sentence, with a
 link to the pull request that has the details.
