@@ -1,85 +1,81 @@
-"""M1D: the rough fit of appendix B.1, and the formulas of appendix B.4 with its parameters.
+"""M1D: the rough fit of appendix B.3, and the formulas of appendix B.1 with its parameters.
 
-The fit makes the formulas' mean, standard deviation and skewness match the Premier League column, and spreads the shots
-over the xG values as in the Premier League. Writes the parameters, parameters/rough_fit.json, and the Rough fit column,
-results/chapter4/rough_fit.csv. Run chapter4_premier_league.py first:
+The fit makes the formulas come close to the training seasons in the 27 cells of appendix B.2, in the standard deviation
+and skewness of the nine groups, and in how the shots are spread over the xG values. Writes the parameters,
+parameters/rough_fit.json, and to results/chapter4 the Rough fit column, rough_fit.csv, its values in the 27 cells,
+rough_fit_cells.csv, its shots by xG, xg_shares.csv, and every search, searches.csv. Run chapter4_premier_league and
+chapter4_game_state first:
 
     uv run python -m scripts.chapter4_rough_fit
 """
 
 import json
 from concurrent.futures import ProcessPoolExecutor
-from itertools import repeat
+from itertools import product
+from operator import itemgetter
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from football_urn_model.data import final_points
+from football_urn_model.mechanics import (
+    big_chance_probability,
+    central_moments,
+    follow_shots,
+    goal_probabilities,
+    home_shot_probability,
+    hypergeometric,
+    surplus_probability,
+    xg_moments,
+    xg_of_surplus,
+)
 from scripts.chapter4_formulas import (
     average_over_match_urns,
-    draw_probabilities,
     example_matchups,
-    match_urn_probabilities,
     matchup_rows,
     moments_given_match_urns,
     save_column,
-    who_shoots,
-    xg_values,
 )
 from scripts.chapter4_premier_league import load_matches
 
 
 def main() -> None:
-    """Fit the parameters, and save them and the Rough fit column."""
+    """Fit the parameters from many starting points, and save the best fit and what the model gives with it."""
     matches, shots = load_matches()
-    matches = add_scaled_points(matches)
-    premier_league = pd.read_csv("results/chapter4/premier_league.csv")
-    ranges = pd.read_csv("results/chapter4/xg_ranges.csv")
+    shots = shots[~shots["is_own_goal"]]
+    mean_shots = len(shots) / len(matches)
+    starts = [starting_parameters(mean_shots, *start) for start in product((6, 10, 15, 20, 30), (0.2, 0.4, 0.6))]
+    with ProcessPoolExecutor(max_workers=10) as pool:
+        fits = list(pool.map(search, starts))
+    searches = pd.DataFrame([{"error": error, **s} for error, s in fits]).sort_values("error")
+    save_column(searches, "searches")
 
-    # One ball more or less in the big-chance margin changes the model a lot, so each margin gets its own search.
-    s = starting_parameters()
-    s["tempo_urn_red"] = round(len(shots) / len(matches))  # the mean number of shots, since n = M_t
-    starts = [{**s, "big_chance_margin": margin} for margin in (2, 3, 4)]
-    with ProcessPoolExecutor() as pool:
-        fits = list(pool.map(search, starts, repeat(matches), repeat(premier_league), repeat(ranges)))
-    s = min(fits, key=lambda fit: fit_error(fit, matches, premier_league, ranges))
-
+    _, s = min(fits, key=itemgetter(0))
     path = Path("parameters/rough_fit.json")
     path.write_text(json.dumps(s, indent=4) + "\n", encoding="utf-8")
     print(f"Wrote {path}: {s}")
-    save_column(model_column(s, matches), "rough_fit")
-    save_column(xg_shares(s, matches, shots), "xg_shares")
+
+    groups = list_groups(matches)
+    save_column(fitted_column(s, groups), "rough_fit")
+    cells, _, shares = shot_values(s, groups, every=True)
+    real_cells = pd.read_csv("results/chapter4/game_state_cells.csv")
+    fitted_cells = order_cells(real_cells[real_cells["statistic"].eq("Mean")]).assign(value=cells.ravel())
+    save_column(fitted_cells.drop(columns=["statistic", "standard_error"]), "rough_fit_cells")
+    real = (100 * shots["xg"]).round().astype(int).value_counts(normalize=True).reindex(range(101), fill_value=0)
+    save_column(pd.DataFrame({"xg": np.arange(101) / 100, "premier_league": real, "rough_fit": shares}), "xg_shares")
 
 
-def add_scaled_points(matches: pd.DataFrame) -> pd.DataFrame:
-    """Scale each team's final points to 0 for the lowest and 1 for the highest team of its season.
+def starting_parameters(mean_shots: float, who_shoots_draws: int, red_share: float) -> dict[str, int]:
+    """List the parameters fixed by design, and starting values for the rest.
 
     Parameters
     ----------
-    matches : pd.DataFrame
-        The Premier League matches.
-
-    Returns
-    -------
-    pd.DataFrame
-        The matches, with the columns home_scaled and away_scaled.
-
-    """
-    seasons = []
-    for _, season in matches.groupby("season"):
-        points = final_points(season)
-        scaled = (points - points.min()) / (points.max() - points.min())
-        season_scaled = season.assign(
-            home_scaled=season["home_team"].map(scaled),
-            away_scaled=season["away_team"].map(scaled),
-        )
-        seasons.append(season_scaled)
-    return pd.concat(seasons)
-
-
-def starting_parameters() -> dict[str, int]:
-    """List the parameters fixed by design and the starting values of the rest.
+    mean_shots : float
+        The mean number of shots in a match.
+    who_shoots_draws : int
+        Balls each team draws to decide who shoots, K_s.
+    red_share : float
+        The share of red balls in an average team's skill pool.
 
     Returns
     -------
@@ -87,99 +83,158 @@ def starting_parameters() -> dict[str, int]:
         Parameter name to value.
 
     """
+    pool, rounds, tempo_urn = 1500, 900, 9000
+    average_red = round(red_share * pool)
     return {
-        # Fixed by design.
-        "skill_pool_size": 1500,
-        "rounds": 100,
-        "tempo_urn_size": 100,
-        "who_shoots_draws": 6,
-        # Set from the mean number of shots.
-        "tempo_urn_red": 25,
-        # Searched. The search starts from the result of trials.
-        "red_min": 940,
-        "red_max": 1030,
-        "match_urn_size": 110,
-        "home_balls": 3,
-        "big_chance_margin": 3,
+        "skill_pool_size": pool,
+        "rounds": rounds,
+        "tempo_urn_size": tempo_urn,
+        "tempo_urn_red": round(mean_shots * tempo_urn / rounds),
+        "chance_urn_size": 1000,
+        # From here on, the values are searched.
+        "red_min": average_red - 50,
+        "red_max": average_red + 50,
+        "match_urn_size": 150,
+        "home_balls": 4,
+        "who_shoots_draws": who_shoots_draws,
+        "lead_fewer_draws": 1,
+        "chance_urn_red": 150,
+        "lead_extra_red": 40,
         "attacker_draws": 30,
         "defender_draws": 26,
-        "ordinary_urn_size": 90,
+        "ordinary_urn_size": 94,
         "ordinary_urn_red": 2,
-        "big_chance_urn_size": 20,
-        "big_chance_urn_red": 5,
+        "big_chance_urn_size": 21,
+        "big_chance_urn_red": 6,
     }
 
 
-def search(
-    s: dict[str, int],
-    matches: pd.DataFrame,
-    premier_league: pd.DataFrame,
-    ranges: pd.DataFrame,
-) -> dict[str, int]:
-    """Change the parameters one move at a time for as long as the error falls.
+def search(s: dict[str, int]) -> tuple[float, dict[str, int]]:
+    """Change the parameters for as long as the error falls by at least a thousandth.
+
+    The error is a sum of squared gaps. Each round finds how the gaps change with one ball more of each parameter, and
+    from that the change of all the parameters together that should lower the error the most (the Levenberg-Marquardt
+    method), rounded to whole balls. When that does not help, single parameters are changed a few balls at a time.
 
     Parameters
     ----------
     s : dict
         The starting parameters.
-    matches : pd.DataFrame
-        The Premier League matches.
-    premier_league : pd.DataFrame
-        The Premier League column.
-    ranges : pd.DataFrame
-        The share of the Premier League shots in each range of xG.
 
     Returns
     -------
-    dict
-        The fitted parameters.
+    tuple
+        The error and the fitted parameters.
 
     """
-    error = fit_error(s, matches, premier_league, ranges)
+    matches, _ = load_matches()
+    groups, real = list_groups(matches), read_real_values()
+    error = (fit_gaps(s, groups, real) ** 2).sum()
     improved = True
     while improved:
         improved = False
-        for move in search_moves():
-            tried = {name: value + move.get(name, 0) for name, value in s.items()}
-            if not is_allowed(tried):
-                continue
-            tried_error = fit_error(tried, matches, premier_league, ranges)
-            if tried_error < error:
-                s, error, improved = tried, tried_error, True
+        for list_steps in (combined_steps, single_steps):
+            allowed = [tried for tried in list_steps(s, groups, real) if is_allowed(tried)]
+            errors = [(fit_gaps(tried, groups, real) ** 2).sum() for tried in allowed]
+            if min(errors) < 0.999 * error:
+                error, s = min(errors), allowed[int(np.argmin(errors))]
+                improved = True
+                break
     print(f"Error {error:.0f} with {s}")
-    return s
+    return float(error), s
 
 
-def search_moves() -> list[dict[str, int]]:
-    """List the changes the search tries, each in steps of 1, 3, 10 and 30 balls, up and down.
+def combined_steps(
+    s: dict[str, int],
+    groups: list[np.ndarray],
+    real: list[tuple[np.ndarray, np.ndarray]],
+) -> list[dict[str, int]]:
+    """List changes of all the searched parameters together, from bold to careful.
+
+    Parameters
+    ----------
+    s : dict
+        The parameters now.
+    groups : list
+        The result of `list_groups`.
+    real : list
+        The result of `read_real_values`.
 
     Returns
     -------
     list
-        Parameter name to change in balls, for each move.
+        The parameters after each change.
 
     """
-    moves = [
-        {"red_min": 1},
-        {"red_max": 1},
+    names = searched_parameters()
+    gaps = fit_gaps(s, groups, real)
+    slopes = np.array([fit_gaps({**s, name: s[name] + 1}, groups, real) - gaps for name in names])
+    curvature = slopes @ slopes.T
+    steps = []
+    for caution in 10.0 ** np.arange(-5, 3):
+        step = np.linalg.solve(curvature + caution * np.diag(np.diag(curvature)), -slopes @ gaps)
+        steps.append({**s, **{name: s[name] + round(change) for name, change in zip(names, step, strict=True)}})
+    return steps
+
+
+def single_steps(
+    s: dict[str, int],
+    _groups: list[np.ndarray],
+    _real: list[tuple[np.ndarray, np.ndarray]],
+) -> list[dict[str, int]]:
+    """List changes of one parameter, or of two that work against each other.
+
+    Parameters
+    ----------
+    s : dict
+        The parameters now.
+
+    Returns
+    -------
+    list
+        The parameters after each change.
+
+    """
+    moves = [{name: 1} for name in searched_parameters()]
+    moves += [
         {"red_min": 1, "red_max": 1},
-        {"red_min": -1, "red_max": 1},
-        {"match_urn_size": 1},
-        {"home_balls": 1},
-        {"attacker_draws": 1},
-        {"defender_draws": 1},
-        {"attacker_draws": 1, "defender_draws": 1},
-        {"ordinary_urn_size": 1},
-        {"ordinary_urn_red": 1},
-        {"ordinary_urn_size": 30, "ordinary_urn_red": 1},
-        {"big_chance_urn_size": 1},
-        {"big_chance_urn_red": 1},
-        {"big_chance_urn_size": 1, "big_chance_urn_red": 1},
         {"match_urn_size": 10, "home_balls": 1},
-        {"attacker_draws": 1, "defender_draws": 1, "ordinary_urn_size": 3, "big_chance_urn_size": 1},
+        {"who_shoots_draws": 5, "lead_fewer_draws": 1},
+        {"attacker_draws": 1, "defender_draws": 1},
+        {"ordinary_urn_size": 30, "ordinary_urn_red": 1},
+        {"big_chance_urn_size": 1, "big_chance_urn_red": 1},
     ]
-    steps = [30, -30, 10, -10, 3, -3, 1, -1]
-    return [{name: change * step for name, change in move.items()} for step in steps for move in moves]
+    sizes = [1, -1, 3, -3]
+    return [
+        {**s, **{name: s[name] + size * change for name, change in move.items()}} for move in moves for size in sizes
+    ]
+
+
+def searched_parameters() -> list[str]:
+    """Name the parameters that the search changes.
+
+    Returns
+    -------
+    list
+        Their names.
+
+    """
+    return [
+        "red_min",
+        "red_max",
+        "match_urn_size",
+        "home_balls",
+        "who_shoots_draws",
+        "lead_fewer_draws",
+        "chance_urn_red",
+        "lead_extra_red",
+        "attacker_draws",
+        "defender_draws",
+        "ordinary_urn_size",
+        "ordinary_urn_red",
+        "big_chance_urn_size",
+        "big_chance_urn_red",
+    ]
 
 
 def is_allowed(s: dict[str, int]) -> bool:
@@ -197,12 +252,15 @@ def is_allowed(s: dict[str, int]) -> bool:
 
     """
     largest_draw = max(s["who_shoots_draws"], s["attacker_draws"], s["defender_draws"])
+    may_be_zero = {"home_balls", "lead_fewer_draws", "lead_extra_red"}
     return (
-        min(s.values()) >= 1
+        min(value for name, value in s.items() if name not in may_be_zero) >= 1
+        and min(s[name] for name in may_be_zero) >= 0
         and s["red_min"] < s["red_max"] < s["skill_pool_size"]
         and s["match_urn_size"] <= s["skill_pool_size"]
-        and s["big_chance_margin"] <= s["who_shoots_draws"]
         and largest_draw <= s["match_urn_size"]
+        and s["lead_fewer_draws"] < s["who_shoots_draws"]
+        and s["chance_urn_red"] < s["chance_urn_size"]
         and s["ordinary_urn_red"] < s["ordinary_urn_size"]
         and s["big_chance_urn_red"] < s["big_chance_urn_size"]
         # The big chance's shot urn has the larger share of red balls.
@@ -210,70 +268,207 @@ def is_allowed(s: dict[str, int]) -> bool:
     )
 
 
-def fit_error(
-    s: dict[str, int],
-    matches: pd.DataFrame,
-    premier_league: pd.DataFrame,
-    ranges: pd.DataFrame,
-) -> float:
-    """Measure how far the model is from the Premier League in the home share of shots and the xG of a shot.
-
-    Shots are left out because the tempo urn is set directly, and goals because Understat's xG adds up to more than
-    the goals scored, so that the model cannot match both.
-
-    Parameters
-    ----------
-    s : dict
-        The parameters.
-    matches : pd.DataFrame
-        The Premier League matches.
-    premier_league : pd.DataFrame
-        The Premier League column.
-    ranges : pd.DataFrame
-        The share of the Premier League shots in each range of xG.
+def read_real_values() -> list[tuple[np.ndarray, np.ndarray]]:
+    """Read what the fit is compared with, in the order of `shot_values`.
 
     Returns
     -------
-    float
-        The sum of the squared gaps in mean, standard deviation and skewness, and in the share of shots in each range
-        of xG, each in the real value's standard errors.
+    list
+        The real values and their standard errors: the means of the 27 cells, the standard deviations and skewnesses of
+        the nine groups, and the shares of the shots in ten ranges of xG.
 
     """
-    gap = (model_column(s, matches)["value"] - premier_league["value"]) / premier_league["standard_error"]
-    fitted = premier_league["quantity"].isin(["S", "xG_H", "xG_A"])
-    share = np.add.reduceat(model_xg_shares(s, matches), ranges["low"])
-    share_gap = (share - ranges["share"]) / ranges["standard_error"]
-    return (gap[fitted] ** 2).sum() + (share_gap**2).sum()
+    cells = pd.read_csv("results/chapter4/game_state_cells.csv")
+    cells = order_cells(cells[cells["statistic"].eq("Mean")])
+    groups = pd.read_csv("results/chapter4/premier_league.csv")
+    groups = groups[groups["quantity"].isin(["S", "xG_H", "xG_A"]) & groups["statistic"].ne("Mean")]
+    ranges = pd.read_csv("results/chapter4/xg_ranges.csv").rename(columns={"share": "value"})
+    return [(rows["value"].to_numpy(), rows["standard_error"].to_numpy()) for rows in (cells, groups, ranges)]
 
 
-def model_column(s: dict[str, int], matches: pd.DataFrame) -> pd.DataFrame:
-    """Compute the formulas of appendix B.4 for the nine groups of Premier League matches.
+def order_cells(cells: pd.DataFrame) -> pd.DataFrame:
+    """Pick the home share of shots and the two xG quantities, and order the cells as `shot_values` does.
 
     Parameters
     ----------
-    s : dict
-        The parameters.
-    matches : pd.DataFrame
-        The Premier League matches.
+    cells : pd.DataFrame
+        One row per quantity and cell.
 
     Returns
     -------
     pd.DataFrame
-        One row per quantity, matchup and statistic, in the same order as the Premier League column.
+        The rows by quantity, then group, then game state.
 
     """
-    given_urns = moments_given_match_urns(s)
-    columns = []
-    for strength, home_team in example_matchups():
-        in_group = matches["strength"].eq(strength) & matches["home_team_is"].eq(home_team)
-        group = matches[in_group]
-        moments = average_over_match_urns(given_urns, match_urn_weights(s, group))
-        columns.append(matchup_rows(moments, strength, home_team))
-    return pd.concat(columns, ignore_index=True)
+    names = {
+        "quantity": ["Home share of shots", "xG of a home shot", "xG of an away shot"],
+        "strength": ["Low", "Middle", "High"],
+        "home_team": ["Weaker", "Equal", "Stronger"],
+        "game_state": ["Level", "Home team leads", "Away team leads"],
+    }
+    rows = pd.MultiIndex.from_product(list(names.values()), names=list(names))
+    return cells.set_index(list(names)).reindex(rows).reset_index()
 
 
-def match_urn_weights(s: dict[str, int], matches: pd.DataFrame) -> np.ndarray:
-    """Average the probability of every pair of match urns over a set of matches.
+def list_groups(matches: pd.DataFrame) -> list[np.ndarray]:
+    """List the scaled final points of the two teams in every match, for each of the nine groups.
+
+    Parameters
+    ----------
+    matches : pd.DataFrame
+        The matches of `load_matches`.
+
+    Returns
+    -------
+    list
+        For each group, the home teams' scaled points as the first column and the away teams' as the second.
+
+    """
+    groups = matches.groupby(["strength", "home_team_is"], observed=True)[["home_scaled", "away_scaled"]]
+    return [groups.get_group(group).to_numpy() for group in example_matchups()]
+
+
+def fit_gaps(
+    s: dict[str, int],
+    groups: list[np.ndarray],
+    real: list[tuple[np.ndarray, np.ndarray]],
+) -> np.ndarray:
+    """Measure how far the model is from the Premier League in the home share of shots and the xG of a shot.
+
+    Shots are left out because the tempo urn is set directly, and goals because the inference reads the xG and not the
+    goals.
+
+    Parameters
+    ----------
+    s : dict
+        The parameters.
+    groups : list
+        The result of `list_groups`.
+    real : list
+        The result of `read_real_values`.
+
+    Returns
+    -------
+    np.ndarray
+        Every gap, in the real value's standard errors.
+
+    """
+    cells, spreads, shares = shot_values(s, groups, every=False)
+    in_ranges = np.add.reduceat(shares, [0, 5, 10, 15, 20, 30, 40, 50, 60, 70])
+    fitted = [cells.ravel(), spreads.ravel(), in_ranges]
+    gaps = [(values - of_real) / error for values, (of_real, error) in zip(fitted, real, strict=True)]
+    return np.concatenate(gaps)
+
+
+def shot_values(
+    s: dict[str, int],
+    groups: list[np.ndarray],
+    *,
+    every: bool,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Compute what the model gives for the home share of shots and the xG of a shot, as in appendix B.1.
+
+    Parameters
+    ----------
+    s : dict
+        The parameters.
+    groups : list
+        The result of `list_groups`.
+    every : bool
+        Whether to use every possible match urn. The search uses only some of them (see `likely_urns`).
+
+    Returns
+    -------
+    tuple
+        The means of the home share, home xG and away xG in the 27 cells, by quantity, group and game state. Their
+        standard deviations and skewnesses over whole matches, by group, quantity and statistic. The share of the shots
+        with each xG, in whole hundredths from 0 to 1.
+
+    """
+    urns = likely_urns(s, every=every)
+    home_shot = home_shot_probability(s, urns)
+    xg = xg_moments(s, urns)
+    goals = goal_probabilities(home_shot, xg[:, :, 0])
+    shots, share = follow_shots(s, home_shot, *goals)
+
+    home_shots, away_shots = shots * home_shot, shots * (1 - home_shot)
+    quantities = {
+        "shots": shots,
+        "share": share,
+        "home_shots": home_shots,
+        "away_shots": away_shots,
+        "home_xg": home_shots[:, np.newaxis] * xg[0][[0, 1, 0]],
+        "away_xg": away_shots[:, np.newaxis] * xg[1][[0, 0, 1]],
+    }
+    weights = np.array([match_urn_weights(s, group, urns).ravel() for group in groups])
+    sums = {name: values.reshape(-1, weights.shape[1]) @ weights.T for name, values in quantities.items()}
+    cells, spreads = divide_sums(sums, weights.sum(axis=1))
+
+    all_weights = weights.sum(axis=0).reshape(home_shot.shape[1:])
+    shares = model_xg_shares(s, urns, home_shots * all_weights, away_shots * all_weights)
+    return cells, spreads, shares
+
+
+def divide_sums(sums: dict[str, np.ndarray], matches: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Turn sums over the matches of each group into means, standard deviations and skewnesses.
+
+    Parameters
+    ----------
+    sums : dict
+        By group, as the last axis: the shots, home shots and away shots in each game state, the three powers of the
+        home share, and the three powers of the home and the away xG in each game state.
+    matches : np.ndarray
+        The number of matches in each group.
+
+    Returns
+    -------
+    tuple
+        The first two results of `shot_values`.
+
+    """
+    cells = [
+        sums["home_shots"] / sums["shots"],
+        sums["home_xg"][::3] / sums["home_shots"],
+        sums["away_xg"][::3] / sums["away_shots"],
+    ]
+    raw = [
+        sums["share"] / matches,
+        sums["home_xg"].reshape(3, 3, -1).sum(axis=0) / sums["home_shots"].sum(axis=0),
+        sums["away_xg"].reshape(3, 3, -1).sum(axis=0) / sums["away_shots"].sum(axis=0),
+    ]
+    spreads = np.array([central_moments(moments)[1:] for moments in raw])
+    return np.array(cells).transpose(0, 2, 1), spreads.transpose(2, 0, 1)
+
+
+def likely_urns(s: dict[str, int], *, every: bool) -> np.ndarray:
+    """List the numbers of red balls that the teams' match urns can hold with any real probability.
+
+    Parameters
+    ----------
+    s : dict
+        The parameters.
+    every : bool
+        Whether to list every number. Otherwise the distance between them is half a standard deviation of the draw. That
+        gives the same averages, since both the probabilities and what is averaged change smoothly.
+
+    Returns
+    -------
+    np.ndarray
+        The numbers.
+
+    """
+    pool, size = s["skill_pool_size"], s["match_urn_size"]
+    unlikely = 1e-6
+    of_ends = hypergeometric(np.array([s["red_min"], s["red_max"]]), pool, size)
+    reachable = np.flatnonzero((of_ends > unlikely).any(axis=0))
+    urns = np.arange(reachable[0], reachable[-1] + 1)
+    red_share = (s["red_min"] + s["red_max"]) / 2 / pool
+    spread = np.sqrt(size * red_share * (1 - red_share) * (pool - size) / (pool - 1))
+    return urns if every else urns[:: max(round(spread / 2), 1)]
+
+
+def match_urn_weights(s: dict[str, int], group: np.ndarray, urns: np.ndarray) -> np.ndarray:
+    """Add up the probability of every pair of match urns over a group of matches.
 
     Each team's red balls follow from its final points that season, from red_min for the lowest team to red_max for the
     highest.
@@ -282,8 +477,10 @@ def match_urn_weights(s: dict[str, int], matches: pd.DataFrame) -> np.ndarray:
     ----------
     s : dict
         The parameters.
-    matches : pd.DataFrame
-        The matches, with both teams' scaled final points.
+    group : np.ndarray
+        The two teams' scaled final points in every match.
+    urns : np.ndarray
+        The numbers of red balls drawn into a match urn to compute for.
 
     Returns
     -------
@@ -291,23 +488,30 @@ def match_urn_weights(s: dict[str, int], matches: pd.DataFrame) -> np.ndarray:
         The weights, with the home team's m_u as rows and the away team's as columns.
 
     """
-    spread = s["red_max"] - s["red_min"]
-    home_red = (s["red_min"] + matches["home_scaled"] * spread).round().astype(int)
-    away_red = (s["red_min"] + matches["away_scaled"] * spread).round().astype(int)
-    home_urns = match_urn_probabilities(s, home_red.to_list())
-    away_urns = match_urn_probabilities(s, away_red.to_list())
-    return home_urns.T @ away_urns / len(matches)
+    above_lowest = (group * (s["red_max"] - s["red_min"])).round().astype(int)
+    skills = np.arange(s["red_min"], s["red_max"] + 1)
+    of_skill = hypergeometric(skills, s["skill_pool_size"], s["match_urn_size"])[:, urns]
+    return of_skill[above_lowest[:, 0]].T @ of_skill[above_lowest[:, 1]]
 
 
-def model_xg_shares(s: dict[str, int], matches: pd.DataFrame) -> np.ndarray:
-    """Compute how the model's shots are spread over the xG values, over all the Premier League matches.
+def model_xg_shares(
+    s: dict[str, int],
+    urns: np.ndarray,
+    home_shots: np.ndarray,
+    away_shots: np.ndarray,
+) -> np.ndarray:
+    """Compute how the model's shots are spread over the xG values, over all the matches.
 
     Parameters
     ----------
     s : dict
         The parameters.
-    matches : pd.DataFrame
-        The Premier League matches.
+    urns : np.ndarray
+        The numbers of red balls drawn into a match urn to compute for.
+    home_shots : np.ndarray
+        The expected number of home shots for each game state and pair of match urns, times the pair's weight.
+    away_shots : np.ndarray
+        The same for away shots.
 
     Returns
     -------
@@ -315,44 +519,40 @@ def model_xg_shares(s: dict[str, int], matches: pd.DataFrame) -> np.ndarray:
         The share of the shots with each xG, in whole hundredths from 0 to 1.
 
     """
-    weights = match_urn_weights(s, matches)
-    attacks, big_chances = who_shoots(s)
-    home_attack, away_attack = draw_probabilities(s, s["attacker_draws"])
-    home_defence, away_defence = draw_probabilities(s, s["defender_draws"])
-
     shares = np.zeros(101)
-    for kind in ("ordinary", "big_chance"):
-        takes_shot = big_chances if kind == "big_chance" else {team: attacks[team] - big_chances[team] for team in "HA"}
-        home_shots = home_attack.T @ (weights * takes_shot["H"]) @ away_defence
-        away_shots = away_attack.T @ (weights * takes_shot["A"]).T @ home_defence
-        hundredths = (100 * xg_values(s, kind)).round().astype(int)
-        np.add.at(shares, hundredths, home_shots + away_shots)
+    for shots, surplus, leading in zip((home_shots, away_shots), surplus_probability(s, urns), (1, -1), strict=True):
+        for state in (0, 1, -1):
+            of_surplus = np.tensordot(surplus, shots[state], axes=2)
+            big = big_chance_probability(s, leads=state == leading)
+            for kind, share in (("ordinary", 1 - big), ("big_chance", big)):
+                hundredths = (100 * xg_of_surplus(s, kind)).round().astype(int)
+                np.add.at(shares, hundredths, share * of_surplus)
     return shares / shares.sum()
 
 
-def xg_shares(s: dict[str, int], matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
-    """Compare how the model's and the Premier League's shots are spread over the xG values.
+def fitted_column(s: dict[str, int], groups: list[np.ndarray]) -> pd.DataFrame:
+    """Compute the formulas of appendix B.1 for the nine groups of matches.
 
     Parameters
     ----------
     s : dict
         The parameters.
-    matches : pd.DataFrame
-        The Premier League matches.
-    shots : pd.DataFrame
-        The Premier League shots.
+    groups : list
+        The result of `list_groups`.
 
     Returns
     -------
     pd.DataFrame
-        One row for each xG in whole hundredths from 0 to 1, with the share of shots in the Premier League and in the
-        model.
+        One row per quantity, group and statistic.
 
     """
-    real = (100 * shots["xg"].astype(float)).round().astype(int).value_counts(normalize=True)
-    real = real.reindex(range(101), fill_value=0)
-    xg = np.arange(101) / 100
-    return pd.DataFrame({"xg": xg, "premier_league": real, "rough_fit": model_xg_shares(s, matches)})
+    urns = likely_urns(s, every=True)
+    given_urns = moments_given_match_urns(s, urns)
+    columns = []
+    for (strength, home_team), group in zip(example_matchups(), groups, strict=True):
+        moments = average_over_match_urns(given_urns, match_urn_weights(s, group, urns))
+        columns.append(matchup_rows(moments, strength, home_team))
+    return pd.concat(columns, ignore_index=True)
 
 
 if __name__ == "__main__":

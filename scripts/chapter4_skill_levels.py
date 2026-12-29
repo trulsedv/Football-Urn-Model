@@ -1,4 +1,4 @@
-"""How many skill levels the Premier League needs, from Elo ratings of 2023/24, 2024/25 and 2025/26 (appendix B.1).
+"""How many skill levels the Premier League needs, from Elo ratings in the training seasons (appendix B.3).
 
 Elo has no levels, but two things in it say how fine they must be: the distance from the lowest to the highest team, and
 how much a team's strength changes from one match to the next. One red ball should be no more than one such change.
@@ -17,7 +17,6 @@ from scripts.chapter4_premier_league import load_matches
 def main() -> None:
     """Rate the teams with different amounts of change per match, and save how well each predicts the results."""
     matches, _ = load_matches()
-    matches = matches.sort_values("date")
     rows = [rate_teams(matches, change) for change in range(21)]
     levels = pd.DataFrame(rows)
     save_column(levels, "skill_levels")
@@ -28,7 +27,7 @@ def main() -> None:
 
 
 def rate_teams(matches: pd.DataFrame, change: int) -> dict[str, float]:
-    """Rate the teams match by match, and score the predictions of the last two seasons.
+    """Rate the teams match by match, and score the predictions of every season but the first.
 
     Each team has a rating and an uncertainty, in Elo points. The uncertainty grows before every match, since the team's
     strength may have changed, and shrinks after it. A result moves uncertain ratings more (a Kalman filter).

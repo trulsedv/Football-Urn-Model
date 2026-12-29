@@ -67,8 +67,9 @@ where the first sentence of each paragraph tells the reader what to expect. The 
 
 The order of chapters 4 to 8 is kept, and so is what each of them is about. The appendices have no fixed structure, and
 the agent arranges them so that they make sense to read: what something builds on comes before it, so the real data by
-game state (B.6 today) comes before the rough fit that is compared with it (B.1 today). This plan uses today's appendix
-numbers.
+game state (B.6 today) comes before the rough fit that is compared with it (B.1 today). This plan uses the
+appendix numbers from before M1 was redone. Since then, B.4 is B.1, B.6 is B.2, B.1 is B.3, B.2 is B.4, and B.3 is
+covered by chapter 5.
 
 Where documents disagree, the newer text applies, and the older text is corrected or removed. This plan is the newest.
 What counts is when the text was written, not when the file was last changed, since a file can hold both old and new

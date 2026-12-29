@@ -1,4 +1,4 @@
-"""Draw the figures of section 4.8 (formulas against simulation) and appendix B.1 (rough fit against Premier League).
+"""Draw the figures of section 4.9 (formulas against simulation) and appendix B.3 (rough fit against Premier League).
 
 Reads what the chapter4 scripts wrote to results/chapter4, and writes the figures to docs/book/figures. Saving a PNG
 needs Chrome or Chromium on the computer:
@@ -12,11 +12,11 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from scripts.chapter4_table import quantity_titles, read_columns
+from scripts.chapter4_table import quantity_titles, read_cells, read_columns
 
 
 def main() -> None:
-    """Draw the two figures."""
+    """Draw the three figures."""
     columns = read_columns()
     simulation = {"simulation": "Simulated matches, with two standard errors to each side", "formulas": "Formula"}
     premier_league = {
@@ -24,7 +24,13 @@ def main() -> None:
         "rough_fit": "Rough fit",
     }
     draw_figure(columns, simulation, "4-formulas-and-simulation")
-    draw_figure(columns.dropna(), premier_league, "B1-rough-fit")
+    draw_figure(columns.dropna(), premier_league, "B3-rough-fit")
+
+    # The 27 cells are drawn the same way, with the game states in place of the statistics.
+    cells = read_cells().drop(columns="statistic")
+    cells = cells.rename(columns={"value": "premier_league", "value_fit": "rough_fit"})
+    cells = cells.rename(columns={"standard_error": "premier_league_error", "game_state": "statistic"})
+    draw_figure(cells, premier_league, "B3-rough-fit-cells")
 
 
 def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> None:
@@ -46,7 +52,7 @@ def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> No
         for quantity in columns["quantity"].unique()
     }
     panel_titles = [
-        statistic if quantity in {"N", "Result"} else ""
+        statistic if quantity in {columns["quantity"].iloc[0], "Result"} else ""
         for quantity, names in statistics.items()
         for statistic in names
     ]
@@ -62,13 +68,14 @@ def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> No
         for col, statistic in enumerate(names, start=1):
             panel = columns[columns["quantity"].eq(quantity) & columns["statistic"].eq(statistic)]
             add_panel(figure, panel, sources, (row, col))
-        figure.update_yaxes(title_text=titles[quantity], row=row, col=1)
-    style(figure)
+        figure.update_yaxes(title_text=titles.get(quantity, quantity), row=row, col=1)
+    height = 250 * len(statistics)
+    style(figure, height)
     figure.update_xaxes(title_text="Home team, and <b>combined strength</b>", row=len(statistics))
 
     path = Path("docs/book/figures") / f"{name}.png"
     path.parent.mkdir(exist_ok=True)
-    figure.write_image(path, width=1500, height=250 * len(statistics))
+    figure.write_image(path, width=1500, height=height)
     print(f"Wrote {path}")
 
 
@@ -111,13 +118,15 @@ def add_panel(figure: go.Figure, panel: pd.DataFrame, sources: dict[str, str], p
     figure.add_trace(model_dots, row=row, col=col)
 
 
-def style(figure: go.Figure) -> None:
+def style(figure: go.Figure, height: int) -> None:
     """Set the axes, the legend and the fonts.
 
     Parameters
     ----------
     figure : go.Figure
         The finished panels.
+    height : int
+        The figure's height in pixels.
 
     """
     home_teams = ["Weaker", "Equal", "Stronger"]
@@ -138,7 +147,7 @@ def style(figure: go.Figure) -> None:
     figure.update_layout(
         template="plotly_white",
         font={"family": "Arial, sans-serif", "size": 14, "color": "#191919"},
-        legend={"orientation": "h", "x": 0, "y": 1.06, "font_size": 15},
+        legend={"orientation": "h", "x": 0, "y": 1 + 90 / height, "font_size": 15},
         margin={"l": 80, "r": 20, "t": 100, "b": 80},
     )
 

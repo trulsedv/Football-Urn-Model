@@ -29,7 +29,7 @@ def main() -> None:
     }
     for quantity, (name, unit) in names.items():
         histogram = histograms[histograms["quantity"] == quantity]
-        draw_figure(histogram, means.loc[quantity], unit, f"B6-{name}")
+        draw_figure(histogram, means.loc[quantity], unit, f"B2-{name}")
 
 
 def draw_figure(histograms: pd.DataFrame, means: pd.DataFrame, unit: str, name: str) -> None:

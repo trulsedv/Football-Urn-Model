@@ -4,37 +4,11 @@
 
 A probabilistic "urn" model of football matches. Each team's skill is a number of red balls in a pool; drawing red balls will create shots with xG and goals. This project designs and calibrates the model so that simulated seasons look like real Premier League seasons.
 
-See `docs/`: `design.md` (why the model is the way it is, with equations and parameters), `considerations.md`
-(alternatives considered, open questions, future ideas) and `data-analysis.md` (the data and figures behind it).
+The book in [`docs/book/`](docs/book/README.md) describes the model, the inference and the fit to real data.
 
 ## How to play
 
-Each team has a skill pool of balls; its skill is the number of red balls in it. The symbols in brackets are the
-ones used in `docs/design.md`. A season is a series of matches. For each match:
-
-1. **Skill change** (skill pool: $M_s$ balls, $m_s$ red): whoever runs the simulation may change the number of red
-   balls in each team's skill pool.
-2. **Match urn** ($M_u$ balls): each team fills its match urn with $M_u$ balls drawn from its skill pool. The home
-   team adds $m_h$ extra red h-marked balls to its match urn.
-
-Then play n rounds. In each round:
-
-3. **Shot or not** (tempo urn: $M_t$ balls, $m_t$ red): draw one ball from the tempo urn. Red is a shot; white ends
-   the round.
-4. **Who shoots:** each team grabs $k_w$ balls from its match urn. The team with more red balls shoots. If equal,
-   all balls go back and both teams grab $k_w$ balls again, until one team has more red balls. If the shooting team
-   had at least $b$ more red balls in the grab that decided it, the shot is a big chance. Put all balls back in the
-   match urn.
-5. **Shot urn:** the shooting team draws $k_c$ balls and the defending team $k_d$ balls from their match urns. Count
-   the red balls and put all of them back. Then fill the shot urn from a box of spare balls. It always gets the same
-   number of balls, and a few of them are red to begin with. For each red ball the shooting team drew more than the
-   defending team, one more ball is red. The rest are white, and there is always at least one white ball. Big chances
-   have their own shot urn, with a larger share of red balls to begin with. The shot urn's red share is the shot's xG.
-6. **Goal or not:** draw one ball from the shot urn; red is a goal. Empty the shot urn back into the box.
-
-Record for each shot: the round, the shooting team, its xG and whether it was a goal.
-
-After the match the red h-marked balls are removed and the rest of the balls are placed back in the skill pool.
+A match is played with urns and red and white balls. Each team fills a match urn from its skill pool, and in each round draws decide whether there is a shot, who takes it, whether it is a big chance, how good it is and whether it is a goal. The team in the lead draws a few balls fewer when the teams decide who shoots, and gets more big chances when it does shoot. Section 4.1 of [the book](docs/book/04-model-mechanics.md) gives the rules.
 
 ## Code map
 
@@ -44,24 +18,22 @@ module below names the part of the book it implements, and docstrings cite secti
 
 | Module | Book | Command |
 | --- | --- | --- |
-| `simulate.py` | Chapter 4: one match and one season with fixed skill | `uv run simulate` |
-| `simulate_league.py` | Chapter 4: made-up teams whose skill changes over time, stored in SQLite (data for appendix B) | `uv run simulate-league` |
-| `app.py` | Chapter 4, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
-| `data.py` | Real Premier League matches and shots from Understat | – |
-| `archive.py` | Matches and shots from an archive of Understat, while Understat is down | – |
-| `scripts/chapter4_formulas.py` | Appendix B.4, formula columns (M1A) | `uv run python -m scripts.chapter4_formulas` |
-| `scripts/chapter4_simulation.py` | Appendix B.4, simulation columns (M1B) | `uv run python -m scripts.chapter4_simulation` |
-| `scripts/chapter4_premier_league.py` | Appendix B.1, Premier League columns (M1C) | `uv run python -m scripts.chapter4_premier_league` |
-| `scripts/chapter4_rough_fit.py` | Appendix B.1, parameters and rough-fit columns (M1D) | `uv run python -m scripts.chapter4_rough_fit` |
-| `scripts/chapter4_skill_levels.py` | Appendix B.1, how many skill levels are needed, from Elo ratings (M1D) | `uv run python -m scripts.chapter4_skill_levels` |
-| `scripts/chapter4_table.py` | Joins the results into the tables of appendices B.1 and B.4 | `uv run python -m scripts.chapter4_table` |
-| `scripts/chapter4_figure.py` | The figures of section 4.8 and appendix B.1 | `uv run python -m scripts.chapter4_figure` |
-| `scripts/chapter4_game_state.py` | Appendix B.6, the Premier League split by game state | `uv run python -m scripts.chapter4_game_state` |
-| `scripts/chapter4_game_state_table.py` | The tables of appendix B.6 | `uv run python -m scripts.chapter4_game_state_table` |
-| `scripts/chapter4_game_state_figure.py` | The figures of appendix B.6 | `uv run python -m scripts.chapter4_game_state_figure` |
-| `scripts/check_chapter5.py` | Chapter 5 and appendix A, checked against the simulator | `uv run python scripts/check_chapter5.py` |
+| `simulate.py` | Section 4.1: one match and one season with fixed skill | `uv run simulate` |
+| `mechanics.py` | The formulas of chapter 4 and appendix B.1 | – |
+| `simulate_league.py` | Made-up teams whose skill changes over time, stored in SQLite | `uv run simulate-league` |
+| `app.py` | Section 4.1, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
+| `data.py` | Real Premier League matches and shots, from a copy of Understat | – |
+| `scripts/chapter4_formulas.py` | Section 4.9 and appendix B.1, formula columns | `uv run python -m scripts.chapter4_formulas` |
+| `scripts/chapter4_simulation.py` | Section 4.9 and appendix B.1, simulation columns | `uv run python -m scripts.chapter4_simulation` |
+| `scripts/chapter4_premier_league.py` | Appendix B.2 and B.3, the nine groups | `uv run python -m scripts.chapter4_premier_league` |
+| `scripts/chapter4_game_state.py` | Appendix B.2, the 27 cells | `uv run python -m scripts.chapter4_game_state` |
+| `scripts/chapter4_game_state_figure.py` | The figures of appendix B.2 | `uv run python -m scripts.chapter4_game_state_figure` |
+| `scripts/chapter4_skill_levels.py` | Appendix B.3, how many skill levels are needed, from Elo ratings | `uv run python -m scripts.chapter4_skill_levels` |
+| `scripts/chapter4_rough_fit.py` | Appendix B.3, the rough fit | `uv run python -m scripts.chapter4_rough_fit` |
+| `scripts/chapter4_table.py` | Writes the tables of chapter 4 and appendices B.1 to B.3 into the book | `uv run python -m scripts.chapter4_table` |
+| `scripts/chapter4_figure.py` | The figures of section 4.9 and appendix B.3 | `uv run python -m scripts.chapter4_figure` |
 
-The `chapter4` scripts each write their own files to `results/chapter4/`, and `chapter4_table.py` only joins them. The rough fit reads the Premier League column, so run that one first. `chapter4_figure.py` needs Chrome or Chromium on the computer to save the figure; if there is none, `uv run plotly_get_chrome` installs one.
+The scripts write their results to `results/`, and the table and figure scripts only read them. They are listed in the order they have to run. The figures need Chrome or Chromium on the computer; if there is none, `uv run plotly_get_chrome` installs one.
 
 ## Running
 
@@ -85,11 +57,7 @@ same steps as playing with real urns. Every model parameter and both teams' red 
 ### Run a season
 
 ```bash
-uv run simulate       # simulate one season with the starting parameters and print the league table
+uv run simulate       # simulate one season and print the league table
 ```
 
-The script simulates the Premier League 2025/26 fixture list once and prints the league table: each team's red
-balls, its real final points and its simulated points, followed by the shots and goals per match. The red balls
-scale linearly with the real final points, from 10 for the weakest team to 25 for the strongest (`red_min` and
-`red_max`). The season is fetched from Understat on the first run and cached in `~/soccerdata`. All parameters are in
-`model_settings()` in `src/football_urn_model/simulate.py`.
+The script simulates the Premier League 2023/24 fixture list once with the rough-fit parameters and prints the league table: each team's red balls, its real final points and its simulated points, followed by the shots and goals per match. The red balls scale linearly with the real final points, from `red_min` to `red_max`. The data is downloaded to `output/` on the first run. The parameters are in `parameters/`.
