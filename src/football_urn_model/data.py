@@ -8,13 +8,12 @@ def load_season(season: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Fetch matches and shots for one season (Understat season 2025 = 2025/26).
 
     Returns:
-        The schedule with d = home - away final points and points_sum = their sum, and all shots except own goals.
+        The schedule with d = home - away final points and points_sum = their sum, and all shots, own goals included.
 
     """
     understat = sd.Understat(leagues="ENG-Premier League", seasons=season)
     schedule = understat.read_schedule().reset_index()
     shots = understat.read_shot_events().reset_index()
-    shots = shots[shots["result"] != "Own Goal"]
 
     points = final_points(schedule)
     home_final_points = points[schedule["home_team"]].to_numpy()

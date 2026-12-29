@@ -16,7 +16,7 @@ from scripts.chapter4_premier_league import load_matches
 
 def main() -> None:
     """Rate the teams with different amounts of change per match, and save how well each predicts the results."""
-    matches, _ = load_matches()
+    matches, _ = load_matches(("2023", "2024", "2025"))
     matches = matches.sort_values("date")
     rows = [rate_teams(matches, change) for change in range(21)]
     levels = pd.DataFrame(rows)

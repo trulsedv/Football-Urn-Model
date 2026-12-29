@@ -16,7 +16,8 @@ from scripts.chapter4_simulation import describe_matches, match_sums
 
 def main() -> None:
     """Group the matches, and save the Premier League column and a description of the groups."""
-    matches, shots = load_matches()
+    matches, shots = load_matches(("2023", "2024", "2025"))
+    shots = shots[shots["result"] != "Own Goal"]
     columns, groups = [], []
     for strength, home_team in example_matchups():
         in_group = matches["strength"].eq(strength) & matches["home_team_is"].eq(home_team)
@@ -31,21 +32,26 @@ def main() -> None:
     print_totals(matches, shots)
 
 
-def load_matches() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load 2023/24, 2024/25 and 2025/26, and put the matches in nine groups by the teams' final points.
+def load_matches(seasons: tuple[str, ...]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Load the matches of some seasons, and put them in nine groups by the teams' final points.
 
     Understat names a season by its first year. The matches are split in three by the two teams' summed points, and in
     three by the home team's points minus the away team's.
 
+    Parameters
+    ----------
+    seasons : tuple
+        The first year of every season.
+
     Returns
     -------
     tuple
-        All matches, with their group in the columns strength and home_team_is; and all shots except own goals.
+        All matches, with their group in the columns strength and home_team_is; and all shots, own goals included.
 
     """
-    seasons = [load_season(season) for season in ("2023", "2024", "2025")]
-    matches = pd.concat([schedule for schedule, _ in seasons], ignore_index=True)
-    shots = pd.concat([season_shots for _, season_shots in seasons], ignore_index=True)
+    loaded = [load_season(season) for season in seasons]
+    matches = pd.concat([schedule for schedule, _ in loaded], ignore_index=True)
+    shots = pd.concat([season_shots for _, season_shots in loaded], ignore_index=True)
     matches["strength"] = pd.qcut(matches["points_sum"], 3, labels=["Low", "Middle", "High"])
     matches["home_team_is"] = pd.qcut(matches["d"], 3, labels=["Weaker", "Equal", "Stronger"])
     return matches, shots
