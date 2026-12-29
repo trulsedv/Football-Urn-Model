@@ -6,6 +6,8 @@ results/chapter4/groups.csv. How the shots are spread over ranges of xG goes to 
     uv run python -m scripts.chapter4_premier_league
 """
 
+from collections.abc import Callable
+
 import numpy as np
 import pandas as pd
 
@@ -32,7 +34,7 @@ def main() -> None:
     print_totals(matches, shots)
 
 
-def load_matches(seasons: tuple[str, ...]) -> tuple[pd.DataFrame, pd.DataFrame]:
+def load_matches(seasons: tuple[str, ...], load: Callable = load_season) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Load the matches of some seasons, and put them in nine groups by the teams' final points.
 
     Understat names a season by its first year. The matches are split in three by the two teams' summed points, and in
@@ -42,6 +44,8 @@ def load_matches(seasons: tuple[str, ...]) -> tuple[pd.DataFrame, pd.DataFrame]:
     ----------
     seasons : tuple
         The first year of every season.
+    load : Callable
+        The function that loads one season: `load_season`, or `load_archived_season` while Understat is down.
 
     Returns
     -------
@@ -49,7 +53,7 @@ def load_matches(seasons: tuple[str, ...]) -> tuple[pd.DataFrame, pd.DataFrame]:
         All matches, with their group in the columns strength and home_team_is; and all shots, own goals included.
 
     """
-    loaded = [load_season(season) for season in seasons]
+    loaded = [load(season) for season in seasons]
     matches = pd.concat([schedule for schedule, _ in loaded], ignore_index=True)
     shots = pd.concat([season_shots for _, season_shots in loaded], ignore_index=True)
     matches["strength"] = pd.qcut(matches["points_sum"], 3, labels=["Low", "Middle", "High"])

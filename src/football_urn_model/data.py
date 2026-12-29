@@ -14,13 +14,22 @@ def load_season(season: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     understat = sd.Understat(leagues="ENG-Premier League", seasons=season)
     schedule = understat.read_schedule().reset_index()
     shots = understat.read_shot_events().reset_index()
+    return add_final_points(schedule), shots
 
+
+def add_final_points(schedule: pd.DataFrame) -> pd.DataFrame:
+    """Add d = home - away final points and points_sum = their sum to one season's matches.
+
+    Returns:
+        The matches with the two columns.
+
+    """
     points = final_points(schedule)
     home_final_points = points[schedule["home_team"]].to_numpy()
     away_final_points = points[schedule["away_team"]].to_numpy()
     schedule["d"] = home_final_points - away_final_points
     schedule["points_sum"] = home_final_points + away_final_points
-    return schedule, shots
+    return schedule
 
 
 def final_points(matches: pd.DataFrame) -> pd.Series:
