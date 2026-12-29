@@ -176,6 +176,12 @@ simulated matches.
 - **Work:** the search of M4 on the real Premier League seasons, giving the actual parameters, including σ. The
   parameters are fitted on the training seasons, and the validation season chooses λ and shows whether the game state
   improves the predictions. The handling of shots with an xG of 0.00 is settled here.
+- **Data:** the archive used for the training seasons stops halfway through 2024/25. While Understat is down, the
+  validation and test seasons come from [xGTables](https://www.xgtables.io/understat-data/), which has copies of
+  Understat's shots, for example `https://www.xgtables.io/history/epl/2024/shots.csv` for 2024/25. The goals in the
+  shots, own goals included, are checked against the final scores, and the shots against the archive for the matches
+  that are in both. The 2025/26 file is not used before the final test. If the site cannot be reached, the agent asks
+  the author to download the file.
 - **Done when:** the fitted parameters are reported with their spread across the starts, and the M1 table, now with
   the fitted model as a column, matches the Premier League at least as well as the rough fit of M1D.
 
