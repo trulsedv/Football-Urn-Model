@@ -13,7 +13,7 @@ following it or pointing to it.
 | 1 | Introduction | – | Not started |
 | 2 | A theory of football | – | Not started |
 | 3 | From theory to model | – | Not started |
-| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Draft, to be redone to include the score |
+| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Draft, to be redone to include the game state |
 | 5 | Inference | [05-inference.md](05-inference.md) | Draft |
 | 6 | Prediction | [06-prediction.md](06-prediction.md) | Draft |
 | 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Draft |
@@ -53,9 +53,9 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
 - **Theory, then doing.** Chapter 7 decides how the fit works and which parameters are fixed by design; chapter 8
   only runs it, states the fixed values and reports the numbers.
 
-## To do: the score
+## To do: the game state
 
-- [ ] **Change who shoots and the xG with the score.** When a team leads, its share of the shots should fall and the
+- [ ] **Change who shoots and the xG with the game state.** When a team leads, its share of the shots should fall and the
   xG of its shots rise. The match urns and the tempo urn stay as they are (appendix B.6).
 - [ ] **Go back to Understat when it is up again.** `archive.py` and the package `pyreadr` are only there to read the
   archive.

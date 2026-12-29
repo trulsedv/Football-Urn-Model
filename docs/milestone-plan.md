@@ -13,23 +13,23 @@ Proving an edge over bookmakers or Elo is not a goal, because it would take more
 
 ## Revision, 29 December 2026
 
-M1 and M2 are open again, because the score of the match is to be part of the model. M1 was done, and M2 was written
-but not merged. Appendix B.6 then showed that shots in the Premier League change with the score: the leading team takes
-a smaller share of the shots, and its shots have a higher xG. The number of shots hardly changes. The new shot urn
-of #14, merged the same day, also has to be carried into M2.
+M1 and M2 are open again, because the game state, which team leads or that the score is level, is to be part of the
+model. M1 was done, and M2 was written but not merged. Appendix B.6 then showed that shots in the Premier League change
+with the game state: the leading team takes a smaller share of the shots, and its shots have a higher xG. The number of
+shots hardly changes. The new shot urn of #14, merged the same day, also has to be carried into M2.
 
-M1 now has to choose how the score affects who shoots and the xG, by comparing the model with the 27 cells of appendix
-B.6. The team in the lead has often drawn a good match urn, which raises both its share of the shots and its xG without
-any new rule. The comparison must include this, and it decides whether the xG needs a rule of its own. Chapter 4, its
-simulator and appendices B.1 and B.4 are then redone in a new pull request. The rough fit moves to the training seasons,
-2014/15 to 2023/24, so that the validation season, 2024/25, and the test season, 2025/26, stay unseen.
+M1 now has to choose how the game state affects who shoots and the xG, by comparing the model with the 27 cells of
+appendix B.6. The team in the lead has often drawn a good match urn, which raises both its share of the shots and its xG
+without any new rule. The comparison must include this, and it decides whether the xG needs a rule of its own. Chapter
+4, its simulator and appendices B.1 and B.4 are then redone in a new pull request. The rough fit moves to the training
+seasons, 2014/15 to 2023/24, so that the validation season, 2024/25, and the test season, 2025/26, stay unseen.
 
-M2 is redone after M1 is merged. The inference must take the score at each shot into account, and all its tests are run
-again. This is done in #12, and #13 (appendix B.5) is then updated to match.
+M2 is redone after M1 is merged. The inference must take the game state at each shot into account, and all its tests are
+run again. This is done in #12, and #13 (appendix B.5) is then updated to match.
 
-The later milestones follow from this. The formulas of M3 must follow the score through the match, and any new
-parameters are included in M4 and M5. The model without the score is kept, so that the validation season can show
-whether the score improves the predictions.
+The later milestones follow from this. The formulas of M3 must follow the game state through the match, and any new
+parameters are included in M4 and M5. The model without the game state is kept, so that the validation season can show
+whether the game state improves the predictions.
 
 M4, M5 and M6 are also changed to follow the note on [training, validation and test](training-validation-test.md).
 
@@ -52,9 +52,10 @@ good results, and so is everything that was removed or left out. The summary men
 link to the pull request that has the details.
 
 The one thing left for after the review is the final test. Until then, chapter 8 shows the comparison of M6 on the
-validation season, so the author can read the complete book and see the whole method working. If the test season had
-been used before the review, changes made after seeing its result would be fitted to it, and it would no longer show how
-the model predicts matches it has not seen.
+validation season, so the author can read the complete book and see the whole method working. It ends with a
+recommendation of which hyperparameters and which design to use in the final test, for the author to agree to. If the
+test season had been used before the review, changes made after seeing its result would be fitted to it, and it would no
+longer show how the model predicts matches it has not seen.
 
 The author starts with a short summary of the results, the choices made and everything that went wrong or was left out.
 The book comes next, and then the code where more detail is wanted. The agent makes the changes that follow from the
@@ -108,9 +109,9 @@ The evidence is two sets of tables, one table for each observable step of chapte
 - **M1C, Premier League data:** the real values of the same quantities, from Understat, with the matches grouped
   into the nine matchups by the teams' final points. The seasons are the training seasons, 2014/15 to 2023/24.
 - **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
-  parameter choices are settled here: the rules for the score, the skill pool size and shot urns that can give nearly
-  every xG of real shots. Done when the rough-fit column is filled, the rough fit is shown next to the 27 cells, and
-  B.1's values come from one command and are written to `parameters/rough_fit.json`.
+  parameter choices are settled here: the rules for the game state, the skill pool size and shot urns that can give
+  nearly every xG of real shots. Done when the rough-fit column is filled, the rough fit is shown next to the 27 cells,
+  and B.1's values come from one command and are written to `parameters/rough_fit.json`.
 
 ## M2. Inference (chapter 5, appendix A.1–A.2)
 
@@ -149,7 +150,7 @@ simulated matches.
 ## M5. Fit to real data (chapter 8, first part)
 
 - **Work:** the search of M4 on the real Premier League seasons, giving the actual parameters, including σ. The
-  parameters are fitted on the training seasons, and the validation season chooses λ and shows whether the score
+  parameters are fitted on the training seasons, and the validation season chooses λ and shows whether the game state
   improves the predictions. The handling of shots with an xG of 0.00 is settled here.
 - **Done when:** the fitted parameters are reported with their spread across the starts, and the M1 table, now with
   the fitted model as a column, matches the Premier League at least as well as the rough fit of M1D.
