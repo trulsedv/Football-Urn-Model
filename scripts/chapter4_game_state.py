@@ -1,9 +1,9 @@
 """Split Premier League matches by game state: the home team leads, the score is level or the away team leads.
 
 Each match is cut into segments, a new one starting whenever the game state changes. The nine groups of matches and the
-three game states give 27 cells. Writes to results/chapter4 the values of every cell, game_state_real.csv, the
-histograms, game_state_histograms.csv, checks of every season, game_state_checks.csv, and the shots in every minute,
-game_state_minutes.csv:
+three game states give 27 cells. Writes to results/chapter4 the values of every cell, game_state_real.csv, what changes
+when a team takes the lead, game_state_lead_real.csv, the histograms, game_state_histograms.csv, checks of every
+season, game_state_checks.csv, and the shots in every minute, game_state_minutes.csv:
 
     uv run python -m scripts.chapter4_game_state
 """
@@ -11,32 +11,34 @@ game_state_minutes.csv:
 import numpy as np
 import pandas as pd
 
+from football_urn_model.archive import load_archived_season
 from scripts.chapter4_formulas import save_column
 from scripts.chapter4_premier_league import load_matches
 
 
 def main() -> None:
     """Cut the matches into segments, and save the values, histograms and checks."""
-    matches, shots = load_matches(game_state_seasons())
+    matches, shots = load_matches(game_state_seasons(), load_archived_season)
     shots = add_game_state(matches, shots)
     save_column(check_seasons(matches, shots), "game_state_checks")
 
     segments, shots = split_by_game_state(matches, shots)
     save_column(describe_cells(segments, shots), "game_state_real")
+    save_column(effects_of_lead(segments, shots), "game_state_lead_real")
     save_column(all_histograms(segments, shots), "game_state_histograms")
     save_column(shots["minute"].value_counts().sort_index().reset_index(), "game_state_minutes")
 
 
 def game_state_seasons() -> tuple[str, ...]:
-    """List the seasons used: all with xG from Understat, except 2025/26, which is kept for the final test.
+    """List the seasons used: the complete ones in the archive of Understat.
 
     Returns
     -------
     tuple
-        The first year of every season, 2014 to 2024.
+        The first year of every season, 2014 to 2023.
 
     """
-    return tuple(str(year) for year in range(2014, 2025))
+    return tuple(str(year) for year in range(2014, 2024))
 
 
 def split_by_game_state(matches: pd.DataFrame, shots: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -66,6 +68,8 @@ def add_game_state(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
     """Find the game state at every shot, and number the segments of each match from 0.
 
     An own goal counts for the other team. The goal that changes the game state belongs to the segment it ends.
+    The shots are put in order by their id and not by their minute, since added time in the first half has the same
+    minutes as the start of the second half.
 
     Parameters
     ----------
@@ -82,7 +86,7 @@ def add_game_state(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
 
     """
     shots = shots.merge(matches[["game_id", "home_team_id"]], on="game_id")
-    shots = shots.sort_values(["game_id", "minute", "shot_id"], ignore_index=True)
+    shots = shots.sort_values(["game_id", "shot_id"], ignore_index=True)
     shots["xg"] = shots["xg"].astype(float)
     shots["is_home"] = shots["team_id"].eq(shots["home_team_id"]).astype(bool)
     shots["is_own_goal"] = shots["result"].eq("Own Goal").astype(bool)
@@ -100,10 +104,7 @@ def add_game_state(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
 
 
 def cut_into_segments(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
-    """List the segments of every match, with their game state and length.
-
-    Understat gives whole minutes, so a goal is placed in the middle of its minute. It does not say when a match ended,
-    so the length only covers the first 90 minutes.
+    """List the segments of every match, with their game state and their minutes.
 
     Parameters
     ----------
@@ -115,24 +116,74 @@ def cut_into_segments(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFram
     Returns
     -------
     pd.DataFrame
-        One row per segment: game_id, segment, state, start, end and minutes.
+        One row per segment: game_id, segment, state, and the sums of `list_minutes`.
 
     """
-    first = pd.DataFrame({"game_id": matches["game_id"], "segment": 0, "state": 0, "start": 0.0})
+    first = pd.DataFrame({"game_id": matches["game_id"], "segment": 0, "state": 0})
     changes = shots[shots["state"] != shots["state_after"]]
     later = pd.DataFrame(
-        {
-            "game_id": changes["game_id"],
-            "segment": changes["segment"] + 1,
-            "state": changes["state_after"],
-            "start": changes["minute"].astype(float) + 0.5,
-        },
+        {"game_id": changes["game_id"], "segment": changes["segment"] + 1, "state": changes["state_after"]},
     )
     segments = pd.concat([first, later]).sort_values(["game_id", "segment"], ignore_index=True)
-    segments["start"] = segments["start"].clip(upper=90)
-    segments["end"] = segments.groupby("game_id")["start"].shift(-1).fillna(90)
-    segments["minutes"] = segments["end"] - segments["start"]
-    return segments
+
+    sums = list_minutes(matches, shots).groupby(["game_id", "segment"]).sum()
+    sums = sums[["minutes", "timed_shots", "open_shots", "expected_shots"]]
+    return segments.merge(sums, on=["game_id", "segment"], how="left").fillna(0)
+
+
+def list_minutes(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
+    """List the first 90 minutes of every match, with the shots in each and the segment it belongs to.
+
+    Understat gives whole minutes, so a minute belongs to the segment it starts in. It does not say when a match ended,
+    so added time is left out.
+
+    There are few shots just after a goal, while play is restarted. The open shots are those outside the two minutes
+    after a goal. The expected shots are the open shots if only the minute of the match mattered: the average over all
+    matches where that minute is not just after a goal.
+
+    Parameters
+    ----------
+    matches : pd.DataFrame
+        The matches.
+    shots : pd.DataFrame
+        The result of `add_game_state`.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per minute, with the columns game_id, segment, minutes (always 1), timed_shots, open_shots and
+        expected_shots.
+
+    """
+    minutes = matches[["game_id"]].merge(pd.DataFrame({"minute": range(90)}), how="cross")
+    counts = shots[~shots["is_own_goal"]].groupby(["game_id", "minute"]).size().rename("timed_shots")
+    minutes = minutes.merge(counts, on=["game_id", "minute"], how="left").fillna({"timed_shots": 0})
+
+    goals = shots[shots["result"].isin(["Goal", "Own Goal"])]
+    changes_state = goals["state"].ne(goals["state_after"])
+    last_goal = pd.DataFrame(
+        {
+            "game_id": goals["game_id"],
+            "minute": goals.groupby("game_id")["minute"].cummax().astype("int64"),
+            "segment": goals["segment"] + changes_state,
+        },
+    )
+    last_goal["goal_minute"] = last_goal["minute"]
+    minutes = pd.merge_asof(
+        minutes.sort_values("minute", kind="stable"),
+        last_goal.sort_values("minute", kind="stable"),
+        on="minute",
+        by="game_id",
+        allow_exact_matches=False,
+    )
+    minutes["segment"] = minutes["segment"].fillna(0).astype(int)
+    minutes["minutes"] = 1
+
+    is_open = ~(minutes["minute"] - minutes["goal_minute"]).le(2)
+    minutes["open_shots"] = minutes["timed_shots"].where(is_open, 0)
+    average = minutes["timed_shots"].where(is_open).groupby(minutes["minute"]).transform("mean")
+    minutes["expected_shots"] = average.where(is_open, 0)
+    return minutes
 
 
 def check_seasons(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
@@ -173,10 +224,7 @@ def check_seasons(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
 
 
 def count_shots(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
-    """Count every segment's shots, and the shots it would have if only the minute of the match mattered.
-
-    Shots do not come equally often in every minute, and a lead comes later in a match than a level score. The expected
-    shots are the average number of shots, over all matches, in the minutes the segment covers.
+    """Count every segment's shots, also those in added time.
 
     Parameters
     ----------
@@ -188,25 +236,11 @@ def count_shots(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
     Returns
     -------
     pd.DataFrame
-        The segments, with the columns shots, home_shots, timed_shots (those in the first 90 minutes) and
-        expected_shots.
+        The segments, with the columns shots and home_shots.
 
     """
-    shots = shots.assign(is_timed=shots["minute"].lt(90))
-    counts = shots.groupby(["game_id", "segment"]).agg(
-        shots=("is_home", "size"),
-        home_shots=("is_home", "sum"),
-        timed_shots=("is_timed", "sum"),
-    )
-    segments = segments.merge(counts, on=["game_id", "segment"], how="left")
-    segments = segments.fillna({"shots": 0, "home_shots": 0, "timed_shots": 0})
-
-    per_minute = np.bincount(shots.loc[shots["is_timed"], "minute"].astype(int), minlength=90)
-    shots_until = np.append(0, per_minute.cumsum()) / segments["game_id"].nunique()
-    minutes = np.arange(91)
-    segments["expected_shots"] = np.interp(segments["end"], minutes, shots_until)
-    segments["expected_shots"] -= np.interp(segments["start"], minutes, shots_until)
-    return segments
+    counts = shots.groupby(["game_id", "segment"]).agg(shots=("is_home", "size"), home_shots=("is_home", "sum"))
+    return segments.merge(counts, on=["game_id", "segment"], how="left").fillna({"shots": 0, "home_shots": 0})
 
 
 def describe_cells(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
@@ -239,7 +273,6 @@ def describe_cells(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
             ("Size", "Minutes", minutes, np.nan),
             ("Size", "Shots", len(cell_shots), np.nan),
             ("Shots per minute", "Mean", *ratio_of_sums(cell_segments, "timed_shots", "minutes")),
-            ("Shots per minute", "Expected", cell_segments["expected_shots"].sum() / minutes, np.nan),
             ("Home share of shots", "Mean", *ratio_of_sums(cell_segments, "home_shots", "shots")),
         ]
         for quantity, xg_shots in {"xG of a home shot": home_xg, "xG of an away shot": away_xg}.items():
@@ -290,13 +323,102 @@ def ratio_of_sums(rows: pd.DataFrame, numerator: str, denominator: str) -> tuple
     return above / below, standard_error
 
 
+def effects_of_lead(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
+    """Compare the shots when a team leads with the shots when the score is level.
+
+    The change from level is found in each of the nine groups of matches, and averaged over the three levels of combined
+    strength. For the shots per minute, the open shots are first divided by the expected shots of `list_minutes`. The
+    standard error is found as in `ratio_of_sums`, with the same matches drawn for both game states.
+
+    Parameters
+    ----------
+    segments : pd.DataFrame
+        The result of `count_shots`, with the columns strength and home_team_is.
+    shots : pd.DataFrame
+        The shots without own goals, with the same two columns.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per leading team, home or away and weaker, equal or stronger, with the change in each quantity.
+
+    """
+    xg = shots.assign(
+        home_xg=shots["xg"].where(shots["is_home"], 0),
+        away_xg=shots["xg"].where(~shots["is_home"], 0),
+    )
+    sums = pd.concat([segments, xg[["strength", "home_team_is", "game_id", "state", "home_xg", "away_xg"]]])
+    sums = sums.pivot_table(
+        index=["strength", "home_team_is", "game_id"],
+        columns="state",
+        values=["open_shots", "expected_shots", "home_shots", "shots", "home_xg", "away_xg"],
+        aggfunc="sum",
+        fill_value=0,
+        observed=True,
+    )
+
+    rng = np.random.default_rng(1)
+    changes = {}
+    for (_, home_team), group in sums.groupby(["strength", "home_team_is"], observed=True):
+        matches = len(group)
+        times_drawn = rng.multinomial(matches, np.full(matches, 1 / matches), size=2000)
+        all_once = np.ones((1, matches))
+        drawn = pd.DataFrame(np.vstack([all_once, times_drawn]) @ group.to_numpy(), columns=group.columns)
+        for leader, opponent, state in [("home", "away", 1), ("away", "home", -1)]:
+            changes.setdefault((leader, home_team), []).append(changes_from_level(drawn, leader, opponent, state))
+
+    opposite = {"Weaker": "Stronger", "Equal": "Equal", "Stronger": "Weaker"}
+    rows = []
+    for (leader, home_team), of_strengths in changes.items():
+        average = sum(of_strengths) / len(of_strengths)
+        row = {"leader": leader, "leader_is": home_team if leader == "home" else opposite[home_team]}
+        for quantity in average.columns:
+            row[quantity] = average[quantity].iloc[0]
+            row[f"{quantity}_standard_error"] = average[quantity].iloc[1:].std(ddof=0)
+        rows.append(row)
+    return pd.DataFrame(rows).sort_values("leader", ascending=False, kind="stable")
+
+
+def changes_from_level(sums: pd.DataFrame, leader: str, opponent: str, state: int) -> pd.DataFrame:
+    """Compute how the quantities change from a level score to a lead.
+
+    Parameters
+    ----------
+    sums : pd.DataFrame
+        Sums over matches, with a column for each count and game state.
+    leader : str
+        The leading team: "home" or "away".
+    opponent : str
+        The other team.
+    state : int
+        The game state in which the leader leads.
+
+    Returns
+    -------
+    pd.DataFrame
+        The relative change in shots per minute, and the changes in the leader's share of the shots and in the mean xG
+        of both teams' shots, for each row of sums.
+
+    """
+    sums = sums.copy()
+    for each_state in (state, 0):
+        sums["away_shots", each_state] = sums["shots", each_state] - sums["home_shots", each_state]
+        sums["rate", each_state] = sums["open_shots", each_state] / sums["expected_shots", each_state]
+        sums["share", each_state] = sums[f"{leader}_shots", each_state] / sums["shots", each_state]
+        for name, team in {"leader_xg": leader, "opponent_xg": opponent}.items():
+            sums[name, each_state] = sums[f"{team}_xg", each_state] / sums[f"{team}_shots", each_state]
+    changes = {name: sums[name, state] - sums[name, 0] for name in ("share", "leader_xg", "opponent_xg")}
+    relative_rate = sums["rate", state] / sums["rate", 0] - 1
+    return pd.DataFrame({"rate": relative_rate, **changes})
+
+
 def all_histograms(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
     """Compute every cell's histogram of each quantity.
 
-    The shots per minute and the home share have one value per segment, and the xG has one per shot. A segment without
-    a minute among the first 90 has no shots per minute, and one without shots has no home share. The last range of the
-    shots per minute holds everything from 1 and up. The home share has 11 ranges, so that one half is in the middle
-    of a range.
+    The shots per minute and the home share have one value per segment, and the xG has one per shot. A segment that no
+    minute among the first 90 belongs to has no shots per minute, and one without shots has no home share. The last
+    range of the shots per minute holds everything from 1 and up. The home share has 11 ranges, so that one half is in
+    the middle of a range.
 
     Parameters
     ----------

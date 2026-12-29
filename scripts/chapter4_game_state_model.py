@@ -2,7 +2,8 @@
 
 In the model, the score does not change how the teams play. The game states still differ, since a team with many red
 balls in its match urn both leads more often and has more and better shots. Only a difference from the model's values
-is therefore a sign that the score matters. Writes results/chapter4/game_state_model.csv:
+is therefore a sign that the score matters. Writes game_state_model.csv and game_state_lead_model.csv to
+results/chapter4:
 
     uv run python -m scripts.chapter4_game_state_model
 """
@@ -12,16 +13,23 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
+from football_urn_model.archive import load_archived_season
 from football_urn_model.data import final_points
 from football_urn_model.simulate import load_parameters, play_match, starting_red_balls
 from scripts.chapter4_formulas import save_column
-from scripts.chapter4_game_state import add_game_state, describe_cells, game_state_seasons, split_by_game_state
+from scripts.chapter4_game_state import (
+    add_game_state,
+    describe_cells,
+    effects_of_lead,
+    game_state_seasons,
+    split_by_game_state,
+)
 from scripts.chapter4_premier_league import load_matches
 
 
 def main() -> None:
     """Play every Premier League match 10 times with the rough-fit parameters, and save the values of every cell."""
-    matches, _ = load_matches(game_state_seasons())
+    matches, _ = load_matches(game_state_seasons(), load_archived_season)
     matches = add_red_balls(matches)
     with ProcessPoolExecutor() as pool:
         played = list(pool.map(play_matches, [matches] * 10, range(10)))
@@ -30,6 +38,7 @@ def main() -> None:
     shots = pd.concat([copy_shots for _, copy_shots in played], ignore_index=True)
     segments, shots = split_by_game_state(matches, add_game_state(matches, shots))
     save_column(describe_cells(segments, shots), "game_state_model")
+    save_column(effects_of_lead(segments, shots), "game_state_lead_model")
 
 
 def add_red_balls(matches: pd.DataFrame) -> pd.DataFrame:
@@ -59,6 +68,8 @@ def add_red_balls(matches: pd.DataFrame) -> pd.DataFrame:
 def play_matches(matches: pd.DataFrame, copy: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Play every match once, with the rounds spread evenly over 90 minutes.
 
+    A shot is placed at the end of its round, since a round has at most one shot.
+
     Parameters
     ----------
     matches : pd.DataFrame
@@ -87,7 +98,7 @@ def play_matches(matches: pd.DataFrame, copy: int) -> tuple[pd.DataFrame, pd.Dat
                     "game_id": match["game_id"],
                     "shot_id": len(shots),
                     "team_id": match["home_team_id"] if is_home else match["away_team_id"],
-                    "minute": (round_number - 1) * 90 // settings["rounds"],
+                    "minute": min(round_number * 90 // settings["rounds"], 89),
                     "xg": xg,
                     "result": "Goal" if is_goal else "Missed Shot",
                 }

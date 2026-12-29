@@ -27,7 +27,7 @@ def main() -> None:
     }
     for quantity, (name, unit) in names.items():
         histogram = histograms[histograms["quantity"] == quantity]
-        draw_figure(histogram, means.loc[quantity], unit, f"B-game-state-{name}")
+        draw_figure(histogram, means.loc[quantity], unit, f"B6-{name}")
 
 
 def draw_figure(histograms: pd.DataFrame, means: pd.DataFrame, unit: str, name: str) -> None:
@@ -130,7 +130,7 @@ def style(figure: go.Figure, histograms: pd.DataFrame, unit: str) -> None:
     quantity = histograms["quantity"].iloc[0]
     highest = histograms["share"].max()
     figure.update_xaxes(range=[0, histograms["high"].max()], showgrid=False, zeroline=False, dtick=0.25)
-    figure.update_yaxes(range=[0, 1.5 * highest], tickformat=".0%", nticks=4, gridcolor="#e8e8e8", zeroline=False)
+    figure.update_yaxes(range=[0, 1.7 * highest], tickformat=".0%", nticks=4, gridcolor="#e8e8e8", zeroline=False)
     figure.update_xaxes(title_text=quantity, row=9)
     if quantity == "Shots per minute":
         figure.update_xaxes(tickvals=[0, 0.25, 0.5, 0.75, 1.025], ticktext=["0", "0.25", "0.5", "0.75", "1+"])

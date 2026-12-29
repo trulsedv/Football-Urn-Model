@@ -47,6 +47,7 @@ module below names the part of the book it implements, and docstrings cite secti
 | `simulate_league.py` | Chapter 4: made-up teams whose skill changes over time, stored in SQLite (data for appendix B) | `uv run simulate-league` |
 | `app.py` | Chapter 4, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
 | `data.py` | Real Premier League matches and shots from Understat | – |
+| `archive.py` | The same from an archive of Understat, while Understat is down | – |
 | `scripts/chapter4_formulas.py` | Appendix B.4, formula columns (M1A) | `uv run python -m scripts.chapter4_formulas` |
 | `scripts/chapter4_simulation.py` | Appendix B.4, simulation columns (M1B) | `uv run python -m scripts.chapter4_simulation` |
 | `scripts/chapter4_premier_league.py` | Appendix B.1, Premier League columns (M1C) | `uv run python -m scripts.chapter4_premier_league` |
@@ -54,9 +55,10 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter4_skill_levels.py` | Appendix B.1, how many skill levels are needed, from Elo ratings (M1D) | `uv run python -m scripts.chapter4_skill_levels` |
 | `scripts/chapter4_table.py` | Joins the results into the tables of appendices B.1 and B.4 | `uv run python -m scripts.chapter4_table` |
 | `scripts/chapter4_figure.py` | The figures of section 4.8 and appendix B.1 | `uv run python -m scripts.chapter4_figure` |
-| `scripts/chapter4_game_state.py` | The Premier League split by game state, planned in `docs/book/README.md` | `uv run python -m scripts.chapter4_game_state` |
-| `scripts/chapter4_game_state_model.py` | The same split of matches played by the model | `uv run python -m scripts.chapter4_game_state_model` |
-| `scripts/chapter4_game_state_figure.py` | The histograms of the split | `uv run python -m scripts.chapter4_game_state_figure` |
+| `scripts/chapter4_game_state.py` | Appendix B.6, the Premier League split by game state | `uv run python -m scripts.chapter4_game_state` |
+| `scripts/chapter4_game_state_model.py` | Appendix B.6, the same matches played by the model | `uv run python -m scripts.chapter4_game_state_model` |
+| `scripts/chapter4_game_state_table.py` | The tables of appendix B.6 | `uv run python -m scripts.chapter4_game_state_table` |
+| `scripts/chapter4_game_state_figure.py` | The figures of appendix B.6 | `uv run python -m scripts.chapter4_game_state_figure` |
 | `scripts/check_chapter5.py` | Chapter 5 and appendix A, checked against the simulator | `uv run python scripts/check_chapter5.py` |
 
 The `chapter4` scripts each write their own files to `results/chapter4/`, and `chapter4_table.py` only joins them. The rough fit reads the Premier League column, so run that one first. `chapter4_figure.py` needs Chrome or Chromium on the computer to save the figure; if there is none, `uv run plotly_get_chrome` installs one.
