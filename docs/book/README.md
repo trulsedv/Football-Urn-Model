@@ -21,7 +21,7 @@ following it or pointing to it.
 | 9 | Use | – | Not started |
 | 10 | Known limitations | – | Not started |
 | A | Appendix: computation | [A-computation.md](A-computation.md) | Draft, not verified |
-| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.2 and B.3 are plans |
+| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.2 and B.3 are plans; B.6 not verified |
 | C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft, not verified |
 
 Every chapter is an unverified draft until its milestone in [the milestone plan](../milestone-plan.md) is done: then
@@ -34,7 +34,7 @@ the prediction, from skill to the next match: each team's shot count, the xG of 
 the method of the fit, which scores the predictions: the error function and how to minimise it. Chapter 8 runs it on real data and reports the numbers. Appendix B holds the rough
 fit of the mean, variance and skewness of each step, which is the starting point (B.1), a test on simulated data of
 which parameters the fit can recover (B.2), and the check of the inference on simulated matches, run with the fitted
-parameters (B.3). It also holds the averages of chapter 4's formulas over the match urns, with the numbers behind the figure of section 4.8 (B.4).
+parameters (B.3). It also holds the averages of chapter 4's formulas over the match urns, with the numbers behind the figure of section 4.8 (B.4), and a test of whether the score changes how teams play (B.6).
 
 ## Conventions
 
@@ -53,44 +53,12 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
 - **Theory, then doing.** Chapter 7 decides how the fit works and which parameters are fixed by design; chapter 8
   only runs it, states the fixed values and reports the numbers.
 
-## To do: Premier League data split by game state
+## To do: the score
 
-Before the model gets a rule for the score, the Premier League data must show whether it needs one. The seasons
-2014/15 to 2024/25 are used, and 2025/26 is kept for the final test. The matches are put in nine groups as in appendix
-B.1, and each group is split by game state: the home team leads, the score is level or the away team leads. This gives
-27 cells. Each match is cut into segments where the game state changes, and each segment belongs to one cell. The goal
-that changes the game state belongs to the segment it ends, and own goals count in the score.
-
-Four quantities are compared between the cells: the shots per minute, the home team's share of the shots, the xG of a
-home shot and the xG of an away shot. Each quantity gets a figure with a histogram for each cell. A table gives the
-numbers below, and the matches, segments, minutes and shots behind them. All segments are used, also the shortest, and
-all shots, also penalties.
-
-The shots per minute and the home share get a mean for each cell: all shots divided by all minutes, and all home shots
-divided by all shots. Their histograms have one value per segment. A segment that ends before full time ends with a
-goal, nearly always from a shot, so short segments give high rates. The variance and skewness of these values would
-depend on how many short segments a cell has, so they are left out.
-
-The shots per minute cover only the first 90 minutes, since Understat does not say when a match ended. Shots may also
-come more often late in a match, when a lead is more common. Each cell therefore gets the shots per minute expected if
-only the minute mattered: the average over all matches in the minutes that the cell covers.
-
-The xG gets a mean, variance and skewness for each cell. It has one value per shot, so the length of the segments does
-not matter. The histograms use bins of 0.05.
-
-Every mean gets a standard error, to judge whether a difference between two cells can be luck. The cell's matches are
-drawn at random with replacement, as many as the cell has, and the mean is calculated again. The standard error is the
-standard deviation of the mean over many such draws.
-
-The means are compared with those of the same matches played by the model, where the score changes nothing. The
-model's cells still differ: a team with many red balls in its match urn leads more often, and also has more and better
-shots. The sign of an effect is therefore that the difference between two game states is not the same in the Premier
-League as in the model. The model's difference comes from the match-day form of the rough fit, so a small mismatch is
-not enough.
-
-The comparison should answer three questions. Do the shots per minute fall when the stronger team leads and rise when
-the weaker team leads? Does the leading team's share of the shots fall, and less so for a stronger team? Does the xG
-of a shot change?
+- [ ] **Decide on a rule for the score.** Appendix B.6 shows that the leading team takes a smaller share of the shots,
+  which the model does not reproduce.
+- [ ] **Go back to Understat when it is up again.** `archive.py` and the package `pyreadr` are only there to read the
+  archive.
 
 ## To do: revise the documentation around the book
 
