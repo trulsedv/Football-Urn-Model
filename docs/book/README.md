@@ -13,7 +13,7 @@ following it or pointing to it.
 | 1 | Introduction | – | Not started |
 | 2 | A theory of football | – | Not started |
 | 3 | From theory to model | – | Not started |
-| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Verified |
+| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Reopened, to include the score |
 | 5 | Inference | [05-inference.md](05-inference.md) | Draft, not verified |
 | 6 | Prediction | [06-prediction.md](06-prediction.md) | Draft, not verified |
 | 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Draft, not verified |
@@ -21,7 +21,7 @@ following it or pointing to it.
 | 9 | Use | – | Not started |
 | 10 | Known limitations | – | Not started |
 | A | Appendix: computation | [A-computation.md](A-computation.md) | Draft, not verified |
-| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.2 and B.3 are plans; B.6 not verified |
+| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 reopened with chapter 4; B.2 and B.3 are plans; B.6 not verified |
 | C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft, not verified |
 
 Every chapter is an unverified draft until its milestone in [the milestone plan](../milestone-plan.md) is done: then
