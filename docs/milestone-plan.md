@@ -176,14 +176,21 @@ simulated matches.
 - **Work:** the search of M4 on the real Premier League seasons, giving the actual parameters, including σ. The
   parameters are fitted on the training seasons, and the validation season chooses λ and shows whether the game state
   improves the predictions. The handling of shots with an xG of 0.00 is settled here.
-- **Data:** the archive used for the training seasons stops halfway through 2024/25. While Understat is down, the
-  validation and test seasons come from [xGTables](https://www.xgtables.io/understat-data/), which has copies of
-  Understat's shots, for example `https://www.xgtables.io/history/epl/2024/shots.csv` for 2024/25. Two things are
-  checked before they are used. The two copies must be the same: they are compared shot by shot for all the matches that
-  are in both, and the goals, own goals included, must add up to the final scores. Understat's xG must also mean the
-  same in every season: penalties and other shots of the same type from the same distance should have about the same xG.
-  If a check fails, or the site cannot be reached, the agent finds the best solution that keeps the data consistent, and
-  reports it in the summary. The 2025/26 file is not opened before the final test, when it gets the same checks.
+- **Data:** Understat is down, so its shots come from copies made by others. These are the known ones:
+  - [worldfootballR_data](https://github.com/JaseZiv/worldfootballR_data), the archive used today: 2014/15 to 2023/24,
+    and the first half of 2024/25.
+  - [xGTables](https://www.xgtables.io/understat-data/): 2017/18 to 2025/26, for example
+    `https://www.xgtables.io/history/epl/2024/shots.csv` for 2024/25. It is used for the validation and test seasons.
+  - [scraping-understat-dataset](https://github.com/douglasbc/scraping-understat-dataset): 2014/15 to 2021/22, as a
+    spare. Its files have not been opened yet.
+- **Consistency:** two things are checked before the copies are used. They must be the same: they are compared shot by
+  shot for all the matches that are in both, and the goals, own goals included, must add up to the final scores.
+  Understat's xG must also mean the same in every season: penalties and other shots of the same type from the same
+  distance should have about the same xG. If a check fails, or a site cannot be reached, the agent finds the best
+  solution that keeps the data consistent. The 2025/26 file is not opened before the final test, when it gets the same
+  checks.
+- **Sources in the book:** chapter 8 and the summary say clearly that the data comes from copies of Understat, which
+  copy each season comes from, and what the checks showed.
 - **Done when:** the fitted parameters are reported with their spread across the starts, and the M1 table, now with
   the fitted model as a column, matches the Premier League at least as well as the rough fit of M1D.
 
