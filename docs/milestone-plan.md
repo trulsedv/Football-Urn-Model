@@ -30,9 +30,10 @@ the xG values. The three sets without a split between big and ordinary chances c
 team in the lead has often drawn a good match urn, which also raises its share of the shots and its xG, so the
 comparison with the 27 cells must include this.
 
-Chapter 4, its simulator and appendices B.1 and B.4 are redone with these rules in a new pull request. The rough fit
-moves to the training seasons, 2014/15 to 2023/24, so that the validation season, 2024/25, and the test season, 2025/26,
-stay unseen.
+Chapter 4, its simulator and appendices B.1 and B.4 are redone with these rules in a new pull request. The rough fit,
+and everything else chosen from data so far, is redone with only the training seasons, 2014/15 to 2023/24. This includes
+the size of the skill pool, which is chosen again as part of the rough fit. In this way the validation season, 2024/25,
+and the test season, 2025/26, stay unseen.
 
 M2 is redone after M1 is merged. The inference must take the game state at each shot into account, and all its tests are
 run again. This is done in #12, and #13 (appendix B.5) is then updated to match.
@@ -233,7 +234,7 @@ simulated matches.
 | Risk | Consequence | Value of acting | Cost |
 | --- | --- | --- | --- |
 | Run time | Each fit try runs the inference over several seasons, and the search needs many tries. If one try takes minutes, the search in chapter 7 is not feasible. Measured in M2 and M4. | High | Low |
-| Skill pool size | Set to 1500 balls in M1D, about 90 skill levels for the fitted teams. Elo ratings suggest at least about 60 (appendix B.1). More levels make the lookup table larger and every step slower; the cost is measured in M2. | Medium | Medium |
+| Skill pool size | Set to 1500 balls, about 90 skill levels for the fitted teams, where Elo ratings suggested at least about 60 (appendix B.1). It is chosen again in M1D, since those ratings used the validation and test seasons. More levels make the lookup table larger and every step slower; the cost is measured in M2. | Medium | Medium |
 | Shape of the xG distribution | Largely solved in M1D by including the shape in the rough fit: 1.3% of real shots have an xG the model almost never gives. Too few shots get an xG above 0.7, and the home share of shots fits somewhat worse than without the shape (appendix B.1). The fit of M5 has to weigh the two. | Medium | Medium |
 | Final test too weak | One test season may be too short to tell the urn model from fixed rates or Elo, even if it is better. Worked out on simulated seasons in M4. | High | Low |
 | Late review | A wrong choice early on is not found until everything is built on it, and may have to be redone. Each choice is listed in the summary, so it can be found quickly. | High | Low |
