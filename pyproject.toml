@@ -13,7 +13,6 @@ dependencies = [
     "pandas>=3.0.6",
     "plotly>=7.1.0",
     "pyreadr>=0.5.9",
-    "soccerdata>=1.9.1",
     "streamlit>=1.66.0",
 ]
 
