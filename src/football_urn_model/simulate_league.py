@@ -11,11 +11,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from football_urn_model.simulate import model_settings, simulate_match
+from football_urn_model.simulate import load_parameters, simulate_match
 
 
 def main() -> None:
-    settings = model_settings()
+    """Play five seasons and store them."""
+    settings = load_parameters("example")
     teams = [f"Team {number:02d}" for number in range(1, 21)]
     seasons = 5
     rng = np.random.default_rng(1)
@@ -37,7 +38,16 @@ def round_robin(teams: list[str], seasons: int) -> pd.DataFrame:
     The first team stays put and the others rotate one place per round. The second half of a season repeats the
     first with home and away swapped. Rounds are numbered from 0 across all seasons.
 
-    Returns:
+    Parameters
+    ----------
+    teams : list
+        The teams, an even number.
+    seasons : int
+        The number of seasons.
+
+    Returns
+    -------
+    pd.DataFrame
         One row per match: game_id, round, home_team, away_team.
 
     """
@@ -63,7 +73,20 @@ def skill_curves(teams: list[str], rounds: int, settings: dict[str, int], rng: n
     The centre of each curve is spread between red_min and red_max of the settings. The amplitude, period and phase
     are drawn per team.
 
-    Returns:
+    Parameters
+    ----------
+    teams : list
+        The teams.
+    rounds : int
+        The number of rounds in all seasons.
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the curves.
+
+    Returns
+    -------
+    pd.DataFrame
         One row per team and round: team, round, red_balls.
 
     """
@@ -89,8 +112,21 @@ def play_schedule(
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Play every match with both teams' red balls in that round.
 
-    Returns:
-        The schedule with home_goals and away_goals, and one row per shot: game_id, is_home, xg, is_goal.
+    Parameters
+    ----------
+    schedule : pd.DataFrame
+        The matches: game_id, round, home_team, away_team.
+    true_skill : pd.DataFrame
+        One row per team and round: team, round, red_balls.
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
+
+    Returns
+    -------
+    tuple
+        The schedule with home_goals and away_goals, and one row per shot with the values of `simulate_match`.
 
     """
     red_balls = true_skill.set_index(["team", "round"])["red_balls"]
@@ -100,7 +136,7 @@ def play_schedule(
         match_shots = simulate_match(int(home_red), int(away_red), settings, rng)
         rows.extend({"game_id": game_id, **shot} for shot in match_shots)
 
-    shots = pd.DataFrame(rows)[["game_id", "is_home", "xg", "is_goal"]]
+    shots = pd.DataFrame(rows)
     goals = shots[shots["is_goal"]].groupby(["game_id", "is_home"]).size()
     matches = schedule.copy()
     matches["home_goals"] = [goals.get((game_id, True), 0) for game_id in matches["game_id"]]
@@ -109,7 +145,20 @@ def play_schedule(
 
 
 def write_database(path: Path, matches: pd.DataFrame, shots: pd.DataFrame, true_skill: pd.DataFrame) -> None:
-    """Write the three tables to a new SQLite database, replacing any earlier one at the same path."""
+    """Write the three tables to a SQLite database, replacing any earlier ones at the same path.
+
+    Parameters
+    ----------
+    path : Path
+        The database.
+    matches : pd.DataFrame
+        The matches from `play_schedule`.
+    shots : pd.DataFrame
+        The shots from `play_schedule`.
+    true_skill : pd.DataFrame
+        The red balls from `skill_curves`.
+
+    """
     path.parent.mkdir(exist_ok=True)
     with sqlite3.connect(path) as connection:
         matches.to_sql("matches", connection, if_exists="replace", index=False)
