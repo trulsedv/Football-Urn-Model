@@ -19,6 +19,7 @@ def main() -> None:
     write_between_markers([check_sentence()], chapter, "check 5.9")
     write_between_markers([shortcut_sentence()], "docs/book/A-computation.md", "check A.2")
     write_between_markers([coverage_table()], chapter, "table 5.11")
+    write_between_markers([places_table()], "docs/book/B-data-and-checks.md", "table B.5")
 
 
 def check_sentence() -> str:
@@ -85,6 +86,21 @@ def coverage_table() -> str:
         "76 matches",
     ]
     return markdown_table("Share of true skills inside the 80% interval", header, rows)
+
+
+def places_table() -> str:
+    """Lay out the team's place in the league in each season of appendix B.5.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    places = pd.read_csv("results/chapter5/places.csv").round(0).astype(int)
+    header = ["Season", "Points", "Points its skill would give", "Place by points", "Place by true skill"]
+    rows = places.astype(str).to_numpy().tolist()
+    return markdown_table("The team's ten seasons", header, rows)
 
 
 if __name__ == "__main__":

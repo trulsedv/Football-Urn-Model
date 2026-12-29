@@ -18,7 +18,7 @@ This folder holds the book, one file per chapter. It is the source of truth for 
 | 8 | Fitting to real data | [08-fitting-to-real-data.md](08-fitting-to-real-data.md) | Draft (stub: planned sections) |
 | 9 | Known limitations | – | Not started |
 | A | Appendix: computation | [A-computation.md](A-computation.md) | A.1 and A.2 done |
-| B | Appendix: data and checks | [B-data-and-checks.md](B-data-and-checks.md) | B.1 to B.3 done |
+| B | Appendix: data and checks | [B-data-and-checks.md](B-data-and-checks.md) | B.1 to B.3 and B.5 done |
 | C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft |
 
 Every chapter is a draft until its milestone in [the milestone plan](../milestone-plan.md) is done. Then every claim in it is backed by a figure or table that the code produced, and the status here becomes Done.
