@@ -60,27 +60,24 @@ matches in appendix B.1 are each split by game state: the home team leads, the s
 This gives 27 cells. Each match is cut into segments where the game state changes, and each segment belongs to one
 cell. The goal that changes the game state belongs to the segment it ends.
 
-Four quantities are measured in each cell: the shots per minute, the home team's share of the shots, the xG of a home
-shot and the xG of an away shot. Each quantity gets a figure with a histogram for each cell. A table gives the mean,
-variance and skewness, and the segments, minutes and shots behind them.
+Four quantities are compared between the cells: the shots per minute, the home team's share of the shots, the xG of a
+home shot and the xG of an away shot. Each quantity gets a figure with a histogram for each cell. A table gives the
+numbers below, and the segments, minutes and shots behind them.
 
-The shots per minute and the home share have one value per segment in the histograms. A segment that ends before full
-time ends with a goal, nearly always from a shot, so short segments give high rates. The mean and variance use every
-segment. The mean is the cell's shots divided by its minutes. Multiplied by a segment's minutes, it gives the
-segment's expected shots. The variance is the sum of the squared differences between actual and expected shots,
-divided by the sum of the expected shots. The home share is treated the same way, with home shots in place of shots
-and shots in place of minutes.
+The shots per minute and the home share get a mean for each cell: all shots divided by all minutes, and all home shots
+divided by all shots. Their histograms have one value per segment. A segment that ends before full time ends with a
+goal, nearly always from a shot, so short segments give high rates. The variance and skewness of these values would
+depend on how many short segments a cell has, so they are left out.
 
-The xG has one value per shot, so the length of the segments does not matter. The mean, variance and skewness are
-taken directly from the shots, and the histograms use bins of 0.05.
+The xG gets a mean, variance and skewness for each cell. It has one value per shot, so the length of the segments does
+not matter. The histograms use bins of 0.05.
 
-The figures should answer three questions. Do the shots per minute fall when the stronger team leads and rise when the
-weaker team leads? Does the leading team's share of the shots fall, and less so for a stronger team? Does the xG of a
-shot change?
+The comparison should answer three questions. Do the shots per minute fall when the stronger team leads and rise when
+the weaker team leads? Does the leading team's share of the shots fall, and less so for a stronger team? Does the xG
+of a shot change?
 
-Three choices are open: whether the shortest segments are left out of the histograms, whether penalties are included
-in the xG, and how to measure the skewness of the shots per minute and the home share, since cutting matches at goals
-changes it. Own goals must count in the score, but `load_season` removes them.
+Two choices are open: whether the shortest segments are left out of the histograms, and whether penalties are included
+in the xG. Own goals must count in the score, but `load_season` removes them.
 
 ## To do: revise the documentation around the book
 
