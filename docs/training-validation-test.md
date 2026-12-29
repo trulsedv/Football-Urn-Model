@@ -8,9 +8,10 @@ The data is split by season, in time order. The last season is the test set, the
 and all earlier seasons are the training set. The inference runs through all three, so the skill distributions carry
 over from one set to the next.
 
-The parameters are fitted on the training set. Two are added to those of section 7.7: the mean and the standard
-deviation of the starting distribution that every promoted team gets. Promoted teams' first matches count in the error,
-since they say the most about these two.
+The parameters are fitted on the training set, and the training error keeps the ranked probability score (sections 7.4
+and 7.5). The starting distributions are fitted too, so their means and standard deviations are added to the parameters
+of section 7.7. The 20 teams of the first season get theirs, and every team promoted later gets the same one. All first
+matches count in the error, since they say the most about the starting distributions.
 
 The validation set is used to choose the hyperparameters and to judge changes to the model. The weight $\lambda$ is
 chosen by the same score as in the test.
@@ -37,10 +38,10 @@ $$
 
 where $s_\Delta$ is the standard deviation of $\Delta$ over the same matches, and $s_\Delta / \sqrt{R}$ is the standard
 deviation of the mean. $z$ is the number of standard deviations of the mean that $d$ spans, and it sets the confidence
-level; for example, $z = 1.96$ gives 95%.
+level. It is set to $z = 1$, which gives 68%, since the test only has to give an indication.
 
-The urn model is significantly better if the mean is above $d$, and significantly worse if it is below $-d$. In between,
-the test cannot tell the two models apart.
+A mean above $d$ indicates that the urn model is better, and a mean below $-d$ that the other model is. In between, the
+test cannot tell the two models apart.
 
 ## Results (chapter 8)
 
@@ -56,12 +57,10 @@ and how large $d$ is with one test season. Whether that is good enough is a judg
 ## What this replaces
 
 The note changes three places in the current text. In section 7.9, the log score replaces the ranked probability score,
-and Elo replaces the bookmaker odds, which also applies to chapter 8. In section 7.6, promoted teams' first matches are
-no longer left out. In M6 of the [milestone plan](milestone-plan.md), the comparison method is no longer open, and the
-test set is one season.
+and Elo replaces the bookmaker odds, which also applies to chapter 8. In section 7.6, the starting distributions are
+fitted, and no first matches are left out. In M6 of the [milestone plan](milestone-plan.md), the comparison method is no
+longer open, the test set is one season, and the test gives an indication instead of a significant result.
 
 ## Open
 
-Three points are not decided. The first is the value of $z$. The second is whether other teams' first matches are left
-out of the error (section 7.6). The third is whether the training error keeps the ranked probability score (sections 7.4
-and 7.5).
+One point is not decided: whether the 20 teams of the first season share one starting distribution or get one each.
