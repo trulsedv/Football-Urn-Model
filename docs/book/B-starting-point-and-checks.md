@@ -1,12 +1,13 @@
 # Appendix B. Starting point and checks on simulated data
 
-> **Partly verified.** B.1 and B.4 are verified. B.2 and B.3 are plans. See the status table in [README.md](README.md).
+> **Partly verified.** B.1 and B.4 are verified. B.2 and B.3 are plans. B.6 is written, but not verified. See the status table in [README.md](README.md).
 
 This appendix holds the work that supports the fit without being part of it: the rough fit that gives the starting
-point, two checks on simulated data, and the averages that the comparisons in this book are built on. Simulated matches come from the model itself, so they cannot fit it to real
+point, two checks on simulated data, the averages that the comparisons in this book are built on, and how the shots in
+the Premier League change with the score. Simulated matches come from the model itself, so they cannot fit it to real
 football. They can show what the method recovers when the model is right by construction.
 
-Sections B.1 and B.4 are written. For B.2 and B.3 only the plan is given, and the to-dos are in `docs/book/README.md`.
+Sections B.1, B.4 and B.6 are written. For B.2 and B.3 only the plan is given, and the to-dos are in `docs/book/README.md`.
 
 ## B.1 The rough fit
 
@@ -342,3 +343,81 @@ The tables give the numbers. A matchup is given by the red balls in the two skil
 | High | Equal | 0.520 | 0.521 | 0.157 | 0.154 | 0.324 | 0.325 |
 | High | Stronger | 0.668 | 0.668 | 0.134 | 0.135 | 0.198 | 0.197 |
 <!-- table B.4 end -->
+
+## B.6 Shots and the score
+
+This section looks at how the shots in the Premier League change with the score, to see whether the model should take the score into account.
+
+### Method
+
+The data is all 3,800 matches from 2014/15 to 2023/24, with shots and xG from Understat. Understat is down, so they come from the archive worldfootballR_data, which has these ten seasons complete. In every match, the goals among the shots, own goals included, add up to the final score.
+
+The matches are put in nine groups as in B.1, with final points standing in for skill: three levels of the two teams' combined strength, and in each of them the home team is weaker, equal or stronger. Each group is then split by game state: the home team leads, the score is level or the away team leads. This gives 27 cells.
+
+A match can visit several cells, so it is cut into segments, with a new one each time the game state changes. The goal that changes the game state belongs to the segment it ends.
+
+Four quantities are measured in each cell. The shots per minute are the cell's shots divided by its minutes, in the first 90 minutes, since Understat does not say when a match ended. The home share of shots is the home team's shots divided by all shots. The xG of a home shot and of an away shot are the averages over those shots, penalties included. Long segments therefore count more than short ones in the first two.
+
+Each mean has a standard error, which shows how much it would vary with another set of matches. The cell's matches are drawn again at random with replacement 2,000 times, and the standard error is the standard deviation of the mean over these draws.
+
+Each quantity has a figure with a histogram for each cell. The shots per minute and the home share have one value per segment, and the xG has one per shot. Of the 10,228 segments, 341 have no whole minute among the first 90 and 267 have no shots, so they are missing from the first and the second of these.
+
+The background of a cell is darker the higher its mean, on a scale of its own for each figure. An arrow points from a cell to its neighbour when the neighbour's mean is higher by more than two standard errors of the difference, $\sqrt{s_1^2 + s_2^2}$, where $s_1$ and $s_2$ are the standard errors of the two means. Cells above each other are only compared within the same combined strength, so that only one thing changes at a time. Each figure has 36 comparisons, so one or two arrows can be expected by chance.
+
+### Findings
+
+**The home share of shots depends on both the teams and the score.** It rises when the home team is stronger, and falls when the home team leads. Of the 36 possible arrows, 33 are drawn, and every arrow between game states points away from the leading team. Averaged over the combined strength, the leading team's share is 5 to 10 percentage points lower than when the score is level. Stronger teams show no sign of losing less than weaker teams.
+
+![Home share of shots in the 27 cells](figures/B6-home-share.png)
+
+**The number of shots hardly changes.** Only 6 arrows are drawn, and two of them are between game states. Both point to a stronger home team that is behind. Two other things affect these means: shots do not come equally often in every minute of a match, and there are few shots in the two minutes after a goal, while play restarts. With both taken out, the shots per minute change by between -6% and +5% from a level score to a lead. The clearest change is the fall of 6% when a stronger home team leads.
+
+![Shots per minute in the 27 cells](figures/B6-shots-per-minute.png)
+
+**The leading team gets better shots.** In all nine groups, the xG of a home shot is clearly higher when the home team leads than when the score is level. The same holds for an away shot when the away team leads, in eight of the nine. On average the xG is 0.023 to 0.031 higher. The team that is behind gets slightly worse shots, but the difference is only clear in one group for home shots and three for away shots.
+
+![xG of a home shot in the 27 cells](figures/B6-home-xg.png)
+
+![xG of an away shot in the 27 cells](figures/B6-away-xg.png)
+
+**The score itself is the likely cause.** The main other explanation is form: a team having a good day both leads more often and has more and better shots. Form would raise the leading team's share of the shots, but the share falls. Form would raise the xG, but hardly by this much. At a level score, the xG of a stronger team's shots is only 0.013 higher than a weaker team's, and the leading team gains about twice that.
+
+The mean xG of a shot also rises over the ten seasons, from 0.099 to 0.125. This does not explain the difference, since the game states are spread evenly over the seasons. Red cards can change both the score and the shots, but the data does not show them.
+
+### Conclusion
+
+The model should take the score into account, in two of its mechanics. The draw that decides who shoots (section 4.5) should give the leading team a smaller share of the shots, and the shot urn (section 4.6) should give its shots a higher xG. The tempo urn can stay as it is, since the changes in the number of shots are small and go in both directions. Nothing here calls for a change in how the match urns are drawn. Whether the new mechanics make the predictions better has to be tested.
+
+### Variance and skewness of the xG
+
+The means are printed in the figures. These tables give the variance and skewness of the xG, which the new mechanics should also reproduce. The other two quantities have none, since theirs would depend on how many short segments a cell has.
+
+<!-- table B.6 start -->
+**xG of a home shot**
+
+| Combined strength | Home team | Variance, home team leads | Variance, level | Variance, away team leads | Skewness, home team leads | Skewness, level | Skewness, away team leads |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 0.0229 | 0.0195 | 0.0214 | 2.63 | 2.97 | 2.95 |
+| Low | Equal | 0.0309 | 0.0223 | 0.0232 | 2.48 | 2.92 | 3.07 |
+| Low | Stronger | 0.0278 | 0.0260 | 0.0283 | 2.33 | 2.58 | 2.83 |
+| Middle | Weaker | 0.0315 | 0.0208 | 0.0231 | 2.31 | 2.95 | 3.15 |
+| Middle | Equal | 0.0292 | 0.0243 | 0.0241 | 2.17 | 2.69 | 2.75 |
+| Middle | Stronger | 0.0318 | 0.0263 | 0.0241 | 2.14 | 2.57 | 2.59 |
+| High | Weaker | 0.0251 | 0.0240 | 0.0245 | 2.33 | 2.77 | 2.79 |
+| High | Equal | 0.0316 | 0.0250 | 0.0245 | 1.93 | 2.69 | 2.61 |
+| High | Stronger | 0.0332 | 0.0290 | 0.0234 | 2.13 | 2.50 | 2.68 |
+
+**xG of an away shot**
+
+| Combined strength | Home team | Variance, home team leads | Variance, level | Variance, away team leads | Skewness, home team leads | Skewness, level | Skewness, away team leads |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | Weaker | 0.0237 | 0.0243 | 0.0349 | 3.13 | 2.49 | 2.06 |
+| Low | Equal | 0.0226 | 0.0216 | 0.0295 | 3.09 | 3.01 | 2.36 |
+| Low | Stronger | 0.0197 | 0.0215 | 0.0237 | 3.24 | 2.91 | 2.40 |
+| Middle | Weaker | 0.0193 | 0.0257 | 0.0291 | 2.91 | 2.55 | 2.21 |
+| Middle | Equal | 0.0252 | 0.0260 | 0.0270 | 2.80 | 2.65 | 2.30 |
+| Middle | Stronger | 0.0198 | 0.0208 | 0.0257 | 3.14 | 2.75 | 2.36 |
+| High | Weaker | 0.0210 | 0.0286 | 0.0316 | 2.73 | 2.61 | 2.17 |
+| High | Equal | 0.0217 | 0.0251 | 0.0336 | 2.77 | 2.48 | 2.07 |
+| High | Stronger | 0.0232 | 0.0219 | 0.0308 | 2.83 | 2.62 | 2.15 |
+<!-- table B.6 end -->

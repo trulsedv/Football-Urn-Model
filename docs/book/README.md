@@ -21,7 +21,7 @@ following it or pointing to it.
 | 9 | Use | – | Not started |
 | 10 | Known limitations | – | Not started |
 | A | Appendix: computation | [A-computation.md](A-computation.md) | Draft, not verified |
-| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.2 and B.3 are plans |
+| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.2 and B.3 are plans; B.6 not verified |
 | C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft, not verified |
 
 Every chapter is an unverified draft until its milestone in [the milestone plan](../milestone-plan.md) is done: then
@@ -34,7 +34,7 @@ the prediction, from skill to the next match: each team's shot count, the xG of 
 the method of the fit, which scores the predictions: the error function and how to minimise it. Chapter 8 runs it on real data and reports the numbers. Appendix B holds the rough
 fit of the mean, variance and skewness of each step, which is the starting point (B.1), a test on simulated data of
 which parameters the fit can recover (B.2), and the check of the inference on simulated matches, run with the fitted
-parameters (B.3). It also holds the averages of chapter 4's formulas over the match urns, with the numbers behind the figure of section 4.8 (B.4).
+parameters (B.3). It also holds the averages of chapter 4's formulas over the match urns, with the numbers behind the figure of section 4.8 (B.4), and how the shots in the Premier League change with the score (B.6).
 
 ## Conventions
 
@@ -52,6 +52,13 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
   restarts were run. Details that cannot, such as run times or the order of steps in the code, are left to the code.
 - **Theory, then doing.** Chapter 7 decides how the fit works and which parameters are fixed by design; chapter 8
   only runs it, states the fixed values and reports the numbers.
+
+## To do: the score
+
+- [ ] **Change who shoots and the xG with the score.** When a team leads, its share of the shots should fall and the
+  xG of its shots rise. The match urns and the tempo urn stay as they are (appendix B.6).
+- [ ] **Go back to Understat when it is up again.** `archive.py` and the package `pyreadr` are only there to read the
+  archive.
 
 ## To do: revise the documentation around the book
 
