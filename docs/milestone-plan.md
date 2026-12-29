@@ -37,21 +37,28 @@ The way of working is changed too, so that the project moves faster. The next se
 
 ## How the work is done
 
-The agent carries out M1 to M6 in order, without waiting for a review of each milestone. It makes the choices the
+The agent carries out M1 to M8 in order, without waiting for a review of each milestone. It makes the choices the
 milestones leave open, and gives each choice and its reason in the milestone's pull request. When a milestone is done,
 the agent merges its pull request and goes on to the next. If a milestone cannot be completed as described, the pull
 request says what was tried and what the result was. The agent then goes on if the next milestones still make sense
 without it, and otherwise stops and asks.
 
-The work stops before the test season is used. At that point the parameters are fitted, and the comparison of M6 has
-been run on the validation season, so the whole method can be seen working. The agent writes a short summary of the
-results, the choices made and anything that did not work.
+Everything is kept as small as possible, so that the author has no more to review than necessary. The book holds only
+what a reader needs to understand the model and trust its results, and the code only what the book and the library use.
+Text, results and scripts that are no longer needed are removed.
 
-The author reviews the results first, then the method and the code, and the agent makes the changes that follow. Only
-then is the final test run, once. If the test season had been used before the review, changes made after seeing its
-result would be fitted to it, and it would no longer show how the model predicts matches it has not seen.
+Nothing is hidden from the author. Weak results, failed attempts, doubts and known errors are reported as plainly as the
+good results, and so is everything that was removed or left out. The summary mentions each of them in a sentence, with a
+link to the pull request that has the details.
 
-M7 and M8 follow after the final test.
+The one thing left for after the review is the final test. Until then, chapter 8 shows the comparison of M6 on the
+validation season, so the author can read the complete book and see the whole method working. If the test season had
+been used before the review, changes made after seeing its result would be fitted to it, and it would no longer show how
+the model predicts matches it has not seen.
+
+The author starts with a short summary of the results, the choices made and everything that went wrong or was left out.
+The book comes next, and then the code where more detail is wanted. The agent makes the changes that follow from the
+review, runs the final test once and adds its result to chapter 8.
 
 ## What every milestone delivers
 
@@ -64,7 +71,7 @@ M7 and M8 follow after the final test.
 - **Pull request:** names, for each figure and table, the script that produced it and the command that runs it.
 - **Merged:** everything is merged to main before the next milestone starts, so open work is never stacked more than
   one pull request deep.
-- **MVP:** the smallest version that proves the point.
+- **Size:** the smallest version that proves the point.
 
 ## Overview
 
@@ -152,14 +159,14 @@ simulated matches.
 - **Book:** the test on results, comparing three prediction models: fixed league-wide result rates, Elo, and the urn
   model.
 - **Code:** the two simpler models, then predictions for the test season, 2025/26, each made only from what came
-  before the match. All of it is first run on the validation season, 2024/25, and on the test season only after the
-  review.
+  before the match. Everything is first run on the validation season, 2024/25.
 - **Calibration:** for each model, every home, draw and away probability goes into a bin, and the share of those events
   that happened is compared with the bin.
 - **Comparison with fixed rates and Elo:** the mean difference in log score per match and its accuracy $d$, as defined
   in the note on [training, validation and test](training-validation-test.md).
-- **Done when:** for the test season, a calibration figure shows that the calibration holds, and a table shows the mean
-  difference, $d$ and the conclusion, once against fixed rates and once against Elo.
+- **Done when:** a calibration figure shows that the calibration holds, and a table shows the mean difference, $d$ and
+  the conclusion, once against fixed rates and once against Elo. Before the review this is for the validation season,
+  and after it for the test season.
 
 ## M7. The complete book
 
@@ -168,7 +175,8 @@ simulated matches.
   Appendix C final. The material in `docs/design.md`, `docs/considerations.md` and the other old docs is either moved
   into the book or removed.
 - **Done when:** every chapter is marked as done and no old document duplicates the book.
-- **Note:** chapters 1–3 do not depend on code, so they can be written alongside any earlier milestone.
+- **Note:** chapters 1–3 are built on the author's ideas in the old docs. Where these leave a gap, the summary for the
+  review says so.
 
 ## M8. A usable library
 
@@ -184,4 +192,4 @@ simulated matches.
 | Skill pool size | Set to 1500 balls in M1D, about 90 skill levels for the fitted teams. Elo ratings suggest at least about 60 (appendix B.1). More levels make the lookup table larger and every step slower; the cost is measured in M2. | Medium | Medium |
 | Shape of the xG distribution | Largely solved in M1D by including the shape in the rough fit: 1.3% of real shots have an xG the model almost never gives. Too few shots get an xG above 0.7, and the home share of shots fits somewhat worse than without the shape (appendix B.1). The fit of M5 has to weigh the two. | Medium | Medium |
 | Final test too weak | One test season may be too short to tell the urn model from fixed rates or Elo, even if it is better. Worked out on simulated seasons in M4. | High | Low |
-| Chapters 1–3 not started | The book is the main delivery. Left to the end, they risk never being written. | Medium | Medium |
+| Late review | A wrong choice early on is not found until everything is built on it, and may have to be redone. Each choice is listed in the summary, so it can be found quickly. | High | Low |
