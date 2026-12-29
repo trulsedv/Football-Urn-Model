@@ -65,6 +65,10 @@ follows one line of argument in a natural order: each conclusion is argued for, 
 Explanations of the mathematics give every step and no more concepts than necessary. The text is concise, proper prose,
 where the first sentence of each paragraph tells the reader what to expect. The agent revises it before it is merged.
 
+The order and content of chapters 4 to 8 are kept. The appendices have no fixed structure, and the agent arranges them
+so that they make sense to read: what something builds on comes before it, so the real data by game state (B.6 today)
+comes before the rough fit that is compared with it (B.1 today). This plan uses today's appendix numbers.
+
 Where documents disagree, the newer text applies, and the older text is corrected or removed. This plan is the newest.
 What counts is when the text was written, not when the file was last changed, since a file can hold both old and new
 text.
