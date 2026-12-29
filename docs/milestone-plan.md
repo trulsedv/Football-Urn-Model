@@ -64,6 +64,10 @@ follows one line of argument in a natural order: each conclusion is argued for, 
 Explanations of the mathematics give every step and no more concepts than necessary. The text is concise, proper prose,
 where the first sentence of each paragraph tells the reader what to expect. The agent revises it before it is merged.
 
+Where documents disagree, the newer text applies, and the older text is corrected or removed. This plan is the newest.
+What counts is when the text was written, not when the file was last changed, since a file can hold both old and new
+text.
+
 The code follows [the coding preferences](../preferences.md) as far as possible. Where they say to discuss something
 first, the agent does not stop. If it has to break a preference, it chooses the simplest solution and lists it in the
 summary for the review.
