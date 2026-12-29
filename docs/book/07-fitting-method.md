@@ -1,6 +1,6 @@
 # 7. Fitting method
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> **Draft.** The claims in this chapter are not yet backed by figures or tables from the code. See the
 > status table in [README.md](README.md).
 
 This chapter sets out how the parameters of chapter 4 and the drift spread of chapter 5 are fitted to real matches.
@@ -112,7 +112,7 @@ How many matches are left out is set in chapter 8.
 
 Most parameters are searched not as ball counts but as shares, so that each search direction changes one thing about
 the model. A share is turned back into balls by rounding, within the limits the rules of chapter 4 set: a draw cannot
-take more balls than its urn holds. Parameters that only set a resolution are fixed by
+take more balls than its urn holds, and the others in section 4.2. Parameters that only set a resolution are fixed by
 design, since the fit would push them without limit.
 
 | Parameters | How they are fitted | Why |
@@ -125,8 +125,8 @@ design, since the fit would push them without limit.
 | $K_s$ | Trained directly | It sets how strongly skill decides who shoots |
 | $b$ | Trained as the share $b / K_s$ | Its effect depends on $K_s$ |
 | $K_a$ | Trained directly | It sets the resolution of xG, bounded by $M_u$ |
-| $K_d$ | Trained as the share $K_d / K_a$ | It acts only through the attacker's red balls it cancels |
-| $X_o$, $x_o$ | Trained as the red share $x_o / X_o$ and the attacker's share $K_a / (X_o + K_a)$ | Level and sensitivity of xG |
+| $K_d$ | Trained as the share $K_d / K_a$ | It acts only through the attacking team's surplus of red balls |
+| $X_o$, $x_o$ | Trained as the red share $x_o / X_o$ and the ratio $K_a / X_o$ | Level and sensitivity of xG |
 | $X_b$, $x_b$ | The same, for a big chance | Level and sensitivity of xG |
 | $\sigma$ | Trained directly | It sets how fast the inference follows a change in skill |
 
@@ -141,18 +141,19 @@ moves in whole balls, so $\mu$ moves in steps of $n / M_t$.
 urn is drawn from it without replacement. Both make the fit a little better, so it would grow without limit. Fixing
 it also bounds the rest: $M_u$ cannot exceed $M_s$, and $K_s$, $K_a$ and $K_d$ cannot exceed $M_u$.
 
-**The marked sets.** The red share of a marked set sets the level of the xG. Its size matters too, unlike the tempo
-urn's, because the attacker's balls are added to the same shot urn: the attacker's share of the shot urn sets how
-much a team's skill moves the xG. Searched as red balls and white balls, a level and a sensitivity are mixed in every
-step, and the error forms long valleys along which many combinations score nearly the same. Searched as the two
-shares, they are separate directions. With the shares fixed, $K_a$ mostly sets how fine the xG values are, which the
-fixed bins of section 7.3 do not reward for its own sake.
+**The shot urns.** The red share a shot urn begins with sets the lowest xG. Its size matters too, unlike the tempo
+urn's, because each red ball in the attacking team's surplus raises the xG by one ball's share of the urn: the ratio
+of the attacking team's draw to the urn's size sets how much a team's skill moves the xG. Searched as red balls and
+all balls, a level and a sensitivity are mixed in every step, and the error forms long valleys along which many
+combinations score nearly the same. Searched as the red share and the ratio, they are separate directions. With both
+fixed, $K_a$ mostly sets how fine the xG values are, which the fixed bins of section 7.3 do not reward for its own
+sake.
 
 Some links remain. The margin share removes most of the dependence of $b$ on $K_s$ but not all, since more draws also
 make the difference in red balls less noisy. A strong who-shoots draw with little match-day form can look a little
 like a weak draw with more form, though $M_u$ also affects the xG, which should tell them apart.
 
-Appendix B.2 tests, on simulated data, which of these parameters the data can pin down. A parameter it cannot recover
+Appendix B.4 tests, on simulated data, which of these parameters the data can pin down. A parameter it cannot recover
 is fixed by design as well.
 
 ## 7.8 The search
@@ -160,7 +161,7 @@ is fixed by design as well.
 The error is minimised by a search over whole steps, since most parameters are ball counts and the error has no
 gradient. Each try rebuilds the tables of appendix A and runs the inference through every match.
 
-The search starts from the rough fit of appendix B.1. In each round, every parameter of the table in section 7.7 is
+The search starts from the rough fit of appendix B.3. In each round, every parameter of the table in section 7.7 is
 tried one step up and one step down. The best single step is kept, unless moving every parameter that improved at
 once lowers the error more, in which case that combined step is kept. A step of a share is the smallest change that
 moves a ball. When no step lowers the error, the step for $\sigma$ is made smaller and the search goes on; it stops
@@ -194,5 +195,5 @@ A single match says little, since a result is mostly chance. The comparison is t
 match over the held-out set, with its standard error, so that a real difference can be told from noise.
 
 Goals and results are used only here. The fit itself is on shots and xG, so the test also checks the assumption of
-section 4.7 that finishing is chance given the xG: if it holds, a model that predicts xG well also predicts results
+section 4.8 that finishing is chance given the xG: if it holds, a model that predicts xG well also predicts results
 well.

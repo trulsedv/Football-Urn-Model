@@ -1,4 +1,4 @@
-"""M1C: the quantities of appendix B.4 in three Premier League seasons, with the matches in nine groups.
+"""M1C: the quantities of appendix B.1 in the training seasons, 2014/15 to 2023/24, with the matches in nine groups.
 
 Writes the Premier League column, results/chapter4/premier_league.csv, and what each group holds,
 results/chapter4/groups.csv. How the shots are spread over ranges of xG goes to results/chapter4/xg_ranges.csv:
@@ -9,7 +9,7 @@ results/chapter4/groups.csv. How the shots are spread over ranges of xG goes to 
 import numpy as np
 import pandas as pd
 
-from football_urn_model.data import load_season
+from football_urn_model.data import final_points, load_seasons
 from scripts.chapter4_formulas import example_matchups, save_column
 from scripts.chapter4_simulation import describe_matches, match_sums
 
@@ -17,6 +17,7 @@ from scripts.chapter4_simulation import describe_matches, match_sums
 def main() -> None:
     """Group the matches, and save the Premier League column and a description of the groups."""
     matches, shots = load_matches()
+    shots = shots[~shots["is_own_goal"]]
     columns, groups = [], []
     for strength, home_team in example_matchups():
         in_group = matches["strength"].eq(strength) & matches["home_team_is"].eq(home_team)
@@ -28,26 +29,34 @@ def main() -> None:
     save_column(pd.concat(columns, ignore_index=True), "premier_league")
     save_column(pd.DataFrame(groups), "groups")
     save_column(xg_ranges(shots), "xg_ranges")
-    print_totals(matches, shots)
 
 
 def load_matches() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load 2023/24, 2024/25 and 2025/26, and put the matches in nine groups by the teams' final points.
+    """Load the training seasons, and put the matches in nine groups by the teams' final points.
 
-    Understat names a season by its first year. The matches are split in three by the two teams' summed points, and in
-    three by the home team's points minus the away team's.
+    The matches are split in three by the two teams' summed points, and in three by the home team's points minus the
+    away team's.
 
     Returns
     -------
     tuple
-        All matches, with their group in the columns strength and home_team_is; and all shots except own goals.
+        All matches, with the teams' points (points_sum and points_difference), their points scaled from 0 for the
+        lowest to 1 for the highest team of the season (home_scaled and away_scaled), and their group (strength and
+        home_team_is); and all shots, own goals included, with their match's group.
 
     """
-    seasons = [load_season(season) for season in ("2023", "2024", "2025")]
-    matches = pd.concat([schedule for schedule, _ in seasons], ignore_index=True)
-    shots = pd.concat([season_shots for _, season_shots in seasons], ignore_index=True)
+    matches, shots = load_seasons(range(2014, 2024))
+    for _, season in matches.groupby("season"):
+        points = final_points(season)
+        scaled = (points - points.min()) / (points.max() - points.min())
+        home_points, away_points = season["home_team"].map(points), season["away_team"].map(points)
+        matches.loc[season.index, "points_sum"] = home_points + away_points
+        matches.loc[season.index, "points_difference"] = home_points - away_points
+        matches.loc[season.index, "home_scaled"] = season["home_team"].map(scaled)
+        matches.loc[season.index, "away_scaled"] = season["away_team"].map(scaled)
     matches["strength"] = pd.qcut(matches["points_sum"], 3, labels=["Low", "Middle", "High"])
-    matches["home_team_is"] = pd.qcut(matches["d"], 3, labels=["Weaker", "Equal", "Stronger"])
+    matches["home_team_is"] = pd.qcut(matches["points_difference"], 3, labels=["Weaker", "Equal", "Stronger"])
+    shots = shots.merge(matches[["game_id", "strength", "home_team_is"]], on="game_id")
     return matches, shots
 
 
@@ -71,8 +80,7 @@ def real_match_sums(group: pd.DataFrame, shots: pd.DataFrame) -> np.ndarray:
     sums = []
     for match in group.to_dict("records"):
         match_shots = shots_of_match[match["game_id"]]
-        is_home = match_shots["team_id"].eq(match["home_team_id"]).to_numpy(dtype=bool)
-        xg = match_shots["xg"].to_numpy(dtype=float)
+        is_home, xg = match_shots["is_home"].to_numpy(), match_shots["xg"].to_numpy()
         sums.append(match_sums(is_home, xg, match["home_goals"], match["away_goals"]))
     return np.array(sums)
 
@@ -92,7 +100,7 @@ def describe_group(group: pd.DataFrame, strength: str, home_team: str) -> dict[s
     Returns
     -------
     dict
-        The number of matches, the range of the summed points and of the difference, and each side's mean points.
+        The number of matches, the range of the summed points and of the difference.
 
     """
     return {
@@ -101,10 +109,8 @@ def describe_group(group: pd.DataFrame, strength: str, home_team: str) -> dict[s
         "matches": len(group),
         "sum_low": group["points_sum"].min(),
         "sum_high": group["points_sum"].max(),
-        "difference_low": group["d"].min(),
-        "difference_high": group["d"].max(),
-        "home_points": (group["points_sum"] + group["d"]).mean() / 2,
-        "away_points": (group["points_sum"] - group["d"]).mean() / 2,
+        "difference_low": group["points_difference"].min(),
+        "difference_high": group["points_difference"].max(),
     }
 
 
@@ -123,7 +129,7 @@ def xg_ranges(shots: pd.DataFrame) -> pd.DataFrame:
 
     """
     edges = [0, 5, 10, 15, 20, 30, 40, 50, 60, 70, 101]
-    hundredths = (100 * shots["xg"].astype(float)).round()
+    hundredths = (100 * shots["xg"]).round()
     ranges = pd.cut(hundredths, edges, right=False, labels=False)
     counts = pd.crosstab(shots["game_id"], ranges).to_numpy()
 
@@ -134,29 +140,6 @@ def xg_ranges(shots: pd.DataFrame) -> pd.DataFrame:
     standard_errors = np.sqrt((misses**2).sum(axis=0)) / counts.sum()
     highest = [edge - 1 for edge in edges[1:]]
     return pd.DataFrame({"low": edges[:-1], "high": highest, "share": shares, "standard_error": standard_errors})
-
-
-def print_totals(matches: pd.DataFrame, shots: pd.DataFrame) -> None:
-    """Print each season's xG against its goals.
-
-    Luck is the standard deviation of the goals if every shot's xG were its true chance of scoring.
-
-    Parameters
-    ----------
-    matches : pd.DataFrame
-        All matches.
-    shots : pd.DataFrame
-        All shots except own goals.
-
-    """
-    shots = shots.assign(is_goal=shots["result"].eq("Goal").astype(int), xg=shots["xg"].astype(float))
-    shots["goal_variance"] = shots["xg"] * (1 - shots["xg"])
-    by_season = shots.groupby("season")
-    totals = by_season.agg(shots=("xg", "size"), xg=("xg", "sum"), goals_from_shots=("is_goal", "sum"))
-    totals["luck"] = np.sqrt(by_season["goal_variance"].sum())
-    goals = matches["home_goals"] + matches["away_goals"]
-    totals["goals_with_own_goals"] = goals.groupby(matches["season"]).sum()
-    print(totals.to_string(float_format="%.0f"))
 
 
 if __name__ == "__main__":

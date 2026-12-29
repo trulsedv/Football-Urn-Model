@@ -1,20 +1,22 @@
 # Appendix A. Computation
 
-> **Draft, not verified.** A.1 and A.2 are ready for review. A.3 is a draft. See the status table in [README.md](README.md).
+> **Draft.** A.1 and A.2 are done. A.3 belongs to chapter 6. See the status table in [README.md](README.md).
 
 This appendix shows how the inference of chapter 5 and the predictions of chapter 6 are computed. It adds nothing to the model. It only shows how to get the same numbers without doing the same work many times.
 
 ## A.1 The lookup tables
 
-Everything the inference needs from chapter 4 fits in two lookup tables. They depend on the parameters and not on the teams, so they are computed once and used for every match, until the parameters change.
+Everything the inference needs from chapter 4 fits in three lookup tables. They depend on the parameters and not on the matches, so they are computed once and used for every match, until the parameters change.
 
-The first table holds the probability of every shot: $\ell_H(u \mid j, k)$ and $\ell_A(u \mid j, k)$ of section 5.2, for every pair of match urns and every xG value $u$ that the urns can give. With the rough-fit parameters of appendix B.1, that is 183 times 183 pairs of match urns and 862 values. Pairs of match urns that would tie for ever get probability 0 for every shot.
+The first two are for shots, and have one number for every pair of match urns. One holds the probability $q_g$ that the home team shoots, for each of the three game states. The other holds the probability of each surplus of red balls, from 0 to $K_a$, for a home and for an away shot. The xG of a shot then only decides how much each surplus counts. That follows from section 5.5, and is the same for every pair of match urns.
 
-The second table, $W$, holds the probability of every match urn for every skill pool, $W_{s j} = h(j \mid s, M_s, M_u)$ from section 4.3. It has a row for each number of red balls in the skill pool, $s$, and a column for each number in the match urn, $j$.
+The third table, $W$, holds the probability of every match urn for every skill pool, $W_{s j} = h(j \mid s, M_s, M_u)$ from section 4.3. It has a row for each number of red balls in the skill pool, $s$, and a column for each number in the match urn, $j$.
+
+Not every match urn is needed. Numbers of red balls that no team could draw with a probability above $10^{-9}$ are left out. Among the rest, two neighbouring numbers give nearly the same result, since everything changes smoothly from one to the next. It is therefore enough to use some of them, a third of a standard deviation of the draw apart, and let each count for its neighbours too. With the rough-fit parameters of appendix B.3, this means every third number.
 
 ## A.2 One match
 
-The first step is the likelihood of the match for every pair of match urns, $\Lambda_{j k} = L(D \mid j, k)$. Each shot's probability is found in the first table, weighted between two xG values as in section 5.5, and the shots are multiplied together. The product of many small numbers can become too small for a computer to store, so the logarithms are added instead, and $\Lambda$ is scaled so that its largest number is 1. This scaling does no harm, since the beliefs are scaled to add up to 1 in the end.
+The first step is the likelihood of the match for every pair of match urns, $\Lambda_{j k} = L(D \mid j, k)$. The probability of each shot comes from the first two tables, and the shots are multiplied together. The product of many small numbers can become too small for a computer to store, so the logarithms are added instead, and $\Lambda$ is scaled so that its largest number is 1. This scaling does no harm, since the beliefs are scaled to add up to 1 in the end.
 
 The next step is the update. Section 5.6 writes it as a sum over every pair of skill pools, and with 1501 possible skills for each team, that is more than two million pairs. There is a shorter way. First, each belief about a skill pool is turned into a belief about the match urn the team drew, $\omega_H$ and $\omega_A$:
 
@@ -29,9 +31,13 @@ $$
 \pi_A'(s) \propto \pi_A(s) \sum_{k} W_{s k} \sum_{j} \Lambda_{j k} \thinspace \omega_H(j)
 $$
 
-This is the sum of section 5.6 taken in another order, so the result is the same. As a check, both ways were computed for a simulated match, and the probabilities differ by less than $10^{-15}$.
+This is the sum of section 5.6 taken in another order, so the result is the same.
 
-The last step is the drift of section 5.7, where $G$ is also computed once and kept as a table. For three seasons, 1140 matches, all of this takes about 4 seconds on an ordinary computer.
+<!-- check A.2 start -->
+As a check, a simulated match was also computed without the shortcuts of this appendix, with every match urn and every pair of skill pools. The probabilities differ by less than $10^{-8}$ of the largest one.
+<!-- check A.2 end -->
+
+The last step is the drift of section 5.7. The probability of a change of a certain size is the same wherever on the scale it happens, except near the ends. The new belief is therefore the old one smoothed with a fixed bell shape, which takes little time. For ten seasons, 3,800 matches, all of this takes about 5 seconds on an ordinary computer.
 
 ## A.3 The predictions
 

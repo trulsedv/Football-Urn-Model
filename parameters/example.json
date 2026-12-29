@@ -7,12 +7,15 @@
     "rounds": 100,
     "tempo_urn_size": 4,
     "tempo_urn_red": 1,
-    "who_shoots_draws": 3,
+    "who_shoots_draws": 6,
+    "lead_fewer_draws": 1,
+    "chance_urn_size": 10,
+    "chance_urn_red": 1,
+    "lead_extra_red": 1,
     "attacker_draws": 5,
     "defender_draws": 1,
-    "big_chance_margin": 2,
-    "ordinary_marked_red": 1,
-    "ordinary_marked_white": 20,
-    "big_chance_marked_red": 8,
-    "big_chance_marked_white": 12
+    "ordinary_urn_size": 25,
+    "ordinary_urn_red": 1,
+    "big_chance_urn_size": 20,
+    "big_chance_urn_red": 8
 }

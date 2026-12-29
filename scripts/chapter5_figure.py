@@ -1,4 +1,6 @@
-"""Draw chapter 5's figures: the tiny case (M2A), the season and its average (M2B), and the figure of appendix B.5.
+"""Draw the figures of chapter 5 and appendix B.5.
+
+They show what an xG says (5.5), the tiny case (M2A), the season and its average (M2B) and the signals of skill (B.5).
 
 Reads what the other chapter5 scripts wrote to results/chapter5, and writes the figures to docs/book/figures. Saving a
 PNG needs Chrome or Chromium on the computer:
@@ -13,13 +15,33 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+from football_urn_model.simulate import load_parameters
+
 
 def main() -> None:
-    """Draw the four figures."""
+    """Draw the five figures."""
+    draw_xg_evidence()
     draw_tiny_case()
     draw_season()
     draw_season_average()
     draw_signals()
+
+
+def draw_xg_evidence() -> None:
+    """Draw how much the xG of a shot says about the shooting team, by the rule of section 5.5 and without it."""
+    evidence = pd.read_csv("results/chapter5/xg_evidence.csv")
+    figure = go.Figure()
+    lines = {
+        "only_ordinary": ("If every shot were an ordinary chance", "#f47230"),
+        "with_rule": ("The rule of this section", "#257de0"),
+    }
+    for column, (name, color) in lines.items():
+        figure.add_scatter(x=evidence["xg"], y=evidence[column], mode="lines", line_color=color, name=name)
+    figure.add_hline(y=1, line={"color": "#8a8a8a", "dash": "dot", "width": 1.5})
+    figure.update_xaxes(title_text="xG of the shot", range=[0, 1])
+    title = "Times more probable with<br>a good match urn than a bad one"
+    figure.update_yaxes(title_text=title, type="log", tickvals=[0.5, 1, 2, 4, 8], range=[-0.31, 1])
+    save(figure, "5-xg-evidence", height=480)
 
 
 def draw_tiny_case() -> None:
@@ -158,8 +180,11 @@ def draw_signals() -> None:
     figure.update_xaxes(tickvals=middle_of_season, ticktext=list(range(1, 11)), range=[-2, 382])
     figure.update_xaxes(title_text="Season (dots: each match; thin lines: average of five matches)")
 
-    # Equal heights mean equal skill: against an average team, 900 red balls give 0.68 points and 1070 give 2.19.
-    figure.update_yaxes(title_text="Red balls in the skill pool", range=[812, 1177], secondary_y=False)
+    # Equal heights mean equal skill: the points are those the red balls give against an average team.
+    scale = pd.read_csv("results/chapter5/points_of_skill.csv")
+    line = np.polynomial.Polynomial.fit(scale["points"], scale["red_balls"], deg=1)
+    red_balls = [line(-0.12), line(3.12)]
+    figure.update_yaxes(title_text="Red balls in the skill pool", range=red_balls, secondary_y=False)
     figure.update_yaxes(title_text="Points per match", range=[-0.12, 3.12], dtick=1, secondary_y=True)
     figure.update_yaxes(showgrid=False, secondary_y=True)
     figure.update_layout(legend_traceorder="reversed")
@@ -207,8 +232,12 @@ def line_up_axes(figure: go.Figure) -> None:
         The panels from `season_panels`.
 
     """
-    figure.update_yaxes(range=[900, 1070], secondary_y=False)
-    figure.update_yaxes(range=[900 * 182 / 1500, 1070 * 182 / 1500], tickvals=[110, 115, 120, 125], secondary_y=True)
+    s = load_parameters("rough_fit")
+    drawn = s["match_urn_size"] / s["skill_pool_size"]
+    margin = 25
+    lowest, highest = s["red_min"] - margin, s["red_max"] + margin
+    figure.update_yaxes(range=[lowest, highest], secondary_y=False)
+    figure.update_yaxes(range=[lowest * drawn, highest * drawn], dtick=20, secondary_y=True)
     figure.update_yaxes(showgrid=False, showticklabels=False, secondary_y=True)
     figure.update_yaxes(title_text="Match urn", showticklabels=True, secondary_y=True, col=4)
 

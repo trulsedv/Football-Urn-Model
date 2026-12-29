@@ -1,33 +1,105 @@
-"""Load one Premier League season from Understat, and compute final points; shared by the other modules."""
+"""Load Premier League matches and shots from copies of Understat, which is down.
 
+The training seasons, 2014/15 to 2023/24, come from the archive worldfootballR_data.
+"""
+
+from pathlib import Path
+
+import numpy as np
 import pandas as pd
-import soccerdata as sd
+import pyreadr
 
 
-def load_season(season: str) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Fetch matches and shots for one season (Understat season 2025 = 2025/26).
+def load_seasons(seasons: range) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Load the matches and shots of some seasons.
 
-    Returns:
-        The schedule with d = home - away final points and points_sum = their sum, and all shots except own goals.
+    Parameters
+    ----------
+    seasons : range
+        The first year of every season.
+
+    Returns
+    -------
+    tuple
+        The matches in the order they were played: season, game_id, date, home_team, away_team, home_goals and
+        away_goals. The shots in the order they were taken, own goals included: season, game_id, minute, is_home, xg,
+        result, is_own_goal, lead (the home team's goals minus the away team's before the shot) and lead_after.
 
     """
-    understat = sd.Understat(leagues="ENG-Premier League", seasons=season)
-    schedule = understat.read_schedule().reset_index()
-    shots = understat.read_shot_events().reset_index()
-    shots = shots[shots["result"] != "Own Goal"]
+    archive = read_archive()
+    archive = archive[archive["season"].isin(seasons)]
+    match_columns = ["season", "game_id", "date", "home_team", "away_team", "home_goals", "away_goals"]
+    matches = archive[match_columns].drop_duplicates()
+    matches = matches.sort_values(["date", "game_id"], ignore_index=True)
+    shots = archive[["season", "game_id", "shot_id", "minute", "is_home", "xg", "result"]]
+    return matches, add_lead(shots)
 
-    points = final_points(schedule)
-    home_final_points = points[schedule["home_team"]].to_numpy()
-    away_final_points = points[schedule["away_team"]].to_numpy()
-    schedule["d"] = home_final_points - away_final_points
-    schedule["points_sum"] = home_final_points + away_final_points
-    return schedule, shots
+
+def read_archive() -> pd.DataFrame:
+    """Read the archive's shots, and download them the first time.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per shot or own goal, with this project's column names.
+
+    """
+    url = "https://raw.githubusercontent.com/JaseZiv/worldfootballR_data/master/data/understat_shots/epl_shot_data.rds"
+    path = Path("output/epl_shot_data.rds")
+    if not path.exists():
+        path.parent.mkdir(exist_ok=True)
+        pyreadr.download_file(url, str(path))
+    archive = pyreadr.read_r(str(path))[None]
+
+    archive = archive.rename(columns={"match_id": "game_id", "id": "shot_id", "xG": "xg"})
+    whole_numbers = ["season", "game_id", "shot_id", "minute", "home_goals", "away_goals"]
+    archive[whole_numbers] = archive[whole_numbers].astype(int)
+    archive["result"] = archive["result"].replace("OwnGoal", "Own Goal")
+
+    # The archive names the side h_a in some seasons and home_away in others.
+    side = archive["h_a"].fillna(archive["home_away"])
+    archive["is_home"] = side.eq("h")
+    return archive
+
+
+def add_lead(shots: pd.DataFrame) -> pd.DataFrame:
+    """Put the shots in order, and find the home team's lead before and after each of them.
+
+    An own goal counts for the other team. The shots are put in order by their id and not by their minute, since added
+    time in the first half has the same minutes as the start of the second half.
+
+    Parameters
+    ----------
+    shots : pd.DataFrame
+        The shots, with game_id, shot_id, is_home and result.
+
+    Returns
+    -------
+    pd.DataFrame
+        The shots with the columns is_own_goal, lead and lead_after, and without shot_id.
+
+    """
+    shots = shots.sort_values(["game_id", "shot_id"], ignore_index=True)
+    shots["is_own_goal"] = shots["result"].eq("Own Goal")
+    is_goal = shots["result"].isin(["Goal", "Own Goal"])
+    is_for_home = shots["is_home"] != shots["is_own_goal"]
+    goal = pd.Series(np.where(is_for_home, 1, -1) * is_goal)
+    shots["lead_after"] = goal.groupby(shots["game_id"]).cumsum()
+    shots["lead"] = shots["lead_after"] - goal
+    return shots.drop(columns="shot_id")
 
 
 def final_points(matches: pd.DataFrame) -> pd.Series:
-    """Compute each team's final points from home_team, away_team, home_goals and away_goals.
+    """Compute each team's final points.
 
-    Returns:
+    Parameters
+    ----------
+    matches : pd.DataFrame
+        The matches of one season, with home_team, away_team, home_goals and away_goals.
+
+    Returns
+    -------
+    pd.Series
         Final points per team.
 
     """

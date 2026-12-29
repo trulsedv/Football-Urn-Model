@@ -1,4 +1,4 @@
-"""M1B: the nine matchups of appendix B.4 played many times by the simulator, with the example parameters.
+"""M1B: the nine matchups of appendix B.1 played many times by the simulator, with the example parameters.
 
 Writes the Simulation column, results/chapter4/simulation.csv:
 
@@ -11,8 +11,9 @@ from itertools import batched
 import numpy as np
 import pandas as pd
 
+from football_urn_model.mechanics import central_moments
 from football_urn_model.simulate import load_parameters, simulate_match
-from scripts.chapter4_formulas import central_moments, example_matchups, matchup_rows, result_rows, save_column
+from scripts.chapter4_formulas import example_matchups, matchup_rows, result_rows, save_column
 
 
 def main() -> None:
@@ -64,7 +65,7 @@ def play_batch(task: tuple[int, int, int]) -> np.ndarray:
 
 
 def match_sums(is_home: np.ndarray, xg: np.ndarray, home_goals: int, away_goals: int) -> np.ndarray:
-    """Sum up one match for every quantity of appendix B.4, so that matches can be pooled by adding their sums.
+    """Sum up one match for every quantity of appendix B.1, so that matches can be pooled by adding their sums.
 
     Parameters
     ----------

@@ -12,15 +12,16 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
+from football_urn_model.inference import lookup_tables, match_likelihoods
 from football_urn_model.simulate import load_parameters
 from football_urn_model.simulate_league import play_schedule, round_robin
-from scripts.chapter5_inference import lookup_table, match_likelihood, save_results
-from scripts.chapter5_season import follow_skill, match_urns_per_team
+from scripts.chapter5_estimates import even_belief, save_results
+from scripts.chapter5_season import estimate_skill
 
 
 def main() -> None:
     """Play the two seasons many times, and save each team's average match urn and estimate for each match."""
-    with ProcessPoolExecutor(max_workers=8) as pool:  # more workers only wait for each other's use of the memory
+    with ProcessPoolExecutor(max_workers=10) as pool:
         played = list(pool.map(estimate_again, range(100)))
     average = pd.concat(played).groupby(["team", "matches"])[["middle", "urn_red"]].mean().reset_index()
     average = average.rename(columns={"middle": "average_middle", "urn_red": "average_urn_red"})
@@ -40,11 +41,10 @@ def estimate_again(time: int) -> pd.DataFrame:
     Returns
     -------
     pd.DataFrame
-        The result of `follow_skill`, with the red balls in the team's match urn.
+        The result of `estimate_skill`.
 
     """
     s = load_parameters("rough_fit")
-    table = lookup_table(s)
     rng = np.random.default_rng([1, time])  # other draws than in chapter5_season
 
     season = pd.read_csv("results/chapter5/season.csv")
@@ -53,12 +53,10 @@ def estimate_again(time: int) -> pd.DataFrame:
 
     schedule = round_robin(sorted(true_skill["team"].unique()), 2)
     matches, shots = play_schedule(schedule, true_skill, s, rng)
-    likelihoods = [
-        match_likelihood(match["is_home"].to_numpy(), match["xg"].to_numpy(), table)
-        for _, match in shots.groupby("game_id")
-    ]
-    estimates = follow_skill(schedule, likelihoods, s, table["match_urns"], 0.002)
-    return estimates.merge(match_urns_per_team(matches), on=["team", "matches"], how="left")
+    belief = even_belief(s)
+    tables = lookup_tables(s, belief[np.newaxis])
+    likelihoods = match_likelihoods(s, tables, shots.rename(columns={"game_id": "match"}))
+    return estimate_skill(matches, likelihoods, tables, belief, 0.002)
 
 
 if __name__ == "__main__":
