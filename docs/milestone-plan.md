@@ -47,11 +47,11 @@ The way of working is changed too, so that the project moves faster. The next se
 
 ## How the work is done
 
-The agent carries out M1 to M8 in order, without waiting for a review of each milestone. It makes the choices the
-milestones leave open, and gives each choice and its reason in the milestone's pull request. When a milestone is done,
-the agent merges its pull request and goes on to the next. If a milestone cannot be completed as described, the pull
-request says what was tried and what the result was. The agent then goes on if the next milestones still make sense
-without it, and otherwise stops and asks.
+The agent carries out M1 to M8 in order, without waiting for a review of each milestone and without asking the author.
+It makes the choices the milestones leave open, and gives each choice and its reason in the milestone's pull request.
+When a milestone is done, the agent merges its pull request and goes on to the next. If a milestone cannot be completed
+as described, the pull request says what was tried and what the result was. The agent then finds the best way forward
+and goes on.
 
 Quality comes before speed. No result is cut short to save time.
 
@@ -182,8 +182,8 @@ simulated matches.
   checked before they are used. The two copies must be the same: they are compared shot by shot for all the matches that
   are in both, and the goals, own goals included, must add up to the final scores. Understat's xG must also mean the
   same in every season: penalties and other shots of the same type from the same distance should have about the same xG.
-  If a check fails, or the site cannot be reached, the agent asks the author. The 2025/26 file is not opened before the
-  final test, when it gets the same checks.
+  If a check fails, or the site cannot be reached, the agent finds the best solution that keeps the data consistent, and
+  reports it in the summary. The 2025/26 file is not opened before the final test, when it gets the same checks.
 - **Done when:** the fitted parameters are reported with their spread across the starts, and the M1 table, now with
   the fitted model as a column, matches the Premier League at least as well as the rough fit of M1D.
 
