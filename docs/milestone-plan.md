@@ -113,7 +113,7 @@ review, runs the final test once and adds its result to chapter 8.
 | # | Milestone | Book | What you look at when it is done |
 | --- | --- | --- | --- |
 | M0 | Clear the stack | – | Main holds all work; every chapter marked as a draft |
-| M1 | Model mechanics (reopened) | Ch. 4, B.1, B.4 | Formula next to simulation, and the Premier League next to the rough fit, also by game state |
+| M1 | Model mechanics (reopened) | Ch. 4, B.1, B.4, B.6 | Formula next to simulation, and the Premier League next to the rough fit, also by game state |
 | M2 | Inference (reopened) | Ch. 5, A.1–A.2 | Each team's true red balls against the estimate and its band |
 | M3 | Prediction | Ch. 6, A.3 | Formula against simulation for a few matchups; calibration on simulated seasons |
 | M4 | Fitting method | Ch. 7, B.2 | True parameters against the fitted ones, from many starts |
@@ -132,16 +132,21 @@ M1 to M4, except M1C and M1D, need no real data. M6 is where the project's end g
 - **Done when:** main holds chapters 4–7, appendices A–C and the season simulator, every chapter carries the draft
   mark, main is the only branch, and no pull requests are open.
 
-## M1. Model mechanics (chapter 4, appendices B.1 and B.4)
+## M1. Model mechanics (chapter 4, appendices B.1, B.4 and B.6)
 
-The evidence is two sets of tables, one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot, goals), with its mean, standard deviation and skewness (and for M1A and M1B also the probabilities of the result) for nine kinds of matchup: three levels of the two teams' combined strength, each with the home team weaker, as strong and stronger. Section 4.8 shows the formulas (M1A) next to the simulation (M1B) in a figure, with the numbers in appendix B.4. Both use example parameters, and the two should agree. Appendix B.1 puts the Premier League (M1C) next to the formulas with the rough-fit parameters (M1D), and the two should roughly match. The rough fit is also compared with the 27 cells of appendix B.6, where the matches are split by who leads.
+The evidence is two sets of tables, one table for each observable step of chapter 4 (shots, home share of shots, xG of a shot, goals), with its mean, standard deviation and skewness (and for M1A and M1B also the probabilities of the result) for nine kinds of matchup: three levels of the two teams' combined strength, each with the home team weaker, as strong and stronger. Section 4.8 shows the formulas (M1A) next to the simulation (M1B) in a figure, with the numbers in appendix B.4. Both use example parameters, and the two should agree. Appendix B.1 puts the Premier League (M1C) next to the formulas with the rough-fit parameters (M1D), and the two should roughly match.
+
+Appendix B.1 uses the same data as appendix B.6, and also compares the rough fit with the 27 cells, where the matches
+are split by which team leads. Appendix B.6 shows only real data, without the model, and its conclusion is updated to
+the new rules.
 
 - **M1A, formulas:** chapter 4's formulas, combined over the match urns that each matchup's skill pools can give,
   for the example parameters in `parameters/example.json`.
 - **M1B, simulation:** the simulator plays the same example parameters many times. Done when the simulated column matches the
   formula column within the simulation's own wobble.
-- **M1C, Premier League data:** the real values of the same quantities, from Understat, with the matches grouped
-  into the nine matchups by the teams' final points. The seasons are the training seasons, 2014/15 to 2023/24.
+- **M1C, Premier League data:** the real values of the same quantities, with the matches grouped into the nine matchups
+  by the teams' final points. The data is that of appendix B.6: the training seasons, 2014/15 to 2023/24, from the
+  archive.
 - **M1D, rough fit:** parameters chosen so the model's mean, spread and skew roughly match the Premier League. The
   parameter choices are settled here: how much the game state changes, the skill pool size and shot urns that can give
   nearly every xG of real shots. Done when the rough-fit column is filled, the rough fit is shown next to the 27 cells,
