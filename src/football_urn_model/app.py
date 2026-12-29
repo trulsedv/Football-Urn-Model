@@ -4,10 +4,11 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from football_urn_model.simulate import model_settings, play_match
+from football_urn_model.simulate import load_parameters, play_match
 
 
 def main() -> None:
+    """Show the match so far, and buttons that make the next draws."""
     st.set_page_config(page_title="Football Urn Model", layout="wide")
     st.title("Play a match")
     settings, home_red_balls, away_red_balls, seed = sidebar_settings()
@@ -39,10 +40,12 @@ def main() -> None:
 
 
 def sidebar_settings() -> tuple[dict[str, int], int, int, int]:
-    """Show an input for every model parameter, starting from model_settings().
+    """Show an input for every model parameter, starting from the example values.
 
-    Returns:
-        The model settings, the home and away team's red balls in the skill pool, and the random seed.
+    Returns
+    -------
+    tuple
+        The model parameters, the home and away team's red balls in the skill pool, and the random seed.
 
     """
     st.sidebar.caption("Changes apply from the next New match.")
@@ -54,14 +57,21 @@ def sidebar_settings() -> tuple[dict[str, int], int, int, int]:
     st.sidebar.header("Model parameters")
     settings = {
         name: int(st.sidebar.number_input(name, min_value=0, value=value))
-        for name, value in model_settings().items()
+        for name, value in load_parameters("example").items()
         if name not in {"red_min", "red_max"}  # only used to give a whole league starting red balls
     }
     return settings, int(home_red_balls), int(away_red_balls), int(seed)
 
 
 def advance(rounds: int) -> None:
-    """Make the next draw (rounds = 0), or keep drawing until `rounds` more rounds have ended."""
+    """Make the next draw, or keep drawing until some more rounds have ended.
+
+    Parameters
+    ----------
+    rounds : int
+        The rounds to play. With 0, only the next draw is made.
+
+    """
     state = st.session_state
     rounds_ended = 0
     while True:
@@ -79,7 +89,14 @@ def advance(rounds: int) -> None:
 
 
 def record(step: tuple) -> None:
-    """Write one step of simulate.play_match into the match: the match urns, or a cell of the current round's row."""
+    """Write one step of `play_match` into the match: the match urns, or a cell of the current round's row.
+
+    Parameters
+    ----------
+    step : tuple
+        The step's name, then what was drawn.
+
+    """
     state = st.session_state
     name, *values = step
     row = state["rows"][-1] if state["rows"] else {}
@@ -89,40 +106,50 @@ def record(step: tuple) -> None:
         state["rows"].append(
             {
                 "shot": balls(values[1], 1),
-                "grab": {True: "", False: ""},
-                "chance": {True: "", False: ""},
+                "shooter": {True: "", False: ""},
+                "surplus": {True: "", False: ""},
                 "xg": "",
                 "kind": "",
                 "goal": "",
             },
         )
-    elif name == "grab":
+    elif name == "who shoots":
         is_home, draws, red = values
-        # ↺: the grab before was a tie, so all balls went back and both teams grab again.
-        row["grab"][is_home] += f"{' ↺ ' if row['grab'][is_home] else ''}{balls(red, draws)}"
-    elif name == "chance balls":
-        is_home, draws, red, is_big_chance = values
-        row["chance"][is_home] = balls(red, draws)
-        row["kind"] = "<b>big chance</b>" if is_big_chance else ""
-    elif name == "defender balls":
+        # ↺: the draw before was a tie, so all balls went back and both teams draw again.
+        row["shooter"][is_home] += f"{' ↺ ' if row['shooter'][is_home] else ''}{balls(red, draws)}"
+    elif name == "chance":
+        is_big_chance, urn_red, urn_size = values
+        row["kind"] = f"{balls(is_big_chance, 1)} of {urn_red}/{urn_size}{' <b>big</b>' if is_big_chance else ''}"
+    elif name == "attack":
+        is_home, draws, red = values
+        row["surplus"][is_home] = balls(red, draws)
+    elif name == "defence":
         is_home, draws, red, shot_urn_red, shot_urn_size = values
-        row["chance"][is_home] = balls(red, draws)
+        row["surplus"][is_home] = balls(red, draws)
         row["xg"] = f"{shot_urn_red / shot_urn_size:.2f} ({shot_urn_red}/{shot_urn_size})"
     elif name == "goal":
-        is_home, _, _, is_goal = values
+        _, is_home, _, _, is_goal = values
         row["goal"] = "GOAL" if is_goal else "-"
         state["score"][is_home] += is_goal
 
 
 def show_rounds(rows: list[dict]) -> None:
-    """Show one row per round, newest first; phases 4 and 5 show the home team's balls above the away team's."""
+    """Show one row per round, newest first, with the home team's balls above the away team's.
+
+    Parameters
+    ----------
+    rows : list
+        The rounds so far, as `record` wrote them.
+
+    """
     table = pd.DataFrame(
         {
             "Round": range(1, len(rows) + 1),
             "Shot": [row["shot"] for row in rows],
-            "Home/Away": [both_teams(row["grab"]) for row in rows],
-            "Chance": [both_teams(row["chance"]) for row in rows],
-            "xG": ["<br>".join(filter(None, [row["xg"], row["kind"]])) for row in rows],
+            "Who shoots": [both_teams(row["shooter"]) for row in rows],
+            "Big chance": [row["kind"] for row in rows],
+            "How good": [both_teams(row["surplus"]) for row in rows],
+            "xG": [row["xg"] for row in rows],
             "Goal": [row["goal"] for row in rows],
         },
     ).iloc[::-1]
@@ -132,7 +159,16 @@ def show_rounds(rows: list[dict]) -> None:
 def balls(red: int, total: int) -> str:
     """Write drawn balls as letters, red first: two red of three is RRW, with R in red.
 
-    Returns:
+    Parameters
+    ----------
+    red : int
+        Red balls drawn.
+    total : int
+        Balls drawn.
+
+    Returns
+    -------
+    str
         HTML for the balls.
 
     """
@@ -143,7 +179,14 @@ def balls(red: int, total: int) -> str:
 def both_teams(cell: dict[bool, str]) -> str:
     """Put the home team's balls above the away team's, or nothing if neither team drew.
 
-    Returns:
+    Parameters
+    ----------
+    cell : dict
+        Whether it is the home team's, to the balls as HTML.
+
+    Returns
+    -------
+    str
         HTML for one table cell.
 
     """

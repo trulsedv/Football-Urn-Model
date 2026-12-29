@@ -1,4 +1,4 @@
-"""Draw chapter 5's figures: the tiny case (M2A), and the season and its average (M2B).
+"""Draw chapter 5's figures: what an xG says, the tiny case (M2A), and the season and its average (M2B).
 
 Reads what the other chapter5 scripts wrote to results/chapter5, and writes the figures to docs/book/figures. Saving a
 PNG needs Chrome or Chromium on the computer:
@@ -13,12 +13,32 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+from football_urn_model.simulate import load_parameters
+
 
 def main() -> None:
-    """Draw the three figures."""
+    """Draw the four figures."""
+    draw_xg_evidence()
     draw_tiny_case()
     draw_season()
     draw_season_average()
+
+
+def draw_xg_evidence() -> None:
+    """Draw how much the xG of a shot says about the shooting team, by the rule of section 5.5 and without it."""
+    evidence = pd.read_csv("results/chapter5/xg_evidence.csv")
+    figure = go.Figure()
+    lines = {
+        "only_ordinary": ("If every shot were an ordinary chance", "#f47230"),
+        "with_rule": ("The rule of this section", "#257de0"),
+    }
+    for column, (name, color) in lines.items():
+        figure.add_scatter(x=evidence["xg"], y=evidence[column], mode="lines", line_color=color, name=name)
+    figure.add_hline(y=1, line={"color": "#8a8a8a", "dash": "dot", "width": 1.5})
+    figure.update_xaxes(title_text="xG of the shot", range=[0, 1])
+    title = "Times more probable with<br>a good match urn than a bad one"
+    figure.update_yaxes(title_text=title, type="log", tickvals=[0.5, 1, 2, 4, 8], range=[-0.31, 1])
+    save(figure, "5-xg-evidence", height=480)
 
 
 def draw_tiny_case() -> None:
@@ -170,8 +190,12 @@ def line_up_axes(figure: go.Figure) -> None:
         The panels from `season_panels`.
 
     """
-    figure.update_yaxes(range=[900, 1070], secondary_y=False)
-    figure.update_yaxes(range=[900 * 182 / 1500, 1070 * 182 / 1500], tickvals=[110, 115, 120, 125], secondary_y=True)
+    s = load_parameters("rough_fit")
+    drawn = s["match_urn_size"] / s["skill_pool_size"]
+    margin = 25
+    lowest, highest = s["red_min"] - margin, s["red_max"] + margin
+    figure.update_yaxes(range=[lowest, highest], secondary_y=False)
+    figure.update_yaxes(range=[lowest * drawn, highest * drawn], dtick=20, secondary_y=True)
     figure.update_yaxes(showgrid=False, showticklabels=False, secondary_y=True)
     figure.update_yaxes(title_text="Match urn", showticklabels=True, secondary_y=True, col=4)
 

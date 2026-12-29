@@ -4,8 +4,8 @@ Each file holds one set of parameter values, read with `load_parameters()` in `s
 
 | File | What it is | Used by |
 | --- | --- | --- |
-| `example.json` | Example values, chosen by hand before any fit | Milestones M1A and M1B, `model_settings()` |
-| `rough_fit.json` | Matched roughly to three Premier League seasons (appendix B.1) | Written by `scripts/chapter4_rough_fit.py` (milestone M1D) |
+| `example.json` | Example values, chosen by hand before any fit | Chapter 4 and the app |
+| `rough_fit.json` | Matched roughly to the training seasons, 2014/15 to 2023/24 (appendix B.3) | Written by `scripts/chapter4_rough_fit.py` |
 
 The book's symbol for each name (section 4.2):
 
@@ -19,10 +19,13 @@ The book's symbol for each name (section 4.2):
 | `tempo_urn_size` | $M_t$ |
 | `tempo_urn_red` | $m_t$ |
 | `who_shoots_draws` | $K_s$ |
+| `lead_fewer_draws` | $K_L$ |
+| `chance_urn_size` | $M_c$ |
+| `chance_urn_red` | $m_c$ |
+| `lead_extra_red` | $x_L$ |
 | `attacker_draws` | $K_a$ |
 | `defender_draws` | $K_d$ |
-| `big_chance_margin` | $b$ |
-| `ordinary_marked_red` | $x_o$ |
-| `ordinary_marked_white` | $X_o - x_o$ |
-| `big_chance_marked_red` | $x_b$ |
-| `big_chance_marked_white` | $X_b - x_b$ |
+| `ordinary_urn_size` | $X_o$ |
+| `ordinary_urn_red` | $x_o$ |
+| `big_chance_urn_size` | $X_b$ |
+| `big_chance_urn_red` | $x_b$ |

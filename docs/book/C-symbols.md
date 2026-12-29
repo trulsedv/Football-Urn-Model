@@ -1,67 +1,69 @@
 # Appendix C. Symbols
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
-> status table in [README.md](README.md).
+> **Draft.** The symbols of chapter 4 and appendix B are up to date. The others follow with their chapters. See the status table in [README.md](README.md).
 
-This appendix lists every symbol used in chapters 4 to 7 and appendices A and B, with the section where it is
-defined. Summation indices such as $i$ and $r$ are left out, and so are symbols used only inside a single formula
-whose text defines them there.
+This appendix lists every symbol used in chapters 4 to 7 and appendices A and B, with the section where it is defined. Summation indices such as $i$ and $r$ are left out, and so are symbols used only inside a single formula whose text defines them there.
 
-The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls
-and the red balls a team draws, and $X$ and $x$ the marked balls and the red marked balls. The subscripts $H$ and $A$
-mark the home and away team, and $a$ and $d$ the attacking and defending team.
+The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls and the red balls a team draws, and $X$ and $x$ the balls in a shot urn and the red balls it begins with. The subscripts $H$ and $A$ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 
 ## Model (chapter 4)
 
 | Symbol | Meaning | Section |
 | ---------- | ------------------------------------ | ------ |
 | $M_s$, $m_s$ | Balls and red balls in a skill pool; $m_s$ is the team's skill | 4.2 |
+| $M_u$ | Balls drawn from the skill pool into a match urn | 4.2 |
+| $x_H$ | Extra red balls in the home team's match urn | 4.2 |
+| $n$ | Rounds in a match | 4.2 |
+| $M_t$, $m_t$ | Balls and red balls in the tempo urn | 4.2 |
+| $K_s$ | Balls each team draws to decide who shoots | 4.2 |
+| $K_L$ | Balls fewer in that draw for the team in the lead | 4.2 |
+| $M_c$, $m_c$ | Balls and red balls in the chance urn | 4.2 |
+| $x_L$ | Extra red balls in the chance urn when the shooting team leads | 4.2 |
+| $X_o$, $x_o$ | Balls in the shot urn of an ordinary chance, and the red balls it begins with | 4.2 |
+| $X_b$, $x_b$ | Balls in the shot urn of a big chance, and the red balls it begins with | 4.2 |
 | $h(i \mid m, M, K)$ | Probability of $i$ red balls when $K$ are drawn from $M$ balls, $m$ of them red (hypergeometric) | 4.3 |
 | $p_s$ | Red share of a skill pool, $m_s / M_s$ | 4.3 |
-| $M_u$, $m_u$ | Balls drawn from the skill pool into a match urn, and red balls among them | 4.2, 4.3 |
 | $M_H$, $m_H$, $M_A$, $m_A$ | Balls and red balls in the home and the away team's match urn, the home team's extra balls included | 4.3 |
-| $M_a$, $m_a$, $M_d$, $m_d$ | Balls and red balls in the attacking and the defending team's match urn | 4.6 |
-| $x_H$ | Extra red balls in the home team's match urn | 4.2, 4.3 |
-| $M_t$, $m_t$ | Balls and red balls in the tempo urn | 4.2 |
 | $p_t$ | Probability of a shot in a round, $m_t / M_t$ | 4.4 |
-| $n$ | Rounds per match | 4.2 |
-| $N$, $N_H$, $N_A$ | Shots in a match: total, home, away | 4.4, 4.5 |
-| $K_s$ | Balls each team draws to decide who shoots | 4.2, 4.5 |
+| $N$ | Shots in a match | 4.4 |
+| $K_H$, $K_A$ | Balls the home and the away team draw to decide who shoots | 4.5 |
 | $P_s(i, j)$ | Probability that the home team draws $i$ and the away team $j$ red balls to decide who shoots | 4.5 |
-| $q$ | Probability that the home team takes a shot | 4.5 |
-| $b$ | Big-chance margin | 4.5 |
-| $\beta_H$, $\beta_A$ | Probability that a shot is a home or an away big chance | 4.5 |
+| $g$ | Game state: 1 when the home team leads, 0 when the score is level, −1 when the away team leads | 4.5 |
+| $q$, $q_g$ | Probability that the home team takes a shot, in game state $g$ | 4.5 |
+| $N_H$ | Home shots in a match | 4.5 |
 | $S$ | Home share of shots, $N_H / N$ | 4.5 |
-| $K_a$, $k_a$ | Balls drawn by the attacking team, and red balls among them | 4.6 |
-| $K_d$, $k_d$ | Balls drawn by the defending team, and red balls among them | 4.6 |
-| $c$ | Red balls removed, $\min(k_a, k_d)$ | 4.6 |
-| $X_o$, $x_o$ | Marked balls and red marked balls for an ordinary chance | 4.6 |
-| $X_b$, $x_b$ | Marked balls and red marked balls for a big chance | 4.6 |
-| $X$, $x$ | Whichever marked set the shot uses | 4.6 |
-| $g(k_a, k_d)$ | xG of a shot given the attack and defence draws | 4.6 |
-| $P(i, j)$ | Probability of the attack and defence draws $k_a = i$, $k_d = j$ | 4.6 |
-| $\mu$, $\sigma^2$ | Average xG of one kind of chance before the balls are drawn, and its variance | 4.6 |
-| $G_H$, $G_A$ | Goals of the home and the away team | 4.7 |
-| $\mu_{H,o}$, $\mu_{H,b}$, $\mu_{A,o}$, $\mu_{A,b}$ | Mean xG of a home or away ordinary or big chance, given the match urns | B.4 |
-| $\omega_r$ | Weight of part $r$ in an average over the match urns | B.4 |
-| $\mu_r$, $\sigma_r^2$, $t_r$ | Mean, variance and third central moment of part $r$ | B.4 |
+| $c$ | Probability that a shot is a big chance | 4.6 |
+| $K_a$, $k_a$ | Balls drawn by the attacking team, and red balls among them | 4.2, 4.7 |
+| $K_d$, $k_d$ | Balls drawn by the defending team, and red balls among them | 4.2, 4.7 |
+| $X$, $x$ | Balls and first red balls in the shot urn, for whichever kind of chance the shot is | 4.7 |
+| $g(k_a, k_d)$ | xG of a shot given the attack and defence draws | 4.7 |
+| $M_a$, $m_a$, $M_d$, $m_d$ | Balls and red balls in the attacking and the defending team's match urn | 4.7 |
+| $P(i, j)$ | Probability of the attack and defence draws $k_a = i$, $k_d = j$ | 4.7 |
+| $\mu$, $\sigma^2$ | Average xG of one kind of chance before the balls are drawn, and its variance | 4.7 |
+| $\mu_o$, $\mu_b$ | Average xG of an ordinary and a big chance | 4.7 |
+| $\bar{v}_{H,g}$, $\bar{v}_{A,g}$ | Average xG of a home and an away shot in game state $g$ | 4.8 |
+| $a_g$, $b_g$ | Probability that the next shot is a home goal, and that it is an away goal, in game state $g$ | 4.8 |
+| $D_i(d)$ | Probability that the home team is $d$ goals ahead after $i$ shots | 4.8 |
+| $T_g$ | Expected number of shots in game state $g$ | B.1 |
+| $\omega_r$ | Weight of part $r$ in an average over the match urns | B.1 |
+| $\mu_r$, $\sigma_r^2$, $t_r$ | Mean, variance and third central moment of part $r$ | B.1 |
 
 ## Inference (chapter 5)
 
 | Symbol | Meaning | Section |
 | ---------- | ------------------------------------ | ------ |
 | $D$ | The observed match, its list of shots | 5.1 |
-| $t_i$, $v_i$ | Team and xG of shot $i$ | 5.1 |
+| $g_i$, $t_i$, $v_i$ | Game state, team and xG of shot $i$ | 5.1 |
 | $j$, $k$ | Red balls drawn into the home and the away team's match urn, without the home team's extra balls | 5.2 |
 | $P_H^o$, $P_H^b$, $P_A^o$, $P_A^b$ | Probability of an xG value for a home or away ordinary or big chance, given the match urns | 5.2 |
-| $\ell_H(v \mid j, k)$, $\ell_A(v \mid j, k)$ | Probability that a shot is taken by the home or the away team and has xG $v$ | 5.2 |
+| $\ell_H(v \mid g, j, k)$, $\ell_A(v \mid g, j, k)$ | Probability that a shot in game state $g$ is taken by the home or the away team and has xG $v$ | 5.2 |
 | $L(D \mid j, k)$ | Likelihood of the match given the match urns | 5.3 |
 | $L(D \mid m_{s,H}, m_{s,A})$ | Likelihood of the match given the skill pools | 5.4 |
-| $u_1, \dots, u_V$ | The sorted list of xG values the urns can produce | 5.5 |
-| $w$ | Weight of the lower neighbour when an observed xG is split | 5.5 |
+| $u$, $w$ | The nearest lower xG value of one kind of chance, and its weight when a real xG is shared | 5.5 |
+| $u_b$ | Lowest xG of a big chance, $x_b / X_b$ | 5.5 |
 | $\pi_H$, $\pi_A$ | Belief about the home and the away team's skill before the match | 5.6 |
 | $\pi_H'$, $\pi_A'$ | The same after the match | 5.6 |
-| $s$, $s_H$, $s_A$ | Red balls in a skill pool, as a value of the distribution | 5.6 |
+| $s$, $s_H$, $s_A$ | Red balls in a skill pool, as a value of the belief | 5.6 |
 | $G(s \mid s')$ | Drift: probability of moving from $s'$ to $s$ red balls between matches | 5.7 |
 | $\sigma$ | Drift spread, as a share of the skill pool | 5.7 |
 

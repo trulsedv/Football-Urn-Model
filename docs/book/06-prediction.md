@@ -1,6 +1,6 @@
 # 6. Prediction
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> **Draft.** The claims in this chapter are not yet backed by figures or tables from the code. See the
 > status table in [README.md](README.md).
 
 This chapter shows how the skill distributions predict the next match. Inference (chapter 5) goes from matches to
@@ -55,7 +55,7 @@ urns, so their xG values are not independent of each other before the match.
 ## 6.4 The result
 
 Given the match urns, every round is a draw with three outcomes: a home goal, an away goal, or neither. A round
-holds at most one shot, and a shot is a goal with probability equal to its xG (section 4.7), so the probability of a
+holds at most one shot, and a shot is a goal with probability equal to its xG (section 4.8), so the probability of a
 home goal in a round is the probability of a home shot times the mean xG of a home shot:
 
 $$
@@ -75,8 +75,8 @@ $$
 P(\text{home win}) = \sum_{j, k} \omega(j, k) \sum_{g > h} P(G_H = g,\, G_A = h \mid j, k)
 $$
 
-and the same with $g = h$ for a draw and $g < h$ for an away win. Section 4.7 gives the result once the xG of every
+and the same with $g = h$ for a draw and $g < h$ for an away win. Section 4.8 gives the result once the xG of every
 shot is known; this is the result before the match, when nothing about it is known but the skill distributions.
 
-Given the match urns, the goals of the two teams are not independent here, unlike in section 4.7, since they share
+Given the match urns, the goals of the two teams are not independent here, unlike in section 4.8, since they share
 the $n$ rounds.

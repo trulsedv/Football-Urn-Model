@@ -1,4 +1,4 @@
-"""The urn model: simulate a Premier League season, phase by phase (see docs/design.md)."""
+"""The urn model as a game: play matches by the rules of section 4.1, one draw of balls at a time."""
 
 import json
 from collections.abc import Generator
@@ -7,41 +7,38 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from football_urn_model.data import final_points, load_season
+from football_urn_model.data import final_points, load_seasons
 
 
 def main() -> None:
-    settings = model_settings()
+    """Play one season and print the league table."""
+    settings = load_parameters("rough_fit")
     rng = np.random.default_rng(1)
-    schedule, _ = load_season("2025")  # the real 2025/26 fixture list; Understat season 2025 = 2025/26
+    schedule, _ = load_seasons(range(2023, 2024))  # the real fixture list of 2023/24
     real_points = final_points(schedule)
     red_balls = starting_red_balls(real_points, settings)
 
     shots, matches = simulate_season(schedule, red_balls, settings, rng)
-    table = pd.DataFrame(
-        {"red balls": red_balls, "real points": real_points, "simulated points": final_points(matches)},
-    ).sort_values("simulated points", ascending=False)
-    print(f"One simulated season with the starting settings (red balls of {settings['skill_pool_size']}):\n")
+    columns = {"red balls": red_balls, "real points": real_points, "simulated points": final_points(matches)}
+    table = pd.DataFrame(columns).sort_values("simulated points", ascending=False)
+    print(f"One simulated season (red balls of {settings['skill_pool_size']}):\n")
     print(table.to_string())
     goals_per_match = (matches["home_goals"] + matches["away_goals"]).mean()
     print(f"\nShots per match: {len(shots) / len(matches):.2f}, goals per match: {goals_per_match:.2f}")
 
 
-def model_settings() -> dict[str, int]:
-    """Return the example parameters, parameters/example.json; none of them is decided yet.
-
-    Returns:
-        Parameter name to value; parameters/README.md gives the book's symbol for each name.
-
-    """
-    return load_parameters("example")
-
-
 def load_parameters(name: str) -> dict[str, int]:
     """Read one set of parameter values from parameters/<name>.json.
 
-    Returns:
-        Parameter name to value.
+    Parameters
+    ----------
+    name : str
+        The file's name, without .json.
+
+    Returns
+    -------
+    dict
+        Parameter name to value; parameters/README.md gives the book's symbol for each name.
 
     """
     path = Path(__file__).parents[2] / "parameters" / f"{name}.json"
@@ -51,8 +48,17 @@ def load_parameters(name: str) -> dict[str, int]:
 def starting_red_balls(points: pd.Series, settings: dict[str, int]) -> dict[str, int]:
     """Give each team red balls scaling linearly with its final points, from red_min to red_max.
 
-    Returns:
-        Red balls in the skill pool per team; a starting point for calibration.
+    Parameters
+    ----------
+    points : pd.Series
+        Each team's final points.
+    settings : dict
+        The model parameters.
+
+    Returns
+    -------
+    dict
+        Team to red balls in its skill pool.
 
     """
     scaled = (points - points.min()) / (points.max() - points.min())
@@ -66,10 +72,23 @@ def simulate_season(
     settings: dict[str, int],
     rng: np.random.Generator,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Play every fixture of the schedule; skill pools do not change during the season (phase 1).
+    """Play every fixture of the schedule; skill pools do not change during the season.
 
-    Returns:
-        One row per shot (game_id, is_home, is_big_chance, xg, is_goal), and the schedule with the simulated goals.
+    Parameters
+    ----------
+    schedule : pd.DataFrame
+        The matches, with game_id, home_team and away_team.
+    red_balls : dict
+        Team to red balls in its skill pool.
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
+
+    Returns
+    -------
+    tuple
+        One row per shot, with the values of `simulate_match`, and the schedule with the simulated goals.
 
     """
     rows = []
@@ -90,15 +109,29 @@ def simulate_match(
     away_red_balls: int,
     settings: dict[str, int],
     rng: np.random.Generator,
-) -> list[dict[str, bool | float]]:
-    """Play one match, phases 2 to 6, keeping only the shots.
+) -> list[dict[str, bool | int | float]]:
+    """Play one match by the rules of section 4.1, keeping only the shots.
 
-    Returns:
-        One dict per shot: is_home, is_big_chance, xg and is_goal.
+    Parameters
+    ----------
+    home_red_balls : int
+        Red balls in the home team's skill pool.
+    away_red_balls : int
+        Red balls in the away team's skill pool.
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
+
+    Returns
+    -------
+    list
+        One dict per shot: lead (the home team's goals minus the away team's before the shot), is_home, is_big_chance,
+        xg and is_goal.
 
     """
     steps = play_match(home_red_balls, away_red_balls, settings, rng)
-    keys = ["is_home", "is_big_chance", "xg", "is_goal"]
+    keys = ["lead", "is_home", "is_big_chance", "xg", "is_goal"]
     return [dict(zip(keys, values, strict=True)) for step, *values in steps if step == "goal"]
 
 
@@ -108,37 +141,54 @@ def play_match(
     settings: dict[str, int],
     rng: np.random.Generator,
 ) -> Generator[tuple]:
-    """Play one match, phases 2 to 6, one physical step (a draw of one or more balls) at a time.
+    """Play one match by the rules of section 4.1, one physical step (a draw of one or more balls) at a time.
 
-    Yields:
-        One tuple per step: its name, then what was drawn. The steps are spelled out in app.py.
+    Parameters
+    ----------
+    home_red_balls : int
+        Red balls in the home team's skill pool.
+    away_red_balls : int
+        Red balls in the away team's skill pool.
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
+
+    Yields
+    ------
+    tuple
+        One per step: its name, then what was drawn. The steps are spelled out in app.py.
 
     """
-    # Phase 2: fill the match urns from the skill pools; the home team adds extra red balls. Urns are (red, size).
+    # Fill the match urns from the skill pools; the home team adds extra red balls. Urns are (red, size).
     urn_size, home_extra = settings["match_urn_size"], settings["home_balls"]
     home_red, away_red = fill_match_urns(home_red_balls, away_red_balls, settings, rng)
     yield ("match urn", True, urn_size, home_red, home_extra)
     yield ("match urn", False, urn_size, away_red, 0)
     urns = {True: (home_red + home_extra, urn_size + home_extra), False: (away_red, urn_size)}
 
+    lead = 0  # the home team's goals minus the away team's
     for round_number in range(1, settings["rounds"] + 1):
-        # Phase 3: one draw from the tempo urn decides whether there is a shot this round.
+        # One ball from the tempo urn: red is a shot.
         is_shot = bool(rng.integers(settings["tempo_urn_size"]) < settings["tempo_urn_red"])
         yield ("tempo", round_number, is_shot)
         if not is_shot:
             continue
-        is_home, margin = yield from who_shoots(urns[True], urns[False], settings["who_shoots_draws"], rng)
-        is_big_chance = margin >= settings["big_chance_margin"]
-        shot_urn_red, shot_urn_size = yield from build_shot_urn(
+        is_home = yield from who_shoots(urns, lead, settings, rng)
+        shooter_leads = lead > 0 if is_home else lead < 0
+        is_big_chance = yield from kind_of_chance(settings, rng, shooter_leads=shooter_leads)
+        shot_urn_red, shot_urn_size = yield from fill_shot_urn(
             urns,
             settings,
             rng,
             is_home=is_home,
             is_big_chance=is_big_chance,
         )
-        # Phase 6: one ball from the shot urn; red is a goal. Unmarked balls then go back into the match urns.
+        # One ball from the shot urn: red is a goal.
         is_goal = bool(rng.integers(shot_urn_size) < shot_urn_red)
-        yield ("goal", is_home, is_big_chance, shot_urn_red / shot_urn_size, is_goal)
+        yield ("goal", lead, is_home, is_big_chance, shot_urn_red / shot_urn_size, is_goal)
+        if is_goal:
+            lead += 1 if is_home else -1
 
 
 def fill_match_urns(
@@ -187,32 +237,83 @@ def fill_match_urns(
 
 
 def who_shoots(
-    home_urn: tuple[int, int],
-    away_urn: tuple[int, int],
-    draws: int,
+    urns: dict[bool, tuple[int, int]],
+    lead: int,
+    settings: dict[str, int],
     rng: np.random.Generator,
-) -> Generator[tuple, None, tuple[bool, int]]:
-    """Phase 4: both teams grab `draws` balls; more red balls shoots. On a tie all balls go back and both grab again.
+) -> Generator[tuple, None, bool]:
+    """Let both teams draw until one of them has more red balls; that team shoots. The leading team draws fewer balls.
 
-    Yields:
-        Each grab, a tie's new grabs included.
+    Parameters
+    ----------
+    urns : dict
+        Whether it is the home team's, to the match urn as (red, size).
+    lead : int
+        The home team's goals minus the away team's.
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
 
-    Returns:
-        Whether the home team shoots, and the winning margin in red balls.
+    Returns
+    -------
+    bool
+        Whether the home team shoots.
+
+    Yields
+    ------
+    tuple
+        Each team's draw, a tie's new draws included.
 
     """
-    (home_red, home_size), (away_red, away_size) = home_urn, away_urn
+    (home_red, home_size), (away_red, away_size) = urns[True], urns[False]
+    home_draws = settings["who_shoots_draws"] - (settings["lead_fewer_draws"] if lead > 0 else 0)
+    away_draws = settings["who_shoots_draws"] - (settings["lead_fewer_draws"] if lead < 0 else 0)
     while True:
-        home_drawn = int(rng.hypergeometric(home_red, home_size - home_red, draws))
-        yield ("grab", True, draws, home_drawn)
-        away_drawn = int(rng.hypergeometric(away_red, away_size - away_red, draws))
-        yield ("grab", False, draws, away_drawn)
+        home_drawn = int(rng.hypergeometric(home_red, home_size - home_red, home_draws))
+        yield ("who shoots", True, home_draws, home_drawn)
+        away_drawn = int(rng.hypergeometric(away_red, away_size - away_red, away_draws))
+        yield ("who shoots", False, away_draws, away_drawn)
         if home_drawn != away_drawn:
-            # ruff: ignore[return-in-generator] - read by play_match with yield from
-            return home_drawn > away_drawn, abs(home_drawn - away_drawn)
+            return home_drawn > away_drawn  # ruff: ignore[return-in-generator] - read by play_match with yield from
 
 
-def build_shot_urn(
+def kind_of_chance(
+    settings: dict[str, int],
+    rng: np.random.Generator,
+    *,
+    shooter_leads: bool,
+) -> Generator[tuple, None, bool]:
+    """Draw one ball from the chance urn: red is a big chance. It holds extra red balls if the shooting team leads.
+
+    Parameters
+    ----------
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
+    shooter_leads : bool
+        Whether the shooting team leads.
+
+    Returns
+    -------
+    bool
+        Whether the shot is a big chance.
+
+    Yields
+    ------
+    tuple
+        The draw, with the chance urn's red balls and size.
+
+    """
+    extra_red = settings["lead_extra_red"] if shooter_leads else 0
+    urn_red, urn_size = settings["chance_urn_red"] + extra_red, settings["chance_urn_size"] + extra_red
+    is_big_chance = bool(rng.integers(urn_size) < urn_red)
+    yield ("chance", is_big_chance, urn_red, urn_size)
+    return is_big_chance  # ruff: ignore[return-in-generator] - read by play_match with yield from
+
+
+def fill_shot_urn(
     urns: dict[bool, tuple[int, int]],
     settings: dict[str, int],
     rng: np.random.Generator,
@@ -220,25 +321,39 @@ def build_shot_urn(
     is_home: bool,
     is_big_chance: bool,
 ) -> Generator[tuple, None, tuple[int, int]]:
-    """Phase 5: the defender's red balls cancel red chance balls, and the marked balls for the kind of shot are added.
+    """Let both teams draw again; the shot urn gets one more red ball for each the shooting team had more.
 
-    Yields:
-        The shooter's draw of chance balls, then the defender's draw with the shot urn it leaves (red, size).
+    Parameters
+    ----------
+    urns : dict
+        Whether it is the home team's, to the match urn as (red, size).
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
+    is_home : bool
+        Whether the home team shoots.
+    is_big_chance : bool
+        Whether the shot is a big chance, which has its own shot urn.
 
-    Returns:
+    Returns
+    -------
+    tuple
         The shot urn as (red, size); its red share is the shot's xG.
+
+    Yields
+    ------
+    tuple
+        The shooting team's draw, then the defending team's draw with the shot urn (red, size).
 
     """
     (shooter_red, shooter_size), (defender_red, defender_size) = urns[is_home], urns[not is_home]
-    chance_red = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, settings["attacker_draws"]))
-    yield ("chance balls", is_home, settings["attacker_draws"], chance_red, is_big_chance)
+    shooter_drawn = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, settings["attacker_draws"]))
+    yield ("attack", is_home, settings["attacker_draws"], shooter_drawn)
     defender_drawn = int(rng.hypergeometric(defender_red, defender_size - defender_red, settings["defender_draws"]))
-    cancelled = min(chance_red, defender_drawn)
-    if is_big_chance:
-        marked_red, marked_white = settings["big_chance_marked_red"], settings["big_chance_marked_white"]
-    else:
-        marked_red, marked_white = settings["ordinary_marked_red"], settings["ordinary_marked_white"]
-    shot_urn_red = chance_red - cancelled + marked_red
-    shot_urn_size = settings["attacker_draws"] - cancelled + marked_red + marked_white
-    yield ("defender balls", not is_home, settings["defender_draws"], defender_drawn, shot_urn_red, shot_urn_size)
+    kind = "big_chance" if is_big_chance else "ordinary"
+    shot_urn_size = settings[f"{kind}_urn_size"]
+    surplus = max(shooter_drawn - defender_drawn, 0)
+    shot_urn_red = min(settings[f"{kind}_urn_red"] + surplus, shot_urn_size - 1)  # at least one ball is white
+    yield ("defence", not is_home, settings["defender_draws"], defender_drawn, shot_urn_red, shot_urn_size)
     return shot_urn_red, shot_urn_size  # ruff: ignore[return-in-generator] - read by play_match with yield from

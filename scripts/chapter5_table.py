@@ -5,15 +5,19 @@ Computes no model values itself: it only reads what the other chapter5 scripts w
     uv run python -m scripts.chapter5_table
 """
 
+from itertools import product
+
+import numpy as np
 import pandas as pd
 
 from scripts.chapter4_table import markdown_table, write_between_markers
 
 
 def main() -> None:
-    """Write the table and the sentence into the chapter."""
+    """Write the table and the sentences into the book."""
     chapter = "docs/book/05-inference.md"
     write_between_markers([check_sentence()], chapter, "check 5.9")
+    write_between_markers([shortcut_sentence()], "docs/book/A-computation.md", "check A.2")
     write_between_markers([coverage_table()], chapter, "table 5.11")
 
 
@@ -30,7 +34,24 @@ def check_sentence() -> str:
     within, kinds = check["within_two"].sum(), check["kinds_of_shot"].sum()
     return (
         f"The simulated share lies within two standard errors of the calculated probability for {within} of {kinds} "
-        f"kinds of shot, {within / kinds:.0%}, as expected from chance alone."
+        f"kinds of shot, {within / kinds:.0%}."
+    )
+
+
+def shortcut_sentence() -> str:
+    """Say how much the shortcuts of appendix A change the result.
+
+    Returns
+    -------
+    str
+        One sentence.
+
+    """
+    gap = pd.read_csv("results/chapter5/check.csv")["shortcut_gap"].max()
+    exponent = int(np.ceil(np.log10(gap)))
+    return (
+        "As a check, a simulated match was also computed without the shortcuts of this appendix, with every match urn "
+        f"and every pair of skill pools. The probabilities differ by less than $10^{{{exponent}}}$ of the largest one."
     )
 
 
@@ -45,13 +66,16 @@ def coverage_table() -> str:
     """
     coverage = pd.read_csv("results/chapter5/coverage.csv")
     names = {"As assumed": "As the inference assumes", "Curves": "Constant, then curves"}
+    measures = {"inside_league": "Against the league average", "inside": "Number of red balls"}
     rows = []
-    for skill, sigma in coverage[["skill", "sigma"]].drop_duplicates().to_numpy():
+    cases = coverage[["skill", "sigma"]].drop_duplicates().to_numpy()
+    for (column, measure), (skill, sigma) in product(measures.items(), cases):
         of_case = coverage["skill"].eq(skill) & coverage["sigma"].eq(sigma)
-        inside = coverage[of_case].set_index("matches")["inside"]
+        inside = coverage[of_case].set_index("matches")[column]
         after = [f"{inside[matches]:.0%}" for matches in (1, 10, 38, 48, 76)]
-        rows.append([names[skill], str(sigma), *after])
+        rows.append([measure, names[skill], str(sigma), *after])
     header = [
+        "Skill measured as",
         "How skill changes",
         "Assumed $\\sigma$",
         "1 match",
