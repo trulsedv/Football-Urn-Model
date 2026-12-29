@@ -12,9 +12,9 @@ The parameters are fitted on the training set, and the training error keeps the 
 and 7.5). The starting distributions are fitted too, so all first matches count in the error.
 
 The starting distributions add parameters to those of section 7.7. The 20 teams of the first season share one standard
-deviation, and each team's mean is one of three values: high, mid or low. The search of section 7.8 fits which of the
-three a team gets, by moving it one value up or down at a time. The teams promoted later share one mean and one standard
-deviation of their own.
+deviation, and each team's mean is one of three values: high, mid or low. The three values are fitted, and so is which
+of them each team gets: the search of section 7.8 moves a team one value up or down at a time. The teams promoted later
+share one mean and one standard deviation of their own.
 
 The validation set is used to choose the hyperparameters and to judge changes to the model. The weight $\lambda$ is
 chosen by the same score as in the test.
@@ -63,7 +63,3 @@ The note changes three places in the current text. In section 7.9, the log score
 and Elo replaces the bookmaker odds, which also applies to chapter 8. In section 7.6, the starting distributions are
 fitted, and no first matches are left out. In M6 of the [milestone plan](milestone-plan.md), the comparison method is no
 longer open, the test set is one season, and the test gives an indication instead of a significant result.
-
-## Open
-
-One point is not decided: whether the three values of the mean are fitted or fixed by design.
