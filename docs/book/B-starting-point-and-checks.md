@@ -346,7 +346,7 @@ The tables give the numbers. A matchup is given by the red balls in the two skil
 
 ## B.6 Shots and the score
 
-This section shows how the shots in the Premier League change with the score. The leading team takes a smaller share of the shots than when the score is level. The number of shots changes less, and depends on who leads.
+This section shows how the shots in the Premier League change with the score, and what a model can gain from taking the score into account.
 
 The data is all 3,800 matches from 2014/15 to 2023/24. Understat is down, so its shots come from the archive worldfootballR_data, where these are the complete seasons. In every match, the goals among the shots, own goals included, add up to the final score.
 
@@ -377,7 +377,7 @@ The first table shows what changes when a team takes the lead. The changes are f
 
 **The leading team's shots get better**, by 0.023 to 0.031 xG. The opponent's shots get worse, by 0.002 to 0.015 xG.
 
-Not every difference has to come from the score itself. A team that has a good day both leads more often and has more and better shots. That can explain some of the rise in the leader's xG, but not the fall in its share of the shots.
+Not every difference has to come from the score itself. A team that has a good day both leads more often and has more and better shots. That cannot explain the fall in the leader's share of the shots. It can explain some of the rise in the leader's xG, but hardly all of it: the rise is about twice the difference in xG between a stronger and a weaker team when the score is level, which is 0.013.
 
 The data does not show red cards, which can change both the score and the shots.
 
@@ -390,6 +390,8 @@ The figures show the histograms of the 27 cells. The background is darker the hi
 ![xG of a home shot in the 27 cells](figures/B6-home-xg.png)
 
 ![xG of an away shot in the 27 cells](figures/B6-away-xg.png)
+
+**Conclusion.** A model can take the score into account, and this could make it better. When a team leads, its share of the shots should fall and the xG of its shots should rise. The number of shots can stay the same: it changes by 6% at most, up for some leaders and down for others. Whether such a rule improves the predictions has to be tested.
 
 <!-- table B.6 cells start -->
 **Size of the cells**

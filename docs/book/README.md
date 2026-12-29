@@ -55,7 +55,8 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
 
 ## To do: the score
 
-- [ ] **Decide on a rule for the score.** Appendix B.6 shows that the leading team takes a smaller share of the shots.
+- [ ] **Decide on a rule for the score.** When a team leads, its share of the shots should fall and the xG of its shots
+  rise, while the number of shots stays the same (appendix B.6).
 - [ ] **Go back to Understat when it is up again.** `archive.py` and the package `pyreadr` are only there to read the
   archive.
 
