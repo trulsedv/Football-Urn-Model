@@ -19,8 +19,17 @@ The test compares the urn model with two others, Elo and fixed league-wide resul
 a model's score is the log of the probability it gave to the outcome that happened. The best average score goes to the
 true probabilities, so a model cannot gain by exaggerating.
 
-The result of the test is the mean of $\Delta$, the urn model's score minus the other model's, over the $R = 380$ matches
-of the test season. Its accuracy is
+The two models are compared by the difference between their scores in each match, called $\Delta$:
+
+$$
+\Delta = \log p_\text{urn} - \log p_\text{other},
+$$
+
+where $p_\text{urn}$ and $p_\text{other}$ are the probabilities that the urn model and the other model gave to the outcome
+that happened. $\Delta$ is positive in a match where the urn model gave it the higher probability.
+
+The result of the test is the mean of $\Delta$ over the $R = 380$ matches of the test season. The accuracy of this mean
+is
 
 $$
 d = z \, \frac{s_\Delta}{\sqrt{R}},
@@ -32,7 +41,8 @@ it is below $-d$. In between, the test cannot tell the two models apart.
 
 ## Results (chapter 8)
 
-Chapter 8 reports the mean of $\Delta$, $s_\Delta$, $d$ and the conclusion, once against Elo and once against the fixed
+Chapter 8 reports the result of the test: the mean of $\Delta$, its standard deviation $s_\Delta$, the accuracy $d$ and
+the conclusion, once against Elo and once against the fixed
 rates.
 
 ## Trainability study (appendix B.2)
