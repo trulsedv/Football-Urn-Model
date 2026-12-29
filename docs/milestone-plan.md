@@ -59,6 +59,12 @@ Everything is kept as small as possible, so that the author has no more to revie
 what a reader needs to understand the model and trust its results, and the code only what the book and the library use.
 Text, results and scripts that are no longer needed are removed.
 
+The book is written as concise, proper prose, not as bullet points, and without bold words opening the paragraphs. The
+first sentence of each paragraph tells the reader what to expect, so the text can be skimmed. Explanations of the
+mathematics give every step of the argument and no more concepts than necessary. The agent revises its own text before
+it is merged, so that it is complete, consistent and free of repetition. The code follows [the coding
+preferences](../preferences.md).
+
 The rules of the model must be possible to play by hand with urns and balls. The parameter values need not be practical
 to play with, so they are chosen by how well the model fits, even when that means drawing many balls.
 
