@@ -13,19 +13,19 @@ following it or pointing to it.
 | 1 | Introduction | – | Not started |
 | 2 | A theory of football | – | Not started |
 | 3 | From theory to model | – | Not started |
-| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Verified |
-| 5 | Inference | [05-inference.md](05-inference.md) | Draft, not verified |
-| 6 | Prediction | [06-prediction.md](06-prediction.md) | Draft, not verified |
-| 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Draft, not verified |
-| 8 | Fitting to real data | [08-fitting-to-real-data.md](08-fitting-to-real-data.md) | Draft, not verified (stub: planned sections) |
+| 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Draft, to be redone to include the game state |
+| 5 | Inference | [05-inference.md](05-inference.md) | Draft |
+| 6 | Prediction | [06-prediction.md](06-prediction.md) | Draft |
+| 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Draft |
+| 8 | Fitting to real data | [08-fitting-to-real-data.md](08-fitting-to-real-data.md) | Draft (stub: planned sections) |
 | 9 | Use | – | Not started |
 | 10 | Known limitations | – | Not started |
-| A | Appendix: computation | [A-computation.md](A-computation.md) | Draft, not verified |
-| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | B.1 and B.4 verified; B.2 and B.3 are plans; B.6 not verified |
-| C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft, not verified |
+| A | Appendix: computation | [A-computation.md](A-computation.md) | Draft |
+| B | Appendix: starting point and checks on simulated data | [B-starting-point-and-checks.md](B-starting-point-and-checks.md) | Draft; B.1 and B.4 to be redone with chapter 4; B.2 and B.3 are plans |
+| C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft |
 
-Every chapter is an unverified draft until its milestone in [the milestone plan](../milestone-plan.md) is done: then
-every claim in it is backed by a figure or table that the code produced, and the status here becomes Verified.
+Every chapter is a draft until its milestone in [the milestone plan](../milestone-plan.md) is done. Then every claim in
+it is backed by a figure or table that the code produced, and the status here becomes Done.
 
 The order after chapter 4 was changed in [issue #4](https://github.com/trulsedv/football-urn-model/issues/4).
 Simulated matches cannot fit the model to real football, so the parameters are fitted to real data, and that has to
@@ -53,10 +53,10 @@ parameters (B.3). It also holds the averages of chapter 4's formulas over the ma
 - **Theory, then doing.** Chapter 7 decides how the fit works and which parameters are fixed by design; chapter 8
   only runs it, states the fixed values and reports the numbers.
 
-## To do: the score
+## To do: the game state
 
-- [ ] **Change who shoots and the xG with the score.** When a team leads, its share of the shots should fall and the
-  xG of its shots rise. The match urns and the tempo urn stay as they are (appendix B.6).
+- [ ] **Change who shoots and the xG with the game state.** The rules are in the revision of 29 December 2026 in [the
+  milestone plan](../milestone-plan.md).
 - [ ] **Go back to Understat when it is up again.** `archive.py` and the package `pyreadr` are only there to read the
   archive.
 

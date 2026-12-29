@@ -1,6 +1,6 @@
 # 6. Prediction
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> **Draft.** The claims in this chapter are not yet backed by figures or tables from the code. See the
 > status table in [README.md](README.md).
 
 This chapter shows how the skill distributions predict the next match. Inference (chapter 5) goes from matches to

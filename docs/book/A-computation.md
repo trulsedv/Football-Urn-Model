@@ -1,6 +1,6 @@
 # Appendix A. Computation
 
-> **Draft, not verified.** The claims in this chapter are not yet backed by figures or tables from the code. See the
+> **Draft.** The claims in this chapter are not yet backed by figures or tables from the code. See the
 > status table in [README.md](README.md).
 
 This appendix shows how the likelihood of chapter 5 and the predictions of chapter 6 are computed. It adds nothing to
