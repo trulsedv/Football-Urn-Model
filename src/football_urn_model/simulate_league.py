@@ -129,7 +129,8 @@ def play_schedule(
     tuple
         The schedule with home_goals, away_goals and the red balls drawn into the match urns (home_urn_red and
         away_urn_red, without the home team's extra balls), and one row per shot: game_id, match_round (the round of
-        the match, from 1), lead (the home team's goals minus the away team's before the shot), is_home, xg and is_goal.
+        the match, from 1), lead (the home team's goals minus the away team's before the shot), is_home, is_big_chance,
+        xg and is_goal.
 
     """
     red_balls = true_skill.set_index(["team", "round"])["red_balls"]
@@ -143,7 +144,6 @@ def play_schedule(
         rows.extend([game_id, shot_round, *shot] for shot_round, shot in zip(shot_rounds, match_shots, strict=True))
 
     shots = pd.DataFrame(rows, columns=["game_id", "match_round", "lead", "is_home", "is_big_chance", "xg", "is_goal"])
-    shots = shots.drop(columns="is_big_chance")
     goals = shots[shots["is_goal"]].groupby(["game_id", "is_home"]).size()
     matches = schedule.copy()
     matches[["home_urn_red", "away_urn_red"]] = urns
