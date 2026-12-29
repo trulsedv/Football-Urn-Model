@@ -76,8 +76,8 @@ The comparison should answer three questions. Do the shots per minute fall when 
 the weaker team leads? Does the leading team's share of the shots fall, and less so for a stronger team? Does the xG
 of a shot change?
 
-Two choices are open: whether the shortest segments are left out of the histograms, and whether penalties are included
-in the xG. Own goals must count in the score, but `load_season` removes them.
+All segments are used, also the shortest, and all shots, also penalties. Own goals must count in the score, but
+`load_season` removes them.
 
 ## To do: revise the documentation around the book
 
