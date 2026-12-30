@@ -24,14 +24,13 @@ from football_urn_model.mechanics import (
 )
 from football_urn_model.simulate import choose_shot_urn, fill_shot_urns, load_parameters, simulate_match, who_shoots
 from scripts.book import save_results
-from scripts.chapter5_estimates import even_belief
+from scripts.league import even_belief
 
 
 def main() -> None:
-    """Run both checks with the rough-fit parameters."""
-    s = load_parameters("rough_fit")
-    typical = [round(s["match_urn_size"] * s[skill] / s["skill_pool_size"]) for skill in ("red_min", "red_max")]
-    urns = [(typical[0], typical[1]), (typical[1], typical[0])]
+    """Run both checks with the fitted parameters."""
+    s = load_parameters("fitted")
+    urns = [(583, 601), (601, 583)]  # typical match urns of teams with 604 and 622 red balls in the skill pool
     with ProcessPoolExecutor(max_workers=6) as pool:
         rows = list(pool.map(compare_with_simulator, product(urns, (-1, 0, 1))))
     check = pd.DataFrame(rows)
@@ -58,7 +57,7 @@ def compare_with_simulator(case: tuple[tuple[int, int], int]) -> dict[str, float
 
     """
     (home_red, away_red), lead = case
-    s = load_parameters("rough_fit")
+    s = load_parameters("fitted")
     shots = 200_000
     rng = np.random.default_rng(1)
     home_size, away_size = s["match_urn_size"] + s["home_balls"], s["match_urn_size"]
@@ -159,7 +158,7 @@ def compare_with_long_way(s: dict[str, int]) -> float:
         The largest difference in the probability of any skill, for either team, as a share of the largest probability.
 
     """
-    shots = pd.DataFrame(simulate_match(s["red_max"], s["red_min"], s, np.random.default_rng(1))).assign(match=0)
+    shots = pd.DataFrame(simulate_match(622, 604, s, np.random.default_rng(1))).assign(match=0)
     belief = even_belief(s)
     tables = lookup_tables(s, belief[np.newaxis])
     home, away = update(belief, belief, match_likelihoods(s, tables, shots)[0], tables.match_urns)
@@ -192,11 +191,11 @@ def xg_evidence(s: dict[str, int]) -> pd.DataFrame:
     -------
     pd.DataFrame
         One row per xG, with times_more_probable: how many times more probable the xG is from a match urn one standard
-        deviation above the average than from one as far below. The average is that of a team between red_min and
-        red_max, and the away team's match urn is average.
+        deviation above the average than from one as far below. The average is that of a team with 613 red balls, and
+        the away team's match urn is average.
 
     """
-    red_share = (s["red_min"] + s["red_max"]) / 2 / s["skill_pool_size"]
+    red_share = 613 / s["skill_pool_size"]
     not_drawn = 1 - s["match_urn_size"] / s["skill_pool_size"]
     average = s["match_urn_size"] * red_share
     spread = np.sqrt(average * (1 - red_share) * not_drawn)

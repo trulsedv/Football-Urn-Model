@@ -12,7 +12,7 @@ The first two are for shots, and have one number for every pair of match urns. O
 
 The third table, $W$, holds the probability of every match urn for every skill pool, $W_{s j} = h(j \mid s, M_s, M_u)$ from section 4.3. It has a row for each number of red balls in the skill pool, $s$, and a column for each number in the match urn, $j$.
 
-Not every match urn is needed. Numbers of red balls that no team could draw with a probability above $10^{-9}$ are left out. Among the rest, two neighbouring numbers give nearly the same result, since everything changes smoothly from one to the next. It is therefore enough to use some of them, two thirds of a standard deviation of the draw apart, and let each count for its neighbours too. With the rough-fit parameters of appendix B.3, this means every sixth number.
+Not every match urn is needed. Numbers of red balls that no team could draw with a probability above $10^{-9}$ are left out. Among the rest, two neighbouring numbers give nearly the same result, since everything changes smoothly from one to the next. It is therefore enough to use some of them, two thirds of a standard deviation of the draw apart, and let each count for its neighbours too. With the fitted parameters of chapter 8, this means every second number.
 
 ## A.2 One match
 

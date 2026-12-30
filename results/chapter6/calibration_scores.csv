@@ -1,3 +1,5 @@
-source,mean,sem
-Estimated skill,-0.9057277496,0.002090235704
-True skill,-0.8832936061,0.002170216653
+skill,source,mean,sem
+As assumed,Estimated skill,-0.8772990541,0.002171346609
+As assumed,True skill,-0.8580391343,0.002223646741
+Curves,Estimated skill,-0.9855446932,0.001772724222
+Curves,True skill,-0.9685351932,0.001747398276
