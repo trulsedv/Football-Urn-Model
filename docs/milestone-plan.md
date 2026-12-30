@@ -42,7 +42,7 @@ The later milestones follow from this. The formulas of M3 must follow the game s
 parameters are included in M4 and M5. The game state is a fixed part of the model, so no version without it is made or
 compared.
 
-M4, M5 and M6 are also changed to follow the note on [training, validation and test](training-validation-test.md).
+M4, M5 and M6 are also changed to follow the note on training, validation and test, which is now section 7.9 of the book.
 
 The way of working is changed too, so that the project moves faster. The next section describes it.
 
@@ -224,7 +224,7 @@ simulated matches.
 - **Calibration:** for each model, every home, draw and away probability goes into a bin, and the share of those events
   that happened is compared with the bin.
 - **Comparison with fixed rates and Elo:** the mean difference in log score per match and its accuracy $d$, as defined
-  in the note on [training, validation and test](training-validation-test.md).
+  in the note on training, validation and test, which is now section 7.9 of the book.
 - **Done when:** a calibration figure shows that the calibration holds, and a table shows the mean difference, $d$ and
   the conclusion, once against fixed rates and once against Elo. Before the review this is for the validation season,
   and after it for the test season.

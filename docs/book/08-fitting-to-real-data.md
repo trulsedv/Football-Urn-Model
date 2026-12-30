@@ -1,5 +1,7 @@
 # 8. Fitting to real data
 
+> **Done.** The last section compares the models on the validation season. The final test is made after the author's review. See the status table in [README.md](README.md).
+
 This chapter fits the model to the Premier League with the method of chapter 7. It first describes the data, then the fit, then how well the fitted model matches real matches, and last how well it predicts results.
 
 ## 8.1 The data
@@ -10,9 +12,9 @@ Understat itself is down, so the shots come from copies made by others. The trai
 
 The copies are good. Three things were checked, and the table shows the results:
 
-- *The copies agree.* Both have the seasons from 2017/18 and the first half of 2024/25. Every shot and own goal in those matches has the same minute, team, outcome and xG in both.
-- *No goals are missing.* In every match, the goals among the shots, own goals included, add up to the final score.
-- *The xG means nearly the same in every season.* A penalty always has an xG of 0.761. Other shots are compared with the average xG of shots with the same distance, angle, body part and situation in all the seasons. A value of 1.05 means that a season's shots were given 5% more xG than the same kinds of shot usually get.
+- The copies agree. Both have the seasons from 2017/18 and the first half of 2024/25. Every shot and own goal in those matches has the same minute, team, outcome and xG in both.
+- No goals are missing. In every match, the goals among the shots, own goals included, add up to the final score.
+- The xG means nearly the same in every season. A penalty always has an xG of 0.761. Other shots are compared with the average xG of shots with the same distance, angle, body part and situation in all the seasons. A value of 1.05 means that a season's shots were given 5% more xG than the same kinds of shot usually get.
 
 <!-- table 8.1 start -->
 **The seasons, and the checks of their data**
@@ -86,10 +88,10 @@ The best searches agree on nearly every ball. The other seventeen stopped betwee
 
 Some of the values can be read as facts about football:
 
-- *Home advantage* is 10 extra red balls in a match urn of 1168. The home team's match urn also holds about 520 red balls from its skill pool, so this makes it nearly 2% redder.
-- *A lead* makes a big chance more probable. The team in the lead gets one from 20% of its shots, and other teams from 12%.
-- *Skill* changes by about 1.4 red balls from one match to the next, which adds up to about 8 over a season. That is a lot compared with the differences between the teams: the starting belief for the first season has a standard deviation of 11 red balls.
-- *Promoted teams* start 6 red balls below the average of the first season's teams.
+- Home advantage is 10 extra red balls in a match urn of 1168. The home team's match urn also holds about 520 red balls from its skill pool, so this makes it nearly 2% redder.
+- A lead makes a big chance more probable. The team in the lead gets one from 20% of its shots, and other teams from 12%.
+- Skill changes by about 1.4 red balls from one match to the next, which adds up to about 8 over a season. That is a lot compared with the differences between the teams: the starting belief for the first season has a standard deviation of 11 red balls.
+- Promoted teams start 6 red balls below the average of the first season's teams.
 
 The rules of chapter 4 were not changed. A few parameters were fixed beforehand, for the reasons in section 7.7. All the values are in `parameters/fitted.json`.
 
@@ -134,10 +136,10 @@ The averages fit well. The home team's share of the shots follows the strength o
 
 There are four clear differences:
 
-- *The number of shots varies too little.* Its standard deviation is 5.0 in the model and about 5.8 in the Premier League. Every match has the same tempo urn, so the model has no open or closed matches.
-- *The share of the shots varies too much.* Its standard deviation is 0.16 on average, against 0.145. This is worse than in the rough fit. The xG asks for match urns that differ more from match to match than the shots do, and the fit is a compromise between the two.
-- *Matches between two weak teams get too good chances.* In the model, the xG depends on the difference between the teams and hardly on how good both are. In the Premier League, shots are worse when both teams are weak and better when both are strong. Because of this, a home team that is the weaker of two weak teams scores 1.0 goals per match, and the model gives it 1.3.
-- *The number of goals varies too much.* This follows partly from the last two.
+- The number of shots varies too little. Its standard deviation is 5.0 in the model and about 5.8 in the Premier League. Every match has the same tempo urn, so the model has no open or closed matches.
+- The share of the shots varies too much. Its standard deviation is 0.16 on average, against 0.145. This is worse than in the rough fit. The xG asks for match urns that differ more from match to match than the shots do, and the fit is a compromise between the two.
+- Matches between two weak teams get too good chances. In the model, the xG depends on the difference between the teams and hardly on how good both are. In the Premier League, shots are worse when both teams are weak and better when both are strong. Because of this, a home team that is the weaker of two weak teams scores 1.0 goals per match, and the model gives it 1.3.
+- The number of goals varies too much. This follows partly from the last two.
 
 The spread of xG over the shots is roughly right, but has a hole. The model never gives an xG between 0.20 and 0.29, which 1.7% of the real shots have. Ordinary chances stop below it and big chances start above it.
 

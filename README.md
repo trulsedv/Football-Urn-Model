@@ -1,10 +1,8 @@
 # Football Urn Model
 
-**This project is a work in progress.**
+A model of football matches, played by drawing red and white balls from urns. A team's skill is the number of red balls in its pool. The model finds out how good the teams are from the shots of real matches and their xG, and gives the probability of a home win, a draw and an away win in the next match.
 
-A probabilistic "urn" model of football matches. Each team's skill is a number of red balls in a pool; drawing red balls will create shots with xG and goals. This project designs and calibrates the model so that simulated seasons look like real Premier League seasons.
-
-The book in [`docs/book/`](docs/book/README.md) describes the model, the inference and the fit to real data.
+The book in [`docs/book/`](docs/book/README.md) describes the model, how skill is inferred, the fit to the Premier League and how well the results are predicted. The final test on the season 2025/26 is not made yet.
 
 ## How to play
 
