@@ -6,6 +6,7 @@ Each file holds one set of parameter values, read with `load_parameters()` in `s
 | --- | --- | --- |
 | `example.json` | Example values, chosen by hand before any fit | Chapter 4 and the app |
 | `rough_fit.json` | Matched roughly to the training seasons, 2014/15 to 2023/24 (appendix B.3) | Written by `scripts/chapter4_rough_fit.py` |
+| `fitted.json` | Fitted to the training seasons (section 8.2) | Written by `scripts/chapter8_premier_league.py` |
 
 The book's symbol for each name (section 4.2):
 
@@ -29,3 +30,6 @@ The book's symbol for each name (section 4.2):
 | `ordinary_urn_red` | $x_o$ |
 | `big_chance_urn_size` | $X_b$ |
 | `big_chance_urn_red` | $x_b$ |
+| `drift` | $\sigma$, in hundred-thousandths |
+| `first_mean`, `first_sd` | $\mu_1$, $\tau_1$ |
+| `promoted_mean`, `promoted_sd` | $\mu_2$, $\tau_2$ |
