@@ -68,7 +68,7 @@ def numbered_search(number: int, start: dict[str, int], observed: Observations) 
         The result of `search`, with the number of the search and of each move.
 
     """
-    path = search(start, observed, xg_weight=1)
+    path = search(start, observed, xg_weight=0.3)
     return path.assign(search=number, move=path.index)
 
 

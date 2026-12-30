@@ -14,7 +14,7 @@ The skills of the teams are not parameters of the fit. They come out of the infe
 
 Each match is predicted from the beliefs about the two teams just before it, so every prediction uses earlier matches only. Going through the matches in the order they were played, the inference widens the beliefs by the drift (section 5.7), predicts the match (chapter 6), and then updates the beliefs with what happened (section 5.6).
 
-Two things are predicted: the number of shots of each team (section 6.2), and the xG of each shot, given the team that takes it and the game state (section 6.3). Goals and results are left out of the error. They hold much more luck than shots and xG, and they are needed later, to choose between fits and to test the final model (section 7.9).
+Three things are predicted: the number of shots in the match (section 4.4), how many of them the home team takes (section 6.2), and the xG of each shot, given the team that takes it and the game state (section 6.3). Goals and results are left out of the error. They hold much more luck than shots and xG, and they are needed later, to choose between fits and to test the final model (section 7.9).
 
 The shots of a match share the same match urns, but each shot is still compared with the prediction on its own. The error only asks how well each of them was foreseen.
 
@@ -46,13 +46,15 @@ which is smallest when $F_b = p$. Second, a near miss costs less than a far miss
 
 ## 7.5 The error
 
-The error of a match adds up the scores of the two numbers of shots and of the xG of the $N$ shots:
+The error of a match adds up the scores of the number of shots $N$, of the number of home shots $N_H$ when $N$ is known, and of the xG of the $N$ shots:
 
 $$
-E_{\text{match}} = \mathrm{RPS}(N_H) + \mathrm{RPS}(N_A) + \lambda \sum_{i=1}^{N} \mathrm{RPS}(v_i)
+E_{\text{match}} = \mathrm{RPS}(N) + \mathrm{RPS}(N_H \mid N) + \lambda \sum_{i=1}^{N} \mathrm{RPS}(v_i)
 $$
 
 The error of the fit, $E$, is the sum over all the matches in the training seasons.
+
+It would seem simpler to score the home and the away shots separately, but that lets one weakness of the model harm another part of it. The number of shots in real matches varies more than the tempo urn can give (appendix B.3). If the two teams' shots were scored separately, the fit could make up for this by letting the share of shots vary too much. When $N$ is known, only the share is left to explain.
 
 The weight $\lambda$ sets how much the xG counts against the number of shots. The error cannot choose it, since the error itself depends on it. Such a setting is called a *hyperparameter*, and section 7.9 shows how it is chosen.
 
@@ -83,7 +85,7 @@ Seventeen parameters are fitted: twelve ball counts of the rules in section 4.2,
 
 The number of rounds would grow without limit in a fit. With $p_t$ as the red share of the tempo urn, the number of shots has mean $n p_t$ and variance $n p_t (1 - p_t)$. For a given mean, the variance grows with $n$ and approaches the mean. The number of shots in real matches varies more than that, so a fit would always ask for more rounds. With 900 rounds, there is almost nothing left to gain.
 
-The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by drawing fewer balls. Appendix B.4 shows that ten seasons leave $\mu_1$ uncertain by about 175 red balls, which is more than twice the distance between the best and the worst team. It is therefore fixed at the middle of the rough fit, and all other skills are measured from there.
+The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by drawing fewer balls. Appendix B.4 shows that ten seasons leave $\mu_1$ uncertain by about 185 red balls, which is more than twice the distance between the best and the worst team. It is therefore fixed at the middle of the rough fit, and all other skills are measured from there.
 
 ## 7.8 The search
 
@@ -111,7 +113,7 @@ The search can end in a place that is only the lowest nearby. The reason is the 
 
 The seasons are split in three, in the order they were played. The last season is the *test season*, the one before it is the *validation season*, and all the earlier ones are the *training seasons*. The parameters are fitted on the training seasons only. The inference then runs on through the other two with these parameters, so the beliefs about the teams are always up to date.
 
-The validation season chooses $\lambda$ and judges changes to the model, because the training error cannot do so. The test season is used once, at the end.
+The validation season chooses $\lambda$ and judges changes to the model, because the training error cannot do so. One season cannot tell similar models apart, though. Among the values of $\lambda$ that it cannot tell from its best one, the choice is therefore the one that predicts the results of the training seasons best. These results are not part of the error, so the fit has not seen them. The test season is used once, at the end.
 
 Validation and test use the results of the matches. Each match is predicted as a home win, a draw or an away win (section 6.4), and the score is the log of the probability given to what happened. Here nothing is close to impossible, so the log is safe, and it also has the property that the best expected score goes to the true probabilities.
 

@@ -427,7 +427,7 @@ In the rough fit, the xG of an ordinary chance moves in steps of 1/97, or 0.010,
 
 ## B.4 What the fit can recover
 
-This section tests the fitting method of chapter 7 on matches where the right answer is known. A computer played ten seasons by the rules of chapter 4, as many as the training seasons have. The three weakest teams were replaced after each season. The true parameters are the rough fit of B.3, with $\sigma = 0.001$ and starting beliefs that give the teams about the same range of skill as in the Premier League. As section 7.3 assumes, the xG of each shot was moved a random distance from the urn's value, within the triangle. The weight is $\lambda = 1$.
+This section tests the fitting method of chapter 7 on matches where the right answer is known. A computer played ten seasons by the rules of chapter 4, as many as the training seasons have. The three weakest teams were replaced after each season. The true parameters are the rough fit of B.3, with $\sigma = 0.001$ and starting beliefs that give the teams about the same range of skill as in the Premier League. As section 7.3 assumes, the xG of each shot was moved a random distance from the urn's value, within the triangle. The weight is $\lambda = 0.3$, the value that chapter 8 ends up with.
 
 ### The parameters
 
@@ -440,38 +440,38 @@ The table compares the results with the truth. The standard error shows how much
 <!-- table B.4 parameters start -->
 **True and fitted parameters in ten simulated seasons**
 
-| Parameter | True | Standard error | The 4 best searches | All 20 searches |
+| Parameter | True | Standard error | The 2 best searches | All 20 searches |
 | --- | ---: | ---: | --- | --- |
-| $m_t$ | 254 | 0.838 | 254 to 254 | 254 to 254 |
-| $M_u$ | 781 | 41.5 | 695 to 722 | 421 to 934 |
-| $x_H$ | 12 | 0.822 | 11 to 11 | 10 to 13 |
-| $K_s$ | 131 | 15 | 96 to 109 | 48 to 175 |
-| $K_L$ | 5 | 1.45 | 2 to 3 | 2 to 5 |
-| $m_c$ | 106 | 1.21 | 105 to 106 | 92 to 120 |
-| $x_L$ | 69 | 3.31 | 69 to 69 | 66 to 75 |
-| $K_a$ | 43 | 0.367 | 43 to 44 | 20 to 91 |
-| $K_d$ | 40 | 0.385 | 40 to 41 | 18 to 85 |
-| $X_o$ | 97 | 0.171 | 97 to 97 | 65 to 164 |
-| $x_o$ | 3 | 0.00667 | 3 to 3 | 2 to 5 |
-| $X_b$ | 21 | 0.0947 | 21 to 21 | 15 to 33 |
-| $x_b$ | 8 | 0.043 | 8 to 8 | 6 to 15 |
-| $\sigma$ | 0.00100 | 0.00011 | 0.00095 to 0.00098 | 0.00069 to 0.00144 |
-| $\tau_1$ | 20 | 4.33 | 19 to 20 | 13 to 29 |
-| $\mu_2$ | 648 | 4.88 | 646 to 646 | 630 to 657 |
-| $\tau_2$ | 12 | 2.64 | 12 to 13 | 9 to 19 |
+| $m_t$ | 254 | 0.823 | 255 to 255 | 255 to 255 |
+| $M_u$ | 781 | 39.8 | 707 to 707 | 425 to 1096 |
+| $x_H$ | 12 | 0.789 | 11 to 11 | 10 to 11 |
+| $K_s$ | 131 | 14.6 | 106 to 107 | 48 to 289 |
+| $K_L$ | 5 | 1.4 | 3 to 3 | 2 to 5 |
+| $m_c$ | 106 | 1.22 | 106 to 106 | 101 to 111 |
+| $x_L$ | 69 | 3.33 | 69 to 69 | 68 to 70 |
+| $K_a$ | 43 | 0.391 | 43 to 43 | 21 to 124 |
+| $K_d$ | 40 | 0.409 | 40 to 40 | 19 to 119 |
+| $X_o$ | 97 | 0.186 | 97 to 97 | 66 to 164 |
+| $x_o$ | 3 | 0.00741 | 3 to 3 | 2 to 5 |
+| $X_b$ | 21 | 0.0984 | 21 to 21 | 17 to 34 |
+| $x_b$ | 8 | 0.0459 | 8 to 8 | 6 to 14 |
+| $\sigma$ | 0.00100 | 0.00011 | 0.00100 to 0.00100 | 0.00058 to 0.00149 |
+| $\tau_1$ | 20 | 4.11 | 19 to 19 | 11 to 28 |
+| $\mu_2$ | 648 | 4.75 | 645 to 649 | 637 to 656 |
+| $\tau_2$ | 12 | 2.66 | 12 to 12 | 7 to 17 |
 <!-- table B.4 parameters end -->
 
-The best searches find the truth. Four of the twenty ended at the lowest error. All four have the right shot urns, and draws for xG that are at most one ball off. Their error is 122,138, slightly less than the 122,154 of the true parameters, as it should be: the best fit to a set of matches always fits them a little better than the truth does.
+The best searches find the truth. Two of the twenty ended within 1 of the lowest error. Both have the right shot urns and the right draws for xG. Their error is 49,281, slightly less than the 49,287 of the true parameters, as it should be: the best fit to a set of matches always fits them a little better than the truth does.
 
-The other sixteen stopped in the valleys that section 7.8 describes. Most of them have the wrong number of red balls in the shot urns to begin with, and draws that are too large or too small to match. Their errors are all higher, but one of them by only 17. A single search can therefore not be trusted, and many are needed.
+The other eighteen stopped in the valleys that section 7.8 describes. Most of them have the wrong number of red balls in the shot urns to begin with, and draws that are too large or too small to match. Their errors are higher, but not always by much. One search ended with $x_o = 4$ instead of 3, and with draws almost twice as large as the true ones, only 6 above the lowest error. That is even slightly less than the error of the true parameters. A single search can therefore not be trusted, and even with many, ten seasons can only just tell the right valley from the next one. The predictions suffer little from this, because the valleys are places where different numbers of balls do nearly the same thing.
 
-The numbers $M_u$, $K_s$ and $K_L$ are the least certain. They are all about two standard errors too low in the best searches, and they are off together, because they do nearly the same thing. A smaller match urn gives more form on the day, which makes the stronger team's advantage less certain. So does deciding who shoots with fewer balls. The fit therefore says more about the three together than about each of them.
+The numbers $M_u$, $K_s$ and $K_L$ are the least certain. They are all between one and two standard errors too low in the best searches, and they are off together, because they do nearly the same thing. A smaller match urn gives more form on the day, which makes the stronger team's advantage less certain. So does deciding who shoots with fewer balls. The fit therefore says more about the three together than about each of them.
 
 The next figure shows how the error rises when one parameter is moved away from the truth and the others stay. Every curve has its lowest point close to the true value, so there is something in the data that holds each parameter in place.
 
 ![The rise of the error when one parameter is moved](figures/B4-slices.png)
 
-The level of the league, $\mu_1$, is the exception. If it is fitted with the others, its standard error is 176 red balls, and that of $\mu_2$ grows from 5 to 174. The draws $K_a$ and $K_d$ also become several times less certain. This is why $\mu_1$ is fixed in section 7.7.
+The level of the league, $\mu_1$, is the exception. If it is fitted with the others, its standard error is 185 red balls, and that of $\mu_2$ grows from 5 to 184. The draws $K_a$ and $K_d$ also become several times less certain. This is why $\mu_1$ is fixed in section 7.7.
 
 ### What one season can tell apart
 

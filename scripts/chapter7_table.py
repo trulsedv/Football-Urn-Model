@@ -72,7 +72,9 @@ def as_text(name: str, value: float) -> str:
         The text.
 
     """
-    return f"{value / 100_000:.5f}" if name == "drift" else f"{value:.3g}"
+    if name == "drift":
+        return f"{value / 100_000:.5f}"
+    return f"{value:.0f}" if value == round(value) else f"{value:.3g}"
 
 
 def last_moves(searches: pd.DataFrame) -> pd.DataFrame:

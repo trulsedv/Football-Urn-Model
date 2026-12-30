@@ -35,20 +35,26 @@ C_{i+1}(d, y) = {} & \big(q_{g(d)} - a_{g(d)}\big) C_i(d, y - 1) + a_{g(d-1)} \t
 \end{aligned}
 $$
 
-where $g(d)$ is the game state when the home team is $d$ goals ahead. If the match has $N = i$ shots and the home team took $y$ of them, the away team took $i - y$. The probabilities of $y$ home shots and of $y$ away shots are therefore
+where $g(d)$ is the game state when the home team is $d$ goals ahead. Adding up over the goal differences gives the probability of $y$ home shots in a match with $i$ shots:
+
+$$
+P(N_H = y \mid N = i, j, k) = \sum_d C_i(d, y)
+$$
+
+The away team takes the other $i - y$ shots. Weighting by the probability of each number of shots in the match gives the number of shots of each team:
 
 $$
 P(N_H = y \mid j, k) = \sum_i P(N = i) \sum_d C_i(d, y), \qquad
 P(N_A = y \mid j, k) = \sum_i P(N = i) \sum_d C_i(d, i - y)
 $$
 
-Before the match, they are averaged over the match urns:
+Before the match, all of these are averaged over the match urns, for example
 
 $$
-P(N_H = y) = \sum_{j, k} \omega(j, k) \thinspace P(N_H = y \mid j, k)
+P(N_H = y \mid N = i) = \sum_{j, k} \omega(j, k) \thinspace P(N_H = y \mid N = i, j, k)
 $$
 
-and the same for $N_A$.
+The same weights can be used when the number of shots is given, because the number of shots says nothing about the match urns.
 
 ## 6.3 The xG of a shot
 
