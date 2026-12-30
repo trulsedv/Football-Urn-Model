@@ -32,9 +32,9 @@ def main() -> None:
     appendix = "docs/book/B-data-and-checks.md"
     write_between_markers([inference_table(), confidence_sentence()], appendix, "table B.6")
     write_between_markers([tempo_pool_table()], appendix, "table B.7 tempo pool")
-    write_between_markers([gap_rule_table()], appendix, "table B.7 gap rule")
     sources = {"premier_league": "Premier League, with two standard errors to each side", "fitted": "Fitted model"}
     draw_figure(groups, sources, "8-premier-league")
+    draw_xg_evidence()
     draw_calibration()
 
 
@@ -356,27 +356,30 @@ def tempo_pool_table() -> str:
     return f"{table}\n\nIn the Premier League, the second column is {pools['real_shots_spread'].iloc[0]:.1f}."
 
 
-def gap_rule_table() -> str:
-    """Lay out how well the results are predicted with other weights in the rule of section 5.5.
-
-    Returns
-    -------
-    str
-        The table as Markdown.
-
-    """
-    chosen = pd.read_csv("results/chapter8/gap_rule.csv").query("xg_weight == @best_weight()")
-    by_season = chosen.set_index(["seasons", "gap_weight"])
-    names = {1: "1", 0.1: "1/10", 0.01: "1/100", 0.001: "1/1000", 1e-6: "1/1,000,000", 0: "0, no rule"}
-    rows = []
-    for weight, name in names.items():
-        cells = []
-        for seasons in ("Training", "Validation"):
-            score, gain, accuracy = by_season.loc[(seasons, weight), ["score", "gain", "accuracy"]]
-            cells += [f"{score:.4f}", f"{gain:.4f} ± {accuracy:.4f}" if gain else ""]
-        rows.append([name, *cells])
-    header = ["Weight", "Score, training", "Gain, training", "Score, validation", "Gain, validation"]
-    return markdown_table("Other weights in the rule for the gap", header, rows)
+def draw_xg_evidence() -> None:
+    """Draw how much stronger the shooting team is than its opponent, for shots with a low and a high xG."""
+    evidence = pd.read_csv("results/chapter8/xg_evidence.csv")
+    real, model = evidence[evidence["source"].eq("real")], evidence[evidence["source"].eq("model")]
+    dots = go.Scatter(
+        x=real["xg"],
+        y=real["stronger"],
+        error_y={"array": 2 * real["standard_error"], "thickness": 1.5, "width": 0},
+        mode="markers",
+        marker={"color": "#257de0", "size": 8},
+        name="Premier League, with two standard errors to each side",
+    )
+    line = go.Scatter(
+        x=model["xg"],
+        y=model["stronger"],
+        mode="lines+markers",
+        line={"color": "#ee7130", "width": 2},
+        marker={"symbol": "diamond", "size": 8},
+        name="Fitted model",
+    )
+    figure = go.Figure([dots, line])
+    figure.update_xaxes(title_text="xG of the shot", range=[0, 0.9])
+    figure.update_yaxes(title_text="How much stronger the shooting team is,<br>in points per match", tickformat="+.2f")
+    save_figure(figure, "8-xg-evidence", height=500)
 
 
 def draw_calibration() -> None:

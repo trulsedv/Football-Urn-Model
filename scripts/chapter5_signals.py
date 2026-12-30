@@ -65,7 +65,7 @@ def estimate_from_shots(matches: pd.DataFrame, shots: pd.DataFrame, s: dict[str,
     belief = even_belief(s)
     tables = lookup_tables(s, belief[np.newaxis])
     likelihoods = match_likelihoods(s, tables, shots.rename(columns={"game_id": "match"}))
-    return estimate_skill(matches, likelihoods, tables, belief, 0.002).drop(columns="urn_red")
+    return estimate_skill(matches, likelihoods, tables, belief, 0.001).drop(columns="urn_red")
 
 
 def points_of_two_levels(s: dict[str, int]) -> pd.DataFrame:

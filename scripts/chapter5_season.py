@@ -26,7 +26,7 @@ def main() -> None:
         played = list(pool.map(play_seasons, range(100)))
     estimates = pd.concat(played, ignore_index=True)
 
-    in_figure = estimates["time"].eq(0) & estimates["skill"].eq("Curves") & estimates["sigma"].eq(0.002)
+    in_figure = estimates["time"].eq(0) & estimates["skill"].eq("Curves") & estimates["sigma"].eq(0.001)
     save_results(estimates[in_figure], "season", chapter=5)
 
     save_results(coverage(estimates), "coverage", chapter=5)
@@ -78,8 +78,8 @@ def play_seasons(time: int) -> pd.DataFrame:
     schedule = round_robin(teams, 2)
     rounds = schedule["round"].max() + 1
     cases = [
-        ("Curves", constant_then_curves(teams, rounds // 2, s, rng), [0.001, 0.002, 0.003]),
-        ("As assumed", skill_as_assumed(teams, rounds, even_belief(s), 0.002, rng), [0.002]),
+        ("Curves", constant_then_curves(teams, rounds // 2, s, rng), [0.0005, 0.001, 0.0015]),
+        ("As assumed", skill_as_assumed(teams, rounds, even_belief(s), 0.001, rng), [0.001]),
     ]
     results = []
     for skill, true_skill, sigmas in cases:

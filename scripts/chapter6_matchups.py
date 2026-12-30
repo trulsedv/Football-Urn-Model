@@ -13,7 +13,15 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.inference import lookup_tables
-from football_urn_model.prediction import average, count_table, match_urn_pairs, mean_xg, result_table, surplus_of_shots
+from football_urn_model.mechanics import xg_probabilities
+from football_urn_model.prediction import (
+    average,
+    big_chance_shares,
+    count_table,
+    match_urn_pairs,
+    mean_xg,
+    result_table,
+)
 from football_urn_model.simulate import load_parameters
 from scripts.book import save_results
 
@@ -65,7 +73,7 @@ def predict(skills: tuple[int, int], s: dict[str, int]) -> dict[str, float]:
     pairs = match_urn_pairs(beliefs[np.newaxis], tables)
 
     counts = average(pairs, count_table(s, tables))[0]
-    xg = mean_xg(s, surplus_of_shots(s, pairs, tables))[0]
+    xg = mean_xg(s, big_chance_shares(s, pairs, tables))[0]
     result = average(pairs, result_table(s, tables))[0]
     number = np.arange(counts.shape[1])
     means = counts @ number
@@ -170,14 +178,11 @@ def play_shot(
     shooter = drawn.argmax(axis=1)
 
     match = np.arange(len(urns))
-    extra_red = s["lead_extra_red"] * leads[match, shooter]
-    is_big = rng.integers(s["chance_urn_size"] + extra_red) < s["chance_urn_red"] + extra_red
+    defender_draws = s["defender_draws"] - s["lead_fewer_defender_draws"] * leads[match, shooter]
     drawn_for = rng.hypergeometric(urns[match, shooter], white[match, shooter], s["attacker_draws"])
-    drawn_against = rng.hypergeometric(urns[match, 1 - shooter], white[match, 1 - shooter], s["defender_draws"])
-    urn_size = np.where(is_big, s["big_chance_urn_size"], s["ordinary_urn_size"])
-    first_red = np.where(is_big, s["big_chance_urn_red"], s["ordinary_urn_red"])
-    urn_red = np.minimum(first_red + np.maximum(drawn_for - drawn_against, 0), urn_size - 1)
-    return shooter, urn_red / urn_size
+    drawn_against = rng.hypergeometric(urns[match, 1 - shooter], white[match, 1 - shooter], defender_draws)
+    ordinary, big = (rng.choice(np.arange(1, len(p) + 1), len(urns), p=p) for p in xg_probabilities(s))
+    return shooter, np.where(drawn_for > drawn_against, big, ordinary) / s["shot_urn_size"]
 
 
 if __name__ == "__main__":

@@ -26,9 +26,8 @@ from football_urn_model.mechanics import (
     goal_probabilities,
     home_shot_probability,
     hypergeometric,
-    surplus_probability,
     xg_moments,
-    xg_of_surplus,
+    xg_probabilities,
 )
 from scripts.book import save_results
 from scripts.chapter4_formulas import average_over_match_urns, example_matchups, matchup_rows, moments_given_match_urns
@@ -104,7 +103,7 @@ def starting_parameters(mean_shots: float, who_shoots_draws: int, red_share: flo
         "rounds": rounds,
         "tempo_urn_size": tempo_urn,
         "tempo_urn_red": round(mean_shots * tempo_urn / rounds),
-        "chance_urn_size": 1000,
+        "shot_urn_size": 100,
         # From here on, the values are searched.
         "red_min": average_red - 50,
         "red_max": average_red + 50,
@@ -112,14 +111,11 @@ def starting_parameters(mean_shots: float, who_shoots_draws: int, red_share: flo
         "home_balls": 4,
         "who_shoots_draws": who_shoots_draws,
         "lead_fewer_draws": 1,
-        "chance_urn_red": 150,
-        "lead_extra_red": 40,
         "attacker_draws": 30,
-        "defender_draws": 26,
-        "ordinary_urn_size": 94,
-        "ordinary_urn_red": 2,
-        "big_chance_urn_size": 21,
-        "big_chance_urn_red": 6,
+        "defender_draws": 38,
+        "lead_fewer_defender_draws": 2,
+        "ordinary_urn_white": 45,
+        "big_chance_urn_white": 4,
     }
 
 
@@ -211,8 +207,7 @@ def single_steps(s: dict[str, int]) -> list[dict[str, int]]:
         {"match_urn_size": 10, "home_balls": 1},
         {"who_shoots_draws": 5, "lead_fewer_draws": 1},
         {"attacker_draws": 1, "defender_draws": 1},
-        {"ordinary_urn_size": 30, "ordinary_urn_red": 1},
-        {"big_chance_urn_size": 1, "big_chance_urn_red": 1},
+        {"attacker_draws": 5, "defender_draws": 6},
     ]
     sizes = [1, -1, 3, -3]
     return [
@@ -236,14 +231,11 @@ def searched_parameters() -> list[str]:
         "home_balls",
         "who_shoots_draws",
         "lead_fewer_draws",
-        "chance_urn_red",
-        "lead_extra_red",
         "attacker_draws",
         "defender_draws",
-        "ordinary_urn_size",
-        "ordinary_urn_red",
-        "big_chance_urn_size",
-        "big_chance_urn_red",
+        "lead_fewer_defender_draws",
+        "ordinary_urn_white",
+        "big_chance_urn_white",
     ]
 
 
@@ -262,7 +254,7 @@ def is_allowed(s: dict[str, int]) -> bool:
 
     """
     largest_draw = max(s["who_shoots_draws"], s["attacker_draws"], s["defender_draws"])
-    may_be_zero = {"home_balls", "lead_fewer_draws", "lead_extra_red"}
+    may_be_zero = {"home_balls", "lead_fewer_draws", "lead_fewer_defender_draws"}
     return (
         min(value for name, value in s.items() if name not in may_be_zero) >= 1
         and min(s[name] for name in may_be_zero) >= 0
@@ -270,11 +262,9 @@ def is_allowed(s: dict[str, int]) -> bool:
         and s["match_urn_size"] <= s["skill_pool_size"]
         and largest_draw <= s["match_urn_size"]
         and s["lead_fewer_draws"] < s["who_shoots_draws"]
-        and s["chance_urn_red"] < s["chance_urn_size"]
-        and s["ordinary_urn_red"] < s["ordinary_urn_size"]
-        and s["big_chance_urn_red"] < s["big_chance_urn_size"]
-        # The big chance's shot urn has the larger share of red balls.
-        and s["ordinary_urn_red"] * s["big_chance_urn_size"] < s["big_chance_urn_red"] * s["ordinary_urn_size"]
+        and s["lead_fewer_defender_draws"] < s["defender_draws"]
+        and s["big_chance_urn_white"] > 1
+        and s["big_chance_urn_white"] < s["ordinary_urn_white"]
     )
 
 
@@ -528,15 +518,11 @@ def model_xg_shares(
         The share of the shots with each xG, in whole hundredths from 0 to 1.
 
     """
-    shares = np.zeros(101)
-    for shots, surplus, leading in zip((home_shots, away_shots), surplus_probability(s, urns), (1, -1), strict=True):
-        for state in (0, 1, -1):
-            of_surplus = np.tensordot(surplus, shots[state], axes=2)
-            big = big_chance_probability(s, leads=state == leading)
-            for kind, share in (("ordinary", 1 - big), ("big_chance", big)):
-                hundredths = (100 * xg_of_surplus(s, kind)).round().astype(int)
-                np.add.at(shares, hundredths, share * of_surplus)
-    return shares / shares.sum()
+    of_home, of_away = big_chance_probability(s, urns)
+    big_chances = (home_shots * of_home[[0, 1, 0]]).sum() + (away_shots * of_away[[0, 0, 1]]).sum()
+    big = big_chances / (home_shots.sum() + away_shots.sum())
+    of_ordinary, of_big = xg_probabilities(s)
+    return np.pad((1 - big) * of_ordinary + big * of_big, 1)
 
 
 def fitted_column(s: dict[str, int], urns: np.ndarray, weights: np.ndarray) -> pd.DataFrame:
