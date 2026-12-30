@@ -1,20 +1,10 @@
 # Plan: a repo with only what is worth reviewing
 
-A file stays only if you should review it now, if you should review it later, or if a command makes it. The rules of the model and the fitted parameters do not change. Each step is one pull request. This file replaces `docs/milestone-plan.md` and is deleted when the last step is done.
+A file stays only if you should review it now, if you should review it later, or if a command makes it. The rules of the model and the fitted parameters do not change. Each step is one pull request. This file replaces the earlier milestone plan and is deleted when the last step is done.
 
 My estimate is that the scripts shrink from 6,100 lines to about 3,500, the book from 32,000 words to about 27,000, and the figures from 18 to about 11.
 
-## 1. Fix errors, and add a licence
-- 7.9 says that the test season has had no part in any choice. That is not quite true. The first analyses, in October 2026, used 2025/26, and they shaped the first rules. Everything chosen from data has since been chosen again with the training seasons only. The book must say this.
-- Delete `docs/milestone-plan.md`. It describes old rules and says that it wins over the book.
-- 8.3: move the paragraph about the tempo pool back to the differences it is about.
-- 8.2: home advantage gives 0.7% more red balls, but the red share only rises 0.4%.
-- `simulate.py`: rewrite three functions so that the three ruff ignore comments can go.
-- App: remove the words "h-marked red", which the book never uses.
-- Licence: MIT for the code and CC BY 4.0 for the book. Both require that you are named when the code or the text is reused.
-- `CITATION.cff`: asks people to cite you if they use the idea. A licence can't require that, since copyright covers code and text but not ideas.
-- Delete 31 branches. Every commit in them is in main.
-- Delete the October files in `output/`: figures and tables from the first analyses, all but one made by code that is still in the git history. The exception, `shot_chapter_shape.html`, compares the shape of the real shot numbers in three groups of matches. This also covers the database from `uv run simulate-league`.
+## 1. Fix errors, and add a licence: done
 
 ## 2. Remove what is not needed
 What stays, because you use it:

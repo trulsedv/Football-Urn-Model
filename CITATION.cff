@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use the urn model of football, or the idea behind it, please cite it as below."
+type: software
+title: "The urn model of football"
+abstract: "A model of football matches where every random step is a draw of balls from urns, and skill is the number of red balls in a team's pool."
+authors:
+  - given-names: "Truls Edvardsen"
+    family-names: "Aarønes"
+date-released: "2026-12-30"
+repository-code: "https://github.com/trulsedv/Football-Urn-Model"
+license: MIT
