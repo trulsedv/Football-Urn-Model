@@ -1,7 +1,5 @@
 # Appendix B. Data and checks
 
-> **Done.** See the status table in [README.md](README.md).
-
 This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and simulated matches are compared through (B.1). Then come the real shots by game state, which are the reason for the rules about the team in the lead (B.2). B.3 and B.4 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.5 lists the choices that were made by hand, and B.6 describes places where the fitted model does not fit reality and the cause is not known.
 
 ## B.1 The formulas over the match urns
@@ -227,7 +225,7 @@ The best search ends close to the truth in every parameter. Its error is 322,325
 
 A single search is not to be trusted. Eighteen of the twenty came near the truth, but only the best one beat the true parameters. The others stopped between 64 and 564 above it, in places that are only the lowest nearby (section 7.8). That is often more than what luck in the matches amounts to, so the search must be run from many places and the best end point used.
 
-The last two searches failed. In their first moves, both jumped to starting beliefs with a standard deviation of more than 80 red balls. One of them found no way down from there and stopped with more than twice the error of the others. The other one became so slow and needed so much memory that the computer stopped it, since the inference must consider far more match urns when the beliefs are that wide. The fit in chapter 8 did not start this way. It searched from random places with $\lambda = 0.3$, and used $\lambda = 3$ only from the best places where those searches ended. All its searches finished, and close to each other.
+The last two searches failed. In their first moves, both jumped to starting beliefs with a standard deviation of more than 80 red balls. In one of them, the next move gave beliefs so far from the shots that the inference divided zero by zero. The search should then have tried a smaller move, but it stops instead, and it ended with more than twice the error of the others. The other one became so slow and needed so much memory that the computer stopped it, since the inference must consider far more match urns when the beliefs are that wide. The fit in chapter 8 did not start this way. It searched from random places with $\lambda = 0.3$, and used $\lambda = 3$ only from the best places where those searches ended. All its searches finished close to each other, and none of them met any of these problems.
 
 The numbers $M_u$, $K_s$ and $\sigma$ are off together, because they do nearly the same thing. A smaller match urn gives more form on the day, which makes the stronger team's advantage less certain. So does deciding who shoots with fewer balls. The draws $K_a$ and $K_d$ can also be changed together with little effect. The fit therefore says more about such groups than about each parameter in them.
 

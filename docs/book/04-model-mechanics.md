@@ -1,7 +1,5 @@
 # 4. Model mechanics
 
-> **Done.** See the status table in [README.md](README.md).
-
 This chapter describes the model as a game: a football match played with urns and red and white balls. Chance enters only when balls are drawn, so a match can be played by hand.
 
 Sections 4.1 and 4.2 give the rules and the number of balls to use. Sections 4.3 to 4.8 work out what the rules lead to, such as how many shots to expect and how probable each result is, and section 4.9 checks those formulas against simulated matches.

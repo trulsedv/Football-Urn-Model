@@ -1,21 +1,22 @@
-"""Do shots with a higher xG come from better teams? The Premier League and the fitted model (section 8.3).
+"""Section 8.3: do shots with a higher xG come from better teams? The Premier League and the fitted model.
 
 A team's strength is its average points in the other matches of the season. For every shot, the strength of the team
 that shoots is compared with that of its opponent. The fitted model is measured in the same way, on seasons that it has
 played itself. Writes results/chapter8/xg_evidence.csv:
 
-    uv run python -m scripts.chapter8_xg_evidence
+    uv run python -m scripts.xg_evidence
 """
 
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
+import plotly.graph_objects as go
 
 from football_urn_model.data import load_seasons
 from football_urn_model.simulate import load_parameters
-from scripts.book import save_results
-from scripts.league import play_seasons
+from scripts.shared.book import save_figure, save_results
+from scripts.shared.league import play_seasons
 
 
 def main() -> None:
@@ -26,6 +27,7 @@ def main() -> None:
     with ProcessPoolExecutor(max_workers=10) as pool:
         simulated = strength_by_xg(pd.concat(pool.map(play_league, leagues), ignore_index=True))
     save_results(pd.concat([real.assign(source="real"), simulated.assign(source="model")]), "xg_evidence", chapter=8)
+    draw_xg_evidence()
 
 
 def play_league(league: int) -> pd.DataFrame:
@@ -104,6 +106,32 @@ def strength_by_xg(shots: pd.DataFrame) -> pd.DataFrame:
     of_match = shots.groupby(["range", *match], observed=True)["away_from_mean"].sum()
     table["standard_error"] = np.sqrt((of_match**2).groupby("range", observed=True).sum()) / table["shots"]
     return table.rename_axis("low").reset_index()
+
+
+def draw_xg_evidence() -> None:
+    """Draw how much stronger the shooting team is than its opponent, for shots with a low and a high xG."""
+    evidence = pd.read_csv("results/chapter8/xg_evidence.csv")
+    real, model = evidence[evidence["source"].eq("real")], evidence[evidence["source"].eq("model")]
+    dots = go.Scatter(
+        x=real["xg"],
+        y=real["stronger"],
+        error_y={"array": 2 * real["standard_error"], "thickness": 1.5, "width": 0},
+        mode="markers",
+        marker={"color": "#257de0", "size": 8},
+        name="Premier League, with two standard errors to each side",
+    )
+    line = go.Scatter(
+        x=model["xg"],
+        y=model["stronger"],
+        mode="lines+markers",
+        line={"color": "#ee7130", "width": 2},
+        marker={"symbol": "diamond", "size": 8},
+        name="Fitted model",
+    )
+    figure = go.Figure([dots, line])
+    figure.update_xaxes(title_text="xG of the shot", range=[0, 0.9])
+    figure.update_yaxes(title_text="How much stronger the shooting team is,<br>in points per match", tickformat="+.2f")
+    save_figure(figure, "8-xg-evidence", height=500)
 
 
 if __name__ == "__main__":

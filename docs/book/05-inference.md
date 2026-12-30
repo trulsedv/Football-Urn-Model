@@ -1,7 +1,5 @@
 # 5. Inference
 
-> **Done.** See the status table in [README.md](README.md).
-
 Chapter 4 goes from skill to matches: the urns are filled, and the match is played. This chapter goes the other way. Nobody can look into a real team's skill pool, but we can watch its matches, and they tell us something about how many red balls it holds.
 
 The idea is to keep a *belief* about each team: a probability for every number of red balls its skill pool could hold. After a match, the numbers that fit the match well become more probable, and the others less. A single match says little, since it also depends on form and luck, but over many matches the belief gathers around the true skill.

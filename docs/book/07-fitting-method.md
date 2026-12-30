@@ -1,7 +1,5 @@
 # 7. Fitting method
 
-> **Done.** See the status table in [README.md](README.md).
-
 This chapter shows how the parameters of the model are found from real matches. The idea is simple: good parameters give good predictions. Every match is predicted before it is played, the predictions are compared with what happened, and the parameters that give the smallest error are chosen. The chapter defines the error, says which parameters are fitted, and describes the search. Appendix B.3 tests the method on simulated matches, where the right answer is known, and chapter 8 uses it on the Premier League.
 
 ## 7.1 Two levels

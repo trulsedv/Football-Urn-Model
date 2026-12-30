@@ -1,14 +1,12 @@
-"""Chapter 4's formulas for nine matchups, with the example parameters (appendix B.1).
+"""The nine groups of matches in appendix B, by the teams' combined strength and by which team is stronger.
 
-Each value combines the formulas of chapter 4 over the match urns that the skill pools can give. Writes the Formula
-column, results/chapter4/formulas.csv:
-
-    uv run python -m scripts.chapter4_formulas
+Formulas, simulated matches and real matches are described by the same quantities, so that they can be compared.
 """
 
 import numpy as np
 import pandas as pd
 
+from football_urn_model.data import final_points, load_seasons
 from football_urn_model.mechanics import (
     central_moments,
     follow_goals,
@@ -16,31 +14,10 @@ from football_urn_model.mechanics import (
     goal_moments,
     goal_probabilities,
     home_shot_probability,
-    hypergeometric,
     result_probabilities,
     shot_counts,
     xg_moments,
 )
-from football_urn_model.simulate import load_parameters
-from scripts.book import save_results
-
-
-def main() -> None:
-    """Compute and save the Formula column."""
-    s = load_parameters("example")
-    urns = np.arange(s["match_urn_size"] + 1)
-    given_urns = moments_given_match_urns(s, urns)
-
-    columns = []
-    for (strength, home_team), red_balls in example_matchups().items():
-        home_urns, away_urns = hypergeometric(np.array(red_balls), s["skill_pool_size"], s["match_urn_size"])
-        weights = np.outer(home_urns, away_urns)
-        moments = average_over_match_urns(given_urns, weights)
-        columns.append(matchup_rows(moments, strength, home_team))
-        counts, results = given_urns["Result"]
-        probabilities = weighted_average(results, weights * counts)
-        columns.append(result_rows(probabilities, strength, home_team))
-    save_results(pd.concat(columns, ignore_index=True), "formulas", chapter=4)
 
 
 def example_matchups() -> dict[tuple[str, str], tuple[int, int]]:
@@ -197,13 +174,43 @@ def matchup_rows(moments: dict[str, np.ndarray], strength: str, home_team: str) 
     return rows[["quantity", "strength", "home_team", "statistic", "value"]]
 
 
-def result_rows(probabilities: np.ndarray, strength: str, home_team: str) -> pd.DataFrame:
-    """Lay out one matchup's results as rows of a column of the tables of appendix B.1.
+def match_sums(is_home: np.ndarray, xg: np.ndarray, home_goals: int, away_goals: int) -> np.ndarray:
+    """Sum up one match for every quantity of appendix B.1, so that matches can be pooled by adding their sums.
 
     Parameters
     ----------
-    probabilities : np.ndarray
-        The probability of a home win, a draw and an away win.
+    is_home : np.ndarray
+        For each shot, whether the home team took it.
+    xg : np.ndarray
+        The xG of each shot.
+    home_goals : int
+        Goals of the home team.
+    away_goals : int
+        Goals of the away team.
+
+    Returns
+    -------
+    np.ndarray
+        One row per quantity (N, S, xG_H, xG_A, G_H, G_A): the number of values the match gives, and the sum of the
+        values, of their squares and of their cubes. A match without shots gives no home share.
+
+    """
+    shots = len(xg)
+    home_share = np.array([is_home.mean()]) if shots else np.array([])
+    values = [np.array([shots]), home_share, xg[is_home], xg[~is_home], np.array([home_goals]), np.array([away_goals])]
+    sums = [[len(v), v.sum(), (v**2).sum(), (v**3).sum()] for v in values]
+    return np.array(sums, dtype=float)
+
+
+def describe_matches(matches: np.ndarray, strength: str, home_team: str) -> pd.DataFrame:
+    """Compute every quantity's mean, standard deviation and skewness over one matchup's matches, with standard errors.
+
+    The standard error is how much the value varies when the matches are drawn again with replacement, 400 times.
+
+    Parameters
+    ----------
+    matches : np.ndarray
+        The result of `match_sums` for every match.
     strength : str
         The teams' combined strength: "Low", "Middle" or "High".
     home_team : str
@@ -212,15 +219,64 @@ def result_rows(probabilities: np.ndarray, strength: str, home_team: str) -> pd.
     Returns
     -------
     pd.DataFrame
-        One row per result.
+        One row per quantity and statistic, with its value and standard error.
 
     """
-    rows = pd.DataFrame({"statistic": ["Home win", "Draw", "Away win"], "value": probabilities})
-    rows["quantity"] = "Result"
-    rows["strength"] = strength
-    rows["home_team"] = home_team
-    return rows[["quantity", "strength", "home_team", "statistic", "value"]]
+    rng = np.random.default_rng(1)
+    redrawn = []
+    for _ in range(400):
+        drawn = rng.integers(len(matches), size=len(matches))
+        times_drawn = np.bincount(drawn, minlength=len(matches))
+        sums = np.tensordot(times_drawn, matches, axes=1)
+        redrawn.append(pooled_moments(sums))
+    standard_errors = np.std(redrawn, axis=0)
+    values = pooled_moments(matches.sum(axis=0))
+
+    quantities = ["N", "S", "xG_H", "xG_A", "G_H", "G_A"]
+    rows = matchup_rows(dict(zip(quantities, values.T, strict=True)), strength, home_team)
+    errors = matchup_rows(dict(zip(quantities, standard_errors.T, strict=True)), strength, home_team)
+    rows["standard_error"] = errors["value"]
+    return rows
 
 
-if __name__ == "__main__":
-    main()
+def pooled_moments(sums: np.ndarray) -> np.ndarray:
+    """Compute the statistics of every quantity from sums over matches.
+
+    Parameters
+    ----------
+    sums : np.ndarray
+        One row per quantity, as in `match_sums`, added up over the matches.
+
+    Returns
+    -------
+    np.ndarray
+        Mean, standard deviation and skewness as rows, quantities as columns.
+
+    """
+    raw = sums[:, 1:] / sums[:, :1]
+    return central_moments(raw.T)
+
+
+def load_matches() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Load the training seasons, and put the matches in nine groups by the teams' final points.
+
+    The matches are split in three by the two teams' summed points, and in three by the home team's points minus the
+    away team's.
+
+    Returns
+    -------
+    tuple
+        All matches, with the teams' points (points_sum and points_difference) and their group (strength and
+        home_team_is); and all shots, own goals included, with their match's group.
+
+    """
+    matches, shots = load_seasons(range(2014, 2024))
+    for _, season in matches.groupby("season"):
+        points = final_points(season)
+        home_points, away_points = season["home_team"].map(points), season["away_team"].map(points)
+        matches.loc[season.index, "points_sum"] = home_points + away_points
+        matches.loc[season.index, "points_difference"] = home_points - away_points
+    matches["strength"] = pd.qcut(matches["points_sum"], 3, labels=["Low", "Middle", "High"])
+    matches["home_team_is"] = pd.qcut(matches["points_difference"], 3, labels=["Weaker", "Equal", "Stronger"])
+    shots = shots.merge(matches[["game_id", "strength", "home_team_is"]], on="game_id")
+    return matches, shots

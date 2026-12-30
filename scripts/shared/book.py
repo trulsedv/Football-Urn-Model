@@ -98,3 +98,35 @@ def save_figure(figure: go.Figure, name: str, height: int) -> None:
     path = Path("docs/book/figures") / f"{name}.png"
     figure.write_image(path, width=1300, height=height)
     print(f"Wrote {path}")
+
+
+def add_band(figure: go.Figure, estimates: pd.DataFrame, color: str, place: tuple[int, int], name: str) -> None:
+    """Fill the area between the low and the high end of the 80% interval.
+
+    Parameters
+    ----------
+    figure : go.Figure
+        The figure to draw in.
+    estimates : pd.DataFrame
+        One team's estimates, in the order of the matches.
+    color : str
+        The colour of the area.
+    place : tuple
+        The panel's row and column.
+    name : str
+        The name in the legend. An empty name is left out of it.
+
+    """
+    backwards = estimates[::-1]
+    band = go.Scatter(
+        x=pd.concat([estimates["matches"], backwards["matches"]]),
+        y=pd.concat([estimates["high"], backwards["low"]]),
+        fill="toself",
+        fillcolor=color,
+        opacity=0.7,
+        line_width=0,
+        mode="lines",
+        name=name,
+        showlegend=bool(name),
+    )
+    figure.add_trace(band, *place)

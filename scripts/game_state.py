@@ -1,20 +1,24 @@
-"""Split Premier League matches by game state: the home team leads, the score is level or the away team leads.
+"""Appendix B.2: how the shots in the Premier League change with the game state.
 
-The nine groups of matches and the three game states give the 27 cells of appendix B.2. Writes to results/chapter4 the
-means of every cell, game_state_cells.csv, and the change from a level score to a lead, game_state_lead.csv:
+The nine groups of matches and the three game states give 27 cells. Writes to results/chapter4 what each group holds,
+groups.csv, the means of every cell, game_state_cells.csv, and the change from a level score to a lead,
+game_state_lead.csv:
 
-    uv run python -m scripts.chapter4_game_state
+    uv run python -m scripts.game_state
 """
 
 import numpy as np
 import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
-from scripts.book import save_results
-from scripts.chapter4_premier_league import load_matches
+from scripts.shared.book import markdown_table, save_figure, save_results, write_between_markers
+from scripts.shared.nine_groups import example_matchups, load_matches
+from scripts.shared.nine_groups_figure import style
 
 
 def main() -> None:
-    """Cut the matches into segments, and save the means and the changes."""
+    """Cut the matches into segments, and show the means and the changes in the book."""
     matches, shots = load_matches()
     shots = add_game_state(shots)
     segments = cut_into_segments(matches, shots)
@@ -22,9 +26,48 @@ def main() -> None:
     segments = count_shots(segments, shots)
     segments = segments.merge(matches[["game_id", "strength", "home_team_is"]], on="game_id")
 
+    groups = []
+    for strength, home_team in example_matchups():
+        in_group = matches["strength"].eq(strength) & matches["home_team_is"].eq(home_team)
+        groups.append(describe_group(matches[in_group], strength, home_team))
+    save_results(pd.DataFrame(groups), "groups", chapter=4)
     cells = describe_cells(segments, shots)
     save_results(cells, "game_state_cells", chapter=4)
     save_results(changes_with_lead(cells), "game_state_lead", chapter=4)
+
+    appendix = "docs/book/B-data-and-checks.md"
+    write_between_markers([group_table()], appendix, "table B.2 groups")
+    write_between_markers([lead_table()], appendix, "table B.2 lead")
+    draw_game_states()
+
+
+def describe_group(group: pd.DataFrame, strength: str, home_team: str) -> dict[str, str | float]:
+    """Describe which matches a group holds.
+
+    Parameters
+    ----------
+    group : pd.DataFrame
+        The matches.
+    strength : str
+        The teams' combined strength: "Low", "Middle" or "High".
+    home_team : str
+        The home team against the away team: "Weaker", "Equal" or "Stronger".
+
+    Returns
+    -------
+    dict
+        The number of matches, the range of the summed points and of the difference.
+
+    """
+    return {
+        "strength": strength,
+        "home_team": home_team,
+        "matches": len(group),
+        "sum_low": group["points_sum"].min(),
+        "sum_high": group["points_sum"].max(),
+        "difference_low": group["points_difference"].min(),
+        "difference_high": group["points_difference"].max(),
+    }
 
 
 def add_game_state(shots: pd.DataFrame) -> pd.DataFrame:
@@ -288,6 +331,81 @@ def name_game_states(rows: pd.DataFrame) -> pd.DataFrame:
     rows = rows.assign(game_state=rows["game_state"].map(names))
     quantities = ["Shots per minute", "Home share of shots", "xG of a home shot", "xG of an away shot"]
     return rows.sort_values("quantity", key=lambda column: column.map(quantities.index), kind="stable")
+
+
+def group_table() -> str:
+    """Lay out which Premier League matches each group holds.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    groups = pd.read_csv("results/chapter4/groups.csv")
+    rows = []
+    for group in groups.to_dict("records"):
+        summed_points = f"{group['sum_low']:.0f} to {group['sum_high']:.0f}"
+        difference = f"{group['difference_low']:.0f} to {group['difference_high']:.0f}"
+        rows.append([group["strength"], group["home_team"], str(group["matches"]), summed_points, difference])
+    header = ["Combined strength", "Home team", "Matches", "Summed points", "Home minus away points"]
+    return markdown_table("The nine groups of Premier League matches", header, rows)
+
+
+def lead_table() -> str:
+    """Lay out how the shots change when a team takes the lead.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    changes = pd.read_csv("results/chapter4/game_state_lead.csv").set_index(["leading_team", "home_team"])
+    order = pd.MultiIndex.from_product([["Home", "Away"], ["Weaker", "Equal", "Stronger"]], names=changes.index.names)
+    changes = changes.loc[order].reset_index()
+    rows = [
+        [
+            f"{change['leading_team']} team",
+            change["home_team"],
+            f"{100 * change['share']:+.0f} points",
+            f"{change['xg']:+.3f}",
+            f"{change['rate']:+.0%}",
+        ]
+        for change in changes.to_dict("records")
+    ]
+    header = [
+        "In the lead",
+        "Home team is",
+        "The leader's share of the shots",
+        "xG of the leader's shots",
+        "Shots per minute",
+    ]
+    return markdown_table("What changes from a level score to a lead", header, rows)
+
+
+def draw_game_states() -> None:
+    """Draw the mean of each quantity in the 27 cells, with one panel for each quantity."""
+    cells = pd.read_csv("results/chapter4/game_state_cells.csv")
+    means = cells[cells["statistic"].eq("Mean")]
+    quantities = means["quantity"].unique()
+    figure = make_subplots(rows=2, cols=2, subplot_titles=quantities, vertical_spacing=0.16, horizontal_spacing=0.07)
+    game_states = {"Home team leads": "#257de0", "Level": "#8a8a8a", "Away team leads": "#f47230"}
+    for number, quantity in enumerate(quantities):
+        for shift, (game_state, color) in zip((-0.2, 0, 0.2), game_states.items(), strict=True):
+            of_state = means[means["quantity"].eq(quantity) & means["game_state"].eq(game_state)]
+            dots = go.Scatter(
+                x=[position + shift for position in (0, 1, 2, 4, 5, 6, 8, 9, 10)],
+                y=of_state["value"],
+                error_y={"array": 2 * of_state["standard_error"], "thickness": 1.5, "width": 0},
+                mode="markers",
+                marker={"color": color, "size": 9},
+                name=game_state,
+                showlegend=number == 0,
+            )
+            figure.add_trace(dots, row=number // 2 + 1, col=number % 2 + 1)
+    style(figure, height=800)
+    save_figure(figure, "B2-game-state", height=800)
 
 
 if __name__ == "__main__":

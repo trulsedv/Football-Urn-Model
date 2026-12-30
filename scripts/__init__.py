@@ -1,1 +1,1 @@
-"""The scripts that make the figures, tables and numbers of the book."""
+"""The programs that make the numbers, tables and figures of the book."""

@@ -1,7 +1,5 @@
 # 2. A theory of football
 
-> **Done.** See the status table in [README.md](README.md).
-
 This chapter says how football is assumed to work, before anything is turned into urns. It is about where the differences between teams come from, and where luck comes in.
 
 ## 2.1 Skill, form and luck

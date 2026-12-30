@@ -1,7 +1,5 @@
 # 8. Fitting to real data
 
-> **Done.** The last section compares the models on the validation season. The final test is made after the author's review. See the status table in [README.md](README.md).
-
 This chapter fits the model to the Premier League with the method of chapter 7. It first describes the data, then the fit, then how well the fitted model matches real matches, and last how well it predicts results.
 
 ## 8.1 The data

@@ -1,7 +1,5 @@
 # 3. From theory to model
 
-> **Done.** See the status table in [README.md](README.md).
-
 This chapter turns the theory of chapter 2 into a game with urns, and gives the reasons for each choice. The exact rules follow in chapter 4.
 
 ## 3.1 Two demands

@@ -49,7 +49,7 @@ def read_archive() -> pd.DataFrame:
 
     """
     url = "https://raw.githubusercontent.com/JaseZiv/worldfootballR_data/master/data/understat_shots/epl_shot_data.rds"
-    path = Path("output/epl_shot_data.rds")
+    path = Path("data/epl_shot_data.rds")
     if not path.exists():
         path.parent.mkdir(exist_ok=True)
         pyreadr.download_file(url, str(path))
@@ -82,7 +82,7 @@ def read_xgtables(season: int) -> pd.DataFrame:
     """
     tables = []
     for name in ("shots", "fixtures"):
-        path = Path(f"output/xgtables/{season}_{name}.csv")
+        path = Path(f"data/xgtables/{season}_{name}.csv")
         if not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             urllib.request.urlretrieve(f"https://www.xgtables.io/history/epl/{season}/{name}.csv", path)

@@ -25,66 +25,39 @@ fixtures = pd.DataFrame({"season": [2025], "home_team": ["Arsenal"], "away_team"
 print(predict_fixtures(fixtures, matches, shots))
 ```
 
-## Code map
+## Reading guide
 
-The book in `docs/book/` is the only description of the model's maths. The code says where it follows the book: each module below names the part of the book it implements, and docstrings cite section numbers, for example "section 5.4". The check scripts show that the code and the book agree.
+The book is the only description of the model's maths, and the code says where it follows the book. Each chapter is best read with the code that implements it:
 
-| Module | Book | Command |
-| --- | --- | --- |
-| `simulate.py` | Section 4.1: one match | – |
-| `mechanics.py` | The formulas of chapter 4 and appendix B.1 | – |
-| `app.py` | Section 4.1, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
-| `data.py` | Section 8.1: real Premier League matches and shots, from copies of Understat | – |
-| `scripts/book.py` | What the scripts share: saving results, and writing tables and figures into the book | – |
-| `scripts/chapter4_formulas.py` | Section 4.9 and appendix B.1, formula columns | `uv run python -m scripts.chapter4_formulas` |
-| `scripts/chapter4_simulation.py` | Section 4.9 and appendix B.1, simulation columns | `uv run python -m scripts.chapter4_simulation` |
-| `scripts/chapter4_premier_league.py` | Appendix B.2 and section 8.3, the nine groups | `uv run python -m scripts.chapter4_premier_league` |
-| `scripts/chapter4_game_state.py` | Appendix B.2, the 27 cells | `uv run python -m scripts.chapter4_game_state` |
-| `scripts/chapter4_table.py` | Writes the tables of chapter 4 and appendices B.1 and B.2 into the book | `uv run python -m scripts.chapter4_table` |
-| `scripts/chapter4_figure.py` | The figures of section 4.9 and appendix B.2 | `uv run python -m scripts.chapter4_figure` |
-| `prediction.py` | Chapter 6 and appendix A.3 | – |
-| `fitting.py` | Sections 7.1 to 7.8, the error and the search | – |
-| `comparison.py` | Section 7.9, Elo, fixed rates and the comparison | – |
-| `inference.py` | Chapter 5 and appendix A.1 to A.2 | – |
-| `league.py` | The fitted model of chapter 8, used on real matches | – |
-| `scripts/chapter5_check.py` | Section 5.9, the calculation against the simulator, and the evidence of section 5.5 | `uv run python -m scripts.chapter5_check` |
-| `scripts/league.py` | The simulated leagues of chapters 5 to 7 and appendix B | – |
-| `scripts/chapter5_league.py` | Sections 5.10, 5.11 and 6.6, twenty teams in two seasons | `uv run python -m scripts.chapter5_league` |
-| `scripts/chapter5_signals.py` | Appendix B.4, one team through ten seasons, with `chapter5_points.py` | `uv run python -m scripts.chapter5_signals` |
-| `scripts/chapter5_table.py` | Writes the numbers of 5.9 and A.2 and the tables of 5.11 and B.4 into the book | `uv run python -m scripts.chapter5_table` |
-| `scripts/chapter5_figure.py` | The figures of chapter 5 and appendix B.4 | `uv run python -m scripts.chapter5_figure` |
-| `scripts/chapter6_matchups.py` | Section 6.5, the formulas against simulated matches | `uv run python -m scripts.chapter6_matchups` |
-| `scripts/chapter6_table.py` | The table, the numbers and the figure of chapter 6 | `uv run python -m scripts.chapter6_table` |
-| `scripts/chapter7_search.py` | Appendix B.3, twenty searches (about 15 minutes) | `uv run python -m scripts.chapter7_search` |
-| `scripts/chapter7_precision.py` | Appendix B.3, the standard errors and the rise of the error | `uv run python -m scripts.chapter7_precision` |
-| `scripts/chapter7_validation.py` | Appendix B.3, what one season can tell apart | `uv run python -m scripts.chapter7_validation` |
-| `scripts/chapter7_table.py` | The tables and figures of appendix B.3 | `uv run python -m scripts.chapter7_table` |
-| `scripts/chapter8_data.py` | Section 8.1, the checks of the data | `uv run python -m scripts.chapter8_data` |
-| `scripts/chapter8_fit.py` | Section 8.2, the fit to the training seasons (about half an hour) | `uv run python -m scripts.chapter8_fit` |
-| `scripts/chapter8_compare.py` | Sections 7.9, 8.2 and 8.4, the choice of λ, Elo and fixed rates | `uv run python -m scripts.chapter8_compare` |
-| `scripts/chapter8_premier_league.py` | Section 8.3, and `fitted.json` | `uv run python -m scripts.chapter8_premier_league` |
-| `scripts/chapter8_xg_evidence.py` | Section 8.3, whether shots with a higher xG come from better teams | `uv run python -m scripts.chapter8_xg_evidence` |
-| `scripts/chapter8_table.py` | The tables and the figures of chapter 8 | `uv run python -m scripts.chapter8_table` |
+| Book | Code in `src/football_urn_model/` |
+| --- | --- |
+| Chapters 1 to 3: the idea | – |
+| Chapter 4: the rules and their formulas | `simulate.py`, `mechanics.py` |
+| Chapter 5 and appendix A: inference | `inference.py` |
+| Chapter 6: prediction | `prediction.py` |
+| Chapter 7: fitting method | `fitting.py`, `comparison.py` |
+| Chapters 8 and 9 and appendix B: real data and checks | `data.py`, `league.py` |
 
-The scripts write their results to `results/`, and the table and figure scripts only read them. They are listed in the order they have to run. The figures need Chrome or Chromium on the computer; if there is none, `uv run plotly_get_chrome` installs one.
+The folders follow the work from data to book:
+
+- `data/` holds the downloaded shots. It is made on the first run and is not in git.
+- `src/football_urn_model/` is the model, and the only part that is installed.
+- `scripts/` holds the programs that test the model and fit it to the data. Each is named by what it does, and its first line says which section of the book it belongs to. What they share is in `scripts/shared/`.
+- `results/` holds the numbers that the scripts compute, by chapter. The scripts also write the tables and figures into the book.
 
 ## Running
 
-### Prerequisites
-
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then install the dependencies:
-
-```bash
-uv sync
-```
-
-### Run a match
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), and then the dependencies with `uv sync`.
 
 ```bash
 uv run streamlit run src/football_urn_model/app.py   # play one match by hand in the browser
+uv run python -m scripts.check_formulas              # run one script
+uv run python -m scripts.run_all                     # run all of them, which takes a little over an hour
 ```
 
-The app plays one match by hand: each press of "Next draw" makes one draw (a number of balls from one urn), the same steps as playing with real urns. Every model parameter and both teams' red balls are adjustable in the sidebar.
+In the app, each press of "Next draw" makes one draw from an urn, as when playing with real urns. All the parameters and both teams' red balls can be changed.
+
+After a run of all the scripts, `git diff` shows whether any number, table or figure has changed. The figures need Chrome or Chromium on the computer. If there is none, `uv run plotly_get_chrome` installs one.
 
 ## Licence
 

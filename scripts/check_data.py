@@ -1,16 +1,16 @@
-"""Check the copies of Understat's shots before they are used (section 8.1).
+"""Section 8.1: check the copies of Understat's shots before they are used.
 
 Compares the two copies shot by shot, checks that the goals add up to the final scores, and checks that the xG means the
 same in every season. The test season, 2025/26, is not opened. Writes results/chapter8/data.csv:
 
-    uv run python -m scripts.chapter8_data
+    uv run python -m scripts.check_data
 """
 
 import numpy as np
 import pandas as pd
 
 from football_urn_model.data import load_seasons, read_archive, read_xgtables
-from scripts.book import save_results
+from scripts.shared.book import markdown_table, save_results, write_between_markers
 
 
 def main() -> None:
@@ -32,7 +32,7 @@ def main() -> None:
     checks["mean_xg"] = by_season["xg"].mean()
     checks["xg_per_goal"] = by_season["xg"].sum() / shots[shots["result"].eq("Goal")].groupby("season").size()
     save_results(checks.reset_index(), "data", chapter=8)
-    print(checks.round(4).to_string())
+    write_between_markers([data_table()], "docs/book/08-fitting-to-real-data.md", "table 8.1")
 
 
 def right_scores(seasons: range) -> pd.Series:
@@ -112,6 +112,43 @@ def relative_xg(shots: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
     ratio = shots.groupby("season")["xg"].sum() / expected_sum
     leftover = shots["xg"] - expected * shots["season"].map(ratio)
     return ratio, np.sqrt((leftover**2).groupby(shots["season"]).sum()) / expected_sum
+
+
+def data_table() -> str:
+    """Lay out the checks of the data.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    checks = pd.read_csv("results/chapter8/data.csv")
+    rows = []
+    for season in checks.to_dict("records"):
+        in_both = f"{season['equal_shots']:.0f} of {season['shots_in_both']:.0f}"
+        row = [
+            f"{season['season']:.0f}/{season['season'] % 100 + 1:02.0f}",
+            f"{season['shots']:.0f}",
+            "" if np.isnan(season["shots_in_both"]) else in_both,
+            f"{season['matches_with_right_score']:.0f} of 380",
+            f"{season['penalty_xg']:.3f}",
+            f"{season['mean_xg']:.3f}",
+            f"{season['relative_xg']:.2f}",
+            f"{season['xg_per_goal']:.2f}",
+        ]
+        rows.append(row)
+    header = [
+        "Season",
+        "Shots",
+        "Equal in both copies",
+        "Goals add up",
+        "xG of a penalty",
+        "Average xG",
+        "xG against the same shots in all seasons",
+        "xG per goal",
+    ]
+    return markdown_table("The seasons, and the checks of their data", header, rows)
 
 
 if __name__ == "__main__":

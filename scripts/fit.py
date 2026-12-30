@@ -4,7 +4,7 @@ With lambda = 0.3, the search runs from twenty random starting points. With othe
 lowest point is not far away, so those searches start from the six best end points. Writes the end of every search to
 results/chapter8/fits.csv. Takes about half an hour:
 
-    uv run python -m scripts.chapter8_fit
+    uv run python -m scripts.fit
 """
 
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -13,8 +13,8 @@ import pandas as pd
 
 from football_urn_model.data import load_seasons
 from football_urn_model.fitting import Observations, observe, search
-from scripts.book import save_results
-from scripts.chapter7_search import random_start
+from scripts.shared.book import save_results
+from scripts.shared.parameters import random_start
 
 
 def main() -> None:
@@ -82,7 +82,7 @@ def run_searches(starts: list[tuple[float, dict[str, int]]], observed: Observati
 
     """
     ends = []
-    with ProcessPoolExecutor(max_workers=11) as pool:
+    with ProcessPoolExecutor(max_workers=8) as pool:
         searches = {pool.submit(search, start, observed, xg_weight): xg_weight for xg_weight, start in starts}
         for finished in as_completed(searches):
             path = finished.result()

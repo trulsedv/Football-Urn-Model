@@ -1,7 +1,4 @@
-"""Appendix B.4: every team's points, and the points expected from its true skill, its match urns and its shots.
-
-Used by chapter5_signals.
-"""
+"""Appendix B.4: every team's points, and the points expected from its true skill, its match urns and its shots."""
 
 import numpy as np
 import pandas as pd
