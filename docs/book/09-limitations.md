@@ -26,7 +26,7 @@ The table lists the assumptions the model rests on, where they are made and what
 
 ## 9.2 What the fitted model gets wrong
 
-Section 8.3 shows four differences between the fitted model and the Premier League. The number of shots varies too little, the home team's share of them varies too much, matches between weak teams get too good chances and matches between strong teams too poor ones, and the number of goals varies too much between weak teams. The model also has too many shots with an xG between 0.15 and 0.29.
+Section 8.3 shows four differences between the fitted model and the Premier League. The number of shots varies too little, the home team's share of them varies too much, matches between weak teams get too good chances and matches between strong teams too poor ones, and the number of goals varies too much between weak teams. The model also has too many shots with an xG between 0.15 and 0.29. Appendix B.8 describes three more observations that do not fit, with ideas for what may cause them: the narrow starting beliefs, and two ranges of xG that say something else about skill in the Premier League than in the model.
 
 The third of these has a deep cause. In the rules, the defending team's red balls cancel the attacking team's, so two weak teams create as good chances as two strong ones. In the Premier League, they do not. For the same reason, shots reveal how much better one team is than another, but hardly how good both of them are. Red balls can therefore not be compared between leagues, or over many years.
 

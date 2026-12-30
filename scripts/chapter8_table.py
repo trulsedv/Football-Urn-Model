@@ -101,17 +101,19 @@ def weight_table(comparisons: pd.DataFrame, groups: pd.DataFrame, cells: pd.Data
     )
     validation = comparisons[comparisons["seasons"].eq("Validation")]
     behind = validation[validation["other"].eq(scores["Validation"].idxmax())].set_index("model")
+    standard_errors = pd.read_csv("results/chapter8/predictions.csv").groupby("model")["score"].sem()
     share = groups[groups["quantity"].eq("S") & groups["statistic"].eq("Standard deviation")]
     rows = []
     for model, of_model in scores.iterrows():
         weight = str(model).removeprefix("Urn model, ")
         gap = "" if model not in behind.index else f"{behind['mean'][model]:.4f} ± {behind['accuracy'][model]:.4f}"
-        numbers = [f"{of_model['Validation']:.4f}", gap, f"{of_model['Training']:.4f}"]
+        score = f"{of_model['Validation']:.4f} ± {standard_errors[model]:.4f}"
+        numbers = [score, gap, f"{of_model['Training']:.4f}"]
         distance = typical_gap(pd.concat([groups, cells]), f"weight {weight}")
         rows.append([weight, *numbers, distance, f"{share[f'weight {weight}'].mean():.3f}"])
     header = [
         "λ",
-        "Score, validation season",
+        "Score, validation season, with standard error",
         "Against the best, with accuracy d",
         "Score, training seasons",
         "Typical gap (section 8.3)",
