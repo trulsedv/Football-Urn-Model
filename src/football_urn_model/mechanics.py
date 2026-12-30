@@ -96,26 +96,6 @@ def home_shot_probability(s: dict[str, int], urns: np.ndarray) -> np.ndarray:
     return np.array(probabilities)
 
 
-def big_chance_probability(s: dict[str, int], *, leads: bool) -> float:
-    """Section 4.6: compute the probability that a shot is a big chance.
-
-    Parameters
-    ----------
-    s : dict
-        The model parameters.
-    leads : bool
-        Whether the shooting team leads.
-
-    Returns
-    -------
-    float
-        The red share of the chance urn.
-
-    """
-    extra_red = s["lead_extra_red"] if leads else 0
-    return (s["chance_urn_red"] + extra_red) / (s["chance_urn_size"] + extra_red)
-
-
 def home_draw(s: dict[str, int], urns: np.ndarray, draws: int) -> np.ndarray:
     """Compute the probability of each number of red balls the home team draws from its match urn.
 
@@ -158,8 +138,8 @@ def away_draw(s: dict[str, int], urns: np.ndarray, draws: int) -> np.ndarray:
     return hypergeometric(urns, s["match_urn_size"], draws)
 
 
-def surplus_probability(s: dict[str, int], urns: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Section 4.7: compute the probability of each surplus of red balls, from 0 to K_a.
+def big_chance_probability(s: dict[str, int], urns: np.ndarray) -> np.ndarray:
+    """Section 4.6: compute the probability that a shot is a big chance.
 
     Parameters
     ----------
@@ -170,44 +150,62 @@ def surplus_probability(s: dict[str, int], urns: np.ndarray) -> tuple[np.ndarray
 
     Returns
     -------
-    tuple
-        The probabilities when the home team shoots, and when the away team does, each for every surplus, home m_u and
-        away m_u.
+    np.ndarray
+        The probability by shooting team (home, away), whether it leads (no, yes), home m_u and away m_u.
 
     """
     k_a, k_d = s["attacker_draws"], s["defender_draws"]
     home_attack, away_attack = home_draw(s, urns, k_a), away_draw(s, urns, k_a)
-    home_defence, away_defence = home_draw(s, urns, k_d), away_draw(s, urns, k_d)
-
-    of_home = np.zeros((k_a + 1, len(urns), len(urns)))
-    of_away = np.zeros_like(of_home)
-    for surplus in range(1, k_a + 1):
-        defended = np.arange(min(k_d, k_a - surplus) + 1)  # the red balls the defending team can have drawn
-        of_home[surplus] = home_attack[:, defended + surplus] @ away_defence[:, defended].T
-        of_away[surplus] = home_defence[:, defended] @ away_attack[:, defended + surplus].T
-    of_home[0] = 1 - of_home.sum(axis=0)
-    of_away[0] = 1 - of_away.sum(axis=0)
-    return of_home, of_away
+    of_home, of_away = [], []
+    for defended in (k_d, k_d - s["lead_fewer_defender_draws"]):
+        has_more = np.arange(k_a + 1)[:, np.newaxis] > np.arange(defended + 1)
+        of_home.append(home_attack @ has_more @ away_draw(s, urns, defended).T)
+        of_away.append((away_attack @ has_more @ home_draw(s, urns, defended).T).T)
+    return np.array([of_home, of_away])
 
 
-def xg_of_surplus(s: dict[str, int], kind: str) -> np.ndarray:
-    """Section 4.7: compute the xG that each surplus of red balls gives.
+def xg_probabilities(s: dict[str, int]) -> np.ndarray:
+    """Section 4.7: compute the probability of each xG for an ordinary and for a big chance.
 
     Parameters
     ----------
     s : dict
         The model parameters.
-    kind : str
-        The kind of chance, "ordinary" or "big_chance".
 
     Returns
     -------
     np.ndarray
-        The xG for a surplus of 0, 1, ..., K_a.
+        A row for each kind of chance (ordinary, big), and a column for each number of red balls in the shot urn, from
+        1 to X - 1.
 
     """
-    size, red = s[f"{kind}_urn_size"], s[f"{kind}_urn_red"]
-    return np.minimum(red + np.arange(s["attacker_draws"] + 1), size - 1) / size
+    red = s["shot_urn_size"] - 2
+    whites = (s["ordinary_urn_white"], s["big_chance_urn_white"])
+    return np.stack([reds_before_second_white(red, white) for white in whites])
+
+
+def reds_before_second_white(red: int, white: int) -> np.ndarray:
+    """Section 4.7: compute how many red balls are drawn before the second white ball, when none are put back.
+
+    Parameters
+    ----------
+    red : int
+        Red balls in the urn.
+    white : int
+        White balls in the urn, at least two.
+
+    Returns
+    -------
+    np.ndarray
+        The probability of each number of red balls from 0 to `red`.
+
+    """
+    log_factorials = np.append(0, np.cumsum(np.log(np.arange(1, red + white + 1))))
+    drawn = np.arange(red + 1)
+    left = red - drawn
+    log_ways_left = log_factorials[left + white - 2] - log_factorials[left] - log_factorials[white - 2]
+    log_all_ways = log_factorials[red + white] - log_factorials[red] - log_factorials[white]
+    return (drawn + 1) * np.exp(log_ways_left - log_all_ways)
 
 
 def xg_moments(s: dict[str, int], urns: np.ndarray) -> np.ndarray:
@@ -226,15 +224,11 @@ def xg_moments(s: dict[str, int], urns: np.ndarray) -> np.ndarray:
         By shooting team (home, away), whether it leads (no, yes), power (1, 2, 3), home m_u and away m_u.
 
     """
-    moments = np.zeros((2, 2, 3, len(urns), len(urns)))
-    for team, surplus in enumerate(surplus_probability(s, urns)):
-        for leads in (False, True):
-            big = big_chance_probability(s, leads=leads)
-            for power in (1, 2, 3):
-                ordinary_xg, big_xg = xg_of_surplus(s, "ordinary") ** power, xg_of_surplus(s, "big_chance") ** power
-                mixed_xg = (1 - big) * ordinary_xg + big * big_xg
-                moments[team, int(leads), power - 1] = np.tensordot(mixed_xg, surplus, axes=1)
-    return moments
+    xg = np.arange(1, s["shot_urn_size"]) / s["shot_urn_size"]
+    of_ordinary, of_big = xg_probabilities(s) @ (xg ** np.array([[1], [2], [3]])).T
+    big = big_chance_probability(s, urns)[:, :, np.newaxis]
+    ordinary_moments, big_moments = of_ordinary[:, np.newaxis, np.newaxis], of_big[:, np.newaxis, np.newaxis]
+    return (1 - big) * ordinary_moments + big * big_moments
 
 
 def goal_probabilities(home_shot: np.ndarray, mean_xg: np.ndarray) -> tuple[np.ndarray, np.ndarray]:

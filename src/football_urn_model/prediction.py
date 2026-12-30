@@ -8,14 +8,13 @@ import numpy as np
 
 from football_urn_model.inference import Tables
 from football_urn_model.mechanics import (
-    big_chance_probability,
     follow_goals,
     follow_shots,
     goal_probabilities,
     result_probabilities,
     shot_counts,
     xg_moments,
-    xg_of_surplus,
+    xg_probabilities,
 )
 
 
@@ -216,8 +215,8 @@ def average(pairs: np.ndarray, values: np.ndarray) -> np.ndarray:
     return averages.reshape(len(pairs), *values.shape[:-2])
 
 
-def surplus_of_shots(s: dict[str, int], pairs: np.ndarray, tables: Tables) -> np.ndarray:
-    """Section 6.3: predict the surplus of red balls behind a shot, if a team shoots in a given game state.
+def big_chance_shares(s: dict[str, int], pairs: np.ndarray, tables: Tables) -> np.ndarray:
+    """Section 6.3: predict how probable a big chance is, if a team shoots in a given game state.
 
     Parameters
     ----------
@@ -231,23 +230,23 @@ def surplus_of_shots(s: dict[str, int], pairs: np.ndarray, tables: Tables) -> np
     Returns
     -------
     np.ndarray
-        The probability by match, team (home, away), game state and surplus.
+        The probability by match, team (home, away) and game state.
 
     """
-    shots_with_surplus = shot_table(s, tables)[:, :, np.newaxis] * tables.surplus[:, np.newaxis]
-    expected = average(pairs, shots_with_surplus)
-    return expected / expected.sum(axis=-1, keepdims=True)
+    shots = shot_table(s, tables)
+    big = np.stack([tables.big_chance[0][[0, 1, 0]], tables.big_chance[1][[0, 0, 1]]])  # by team and game state
+    return average(pairs, shots * big) / average(pairs, shots)
 
 
-def mean_xg(s: dict[str, int], surplus: np.ndarray) -> np.ndarray:
+def mean_xg(s: dict[str, int], big: np.ndarray) -> np.ndarray:
     """Section 6.3: predict the average xG of a shot.
 
     Parameters
     ----------
     s : dict
         The model parameters.
-    surplus : np.ndarray
-        The result of `surplus_of_shots`.
+    big : np.ndarray
+        The result of `big_chance_shares`.
 
     Returns
     -------
@@ -255,6 +254,5 @@ def mean_xg(s: dict[str, int], surplus: np.ndarray) -> np.ndarray:
         The average xG by match, team (home, away) and game state.
 
     """
-    behind, ahead = big_chance_probability(s, leads=False), big_chance_probability(s, leads=True)
-    big = np.array([[behind, ahead, behind], [behind, behind, ahead]])  # by team and game state
-    return (1 - big) * (surplus @ xg_of_surplus(s, "ordinary")) + big * (surplus @ xg_of_surplus(s, "big_chance"))
+    of_ordinary, of_big = xg_probabilities(s) @ np.arange(1, s["shot_urn_size"]) / s["shot_urn_size"]
+    return (1 - big) * of_ordinary + big * of_big

@@ -11,8 +11,8 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.inference import Tables, follow_skill, lookup_tables, match_likelihoods
-from football_urn_model.mechanics import big_chance_probability, shot_counts, xg_of_surplus
-from football_urn_model.prediction import average, home_count_table, match_urn_pairs, result_table, surplus_of_shots
+from football_urn_model.mechanics import shot_counts, xg_probabilities
+from football_urn_model.prediction import average, big_chance_shares, home_count_table, match_urn_pairs, result_table
 
 
 class Observations(NamedTuple):
@@ -116,11 +116,7 @@ def starting_belief(s: dict[str, int], group: str, extra_spread: float = 0) -> n
     return belief / belief.sum()
 
 
-def follow_teams(
-    s: dict[str, int],
-    observed: Observations,
-    gap_weight: float = 0.01,
-) -> tuple[np.ndarray, Tables]:
+def follow_teams(s: dict[str, int], observed: Observations) -> tuple[np.ndarray, Tables]:
     """Section 7.2: run the inference through all the matches.
 
     Parameters
@@ -129,8 +125,6 @@ def follow_teams(
         The parameters.
     observed : Observations
         The matches and shots.
-    gap_weight : float
-        The weight of `xg_weights`.
 
     Returns
     -------
@@ -142,7 +136,7 @@ def follow_teams(
     drift_in_ten_rounds = sigma * s["skill_pool_size"] * np.sqrt(10)
     beliefs = np.stack([starting_belief(s, group, drift_in_ten_rounds) for group in ("first", "promoted")])
     tables = lookup_tables(s, beliefs)
-    likelihoods = match_likelihoods(s, tables, observed.shots, gap_weight)
+    likelihoods = match_likelihoods(s, tables, observed.shots)
     not_played = len(observed.matches) - len(likelihoods)  # they have no shots, and say nothing about the teams
     likelihoods = np.pad(likelihoods, ((0, not_played), (0, 0), (0, 0)), constant_values=1)
 
@@ -156,7 +150,7 @@ def follow_teams(
 
 
 def xg_below_edges(s: dict[str, int]) -> np.ndarray:
-    """Section 7.3: compute how probable an xG below each edge is, given the surplus of red balls.
+    """Section 7.3: compute how probable an xG below each edge is, for an ordinary and for a big chance.
 
     Parameters
     ----------
@@ -166,17 +160,14 @@ def xg_below_edges(s: dict[str, int]) -> np.ndarray:
     Returns
     -------
     np.ndarray
-        The probability by whether the team leads (no, yes), surplus and edge.
+        A row for each kind of chance (ordinary, big), and a column for each edge.
 
     """
-    below = []
-    for kind in ("ordinary", "big_chance"):
-        # Each value of xG is spread over a triangle that reaches the values next to it.
-        distance = (xg_edges() - xg_of_surplus(s, kind)[:, np.newaxis]) * s[f"{kind}_urn_size"]
-        distance = distance.clip(-1, 1)
-        below.append(np.where(distance < 0, (1 + distance) ** 2 / 2, 1 - (1 - distance) ** 2 / 2))
-    chances = [big_chance_probability(s, leads=leads) for leads in (False, True)]
-    return np.stack([(1 - big) * below[0] + big * below[1] for big in chances])
+    # Each value of xG is spread over a triangle that reaches the values next to it.
+    size = s["shot_urn_size"]
+    distance = (xg_edges() * size - np.arange(1, size)[:, np.newaxis]).clip(-1, 1)
+    below = np.where(distance < 0, (1 + distance) ** 2 / 2, 1 - (1 - distance) ** 2 / 2)
+    return xg_probabilities(s) @ below
 
 
 def gaps(s: dict[str, int], observed: Observations, xg_weight: float) -> np.ndarray:
@@ -199,10 +190,9 @@ def gaps(s: dict[str, int], observed: Observations, xg_weight: float) -> np.ndar
     """
     before, tables = follow_teams(s, observed)
     pairs = match_urn_pairs(before, tables)
-    surplus = surplus_of_shots(s, pairs, tables)
-    behind, ahead = xg_below_edges(s)
-    below = surplus @ behind
-    below[:, 0, 1], below[:, 1, 2] = surplus[:, 0, 1] @ ahead, surplus[:, 1, 2] @ ahead
+    big = big_chance_shares(s, pairs, tables)[..., np.newaxis]
+    of_ordinary, of_big = xg_below_edges(s)
+    below = (1 - big) * of_ordinary + big * of_big
     of_xg = np.sqrt(xg_weight * observed.group_sizes)[..., np.newaxis] * (below - observed.share_below)
     return np.hstack([count_gaps(s, observed, tables, pairs), of_xg.reshape(len(pairs), -1)])
 
@@ -283,16 +273,13 @@ def limits(s: dict[str, int]) -> dict[str, tuple[int, int]]:
         "tempo_urn_red": (1, s["tempo_urn_size"] - 1),
         "match_urn_size": (50, pool - 50),
         "home_balls": (0, size),
-        "who_shoots_draws": (2, size // 2),
+        "who_shoots_draws": (2, size),
         "lead_fewer_draws": (0, s["who_shoots_draws"] - 1),
-        "chance_urn_red": (1, s["chance_urn_size"] - 1),
-        "lead_extra_red": (0, s["chance_urn_size"]),
-        "attacker_draws": (2, size // 2),
-        "defender_draws": (1, size // 2),
-        "ordinary_urn_size": (4, 1000),
-        "ordinary_urn_red": (1, s["ordinary_urn_size"] // 2),
-        "big_chance_urn_size": (4, 1000),
-        "big_chance_urn_red": (1, s["big_chance_urn_size"] - 2),
+        "attacker_draws": (2, size),
+        "defender_draws": (1, size),
+        "lead_fewer_defender_draws": (0, s["defender_draws"] - 1),
+        "ordinary_urn_white": (3, 1000),
+        "big_chance_urn_white": (2, s["ordinary_urn_white"] - 1),
         "drift": (20, 500),  # with less, a skill hardly ever changes by a whole ball
         "first_sd": (1, pool // 4),
         "promoted_mean": (pool // 4, 3 * pool // 4),

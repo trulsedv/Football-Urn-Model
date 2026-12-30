@@ -21,15 +21,12 @@ The book's symbol for each name (section 4.2):
 | `tempo_urn_red` | $m_t$ |
 | `who_shoots_draws` | $K_s$ |
 | `lead_fewer_draws` | $K_L$ |
-| `chance_urn_size` | $M_c$ |
-| `chance_urn_red` | $m_c$ |
-| `lead_extra_red` | $x_L$ |
+| `shot_urn_size` | $X$ |
+| `ordinary_urn_white` | $w_o$ |
+| `big_chance_urn_white` | $w_b$ |
 | `attacker_draws` | $K_a$ |
 | `defender_draws` | $K_d$ |
-| `ordinary_urn_size` | $X_o$ |
-| `ordinary_urn_red` | $x_o$ |
-| `big_chance_urn_size` | $X_b$ |
-| `big_chance_urn_red` | $x_b$ |
+| `lead_fewer_defender_draws` | $K_T$ |
 | `drift` | $\sigma$, in hundred-thousandths |
 | `first_mean`, `first_sd` | $\mu_1$, $\tau_1$ |
 | `promoted_mean`, `promoted_sd` | $\mu_2$, $\tau_2$ |

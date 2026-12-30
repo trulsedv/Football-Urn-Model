@@ -176,15 +176,10 @@ def play_match(
             continue
         is_home = yield from who_shoots(urns, lead, settings, rng)
         shooter_leads = lead > 0 if is_home else lead < 0
-        is_big_chance = yield from kind_of_chance(settings, rng, shooter_leads=shooter_leads)
-        shot_urn_red, shot_urn_size = yield from fill_shot_urn(
-            urns,
-            settings,
-            rng,
-            is_home=is_home,
-            is_big_chance=is_big_chance,
-        )
-        # One ball from the shot urn: red is a goal.
+        shot_urns = yield from fill_shot_urns(settings, rng)
+        is_big_chance = yield from choose_shot_urn(urns, settings, rng, is_home=is_home, shooter_leads=shooter_leads)
+        # One ball from the chosen shot urn: red is a goal.
+        shot_urn_red, shot_urn_size = shot_urns[is_big_chance], settings["shot_urn_size"]
         is_goal = bool(rng.integers(shot_urn_size) < shot_urn_red)
         yield ("goal", lead, is_home, is_big_chance, shot_urn_red / shot_urn_size, is_goal)
         if is_goal:
@@ -278,13 +273,11 @@ def who_shoots(
             return home_drawn > away_drawn  # ruff: ignore[return-in-generator] - read by play_match with yield from
 
 
-def kind_of_chance(
-    settings: dict[str, int],
-    rng: np.random.Generator,
-    *,
-    shooter_leads: bool,
-) -> Generator[tuple, None, bool]:
-    """Draw one ball from the chance urn: red is a big chance. It holds extra red balls if the shooting team leads.
+def fill_shot_urns(settings: dict[str, int], rng: np.random.Generator) -> Generator[tuple, None, dict[bool, int]]:
+    """Fill two shot urns that the shot may use: one for an ordinary chance and one for a big chance.
+
+    For each of them, balls are drawn from its own urn one at a time, without putting them back, until the second white
+    ball. The shot urn gets one red ball, and one more for each red ball that was drawn. The rest are white.
 
     Parameters
     ----------
@@ -292,36 +285,38 @@ def kind_of_chance(
         The model parameters.
     rng : np.random.Generator
         The source of the draws.
-    shooter_leads : bool
-        Whether the shooting team leads.
 
     Returns
     -------
-    bool
-        Whether the shot is a big chance.
+    dict
+        Whether it is the big chance's, to the red balls in the shot urn.
 
     Yields
     ------
     tuple
-        The draw, with the chance urn's red balls and size.
+        For each shot urn: whether it is the big chance's, the red balls drawn, and the red balls in the shot urn.
 
     """
-    extra_red = settings["lead_extra_red"] if shooter_leads else 0
-    urn_red, urn_size = settings["chance_urn_red"] + extra_red, settings["chance_urn_size"] + extra_red
-    is_big_chance = bool(rng.integers(urn_size) < urn_red)
-    yield ("chance", is_big_chance, urn_red, urn_size)
-    return is_big_chance  # ruff: ignore[return-in-generator] - read by play_match with yield from
+    red = settings["shot_urn_size"] - 2
+    shot_urns = {}
+    for is_big_chance, kind in ((False, "ordinary"), (True, "big_chance")):
+        white = settings[f"{kind}_urn_white"]
+        places_of_white = np.sort(rng.permutation(red + white)[:white])  # in the order that all the balls would come
+        red_drawn = int(places_of_white[1]) - 1
+        shot_urns[is_big_chance] = 1 + red_drawn
+        yield ("shot urn", is_big_chance, red_drawn, shot_urns[is_big_chance])
+    return shot_urns  # ruff: ignore[return-in-generator] - read by play_match with yield from
 
 
-def fill_shot_urn(
+def choose_shot_urn(
     urns: dict[bool, tuple[int, int]],
     settings: dict[str, int],
     rng: np.random.Generator,
     *,
     is_home: bool,
-    is_big_chance: bool,
-) -> Generator[tuple, None, tuple[int, int]]:
-    """Let both teams draw again; the shot urn gets one more red ball for each the shooting team had more.
+    shooter_leads: bool,
+) -> Generator[tuple, None, bool]:
+    """Let both teams draw again: the shot is a big chance if the shooting team draws the most red balls.
 
     Parameters
     ----------
@@ -333,27 +328,26 @@ def fill_shot_urn(
         The source of the draws.
     is_home : bool
         Whether the home team shoots.
-    is_big_chance : bool
-        Whether the shot is a big chance, which has its own shot urn.
+    shooter_leads : bool
+        Whether the shooting team leads. The defending team then draws fewer balls.
 
     Returns
     -------
-    tuple
-        The shot urn as (red, size); its red share is the shot's xG.
+    bool
+        Whether the shot is a big chance.
 
     Yields
     ------
     tuple
-        The shooting team's draw, then the defending team's draw with the shot urn (red, size).
+        The shooting team's draw, then the defending team's draw with whether the shot is a big chance.
 
     """
     (shooter_red, shooter_size), (defender_red, defender_size) = urns[is_home], urns[not is_home]
-    shooter_drawn = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, settings["attacker_draws"]))
-    yield ("attack", is_home, settings["attacker_draws"], shooter_drawn)
-    defender_drawn = int(rng.hypergeometric(defender_red, defender_size - defender_red, settings["defender_draws"]))
-    kind = "big_chance" if is_big_chance else "ordinary"
-    shot_urn_size = settings[f"{kind}_urn_size"]
-    surplus = max(shooter_drawn - defender_drawn, 0)
-    shot_urn_red = min(settings[f"{kind}_urn_red"] + surplus, shot_urn_size - 1)  # at least one ball is white
-    yield ("defence", not is_home, settings["defender_draws"], defender_drawn, shot_urn_red, shot_urn_size)
-    return shot_urn_red, shot_urn_size  # ruff: ignore[return-in-generator] - read by play_match with yield from
+    shooter_draws = settings["attacker_draws"]
+    defender_draws = settings["defender_draws"] - (settings["lead_fewer_defender_draws"] if shooter_leads else 0)
+    shooter_drawn = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, shooter_draws))
+    yield ("attack", is_home, shooter_draws, shooter_drawn)
+    defender_drawn = int(rng.hypergeometric(defender_red, defender_size - defender_red, defender_draws))
+    is_big_chance = shooter_drawn > defender_drawn
+    yield ("defence", not is_home, defender_draws, defender_drawn, is_big_chance)
+    return is_big_chance  # ruff: ignore[return-in-generator] - read by play_match with yield from
