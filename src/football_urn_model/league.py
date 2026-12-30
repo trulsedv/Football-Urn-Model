@@ -48,13 +48,14 @@ def rate_teams(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
 
     """
     season = matches["season"].max()
-    teams = matches.loc[matches["season"].eq(season), "home_team"].unique()
-    home_teams, away_teams = np.split(teams, 2)
-    # One more match for every team, not played yet, gives the beliefs before it.
-    next_matches = pd.DataFrame({"season": season, "home_team": home_teams, "away_team": away_teams})
+    in_season = matches[matches["season"].eq(season)]
+    teams = sorted(set(in_season["home_team"]) | set(in_season["away_team"]))
+    # One more match for every team gives the belief before it. It is never played, so the opponent does not matter,
+    # and each team is set up against itself.
+    next_matches = pd.DataFrame({"season": season, "home_team": teams, "away_team": teams})
     observed = observe_with(next_matches, matches, shots)
     beliefs, _ = follow_teams(load_parameters("fitted"), observed)
-    of_teams = beliefs[len(matches) :].transpose(1, 0, 2).reshape(len(teams), -1)
+    of_teams = beliefs[len(matches) :, 0]
     ratings = pd.DataFrame(summarise(of_teams), columns=["low", "middle", "high"], index=teams)
     return ratings.sort_values("middle", ascending=False)
 

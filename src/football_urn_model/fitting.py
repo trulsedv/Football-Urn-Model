@@ -143,7 +143,7 @@ def follow_teams(s: dict[str, int], observed: Observations) -> tuple[np.ndarray,
     is_first = observed.matches["season"].eq(observed.matches["season"].min())
     first_teams = set(observed.matches.loc[is_first, "home_team"])
     first, promoted = starting_belief(s, "first"), starting_belief(s, "promoted")
-    teams = observed.matches["home_team"].unique()
+    teams = set(observed.matches["home_team"]) | set(observed.matches["away_team"])
     first_beliefs = {team: first if team in first_teams else promoted for team in teams}
     before, _ = follow_skill(observed.matches, likelihoods, tables.match_urns, first_beliefs, sigma)
     return before, tables
