@@ -335,7 +335,9 @@ def slopes(s: dict[str, int], observed: Observations, xg_weight: float, now: np.
         steps = max(round(0.01 * s[name]), 1)
         if s[name] + steps > limits(s)[name][1]:
             steps = -steps
-        changes.append((gaps(s | {name: s[name] + steps}, observed, xg_weight) - now).ravel() / steps)
+        others = dict.fromkeys(limits(s), 0)  # they stay, unless the step moves one of their limits past them
+        moved = moved_by(s, others | {name: steps})
+        changes.append((gaps(moved, observed, xg_weight) - now).ravel() / steps)
     return np.array(changes)
 
 
