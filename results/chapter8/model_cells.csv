@@ -1,568 +1,568 @@
 model,quantity,strength,home_team,game_state,value
-fitted,Home share of shots,Low,Weaker,Level,0.4853558207
-fitted,Home share of shots,Low,Weaker,Home team leads,0.4570490521
-fitted,Home share of shots,Low,Weaker,Away team leads,0.5153199391
-fitted,Home share of shots,Low,Equal,Level,0.5548366746
-fitted,Home share of shots,Low,Equal,Home team leads,0.5199196164
-fitted,Home share of shots,Low,Equal,Away team leads,0.5819920588
-fitted,Home share of shots,Low,Stronger,Level,0.6160066824
-fitted,Home share of shots,Low,Stronger,Home team leads,0.5790905321
-fitted,Home share of shots,Low,Stronger,Away team leads,0.6368593164
-fitted,Home share of shots,Middle,Weaker,Level,0.4448681522
-fitted,Home share of shots,Middle,Weaker,Home team leads,0.429338989
-fitted,Home share of shots,Middle,Weaker,Away team leads,0.4683570805
-fitted,Home share of shots,Middle,Equal,Level,0.555031738
-fitted,Home share of shots,Middle,Equal,Home team leads,0.5203559035
-fitted,Home share of shots,Middle,Equal,Away team leads,0.5819520674
-fitted,Home share of shots,Middle,Stronger,Level,0.6555667908
-fitted,Home share of shots,Middle,Stronger,Home team leads,0.6252285777
-fitted,Home share of shots,Middle,Stronger,Away team leads,0.6618987929
-fitted,Home share of shots,High,Weaker,Level,0.4003802161
-fitted,Home share of shots,High,Weaker,Home team leads,0.3918826164
-fitted,Home share of shots,High,Weaker,Away team leads,0.425895457
-fitted,Home share of shots,High,Equal,Level,0.5513942146
-fitted,Home share of shots,High,Equal,Home team leads,0.5257981122
-fitted,Home share of shots,High,Equal,Away team leads,0.5685801255
-fitted,Home share of shots,High,Stronger,Level,0.6969583907
-fitted,Home share of shots,High,Stronger,Home team leads,0.6671839025
-fitted,Home share of shots,High,Stronger,Away team leads,0.6939237419
-fitted,xG of a home shot,Low,Weaker,Level,0.1022732469
-fitted,xG of a home shot,Low,Weaker,Home team leads,0.1314393953
-fitted,xG of a home shot,Low,Weaker,Away team leads,0.09975891272
-fitted,xG of a home shot,Low,Equal,Level,0.1045312911
-fitted,xG of a home shot,Low,Equal,Home team leads,0.1339125475
-fitted,xG of a home shot,Low,Equal,Away team leads,0.1018748443
-fitted,xG of a home shot,Low,Stronger,Level,0.1068029911
-fitted,xG of a home shot,Low,Stronger,Home team leads,0.1365310612
-fitted,xG of a home shot,Low,Stronger,Away team leads,0.1038604488
-fitted,xG of a home shot,Middle,Weaker,Level,0.1014422704
-fitted,xG of a home shot,Middle,Weaker,Home team leads,0.1309118466
-fitted,xG of a home shot,Middle,Weaker,Away team leads,0.09869007264
-fitted,xG of a home shot,Middle,Equal,Level,0.1047898191
-fitted,xG of a home shot,Middle,Equal,Home team leads,0.1342620136
-fitted,xG of a home shot,Middle,Equal,Away team leads,0.1020843393
-fitted,xG of a home shot,Middle,Stronger,Level,0.1088959478
-fitted,xG of a home shot,Middle,Stronger,Home team leads,0.139247458
-fitted,xG of a home shot,Middle,Stronger,Away team leads,0.1052884613
-fitted,xG of a home shot,High,Weaker,Level,0.1003888444
-fitted,xG of a home shot,High,Weaker,Home team leads,0.1299677999
-fitted,xG of a home shot,High,Weaker,Away team leads,0.09764412039
-fitted,xG of a home shot,High,Equal,Level,0.1053648695
-fitted,xG of a home shot,High,Equal,Home team leads,0.1353126126
-fitted,xG of a home shot,High,Equal,Away team leads,0.1022323421
-fitted,xG of a home shot,High,Stronger,Level,0.1110523145
-fitted,xG of a home shot,High,Stronger,Home team leads,0.1417350925
-fitted,xG of a home shot,High,Stronger,Away team leads,0.1069944525
-fitted,xG of an away shot,Low,Weaker,Level,0.1032889099
-fitted,xG of an away shot,Low,Weaker,Home team leads,0.1006368995
-fitted,xG of an away shot,Low,Weaker,Away team leads,0.1326733873
-fitted,xG of an away shot,Low,Equal,Level,0.1008464839
-fitted,xG of an away shot,Low,Equal,Home team leads,0.0985080517
-fitted,xG of an away shot,Low,Equal,Away team leads,0.1298022812
-fitted,xG of an away shot,Low,Stronger,Level,0.09887513487
-fitted,xG of an away shot,Low,Stronger,Home team leads,0.09668745724
-fitted,xG of an away shot,Low,Stronger,Away team leads,0.1275982602
-fitted,xG of an away shot,Middle,Weaker,Level,0.1052132097
-fitted,xG of an away shot,Middle,Weaker,Home team leads,0.1020008086
-fitted,xG of an away shot,Middle,Weaker,Away team leads,0.1352531818
-fitted,xG of an away shot,Middle,Equal,Level,0.1010765133
-fitted,xG of an away shot,Middle,Equal,Home team leads,0.09870323668
-fitted,xG of an away shot,Middle,Equal,Away team leads,0.1301030493
-fitted,xG of an away shot,Middle,Stronger,Level,0.09809989535
-fitted,xG of an away shot,Middle,Stronger,Home team leads,0.09567479323
-fitted,xG of an away shot,Middle,Stronger,Away team leads,0.1272077409
-fitted,xG of an away shot,High,Weaker,Level,0.1072195414
-fitted,xG of an away shot,High,Weaker,Home team leads,0.1037087842
-fitted,xG of an away shot,High,Weaker,Away team leads,0.1375159557
-fitted,xG of an away shot,High,Equal,Level,0.101888942
-fitted,xG of an away shot,High,Equal,Home team leads,0.09910341839
-fitted,xG of an away shot,High,Equal,Away team leads,0.1314827441
-fitted,xG of an away shot,High,Stronger,Level,0.09711400181
-fitted,xG of an away shot,High,Stronger,Home team leads,0.09464302573
-fitted,xG of an away shot,High,Stronger,Away team leads,0.1264310582
-rough_fit,Home share of shots,Low,Weaker,Level,0.4967136288
-rough_fit,Home share of shots,Low,Weaker,Home team leads,0.4429629268
-rough_fit,Home share of shots,Low,Weaker,Away team leads,0.5507105663
-rough_fit,Home share of shots,Low,Equal,Level,0.5572822164
-rough_fit,Home share of shots,Low,Equal,Home team leads,0.4983628868
-rough_fit,Home share of shots,Low,Equal,Away team leads,0.6078479082
-rough_fit,Home share of shots,Low,Stronger,Level,0.6130885494
-rough_fit,Home share of shots,Low,Stronger,Home team leads,0.5526497578
-rough_fit,Home share of shots,Low,Stronger,Away team leads,0.6570818143
-rough_fit,Home share of shots,Middle,Weaker,Level,0.461415766
-rough_fit,Home share of shots,Middle,Weaker,Home team leads,0.4165833515
-rough_fit,Home share of shots,Middle,Weaker,Away team leads,0.5118281852
-rough_fit,Home share of shots,Middle,Equal,Level,0.557132962
-rough_fit,Home share of shots,Middle,Equal,Home team leads,0.4972513124
-rough_fit,Home share of shots,Middle,Equal,Away team leads,0.6086681242
-rough_fit,Home share of shots,Middle,Stronger,Level,0.6448690294
-rough_fit,Home share of shots,Middle,Stronger,Home team leads,0.5892355544
-rough_fit,Home share of shots,Middle,Stronger,Away team leads,0.6781639873
-rough_fit,Home share of shots,High,Weaker,Level,0.4244511919
-rough_fit,Home share of shots,High,Weaker,Home team leads,0.3851498705
-rough_fit,Home share of shots,High,Weaker,Away team leads,0.4767903079
-rough_fit,Home share of shots,High,Equal,Level,0.5545561383
-rough_fit,Home share of shots,High,Equal,Home team leads,0.5002980812
-rough_fit,Home share of shots,High,Equal,Away team leads,0.6002452307
-rough_fit,Home share of shots,High,Stronger,Level,0.6788918722
-rough_fit,Home share of shots,High,Stronger,Home team leads,0.6234598652
-rough_fit,Home share of shots,High,Stronger,Away team leads,0.7050438381
-rough_fit,xG of a home shot,Low,Weaker,Level,0.1056944809
-rough_fit,xG of a home shot,Low,Weaker,Home team leads,0.1357304948
-rough_fit,xG of a home shot,Low,Weaker,Away team leads,0.1019552864
-rough_fit,xG of a home shot,Low,Equal,Level,0.1087298212
-rough_fit,xG of a home shot,Low,Equal,Home team leads,0.1391527487
-rough_fit,xG of a home shot,Low,Equal,Away team leads,0.1047210768
-rough_fit,xG of a home shot,Low,Stronger,Level,0.1117562646
-rough_fit,xG of a home shot,Low,Stronger,Home team leads,0.1426269512
-rough_fit,xG of a home shot,Low,Stronger,Away team leads,0.1073589504
-rough_fit,xG of a home shot,Middle,Weaker,Level,0.1044684774
-rough_fit,xG of a home shot,Middle,Weaker,Home team leads,0.1347766205
-rough_fit,xG of a home shot,Middle,Weaker,Away team leads,0.1005109371
-rough_fit,xG of a home shot,Middle,Equal,Level,0.1088359995
-rough_fit,xG of a home shot,Middle,Equal,Home team leads,0.1392736512
-rough_fit,xG of a home shot,Middle,Equal,Away team leads,0.1048248521
-rough_fit,xG of a home shot,Middle,Stronger,Level,0.114200476
-rough_fit,xG of a home shot,Middle,Stronger,Home team leads,0.1458794091
-rough_fit,xG of a home shot,Middle,Stronger,Away team leads,0.1089920906
-rough_fit,xG of a home shot,High,Weaker,Level,0.1030715667
-rough_fit,xG of a home shot,High,Weaker,Home team leads,0.1335023969
-rough_fit,xG of a home shot,High,Weaker,Away team leads,0.0991158145
-rough_fit,xG of a home shot,High,Equal,Level,0.1093679956
-rough_fit,xG of a home shot,High,Equal,Home team leads,0.1403921618
-rough_fit,xG of a home shot,High,Equal,Away team leads,0.1048474133
-rough_fit,xG of a home shot,High,Stronger,Level,0.1167110501
-rough_fit,xG of a home shot,High,Stronger,Home team leads,0.1488030984
-rough_fit,xG of a home shot,High,Stronger,Away team leads,0.1109547624
-rough_fit,xG of an away shot,Low,Weaker,Level,0.1060401921
-rough_fit,xG of an away shot,Low,Weaker,Home team leads,0.1022370913
-rough_fit,xG of an away shot,Low,Weaker,Away team leads,0.1362032938
-rough_fit,xG of an away shot,Low,Equal,Level,0.1030687322
-rough_fit,xG of an away shot,Low,Equal,Home team leads,0.09966106
-rough_fit,xG of an away shot,Low,Equal,Away team leads,0.1326881366
-rough_fit,xG of an away shot,Low,Stronger,Level,0.1004458985
-rough_fit,xG of an away shot,Low,Stronger,Home team leads,0.09729260239
-rough_fit,xG of an away shot,Low,Stronger,Away team leads,0.1296849638
-rough_fit,xG of an away shot,Middle,Weaker,Level,0.1083400911
-rough_fit,xG of an away shot,Middle,Weaker,Home team leads,0.1038683567
-rough_fit,xG of an away shot,Middle,Weaker,Away team leads,0.1393332915
-rough_fit,xG of an away shot,Middle,Equal,Level,0.103177884
-rough_fit,xG of an away shot,Middle,Equal,Home team leads,0.09976571477
-rough_fit,xG of an away shot,Middle,Equal,Away team leads,0.1328104936
-rough_fit,xG of an away shot,Middle,Stronger,Level,0.0994763792
-rough_fit,xG of an away shot,Middle,Stronger,Home team leads,0.09609052604
-rough_fit,xG of an away shot,Middle,Stronger,Away team leads,0.1290972475
-rough_fit,xG of an away shot,High,Weaker,Level,0.1106444645
-rough_fit,xG of an away shot,High,Weaker,Home team leads,0.105751818
-rough_fit,xG of an away shot,High,Weaker,Away team leads,0.1420155676
-rough_fit,xG of an away shot,High,Equal,Level,0.103927382
-rough_fit,xG of an away shot,High,Equal,Home team leads,0.1000457299
-rough_fit,xG of an away shot,High,Equal,Away team leads,0.1342084842
-rough_fit,xG of an away shot,High,Stronger,Level,0.09824145281
-rough_fit,xG of an away shot,High,Stronger,Home team leads,0.09483233358
-rough_fit,xG of an away shot,High,Stronger,Away team leads,0.128036818
-weight 0.03,Home share of shots,Low,Weaker,Level,0.4889783149
-weight 0.03,Home share of shots,Low,Weaker,Home team leads,0.4708358739
-weight 0.03,Home share of shots,Low,Weaker,Away team leads,0.507962193
-weight 0.03,Home share of shots,Low,Equal,Level,0.556867666
-weight 0.03,Home share of shots,Low,Equal,Home team leads,0.5338770727
-weight 0.03,Home share of shots,Low,Equal,Away team leads,0.5737498846
-weight 0.03,Home share of shots,Low,Stronger,Level,0.6150139884
-weight 0.03,Home share of shots,Low,Stronger,Home team leads,0.5904811067
-weight 0.03,Home share of shots,Low,Stronger,Away team leads,0.6275494626
-weight 0.03,Home share of shots,Middle,Weaker,Level,0.4460576951
-weight 0.03,Home share of shots,Middle,Weaker,Home team leads,0.4411449985
-weight 0.03,Home share of shots,Middle,Weaker,Away team leads,0.457287348
-weight 0.03,Home share of shots,Middle,Equal,Level,0.5569376513
-weight 0.03,Home share of shots,Middle,Equal,Home team leads,0.5343121728
-weight 0.03,Home share of shots,Middle,Equal,Away team leads,0.5735020162
-weight 0.03,Home share of shots,Middle,Stronger,Level,0.6582617242
-weight 0.03,Home share of shots,Middle,Stronger,Home team leads,0.6408993654
-weight 0.03,Home share of shots,Middle,Stronger,Away team leads,0.6558196377
-weight 0.03,Home share of shots,High,Weaker,Level,0.4008770404
-weight 0.03,Home share of shots,High,Weaker,Home team leads,0.402523643
-weight 0.03,Home share of shots,High,Weaker,Away team leads,0.4133143054
-weight 0.03,Home share of shots,High,Equal,Level,0.5534575152
-weight 0.03,Home share of shots,High,Equal,Home team leads,0.5409905589
-weight 0.03,Home share of shots,High,Equal,Away team leads,0.5587436868
-weight 0.03,Home share of shots,High,Stronger,Level,0.6998663367
-weight 0.03,Home share of shots,High,Stronger,Home team leads,0.6831491696
-weight 0.03,Home share of shots,High,Stronger,Away team leads,0.6891229591
-weight 0.03,xG of a home shot,Low,Weaker,Level,0.1037848341
-weight 0.03,xG of a home shot,Low,Weaker,Home team leads,0.1335304127
-weight 0.03,xG of a home shot,Low,Weaker,Away team leads,0.1027483719
-weight 0.03,xG of a home shot,Low,Equal,Level,0.1051184643
-weight 0.03,xG of a home shot,Low,Equal,Home team leads,0.1350152878
-weight 0.03,xG of a home shot,Low,Equal,Away team leads,0.1040229983
-weight 0.03,xG of a home shot,Low,Stronger,Level,0.1063683113
-weight 0.03,xG of a home shot,Low,Stronger,Home team leads,0.1364590331
-weight 0.03,xG of a home shot,Low,Stronger,Away team leads,0.1051603051
-weight 0.03,xG of a home shot,Middle,Weaker,Level,0.1032458628
-weight 0.03,xG of a home shot,Middle,Weaker,Home team leads,0.133171837
-weight 0.03,xG of a home shot,Middle,Weaker,Away team leads,0.10204675
-weight 0.03,xG of a home shot,Middle,Equal,Level,0.1052404917
-weight 0.03,xG of a home shot,Middle,Equal,Home team leads,0.1351763915
-weight 0.03,xG of a home shot,Middle,Equal,Away team leads,0.1041274972
-weight 0.03,xG of a home shot,Middle,Stronger,Level,0.1076797427
-weight 0.03,xG of a home shot,Middle,Stronger,Home team leads,0.1381591695
-weight 0.03,xG of a home shot,Middle,Stronger,Away team leads,0.1060974968
-weight 0.03,xG of a home shot,High,Weaker,Level,0.1025870785
-weight 0.03,xG of a home shot,High,Weaker,Home team leads,0.1325698367
-weight 0.03,xG of a home shot,High,Weaker,Away team leads,0.1013771803
-weight 0.03,xG of a home shot,High,Equal,Level,0.105594248
-weight 0.03,xG of a home shot,High,Equal,Home team leads,0.1358189507
-weight 0.03,xG of a home shot,High,Equal,Away team leads,0.1042227644
-weight 0.03,xG of a home shot,High,Stronger,Level,0.1089161533
-weight 0.03,xG of a home shot,High,Stronger,Home team leads,0.1395851209
-weight 0.03,xG of a home shot,High,Stronger,Away team leads,0.1071305714
-weight 0.03,xG of an away shot,Low,Weaker,Level,0.104240445
-weight 0.03,xG of an away shot,Low,Weaker,Home team leads,0.1031529023
-weight 0.03,xG of an away shot,Low,Weaker,Away team leads,0.1340887651
-weight 0.03,xG of an away shot,Low,Equal,Level,0.102837294
-weight 0.03,xG of an away shot,Low,Equal,Home team leads,0.1018771528
-weight 0.03,xG of an away shot,Low,Equal,Away team leads,0.1324489284
-weight 0.03,xG of an away shot,Low,Stronger,Level,0.1016853397
-weight 0.03,xG of an away shot,Low,Stronger,Home team leads,0.100789039
-weight 0.03,xG of an away shot,Low,Stronger,Away team leads,0.1311461006
-weight 0.03,xG of an away shot,Middle,Weaker,Level,0.1054366556
-weight 0.03,xG of an away shot,Middle,Weaker,Home team leads,0.1040324594
-weight 0.03,xG of an away shot,Middle,Weaker,Away team leads,0.1356935019
-weight 0.03,xG of an away shot,Middle,Equal,Level,0.1029508485
-weight 0.03,xG of an away shot,Middle,Equal,Home team leads,0.1019799138
-weight 0.03,xG of an away shot,Middle,Equal,Away team leads,0.1325910356
-weight 0.03,xG of an away shot,Middle,Stronger,Level,0.1011424084
-weight 0.03,xG of an away shot,Middle,Stronger,Home team leads,0.1000906633
-weight 0.03,xG of an away shot,Middle,Stronger,Away team leads,0.1308361428
-weight 0.03,xG of an away shot,High,Weaker,Level,0.1066140791
-weight 0.03,xG of an away shot,High,Weaker,Home team leads,0.1050780205
-weight 0.03,xG of an away shot,High,Weaker,Away team leads,0.1370212991
-weight 0.03,xG of an away shot,High,Equal,Level,0.1034457418
-weight 0.03,xG of an away shot,High,Equal,Home team leads,0.1022302116
-weight 0.03,xG of an away shot,High,Equal,Away team leads,0.1334396586
-weight 0.03,xG of an away shot,High,Stronger,Level,0.1005147544
-weight 0.03,xG of an away shot,High,Stronger,Home team leads,0.09942812331
-weight 0.03,xG of an away shot,High,Stronger,Away team leads,0.1303268198
-weight 0.1,Home share of shots,Low,Weaker,Level,0.4878445078
-weight 0.1,Home share of shots,Low,Weaker,Home team leads,0.469355148
-weight 0.1,Home share of shots,Low,Weaker,Away team leads,0.5073535853
-weight 0.1,Home share of shots,Low,Equal,Level,0.5560389509
-weight 0.1,Home share of shots,Low,Equal,Home team leads,0.5322330191
-weight 0.1,Home share of shots,Low,Equal,Away team leads,0.5734549141
-weight 0.1,Home share of shots,Low,Stronger,Level,0.6149972281
-weight 0.1,Home share of shots,Low,Stronger,Home team leads,0.5895635799
-weight 0.1,Home share of shots,Low,Stronger,Away team leads,0.6276559053
-weight 0.1,Home share of shots,Middle,Weaker,Level,0.4454687551
-weight 0.1,Home share of shots,Middle,Weaker,Home team leads,0.4402481046
-weight 0.1,Home share of shots,Middle,Weaker,Away team leads,0.4574232943
-weight 0.1,Home share of shots,Middle,Equal,Level,0.5560967947
-weight 0.1,Home share of shots,Middle,Equal,Home team leads,0.5327974995
-weight 0.1,Home share of shots,Middle,Equal,Away team leads,0.5730190234
-weight 0.1,Home share of shots,Middle,Stronger,Level,0.6570726214
-weight 0.1,Home share of shots,Middle,Stronger,Home team leads,0.6387270961
-weight 0.1,Home share of shots,Middle,Stronger,Away team leads,0.6547648029
-weight 0.1,Home share of shots,High,Weaker,Level,0.4002789354
-weight 0.1,Home share of shots,High,Weaker,Home team leads,0.4017314714
-weight 0.1,Home share of shots,High,Weaker,Away team leads,0.4136739504
-weight 0.1,Home share of shots,High,Equal,Level,0.5525894937
-weight 0.1,Home share of shots,High,Equal,Home team leads,0.5393383156
-weight 0.1,Home share of shots,High,Equal,Away team leads,0.558412939
-weight 0.1,Home share of shots,High,Stronger,Level,0.6987973843
-weight 0.1,Home share of shots,High,Stronger,Home team leads,0.6810613654
-weight 0.1,Home share of shots,High,Stronger,Away team leads,0.6878216619
-weight 0.1,xG of a home shot,Low,Weaker,Level,0.1022832301
-weight 0.1,xG of a home shot,Low,Weaker,Home team leads,0.1314819558
-weight 0.1,xG of a home shot,Low,Weaker,Away team leads,0.1007557894
-weight 0.1,xG of a home shot,Low,Equal,Level,0.1040672702
-weight 0.1,xG of a home shot,Low,Equal,Home team leads,0.1334613607
-weight 0.1,xG of a home shot,Low,Equal,Away team leads,0.1024523735
-weight 0.1,xG of a home shot,Low,Stronger,Level,0.1057998797
-weight 0.1,xG of a home shot,Low,Stronger,Home team leads,0.135467615
-weight 0.1,xG of a home shot,Low,Stronger,Away team leads,0.1040095496
-weight 0.1,xG of a home shot,Middle,Weaker,Level,0.1015711236
-weight 0.1,xG of a home shot,Middle,Weaker,Home team leads,0.1310200151
-weight 0.1,xG of a home shot,Middle,Weaker,Away team leads,0.09982830514
-weight 0.1,xG of a home shot,Middle,Equal,Level,0.10425544
-weight 0.1,xG of a home shot,Middle,Equal,Home team leads,0.1337152634
-weight 0.1,xG of a home shot,Middle,Equal,Away team leads,0.1026060875
-weight 0.1,xG of a home shot,Middle,Stronger,Level,0.1075361819
-weight 0.1,xG of a home shot,Middle,Stronger,Home team leads,0.1377257662
-weight 0.1,xG of a home shot,Middle,Stronger,Away team leads,0.1052286018
-weight 0.1,xG of a home shot,High,Weaker,Level,0.1006937175
-weight 0.1,xG of a home shot,High,Weaker,Home team leads,0.1302206562
-weight 0.1,xG of a home shot,High,Weaker,Away team leads,0.09894368325
-weight 0.1,xG of a home shot,High,Equal,Level,0.1047261183
-weight 0.1,xG of a home shot,High,Equal,Home team leads,0.1345781785
-weight 0.1,xG of a home shot,High,Equal,Away team leads,0.1027238264
-weight 0.1,xG of a home shot,High,Stronger,Level,0.1092344074
-weight 0.1,xG of a home shot,High,Stronger,Home team leads,0.1396905361
-weight 0.1,xG of a home shot,High,Stronger,Away team leads,0.1066194872
-weight 0.1,xG of an away shot,Low,Weaker,Level,0.102960076
-weight 0.1,xG of an away shot,Low,Weaker,Home team leads,0.1013506469
-weight 0.1,xG of an away shot,Low,Weaker,Away team leads,0.1323127982
-weight 0.1,xG of an away shot,Low,Equal,Level,0.1010488574
-weight 0.1,xG of an away shot,Low,Equal,Home team leads,0.09963646078
-weight 0.1,xG of an away shot,Low,Equal,Away team leads,0.1300680351
-weight 0.1,xG of an away shot,Low,Stronger,Level,0.099506832
-weight 0.1,xG of an away shot,Low,Stronger,Home team leads,0.09818952104
-weight 0.1,xG of an away shot,Low,Stronger,Away team leads,0.128327296
-weight 0.1,xG of an away shot,Middle,Weaker,Level,0.1045513563
-weight 0.1,xG of an away shot,Middle,Weaker,Home team leads,0.1025046307
-weight 0.1,xG of an away shot,Middle,Weaker,Away team leads,0.1344521898
-weight 0.1,xG of an away shot,Middle,Equal,Level,0.1012240706
-weight 0.1,xG of an away shot,Middle,Equal,Home team leads,0.09978747184
-weight 0.1,xG of an away shot,Middle,Equal,Away team leads,0.1302955313
-weight 0.1,xG of an away shot,Middle,Stronger,Level,0.0988130318
-weight 0.1,xG of an away shot,Middle,Stronger,Home team leads,0.09728829839
-weight 0.1,xG of an away shot,Middle,Stronger,Away team leads,0.1279526744
-weight 0.1,xG of an away shot,High,Weaker,Level,0.1061529711
-weight 0.1,xG of an away shot,High,Weaker,Home team leads,0.1039064435
-weight 0.1,xG of an away shot,High,Weaker,Away team leads,0.1362631485
-weight 0.1,xG of an away shot,High,Equal,Level,0.1018823734
-weight 0.1,xG of an away shot,High,Equal,Home team leads,0.1001103509
-weight 0.1,xG of an away shot,High,Equal,Away team leads,0.1314308978
-weight 0.1,xG of an away shot,High,Stronger,Level,0.09798644989
-weight 0.1,xG of an away shot,High,Stronger,Home team leads,0.09641683765
-weight 0.1,xG of an away shot,High,Stronger,Away team leads,0.1272906767
-weight 0.3,Home share of shots,Low,Weaker,Level,0.4853558207
-weight 0.3,Home share of shots,Low,Weaker,Home team leads,0.4570490521
-weight 0.3,Home share of shots,Low,Weaker,Away team leads,0.5153199391
-weight 0.3,Home share of shots,Low,Equal,Level,0.5548366746
-weight 0.3,Home share of shots,Low,Equal,Home team leads,0.5199196164
-weight 0.3,Home share of shots,Low,Equal,Away team leads,0.5819920588
-weight 0.3,Home share of shots,Low,Stronger,Level,0.6160066824
-weight 0.3,Home share of shots,Low,Stronger,Home team leads,0.5790905321
-weight 0.3,Home share of shots,Low,Stronger,Away team leads,0.6368593164
-weight 0.3,Home share of shots,Middle,Weaker,Level,0.4448681522
-weight 0.3,Home share of shots,Middle,Weaker,Home team leads,0.429338989
-weight 0.3,Home share of shots,Middle,Weaker,Away team leads,0.4683570805
-weight 0.3,Home share of shots,Middle,Equal,Level,0.555031738
-weight 0.3,Home share of shots,Middle,Equal,Home team leads,0.5203559035
-weight 0.3,Home share of shots,Middle,Equal,Away team leads,0.5819520674
-weight 0.3,Home share of shots,Middle,Stronger,Level,0.6555667908
-weight 0.3,Home share of shots,Middle,Stronger,Home team leads,0.6252285777
-weight 0.3,Home share of shots,Middle,Stronger,Away team leads,0.6618987929
-weight 0.3,Home share of shots,High,Weaker,Level,0.4003802161
-weight 0.3,Home share of shots,High,Weaker,Home team leads,0.3918826164
-weight 0.3,Home share of shots,High,Weaker,Away team leads,0.425895457
-weight 0.3,Home share of shots,High,Equal,Level,0.5513942146
-weight 0.3,Home share of shots,High,Equal,Home team leads,0.5257981122
-weight 0.3,Home share of shots,High,Equal,Away team leads,0.5685801255
-weight 0.3,Home share of shots,High,Stronger,Level,0.6969583907
-weight 0.3,Home share of shots,High,Stronger,Home team leads,0.6671839025
-weight 0.3,Home share of shots,High,Stronger,Away team leads,0.6939237419
-weight 0.3,xG of a home shot,Low,Weaker,Level,0.1022732469
-weight 0.3,xG of a home shot,Low,Weaker,Home team leads,0.1314393953
-weight 0.3,xG of a home shot,Low,Weaker,Away team leads,0.09975891272
-weight 0.3,xG of a home shot,Low,Equal,Level,0.1045312911
-weight 0.3,xG of a home shot,Low,Equal,Home team leads,0.1339125475
-weight 0.3,xG of a home shot,Low,Equal,Away team leads,0.1018748443
-weight 0.3,xG of a home shot,Low,Stronger,Level,0.1068029911
-weight 0.3,xG of a home shot,Low,Stronger,Home team leads,0.1365310612
-weight 0.3,xG of a home shot,Low,Stronger,Away team leads,0.1038604488
-weight 0.3,xG of a home shot,Middle,Weaker,Level,0.1014422704
-weight 0.3,xG of a home shot,Middle,Weaker,Home team leads,0.1309118466
-weight 0.3,xG of a home shot,Middle,Weaker,Away team leads,0.09869007264
-weight 0.3,xG of a home shot,Middle,Equal,Level,0.1047898191
-weight 0.3,xG of a home shot,Middle,Equal,Home team leads,0.1342620136
-weight 0.3,xG of a home shot,Middle,Equal,Away team leads,0.1020843393
-weight 0.3,xG of a home shot,Middle,Stronger,Level,0.1088959478
-weight 0.3,xG of a home shot,Middle,Stronger,Home team leads,0.139247458
-weight 0.3,xG of a home shot,Middle,Stronger,Away team leads,0.1052884613
-weight 0.3,xG of a home shot,High,Weaker,Level,0.1003888444
-weight 0.3,xG of a home shot,High,Weaker,Home team leads,0.1299677999
-weight 0.3,xG of a home shot,High,Weaker,Away team leads,0.09764412039
-weight 0.3,xG of a home shot,High,Equal,Level,0.1053648695
-weight 0.3,xG of a home shot,High,Equal,Home team leads,0.1353126126
-weight 0.3,xG of a home shot,High,Equal,Away team leads,0.1022323421
-weight 0.3,xG of a home shot,High,Stronger,Level,0.1110523145
-weight 0.3,xG of a home shot,High,Stronger,Home team leads,0.1417350925
-weight 0.3,xG of a home shot,High,Stronger,Away team leads,0.1069944525
-weight 0.3,xG of an away shot,Low,Weaker,Level,0.1032889099
-weight 0.3,xG of an away shot,Low,Weaker,Home team leads,0.1006368995
-weight 0.3,xG of an away shot,Low,Weaker,Away team leads,0.1326733873
-weight 0.3,xG of an away shot,Low,Equal,Level,0.1008464839
-weight 0.3,xG of an away shot,Low,Equal,Home team leads,0.0985080517
-weight 0.3,xG of an away shot,Low,Equal,Away team leads,0.1298022812
-weight 0.3,xG of an away shot,Low,Stronger,Level,0.09887513487
-weight 0.3,xG of an away shot,Low,Stronger,Home team leads,0.09668745724
-weight 0.3,xG of an away shot,Low,Stronger,Away team leads,0.1275982602
-weight 0.3,xG of an away shot,Middle,Weaker,Level,0.1052132097
-weight 0.3,xG of an away shot,Middle,Weaker,Home team leads,0.1020008086
-weight 0.3,xG of an away shot,Middle,Weaker,Away team leads,0.1352531818
-weight 0.3,xG of an away shot,Middle,Equal,Level,0.1010765133
-weight 0.3,xG of an away shot,Middle,Equal,Home team leads,0.09870323668
-weight 0.3,xG of an away shot,Middle,Equal,Away team leads,0.1301030493
-weight 0.3,xG of an away shot,Middle,Stronger,Level,0.09809989535
-weight 0.3,xG of an away shot,Middle,Stronger,Home team leads,0.09567479323
-weight 0.3,xG of an away shot,Middle,Stronger,Away team leads,0.1272077409
-weight 0.3,xG of an away shot,High,Weaker,Level,0.1072195414
-weight 0.3,xG of an away shot,High,Weaker,Home team leads,0.1037087842
-weight 0.3,xG of an away shot,High,Weaker,Away team leads,0.1375159557
-weight 0.3,xG of an away shot,High,Equal,Level,0.101888942
-weight 0.3,xG of an away shot,High,Equal,Home team leads,0.09910341839
-weight 0.3,xG of an away shot,High,Equal,Away team leads,0.1314827441
-weight 0.3,xG of an away shot,High,Stronger,Level,0.09711400181
-weight 0.3,xG of an away shot,High,Stronger,Home team leads,0.09464302573
-weight 0.3,xG of an away shot,High,Stronger,Away team leads,0.1264310582
-weight 1,Home share of shots,Low,Weaker,Level,0.4802710587
-weight 1,Home share of shots,Low,Weaker,Home team leads,0.4482084837
-weight 1,Home share of shots,Low,Weaker,Away team leads,0.5160926823
-weight 1,Home share of shots,Low,Equal,Level,0.5485741095
-weight 1,Home share of shots,Low,Equal,Home team leads,0.5072848193
-weight 1,Home share of shots,Low,Equal,Away team leads,0.5797257128
-weight 1,Home share of shots,Low,Stronger,Level,0.610122959
-weight 1,Home share of shots,Low,Stronger,Home team leads,0.5653266279
-weight 1,Home share of shots,Low,Stronger,Away team leads,0.6322604922
-weight 1,Home share of shots,Middle,Weaker,Level,0.4416142704
-weight 1,Home share of shots,Middle,Weaker,Home team leads,0.4218195873
-weight 1,Home share of shots,Middle,Weaker,Away team leads,0.4734062041
-weight 1,Home share of shots,Middle,Equal,Level,0.5489952465
-weight 1,Home share of shots,Middle,Equal,Home team leads,0.5079189204
-weight 1,Home share of shots,Middle,Equal,Away team leads,0.5799075445
-weight 1,Home share of shots,Middle,Stronger,Level,0.6476608925
-weight 1,Home share of shots,Middle,Stronger,Home team leads,0.6075741315
-weight 1,Home share of shots,Middle,Stronger,Away team leads,0.6559010806
-weight 1,Home share of shots,High,Weaker,Level,0.3977351271
-weight 1,Home share of shots,High,Weaker,Home team leads,0.3860867373
-weight 1,Home share of shots,High,Weaker,Away team leads,0.4328609408
-weight 1,Home share of shots,High,Equal,Level,0.5454315256
-weight 1,Home share of shots,High,Equal,Home team leads,0.5113554759
-weight 1,Home share of shots,High,Equal,Away team leads,0.5693148402
-weight 1,Home share of shots,High,Stronger,Level,0.6895539072
-weight 1,Home share of shots,High,Stronger,Home team leads,0.6490102633
-weight 1,Home share of shots,High,Stronger,Away team leads,0.6872052446
-weight 1,xG of a home shot,Low,Weaker,Level,0.1030157189
-weight 1,xG of a home shot,Low,Weaker,Home team leads,0.1318664267
-weight 1,xG of a home shot,Low,Weaker,Away team leads,0.09853717506
-weight 1,xG of a home shot,Low,Equal,Level,0.105324535
-weight 1,xG of a home shot,Low,Equal,Home team leads,0.1343068656
-weight 1,xG of a home shot,Low,Equal,Away team leads,0.1005996342
-weight 1,xG of a home shot,Low,Stronger,Level,0.1078128135
-weight 1,xG of a home shot,Low,Stronger,Home team leads,0.1371316791
-weight 1,xG of a home shot,Low,Stronger,Away team leads,0.1026131071
-weight 1,xG of a home shot,Middle,Weaker,Level,0.1021998376
-weight 1,xG of a home shot,Middle,Weaker,Home team leads,0.1313561748
-weight 1,xG of a home shot,Middle,Weaker,Away team leads,0.09754474403
-weight 1,xG of a home shot,Middle,Equal,Level,0.1056763202
-weight 1,xG of a home shot,Middle,Equal,Home team leads,0.1347994549
-weight 1,xG of a home shot,Middle,Equal,Away team leads,0.1008601971
-weight 1,xG of a home shot,Middle,Stronger,Level,0.1099719287
-weight 1,xG of a home shot,Middle,Stronger,Home team leads,0.1398730611
-weight 1,xG of a home shot,Middle,Stronger,Away team leads,0.1040033103
-weight 1,xG of a home shot,High,Weaker,Level,0.1011589095
-weight 1,xG of a home shot,High,Weaker,Home team leads,0.1304711372
-weight 1,xG of a home shot,High,Weaker,Away team leads,0.09655068005
-weight 1,xG of a home shot,High,Equal,Level,0.1062883472
-weight 1,xG of a home shot,High,Equal,Home team leads,0.1358662929
-weight 1,xG of a home shot,High,Equal,Away team leads,0.1010641232
-weight 1,xG of a home shot,High,Stronger,Level,0.1123652447
-weight 1,xG of a home shot,High,Stronger,Home team leads,0.1426010991
-weight 1,xG of a home shot,High,Stronger,Away team leads,0.1057458602
-weight 1,xG of an away shot,Low,Weaker,Level,0.1044684095
-weight 1,xG of an away shot,Low,Weaker,Home team leads,0.09972677366
-weight 1,xG of an away shot,Low,Weaker,Away team leads,0.1335730397
-weight 1,xG of an away shot,Low,Equal,Level,0.1018625714
-weight 1,xG of an away shot,Low,Equal,Home team leads,0.09760679084
-weight 1,xG of an away shot,Low,Equal,Away team leads,0.1305493781
-weight 1,xG of an away shot,Low,Stronger,Level,0.09981719724
-weight 1,xG of an away shot,Low,Stronger,Home team leads,0.09579576346
-weight 1,xG of an away shot,Low,Stronger,Away team leads,0.1283350956
-weight 1,xG of an away shot,Middle,Weaker,Level,0.1064609175
-weight 1,xG of an away shot,Middle,Weaker,Home team leads,0.1010687325
-weight 1,xG of an away shot,Middle,Weaker,Away team leads,0.1361783353
-weight 1,xG of an away shot,Middle,Equal,Level,0.1021636391
-weight 1,xG of an away shot,Middle,Equal,Home team leads,0.09784000262
-weight 1,xG of an away shot,Middle,Equal,Away team leads,0.1309604283
-weight 1,xG of an away shot,Middle,Stronger,Level,0.09908529214
-weight 1,xG of an away shot,Middle,Stronger,Home team leads,0.09486499467
-weight 1,xG of an away shot,Middle,Stronger,Away team leads,0.1279839263
-weight 1,xG of an away shot,High,Weaker,Level,0.1086541061
-weight 1,xG of an away shot,High,Weaker,Home team leads,0.1028012892
-weight 1,xG of an away shot,High,Weaker,Away team leads,0.1386399599
-weight 1,xG of an away shot,High,Equal,Level,0.1030212719
-weight 1,xG of an away shot,High,Equal,Home team leads,0.09828006305
-weight 1,xG of an away shot,High,Equal,Away team leads,0.1323471738
-weight 1,xG of an away shot,High,Stronger,Level,0.09809851716
-weight 1,xG of an away shot,High,Stronger,Home team leads,0.09386080058
-weight 1,xG of an away shot,High,Stronger,Away team leads,0.1272313738
-weight 3,Home share of shots,Low,Weaker,Level,0.4659363449
-weight 3,Home share of shots,Low,Weaker,Home team leads,0.4895917042
-weight 3,Home share of shots,Low,Weaker,Away team leads,0.4525151618
-weight 3,Home share of shots,Low,Equal,Level,0.5291364772
-weight 3,Home share of shots,Low,Equal,Home team leads,0.5410491807
-weight 3,Home share of shots,Low,Equal,Away team leads,0.5084751278
-weight 3,Home share of shots,Low,Stronger,Level,0.5864340427
-weight 3,Home share of shots,Low,Stronger,Home team leads,0.5910070011
-weight 3,Home share of shots,Low,Stronger,Away team leads,0.5561802892
-weight 3,Home share of shots,Middle,Weaker,Level,0.4349249994
-weight 3,Home share of shots,Middle,Weaker,Home team leads,0.4671627991
-weight 3,Home share of shots,Middle,Weaker,Away team leads,0.4219661606
-weight 3,Home share of shots,Middle,Equal,Level,0.5295821768
-weight 3,Home share of shots,Middle,Equal,Home team leads,0.5394606633
-weight 3,Home share of shots,Middle,Equal,Away team leads,0.5109366229
-weight 3,Home share of shots,Middle,Stronger,Level,0.6179196548
-weight 3,Home share of shots,Middle,Stronger,Home team leads,0.6224931373
-weight 3,Home share of shots,Middle,Stronger,Away team leads,0.5775799767
-weight 3,Home share of shots,High,Weaker,Level,0.3965005695
-weight 3,Home share of shots,High,Weaker,Home team leads,0.4358768339
-weight 3,Home share of shots,High,Weaker,Away team leads,0.3895400379
-weight 3,Home share of shots,High,Equal,Level,0.5265944309
-weight 3,Home share of shots,High,Equal,Home team leads,0.5405960203
-weight 3,Home share of shots,High,Equal,Away team leads,0.5044463243
-weight 3,Home share of shots,High,Stronger,Level,0.6576354295
-weight 3,Home share of shots,High,Stronger,Home team leads,0.6577134557
-weight 3,Home share of shots,High,Stronger,Away team leads,0.6082545667
-weight 3,xG of a home shot,Low,Weaker,Level,0.1030478778
-weight 3,xG of a home shot,Low,Weaker,Home team leads,0.1318489601
-weight 3,xG of a home shot,Low,Weaker,Away team leads,0.0952707653
-weight 3,xG of a home shot,Low,Equal,Level,0.1052220462
-weight 3,xG of a home shot,Low,Equal,Home team leads,0.134020708
-weight 3,xG of a home shot,Low,Equal,Away team leads,0.09700036791
-weight 3,xG of a home shot,Low,Stronger,Level,0.1079785089
-weight 3,xG of a home shot,Low,Stronger,Home team leads,0.1371410786
-weight 3,xG of a home shot,Low,Stronger,Away team leads,0.09894423982
-weight 3,xG of a home shot,Middle,Weaker,Level,0.10223422
-weight 3,xG of a home shot,Middle,Weaker,Home team leads,0.1312011644
-weight 3,xG of a home shot,Middle,Weaker,Away team leads,0.09449134913
-weight 3,xG of a home shot,Middle,Equal,Level,0.1057206089
-weight 3,xG of a home shot,Middle,Equal,Home team leads,0.1346781624
-weight 3,xG of a home shot,Middle,Equal,Away team leads,0.09740663088
-weight 3,xG of a home shot,Middle,Stronger,Level,0.1098644654
-weight 3,xG of a home shot,Middle,Stronger,Home team leads,0.1394306189
-weight 3,xG of a home shot,Middle,Stronger,Away team leads,0.1000534762
-weight 3,xG of a home shot,High,Weaker,Level,0.1012178494
-weight 3,xG of a home shot,High,Weaker,Home team leads,0.1303009194
-weight 3,xG of a home shot,High,Weaker,Away team leads,0.09365863893
-weight 3,xG of a home shot,High,Equal,Level,0.1061685922
-weight 3,xG of a home shot,High,Equal,Home team leads,0.1354603977
-weight 3,xG of a home shot,High,Equal,Away team leads,0.09755755738
-weight 3,xG of a home shot,High,Stronger,Level,0.1123201934
-weight 3,xG of a home shot,High,Stronger,Home team leads,0.1421902311
-weight 3,xG of a home shot,High,Stronger,Away team leads,0.1016347723
-weight 3,xG of an away shot,Low,Weaker,Level,0.1058277922
-weight 3,xG of an away shot,Low,Weaker,Home team leads,0.09729808208
-weight 3,xG of an away shot,Low,Weaker,Away team leads,0.1349406686
-weight 3,xG of an away shot,Low,Equal,Level,0.1029212176
-weight 3,xG of an away shot,Low,Equal,Home team leads,0.09524418572
-weight 3,xG of an away shot,Low,Equal,Away team leads,0.1315987321
-weight 3,xG of an away shot,Low,Stronger,Level,0.1009876819
-weight 3,xG of an away shot,Low,Stronger,Home team leads,0.09372910832
-weight 3,xG of an away shot,Low,Stronger,Away team leads,0.1295857533
-weight 3,xG of an away shot,Middle,Weaker,Level,0.1075473728
-weight 3,xG of an away shot,Middle,Weaker,Home team leads,0.09835673191
-weight 3,xG of an away shot,Middle,Weaker,Away team leads,0.1370798918
-weight 3,xG of an away shot,Middle,Equal,Level,0.1033554642
-weight 3,xG of an away shot,Middle,Equal,Home team leads,0.09561707124
-weight 3,xG of an away shot,Middle,Equal,Away team leads,0.1321490911
-weight 3,xG of an away shot,Middle,Stronger,Level,0.1002266923
-weight 3,xG of an away shot,Middle,Stronger,Home team leads,0.09294407198
-weight 3,xG of an away shot,Middle,Stronger,Away team leads,0.1290659008
-weight 3,xG of an away shot,High,Weaker,Level,0.1097351471
-weight 3,xG of an away shot,High,Weaker,Home team leads,0.09987667278
-weight 3,xG of an away shot,High,Weaker,Away team leads,0.1395040849
-weight 3,xG of an away shot,High,Equal,Level,0.1040467117
-weight 3,xG of an away shot,High,Equal,Home team leads,0.09595197926
-weight 3,xG of an away shot,High,Equal,Away team leads,0.1332302245
-weight 3,xG of an away shot,High,Stronger,Level,0.09918877182
-weight 3,xG of an away shot,High,Stronger,Home team leads,0.0920349983
-weight 3,xG of an away shot,High,Stronger,Away team leads,0.1281850897
+fitted,Home share of shots,Low,Weaker,Level,0.4658670434
+fitted,Home share of shots,Low,Weaker,Home team leads,0.3821754524
+fitted,Home share of shots,Low,Weaker,Away team leads,0.5559096644
+fitted,Home share of shots,Low,Equal,Level,0.5537190425
+fitted,Home share of shots,Low,Equal,Home team leads,0.4602655742
+fitted,Home share of shots,Low,Equal,Away team leads,0.6366402005
+fitted,Home share of shots,Low,Stronger,Level,0.6323593396
+fitted,Home share of shots,Low,Stronger,Home team leads,0.5350627087
+fitted,Home share of shots,Low,Stronger,Away team leads,0.7043770839
+fitted,Home share of shots,Middle,Weaker,Level,0.4263984691
+fitted,Home share of shots,Middle,Weaker,Home team leads,0.3575859632
+fitted,Home share of shots,Middle,Weaker,Away team leads,0.5078912815
+fitted,Home share of shots,Middle,Equal,Level,0.5555523329
+fitted,Home share of shots,Middle,Equal,Home team leads,0.4606770744
+fitted,Home share of shots,Middle,Equal,Away team leads,0.6402722999
+fitted,Home share of shots,Middle,Stronger,Level,0.6727844621
+fitted,Home share of shots,Middle,Stronger,Home team leads,0.5872491062
+fitted,Home share of shots,Middle,Stronger,Away team leads,0.7257558019
+fitted,Home share of shots,High,Weaker,Level,0.3793058233
+fitted,Home share of shots,High,Weaker,Home team leads,0.3196540587
+fitted,Home share of shots,High,Weaker,Away team leads,0.4625305278
+fitted,Home share of shots,High,Equal,Level,0.5509243656
+fitted,Home share of shots,High,Equal,Home team leads,0.4649606928
+fitted,Home share of shots,High,Equal,Away team leads,0.6267666987
+fitted,Home share of shots,High,Stronger,Level,0.7149287312
+fitted,Home share of shots,High,Stronger,Home team leads,0.6304622183
+fitted,Home share of shots,High,Stronger,Away team leads,0.7577126234
+fitted,xG of a home shot,Low,Weaker,Level,0.1026712616
+fitted,xG of a home shot,Low,Weaker,Home team leads,0.1349266666
+fitted,xG of a home shot,Low,Weaker,Away team leads,0.1012574881
+fitted,xG of a home shot,Low,Equal,Level,0.1040113527
+fitted,xG of a home shot,Low,Equal,Home team leads,0.1365762534
+fitted,xG of a home shot,Low,Equal,Away team leads,0.1025159198
+fitted,xG of a home shot,Low,Stronger,Level,0.1054903712
+fitted,xG of a home shot,Low,Stronger,Home team leads,0.1383043239
+fitted,xG of a home shot,Low,Stronger,Away team leads,0.1038893433
+fitted,xG of a home shot,Middle,Weaker,Level,0.1018485017
+fitted,xG of a home shot,Middle,Weaker,Home team leads,0.1342426794
+fitted,xG of a home shot,Middle,Weaker,Away team leads,0.1002833134
+fitted,xG of a home shot,Middle,Equal,Level,0.1039540452
+fitted,xG of a home shot,Middle,Equal,Home team leads,0.1365120665
+fitted,xG of a home shot,Middle,Equal,Away team leads,0.1024836278
+fitted,xG of a home shot,Middle,Stronger,Level,0.1060597695
+fitted,xG of a home shot,Middle,Stronger,Home team leads,0.1394038262
+fitted,xG of a home shot,Middle,Stronger,Away team leads,0.1040736081
+fitted,xG of a home shot,High,Weaker,Level,0.1007900474
+fitted,xG of a home shot,High,Weaker,Home team leads,0.1331348673
+fitted,xG of a home shot,High,Weaker,Away team leads,0.09926952536
+fitted,xG of a home shot,High,Equal,Level,0.1035144721
+fitted,xG of a home shot,High,Equal,Home team leads,0.1363599616
+fitted,xG of a home shot,High,Equal,Away team leads,0.1018600752
+fitted,xG of a home shot,High,Stronger,Level,0.1066270293
+fitted,xG of a home shot,High,Stronger,Home team leads,0.1401942
+fitted,xG of a home shot,High,Stronger,Away team leads,0.1044633427
+fitted,xG of an away shot,Low,Weaker,Level,0.1037920284
+fitted,xG of an away shot,Low,Weaker,Home team leads,0.1022899267
+fitted,xG of an away shot,Low,Weaker,Away team leads,0.1363072847
+fitted,xG of an away shot,Low,Equal,Level,0.1022461468
+fitted,xG of an away shot,Low,Equal,Home team leads,0.1008875016
+fitted,xG of an away shot,Low,Equal,Away team leads,0.1344278063
+fitted,xG of an away shot,Low,Stronger,Level,0.1010634085
+fitted,xG of an away shot,Low,Stronger,Home team leads,0.099805154
+fitted,xG of an away shot,Low,Stronger,Away team leads,0.1329258364
+fitted,xG of an away shot,Middle,Weaker,Level,0.1042600495
+fitted,xG of an away shot,Middle,Weaker,Home team leads,0.1024760704
+fitted,xG of an away shot,Middle,Weaker,Away team leads,0.1372798638
+fitted,xG of an away shot,Middle,Equal,Level,0.1021274287
+fitted,xG of an away shot,Middle,Equal,Home team leads,0.1008001894
+fitted,xG of an away shot,Middle,Equal,Away team leads,0.1342452614
+fitted,xG of an away shot,Middle,Stronger,Level,0.1002268735
+fitted,xG of an away shot,Middle,Stronger,Home team leads,0.09879314029
+fitted,xG of an away shot,Middle,Stronger,Away team leads,0.1322805254
+fitted,xG of an away shot,High,Weaker,Level,0.1047986904
+fitted,xG of an away shot,High,Weaker,Home team leads,0.1028633742
+fitted,xG of an away shot,High,Weaker,Away team leads,0.1380496992
+fitted,xG of an away shot,High,Equal,Level,0.1018539297
+fitted,xG of an away shot,High,Equal,Home team leads,0.1003446189
+fitted,xG of an away shot,High,Equal,Away team leads,0.1343272153
+fitted,xG of an away shot,High,Stronger,Level,0.09922664088
+fitted,xG of an away shot,High,Stronger,Home team leads,0.09782615776
+fitted,xG of an away shot,High,Stronger,Away team leads,0.1312492804
+rough_fit,Home share of shots,Low,Weaker,Level,0.4786155889
+rough_fit,Home share of shots,Low,Weaker,Home team leads,0.4334856613
+rough_fit,Home share of shots,Low,Weaker,Away team leads,0.52704251
+rough_fit,Home share of shots,Low,Equal,Level,0.5519235224
+rough_fit,Home share of shots,Low,Equal,Home team leads,0.4991866174
+rough_fit,Home share of shots,Low,Equal,Away team leads,0.596305472
+rough_fit,Home share of shots,Low,Stronger,Level,0.6156251805
+rough_fit,Home share of shots,Low,Stronger,Home team leads,0.5610547093
+rough_fit,Home share of shots,Low,Stronger,Away team leads,0.6517834577
+rough_fit,Home share of shots,Middle,Weaker,Level,0.4368044376
+rough_fit,Home share of shots,Middle,Weaker,Home team leads,0.4059928708
+rough_fit,Home share of shots,Middle,Weaker,Away team leads,0.4780142023
+rough_fit,Home share of shots,Middle,Equal,Level,0.5528109204
+rough_fit,Home share of shots,Middle,Equal,Home team leads,0.5007719519
+rough_fit,Home share of shots,Middle,Equal,Away team leads,0.5964519768
+rough_fit,Home share of shots,Middle,Stronger,Level,0.6590109649
+rough_fit,Home share of shots,Middle,Stronger,Home team leads,0.6118004383
+rough_fit,Home share of shots,Middle,Stronger,Away team leads,0.6790567419
+rough_fit,Home share of shots,High,Weaker,Level,0.3912180154
+rough_fit,Home share of shots,High,Weaker,Home team leads,0.3679060566
+rough_fit,Home share of shots,High,Weaker,Away team leads,0.43481327
+rough_fit,Home share of shots,High,Equal,Level,0.5481016386
+rough_fit,Home share of shots,High,Equal,Home team leads,0.5045476381
+rough_fit,Home share of shots,High,Equal,Away team leads,0.5830606591
+rough_fit,Home share of shots,High,Stronger,Level,0.7002690251
+rough_fit,Home share of shots,High,Stronger,Home team leads,0.653952346
+rough_fit,Home share of shots,High,Stronger,Away team leads,0.7100073556
+rough_fit,xG of a home shot,Low,Weaker,Level,0.1006532317
+rough_fit,xG of a home shot,Low,Weaker,Home team leads,0.125994712
+rough_fit,xG of a home shot,Low,Weaker,Away team leads,0.09769218432
+rough_fit,xG of a home shot,Low,Equal,Level,0.1031086335
+rough_fit,xG of a home shot,Low,Equal,Home team leads,0.1287983554
+rough_fit,xG of a home shot,Low,Equal,Away team leads,0.09997632641
+rough_fit,xG of a home shot,Low,Stronger,Level,0.1055305248
+rough_fit,xG of a home shot,Low,Stronger,Home team leads,0.1316526786
+rough_fit,xG of a home shot,Low,Stronger,Away team leads,0.1020904271
+rough_fit,xG of a home shot,Middle,Weaker,Level,0.09895257162
+rough_fit,xG of a home shot,Middle,Weaker,Home team leads,0.1245796772
+rough_fit,xG of a home shot,Middle,Weaker,Away team leads,0.09575189485
+rough_fit,xG of a home shot,Middle,Equal,Level,0.1028333937
+rough_fit,xG of a home shot,Middle,Equal,Home team leads,0.1286199049
+rough_fit,xG of a home shot,Middle,Equal,Away team leads,0.09966186748
+rough_fit,xG of a home shot,Middle,Stronger,Level,0.1068369734
+rough_fit,xG of a home shot,Middle,Stronger,Home team leads,0.1337462514
+rough_fit,xG of a home shot,Middle,Stronger,Away team leads,0.1026729658
+rough_fit,xG of a home shot,High,Weaker,Level,0.09683807199
+rough_fit,xG of a home shot,High,Weaker,Home team leads,0.1224293914
+rough_fit,xG of a home shot,High,Weaker,Away team leads,0.09373712723
+rough_fit,xG of a home shot,High,Equal,Level,0.1019555386
+rough_fit,xG of a home shot,High,Equal,Home team leads,0.1282293635
+rough_fit,xG of a home shot,High,Equal,Away team leads,0.09842038071
+rough_fit,xG of a home shot,High,Stronger,Level,0.1079699984
+rough_fit,xG of a home shot,High,Stronger,Home team leads,0.1352944295
+rough_fit,xG of a home shot,High,Stronger,Away team leads,0.1033378881
+rough_fit,xG of an away shot,Low,Weaker,Level,0.1020798421
+rough_fit,xG of an away shot,Low,Weaker,Home team leads,0.09900532234
+rough_fit,xG of an away shot,Low,Weaker,Away team leads,0.1276751417
+rough_fit,xG of an away shot,Low,Equal,Level,0.09955739433
+rough_fit,xG of an away shot,Low,Equal,Home team leads,0.09680169846
+rough_fit,xG of an away shot,Low,Equal,Away team leads,0.124615351
+rough_fit,xG of an away shot,Low,Stronger,Level,0.09755406628
+rough_fit,xG of an away shot,Low,Stronger,Home team leads,0.09493803702
+rough_fit,xG of an away shot,Low,Stronger,Away team leads,0.1222834954
+rough_fit,xG of an away shot,Middle,Weaker,Level,0.1032011583
+rough_fit,xG of an away shot,Middle,Weaker,Home team leads,0.09953132836
+rough_fit,xG of an away shot,Middle,Weaker,Away team leads,0.1296162665
+rough_fit,xG of an away shot,Middle,Equal,Level,0.09924139622
+rough_fit,xG of an away shot,Middle,Equal,Home team leads,0.09645205
+rough_fit,xG of an away shot,Middle,Equal,Away team leads,0.1243666276
+rough_fit,xG of an away shot,Middle,Stronger,Level,0.09579053838
+rough_fit,xG of an away shot,Middle,Stronger,Home team leads,0.0929635283
+rough_fit,xG of an away shot,Middle,Stronger,Away team leads,0.1208136869
+rough_fit,xG of an away shot,High,Weaker,Level,0.1041876068
+rough_fit,xG of an away shot,High,Weaker,Home team leads,0.1002067896
+rough_fit,xG of an away shot,High,Weaker,Away team leads,0.130959077
+rough_fit,xG of an away shot,High,Equal,Level,0.09871695594
+rough_fit,xG of an away shot,High,Equal,Home team leads,0.0955780975
+rough_fit,xG of an away shot,High,Equal,Away team leads,0.1244219886
+rough_fit,xG of an away shot,High,Stronger,Level,0.09391048872
+rough_fit,xG of an away shot,High,Stronger,Home team leads,0.09109343651
+rough_fit,xG of an away shot,High,Stronger,Away team leads,0.119030963
+weight 0.03,Home share of shots,Low,Weaker,Level,0.4906761359
+weight 0.03,Home share of shots,Low,Weaker,Home team leads,0.466073535
+weight 0.03,Home share of shots,Low,Weaker,Away team leads,0.5160588766
+weight 0.03,Home share of shots,Low,Equal,Level,0.5582609231
+weight 0.03,Home share of shots,Low,Equal,Home team leads,0.5287662447
+weight 0.03,Home share of shots,Low,Equal,Away team leads,0.5813224139
+weight 0.03,Home share of shots,Low,Stronger,Level,0.6153486281
+weight 0.03,Home share of shots,Low,Stronger,Home team leads,0.5845541703
+weight 0.03,Home share of shots,Low,Stronger,Away team leads,0.6336223575
+weight 0.03,Home share of shots,Middle,Weaker,Level,0.4480773311
+weight 0.03,Home share of shots,Middle,Weaker,Home team leads,0.4363885074
+weight 0.03,Home share of shots,Middle,Weaker,Away team leads,0.46593596
+weight 0.03,Home share of shots,Middle,Equal,Level,0.5581237066
+weight 0.03,Home share of shots,Middle,Equal,Home team leads,0.5289295961
+weight 0.03,Home share of shots,Middle,Equal,Away team leads,0.5809519886
+weight 0.03,Home share of shots,Middle,Stronger,Level,0.6591019055
+weight 0.03,Home share of shots,Middle,Stronger,Home team leads,0.6354969861
+weight 0.03,Home share of shots,Middle,Stronger,Away team leads,0.6624422492
+weight 0.03,Home share of shots,High,Weaker,Level,0.4043125409
+weight 0.03,Home share of shots,High,Weaker,Home team leads,0.398974784
+weight 0.03,Home share of shots,High,Weaker,Away team leads,0.4234645449
+weight 0.03,Home share of shots,High,Equal,Level,0.5546856876
+weight 0.03,Home share of shots,High,Equal,Home team leads,0.5348992055
+weight 0.03,Home share of shots,High,Equal,Away team leads,0.5671846264
+weight 0.03,Home share of shots,High,Stronger,Level,0.6992061023
+weight 0.03,Home share of shots,High,Stronger,Home team leads,0.676339328
+weight 0.03,Home share of shots,High,Stronger,Away team leads,0.6943565707
+weight 0.03,xG of a home shot,Low,Weaker,Level,0.1024391312
+weight 0.03,xG of a home shot,Low,Weaker,Home team leads,0.134703363
+weight 0.03,xG of a home shot,Low,Weaker,Away team leads,0.1011256279
+weight 0.03,xG of a home shot,Low,Equal,Level,0.1040972768
+weight 0.03,xG of a home shot,Low,Equal,Home team leads,0.1367110182
+weight 0.03,xG of a home shot,Low,Equal,Away team leads,0.1027218115
+weight 0.03,xG of a home shot,Low,Stronger,Level,0.1055596081
+weight 0.03,xG of a home shot,Low,Stronger,Home team leads,0.1385515352
+weight 0.03,xG of a home shot,Low,Stronger,Away team leads,0.1040661154
+weight 0.03,xG of a home shot,Middle,Weaker,Level,0.1012893847
+weight 0.03,xG of a home shot,Middle,Weaker,Home team leads,0.1337002532
+weight 0.03,xG of a home shot,Middle,Weaker,Away team leads,0.09979269426
+weight 0.03,xG of a home shot,Middle,Equal,Level,0.1038790266
+weight 0.03,xG of a home shot,Middle,Equal,Home team leads,0.1365445597
+weight 0.03,xG of a home shot,Middle,Equal,Away team leads,0.1024956044
+weight 0.03,xG of a home shot,Middle,Stronger,Level,0.1065823093
+weight 0.03,xG of a home shot,Middle,Stronger,Home team leads,0.1402228253
+weight 0.03,xG of a home shot,Middle,Stronger,Away team leads,0.1046517293
+weight 0.03,xG of a home shot,High,Weaker,Level,0.09991870523
+weight 0.03,xG of a home shot,High,Weaker,Home team leads,0.1322897785
+weight 0.03,xG of a home shot,High,Weaker,Away team leads,0.09843475926
+weight 0.03,xG of a home shot,High,Equal,Level,0.1034524237
+weight 0.03,xG of a home shot,High,Equal,Home team leads,0.1365130877
+weight 0.03,xG of a home shot,High,Equal,Away team leads,0.1017877713
+weight 0.03,xG of a home shot,High,Stronger,Level,0.1074192964
+weight 0.03,xG of a home shot,High,Stronger,Home team leads,0.1414302061
+weight 0.03,xG of a home shot,High,Stronger,Away team leads,0.1052599542
+weight 0.03,xG of an away shot,Low,Weaker,Level,0.1028739848
+weight 0.03,xG of an away shot,Low,Weaker,Home team leads,0.1015493585
+weight 0.03,xG of an away shot,Low,Weaker,Away team leads,0.1352612024
+weight 0.03,xG of an away shot,Low,Equal,Level,0.1012690304
+weight 0.03,xG of an away shot,Low,Equal,Home team leads,0.1000829092
+weight 0.03,xG of an away shot,Low,Equal,Away team leads,0.1331830058
+weight 0.03,xG of an away shot,Low,Stronger,Level,0.09991904252
+weight 0.03,xG of an away shot,Low,Stronger,Home team leads,0.09878848047
+weight 0.03,xG of an away shot,Low,Stronger,Away team leads,0.1315140939
+weight 0.03,xG of an away shot,Middle,Weaker,Level,0.1037728975
+weight 0.03,xG of an away shot,Middle,Weaker,Home team leads,0.1020933676
+weight 0.03,xG of an away shot,Middle,Weaker,Away team leads,0.13682025
+weight 0.03,xG of an away shot,Middle,Equal,Level,0.1010689693
+weight 0.03,xG of an away shot,Middle,Equal,Home team leads,0.09987218282
+weight 0.03,xG of an away shot,Middle,Equal,Away team leads,0.1330280722
+weight 0.03,xG of an away shot,Middle,Stronger,Level,0.09872662716
+weight 0.03,xG of an away shot,Middle,Stronger,Home team leads,0.09742683197
+weight 0.03,xG of an away shot,Middle,Stronger,Away team leads,0.130515146
+weight 0.03,xG of an away shot,High,Weaker,Level,0.1045114954
+weight 0.03,xG of an away shot,High,Weaker,Home team leads,0.1026830991
+weight 0.03,xG of an away shot,High,Weaker,Away team leads,0.1378869617
+weight 0.03,xG of an away shot,High,Equal,Level,0.1008246381
+weight 0.03,xG of an away shot,High,Equal,Home team leads,0.09937337965
+weight 0.03,xG of an away shot,High,Equal,Away team leads,0.1332616996
+weight 0.03,xG of an away shot,High,Stronger,Level,0.09746590885
+weight 0.03,xG of an away shot,High,Stronger,Home team leads,0.09614369015
+weight 0.03,xG of an away shot,High,Stronger,Away team leads,0.129290882
+weight 0.1,Home share of shots,Low,Weaker,Level,0.4914572114
+weight 0.1,Home share of shots,Low,Weaker,Home team leads,0.4677623117
+weight 0.1,Home share of shots,Low,Weaker,Away team leads,0.5159107181
+weight 0.1,Home share of shots,Low,Equal,Level,0.5580060827
+weight 0.1,Home share of shots,Low,Equal,Home team leads,0.5291685195
+weight 0.1,Home share of shots,Low,Equal,Away team leads,0.5800677626
+weight 0.1,Home share of shots,Low,Stronger,Level,0.6144102721
+weight 0.1,Home share of shots,Low,Stronger,Home team leads,0.584205023
+weight 0.1,Home share of shots,Low,Stronger,Away team leads,0.6315190559
+weight 0.1,Home share of shots,Middle,Weaker,Level,0.44857069
+weight 0.1,Home share of shots,Middle,Weaker,Home team leads,0.4379622573
+weight 0.1,Home share of shots,Middle,Weaker,Away team leads,0.4655738287
+weight 0.1,Home share of shots,Middle,Equal,Level,0.5579515347
+weight 0.1,Home share of shots,Middle,Equal,Home team leads,0.5298496275
+weight 0.1,Home share of shots,Middle,Equal,Away team leads,0.5793380458
+weight 0.1,Home share of shots,Middle,Stronger,Level,0.6584286522
+weight 0.1,Home share of shots,Middle,Stronger,Home team leads,0.6353111104
+weight 0.1,Home share of shots,Middle,Stronger,Away team leads,0.6604624484
+weight 0.1,Home share of shots,High,Weaker,Level,0.4046041651
+weight 0.1,Home share of shots,High,Weaker,Home team leads,0.4006461394
+weight 0.1,Home share of shots,High,Weaker,Away team leads,0.4228468203
+weight 0.1,Home share of shots,High,Equal,Level,0.5545507284
+weight 0.1,Home share of shots,High,Equal,Home team leads,0.5357940555
+weight 0.1,Home share of shots,High,Equal,Away team leads,0.5656805025
+weight 0.1,Home share of shots,High,Stronger,Level,0.6988779081
+weight 0.1,Home share of shots,High,Stronger,Home team leads,0.6764694029
+weight 0.1,Home share of shots,High,Stronger,Away team leads,0.6925526593
+weight 0.1,xG of a home shot,Low,Weaker,Level,0.1039253224
+weight 0.1,xG of a home shot,Low,Weaker,Home team leads,0.1328898907
+weight 0.1,xG of a home shot,Low,Weaker,Away team leads,0.1025875427
+weight 0.1,xG of a home shot,Low,Equal,Level,0.1054716508
+weight 0.1,xG of a home shot,Low,Equal,Home team leads,0.1347076518
+weight 0.1,xG of a home shot,Low,Equal,Away team leads,0.1040748626
+weight 0.1,xG of a home shot,Low,Stronger,Level,0.1068393986
+weight 0.1,xG of a home shot,Low,Stronger,Home team leads,0.1363885167
+weight 0.1,xG of a home shot,Low,Stronger,Away team leads,0.105323528
+weight 0.1,xG of a home shot,Middle,Weaker,Level,0.1028633682
+weight 0.1,xG of a home shot,Middle,Weaker,Home team leads,0.1319709845
+weight 0.1,xG of a home shot,Middle,Weaker,Away team leads,0.1013537795
+weight 0.1,xG of a home shot,Middle,Equal,Level,0.1052964622
+weight 0.1,xG of a home shot,Middle,Equal,Home team leads,0.1345873644
+weight 0.1,xG of a home shot,Middle,Equal,Away team leads,0.1038795894
+weight 0.1,xG of a home shot,Middle,Stronger,Level,0.107857722
+weight 0.1,xG of a home shot,Middle,Stronger,Home team leads,0.1379608265
+weight 0.1,xG of a home shot,Middle,Stronger,Away team leads,0.1059206083
+weight 0.1,xG of a home shot,High,Weaker,Level,0.1015992493
+weight 0.1,xG of a home shot,High,Weaker,Home team leads,0.1306850755
+weight 0.1,xG of a home shot,High,Weaker,Away team leads,0.1000999021
+weight 0.1,xG of a home shot,High,Equal,Level,0.1049485627
+weight 0.1,xG of a home shot,High,Equal,Home team leads,0.1345772945
+weight 0.1,xG of a home shot,High,Equal,Away team leads,0.1032675841
+weight 0.1,xG of a home shot,High,Stronger,Level,0.1087027983
+weight 0.1,xG of a home shot,High,Stronger,Home team leads,0.1391088644
+weight 0.1,xG of a home shot,High,Stronger,Away team leads,0.1065395782
+weight 0.1,xG of an away shot,Low,Weaker,Level,0.1043029074
+weight 0.1,xG of an away shot,Low,Weaker,Home team leads,0.1029552891
+weight 0.1,xG of an away shot,Low,Weaker,Away team leads,0.1333588983
+weight 0.1,xG of an away shot,Low,Equal,Level,0.1028011735
+weight 0.1,xG of an away shot,Low,Equal,Home team leads,0.1015894145
+weight 0.1,xG of an away shot,Low,Equal,Away team leads,0.1314691902
+weight 0.1,xG of an away shot,Low,Stronger,Level,0.1015323349
+weight 0.1,xG of an away shot,Low,Stronger,Home team leads,0.1003745076
+weight 0.1,xG of an away shot,Low,Stronger,Away team leads,0.1299477105
+weight 0.1,xG of an away shot,Middle,Weaker,Level,0.1052017168
+weight 0.1,xG of an away shot,Middle,Weaker,Home team leads,0.1035103203
+weight 0.1,xG of an away shot,Middle,Weaker,Away team leads,0.1348271994
+weight 0.1,xG of an away shot,Middle,Equal,Level,0.1026369077
+weight 0.1,xG of an away shot,Middle,Equal,Home team leads,0.101406019
+weight 0.1,xG of an away shot,Middle,Equal,Away team leads,0.1313508851
+weight 0.1,xG of an away shot,Middle,Stronger,Level,0.100430219
+weight 0.1,xG of an away shot,Middle,Stronger,Home team leads,0.09911309485
+weight 0.1,xG of an away shot,Middle,Stronger,Away team leads,0.1290346619
+weight 0.1,xG of an away shot,High,Weaker,Level,0.1059526148
+weight 0.1,xG of an away shot,High,Weaker,Home team leads,0.1041111444
+weight 0.1,xG of an away shot,High,Weaker,Away team leads,0.1358444663
+weight 0.1,xG of an away shot,High,Equal,Level,0.1024582755
+weight 0.1,xG of an away shot,High,Equal,Home team leads,0.1009858326
+weight 0.1,xG of an away shot,High,Equal,Away team leads,0.1315851518
+weight 0.1,xG of an away shot,High,Stronger,Level,0.09925941296
+weight 0.1,xG of an away shot,High,Stronger,Home team leads,0.09792100394
+weight 0.1,xG of an away shot,High,Stronger,Away team leads,0.1279076579
+weight 0.3,Home share of shots,Low,Weaker,Level,0.4886809916
+weight 0.3,Home share of shots,Low,Weaker,Home team leads,0.4536208998
+weight 0.3,Home share of shots,Low,Weaker,Away team leads,0.5248593878
+weight 0.3,Home share of shots,Low,Equal,Level,0.5582509772
+weight 0.3,Home share of shots,Low,Equal,Home team leads,0.5176721667
+weight 0.3,Home share of shots,Low,Equal,Away team leads,0.5917263498
+weight 0.3,Home share of shots,Low,Stronger,Level,0.6176459057
+weight 0.3,Home share of shots,Low,Stronger,Home team leads,0.5758615459
+weight 0.3,Home share of shots,Low,Stronger,Away team leads,0.6453898724
+weight 0.3,Home share of shots,Middle,Weaker,Level,0.4458991672
+weight 0.3,Home share of shots,Middle,Weaker,Home team leads,0.4243854679
+weight 0.3,Home share of shots,Middle,Weaker,Away team leads,0.4742510946
+weight 0.3,Home share of shots,Middle,Equal,Level,0.5583484828
+weight 0.3,Home share of shots,Middle,Equal,Home team leads,0.5184007305
+weight 0.3,Home share of shots,Middle,Equal,Away team leads,0.5912885668
+weight 0.3,Home share of shots,Middle,Stronger,Level,0.6614864845
+weight 0.3,Home share of shots,Middle,Stronger,Home team leads,0.6275033357
+weight 0.3,Home share of shots,Middle,Stronger,Away team leads,0.6734884264
+weight 0.3,Home share of shots,High,Weaker,Level,0.4013006949
+weight 0.3,Home share of shots,High,Weaker,Home team leads,0.3867869088
+weight 0.3,Home share of shots,High,Weaker,Away team leads,0.4308674649
+weight 0.3,Home share of shots,High,Equal,Level,0.5547850413
+weight 0.3,Home share of shots,High,Equal,Home team leads,0.5244049864
+weight 0.3,Home share of shots,High,Equal,Away team leads,0.577329193
+weight 0.3,Home share of shots,High,Stronger,Level,0.7022316994
+weight 0.3,Home share of shots,High,Stronger,Home team leads,0.6694256922
+weight 0.3,Home share of shots,High,Stronger,Away team leads,0.7052694704
+weight 0.3,xG of a home shot,Low,Weaker,Level,0.1039197919
+weight 0.3,xG of a home shot,Low,Weaker,Home team leads,0.132914582
+weight 0.3,xG of a home shot,Low,Weaker,Away team leads,0.1025481774
+weight 0.3,xG of a home shot,Low,Equal,Level,0.1055122727
+weight 0.3,xG of a home shot,Low,Equal,Home team leads,0.1347890801
+weight 0.3,xG of a home shot,Low,Equal,Away team leads,0.1040815115
+weight 0.3,xG of a home shot,Low,Stronger,Level,0.1069565515
+weight 0.3,xG of a home shot,Low,Stronger,Home team leads,0.1365588994
+weight 0.3,xG of a home shot,Low,Stronger,Away team leads,0.1054006604
+weight 0.3,xG of a home shot,Middle,Weaker,Level,0.1028595666
+weight 0.3,xG of a home shot,Middle,Weaker,Home team leads,0.132009398
+weight 0.3,xG of a home shot,Middle,Weaker,Away team leads,0.1013072797
+weight 0.3,xG of a home shot,Middle,Equal,Level,0.1053426789
+weight 0.3,xG of a home shot,Middle,Equal,Home team leads,0.1346728458
+weight 0.3,xG of a home shot,Middle,Equal,Away team leads,0.1038941025
+weight 0.3,xG of a home shot,Middle,Stronger,Level,0.1079583121
+weight 0.3,xG of a home shot,Middle,Stronger,Home team leads,0.138123998
+weight 0.3,xG of a home shot,Middle,Stronger,Away team leads,0.1059715919
+weight 0.3,xG of a home shot,High,Weaker,Level,0.101580569
+weight 0.3,xG of a home shot,High,Weaker,Home team leads,0.1307096734
+weight 0.3,xG of a home shot,High,Weaker,Away team leads,0.1000399696
+weight 0.3,xG of a home shot,High,Equal,Level,0.1049806786
+weight 0.3,xG of a home shot,High,Equal,Home team leads,0.1346570521
+weight 0.3,xG of a home shot,High,Equal,Away team leads,0.1032622659
+weight 0.3,xG of a home shot,High,Stronger,Level,0.1088042271
+weight 0.3,xG of a home shot,High,Stronger,Home team leads,0.1392742363
+weight 0.3,xG of a home shot,High,Stronger,Away team leads,0.1065846282
+weight 0.3,xG of an away shot,Low,Weaker,Level,0.1044215638
+weight 0.3,xG of an away shot,Low,Weaker,Home team leads,0.1030313793
+weight 0.3,xG of an away shot,Low,Weaker,Away team leads,0.1335358761
+weight 0.3,xG of an away shot,Low,Equal,Level,0.1028497068
+weight 0.3,xG of an away shot,Low,Equal,Home team leads,0.1016022111
+weight 0.3,xG of an away shot,Low,Equal,Away team leads,0.1315601911
+weight 0.3,xG of an away shot,Low,Stronger,Level,0.1015322778
+weight 0.3,xG of an away shot,Low,Stronger,Home team leads,0.1003407247
+weight 0.3,xG of an away shot,Low,Stronger,Away team leads,0.1299773541
+weight 0.3,xG of an away shot,Middle,Weaker,Level,0.1053036908
+weight 0.3,xG of an away shot,Middle,Weaker,Home team leads,0.1035612343
+weight 0.3,xG of an away shot,Middle,Weaker,Away team leads,0.1349999059
+weight 0.3,xG of an away shot,Middle,Equal,Level,0.1026836597
+weight 0.3,xG of an away shot,Middle,Equal,Home team leads,0.1014196608
+weight 0.3,xG of an away shot,Middle,Equal,Away team leads,0.1314341467
+weight 0.3,xG of an away shot,Middle,Stronger,Level,0.1004327453
+weight 0.3,xG of an away shot,Middle,Stronger,Home team leads,0.09907272247
+weight 0.3,xG of an away shot,Middle,Stronger,Away team leads,0.1290798135
+weight 0.3,xG of an away shot,High,Weaker,Level,0.1060584174
+weight 0.3,xG of an away shot,High,Weaker,Home team leads,0.1041625788
+weight 0.3,xG of an away shot,High,Weaker,Away team leads,0.1360201006
+weight 0.3,xG of an away shot,High,Equal,Level,0.1024979958
+weight 0.3,xG of an away shot,High,Equal,Home team leads,0.1009859119
+weight 0.3,xG of an away shot,High,Equal,Away team leads,0.1316730643
+weight 0.3,xG of an away shot,High,Stronger,Level,0.09925247145
+weight 0.3,xG of an away shot,High,Stronger,Home team leads,0.09787003699
+weight 0.3,xG of an away shot,High,Stronger,Away team leads,0.1279481614
+weight 1,Home share of shots,Low,Weaker,Level,0.4865195698
+weight 1,Home share of shots,Low,Weaker,Home team leads,0.4530307315
+weight 1,Home share of shots,Low,Weaker,Away team leads,0.5216192047
+weight 1,Home share of shots,Low,Equal,Level,0.5560995464
+weight 1,Home share of shots,Low,Equal,Home team leads,0.5170132165
+weight 1,Home share of shots,Low,Equal,Away team leads,0.5881800169
+weight 1,Home share of shots,Low,Stronger,Level,0.6162640008
+weight 1,Home share of shots,Low,Stronger,Home team leads,0.5755176499
+weight 1,Home share of shots,Low,Stronger,Away team leads,0.642809804
+weight 1,Home share of shots,Middle,Weaker,Level,0.4436084407
+weight 1,Home share of shots,Middle,Weaker,Home team leads,0.4241019922
+weight 1,Home share of shots,Middle,Weaker,Away team leads,0.4706007247
+weight 1,Home share of shots,Middle,Equal,Level,0.556521107
+weight 1,Home share of shots,Middle,Equal,Home team leads,0.5187684578
+weight 1,Home share of shots,Middle,Equal,Away team leads,0.5873444952
+weight 1,Home share of shots,Middle,Stronger,Level,0.6600910064
+weight 1,Home share of shots,Middle,Stronger,Home team leads,0.6276882054
+weight 1,Home share of shots,Middle,Stronger,Away team leads,0.6700087197
+weight 1,Home share of shots,High,Weaker,Level,0.3989963297
+weight 1,Home share of shots,High,Weaker,Home team leads,0.3865306297
+weight 1,Home share of shots,High,Weaker,Away team leads,0.4270378807
+weight 1,Home share of shots,High,Equal,Level,0.5530442065
+weight 1,Home share of shots,High,Equal,Home team leads,0.5245453318
+weight 1,Home share of shots,High,Equal,Away team leads,0.5738029355
+weight 1,Home share of shots,High,Stronger,Level,0.7007212623
+weight 1,Home share of shots,High,Stronger,Home team leads,0.6690174929
+weight 1,Home share of shots,High,Stronger,Away team leads,0.7025479296
+weight 1,xG of a home shot,Low,Weaker,Level,0.1025480676
+weight 1,xG of a home shot,Low,Weaker,Home team leads,0.1346769275
+weight 1,xG of a home shot,Low,Weaker,Away team leads,0.1012990818
+weight 1,xG of a home shot,Low,Equal,Level,0.1039513084
+weight 1,xG of a home shot,Low,Equal,Home team leads,0.1363744023
+weight 1,xG of a home shot,Low,Equal,Away team leads,0.1026472676
+weight 1,xG of a home shot,Low,Stronger,Level,0.1052988008
+weight 1,xG of a home shot,Low,Stronger,Home team leads,0.1380369289
+weight 1,xG of a home shot,Low,Stronger,Away team leads,0.1038890425
+weight 1,xG of a home shot,Middle,Weaker,Level,0.1015466174
+weight 1,xG of a home shot,Middle,Weaker,Home team leads,0.1338269969
+weight 1,xG of a home shot,Middle,Weaker,Away team leads,0.100125567
+weight 1,xG of a home shot,Middle,Equal,Level,0.1038369264
+weight 1,xG of a home shot,Middle,Equal,Home team leads,0.1363339896
+weight 1,xG of a home shot,Middle,Equal,Away team leads,0.1024981958
+weight 1,xG of a home shot,Middle,Stronger,Level,0.1061567908
+weight 1,xG of a home shot,Middle,Stronger,Home team leads,0.1394763508
+weight 1,xG of a home shot,Middle,Stronger,Away team leads,0.1043394451
+weight 1,xG of a home shot,High,Weaker,Level,0.1003484862
+weight 1,xG of a home shot,High,Weaker,Home team leads,0.1325923711
+weight 1,xG of a home shot,High,Weaker,Away team leads,0.09894570659
+weight 1,xG of a home shot,High,Equal,Level,0.1034339971
+weight 1,xG of a home shot,High,Equal,Home team leads,0.1362676127
+weight 1,xG of a home shot,High,Equal,Away team leads,0.1018602951
+weight 1,xG of a home shot,High,Stronger,Level,0.106870574
+weight 1,xG of a home shot,High,Stronger,Home team leads,0.1405065472
+weight 1,xG of a home shot,High,Stronger,Away team leads,0.1048471959
+weight 1,xG of an away shot,Low,Weaker,Level,0.1030862437
+weight 1,xG of an away shot,Low,Weaker,Home team leads,0.1018203657
+weight 1,xG of an away shot,Low,Weaker,Away team leads,0.1353420207
+weight 1,xG of an away shot,Low,Equal,Level,0.1016372365
+weight 1,xG of an away shot,Low,Equal,Home team leads,0.1004940036
+weight 1,xG of an away shot,Low,Equal,Away team leads,0.1335080706
+weight 1,xG of an away shot,Low,Stronger,Level,0.1004609292
+weight 1,xG of an away shot,Low,Stronger,Home team leads,0.09937502664
+weight 1,xG of an away shot,Low,Stronger,Away team leads,0.1320426084
+weight 1,xG of an away shot,Middle,Weaker,Level,0.1038408099
+weight 1,xG of an away shot,Middle,Weaker,Home team leads,0.1022470825
+weight 1,xG of an away shot,Middle,Weaker,Away team leads,0.1366844366
+weight 1,xG of an away shot,Middle,Equal,Level,0.101510179
+weight 1,xG of an away shot,Middle,Equal,Home team leads,0.1003388584
+weight 1,xG of an away shot,Middle,Equal,Away team leads,0.133434339
+weight 1,xG of an away shot,Middle,Stronger,Level,0.09943306348
+weight 1,xG of an away shot,Middle,Stronger,Home team leads,0.09817626263
+weight 1,xG of an away shot,Middle,Stronger,Away team leads,0.1312286092
+weight 1,xG of an away shot,High,Weaker,Level,0.1044931926
+weight 1,xG of an away shot,High,Weaker,Home team leads,0.1027456178
+weight 1,xG of an away shot,High,Weaker,Away team leads,0.1376342602
+weight 1,xG of an away shot,High,Equal,Level,0.1012652517
+weight 1,xG of an away shot,High,Equal,Home team leads,0.09987465778
+weight 1,xG of an away shot,High,Equal,Away team leads,0.133601587
+weight 1,xG of an away shot,High,Stronger,Level,0.09831384873
+weight 1,xG of an away shot,High,Stronger,Home team leads,0.09705809464
+weight 1,xG of an away shot,High,Stronger,Away team leads,0.1301082117
+weight 3,Home share of shots,Low,Weaker,Level,0.4658670434
+weight 3,Home share of shots,Low,Weaker,Home team leads,0.3821754524
+weight 3,Home share of shots,Low,Weaker,Away team leads,0.5559096644
+weight 3,Home share of shots,Low,Equal,Level,0.5537190425
+weight 3,Home share of shots,Low,Equal,Home team leads,0.4602655742
+weight 3,Home share of shots,Low,Equal,Away team leads,0.6366402005
+weight 3,Home share of shots,Low,Stronger,Level,0.6323593396
+weight 3,Home share of shots,Low,Stronger,Home team leads,0.5350627087
+weight 3,Home share of shots,Low,Stronger,Away team leads,0.7043770839
+weight 3,Home share of shots,Middle,Weaker,Level,0.4263984691
+weight 3,Home share of shots,Middle,Weaker,Home team leads,0.3575859632
+weight 3,Home share of shots,Middle,Weaker,Away team leads,0.5078912815
+weight 3,Home share of shots,Middle,Equal,Level,0.5555523329
+weight 3,Home share of shots,Middle,Equal,Home team leads,0.4606770744
+weight 3,Home share of shots,Middle,Equal,Away team leads,0.6402722999
+weight 3,Home share of shots,Middle,Stronger,Level,0.6727844621
+weight 3,Home share of shots,Middle,Stronger,Home team leads,0.5872491062
+weight 3,Home share of shots,Middle,Stronger,Away team leads,0.7257558019
+weight 3,Home share of shots,High,Weaker,Level,0.3793058233
+weight 3,Home share of shots,High,Weaker,Home team leads,0.3196540587
+weight 3,Home share of shots,High,Weaker,Away team leads,0.4625305278
+weight 3,Home share of shots,High,Equal,Level,0.5509243656
+weight 3,Home share of shots,High,Equal,Home team leads,0.4649606928
+weight 3,Home share of shots,High,Equal,Away team leads,0.6267666987
+weight 3,Home share of shots,High,Stronger,Level,0.7149287312
+weight 3,Home share of shots,High,Stronger,Home team leads,0.6304622183
+weight 3,Home share of shots,High,Stronger,Away team leads,0.7577126234
+weight 3,xG of a home shot,Low,Weaker,Level,0.1026712616
+weight 3,xG of a home shot,Low,Weaker,Home team leads,0.1349266666
+weight 3,xG of a home shot,Low,Weaker,Away team leads,0.1012574881
+weight 3,xG of a home shot,Low,Equal,Level,0.1040113527
+weight 3,xG of a home shot,Low,Equal,Home team leads,0.1365762534
+weight 3,xG of a home shot,Low,Equal,Away team leads,0.1025159198
+weight 3,xG of a home shot,Low,Stronger,Level,0.1054903712
+weight 3,xG of a home shot,Low,Stronger,Home team leads,0.1383043239
+weight 3,xG of a home shot,Low,Stronger,Away team leads,0.1038893433
+weight 3,xG of a home shot,Middle,Weaker,Level,0.1018485017
+weight 3,xG of a home shot,Middle,Weaker,Home team leads,0.1342426794
+weight 3,xG of a home shot,Middle,Weaker,Away team leads,0.1002833134
+weight 3,xG of a home shot,Middle,Equal,Level,0.1039540452
+weight 3,xG of a home shot,Middle,Equal,Home team leads,0.1365120665
+weight 3,xG of a home shot,Middle,Equal,Away team leads,0.1024836278
+weight 3,xG of a home shot,Middle,Stronger,Level,0.1060597695
+weight 3,xG of a home shot,Middle,Stronger,Home team leads,0.1394038262
+weight 3,xG of a home shot,Middle,Stronger,Away team leads,0.1040736081
+weight 3,xG of a home shot,High,Weaker,Level,0.1007900474
+weight 3,xG of a home shot,High,Weaker,Home team leads,0.1331348673
+weight 3,xG of a home shot,High,Weaker,Away team leads,0.09926952536
+weight 3,xG of a home shot,High,Equal,Level,0.1035144721
+weight 3,xG of a home shot,High,Equal,Home team leads,0.1363599616
+weight 3,xG of a home shot,High,Equal,Away team leads,0.1018600752
+weight 3,xG of a home shot,High,Stronger,Level,0.1066270293
+weight 3,xG of a home shot,High,Stronger,Home team leads,0.1401942
+weight 3,xG of a home shot,High,Stronger,Away team leads,0.1044633427
+weight 3,xG of an away shot,Low,Weaker,Level,0.1037920284
+weight 3,xG of an away shot,Low,Weaker,Home team leads,0.1022899267
+weight 3,xG of an away shot,Low,Weaker,Away team leads,0.1363072847
+weight 3,xG of an away shot,Low,Equal,Level,0.1022461468
+weight 3,xG of an away shot,Low,Equal,Home team leads,0.1008875016
+weight 3,xG of an away shot,Low,Equal,Away team leads,0.1344278063
+weight 3,xG of an away shot,Low,Stronger,Level,0.1010634085
+weight 3,xG of an away shot,Low,Stronger,Home team leads,0.099805154
+weight 3,xG of an away shot,Low,Stronger,Away team leads,0.1329258364
+weight 3,xG of an away shot,Middle,Weaker,Level,0.1042600495
+weight 3,xG of an away shot,Middle,Weaker,Home team leads,0.1024760704
+weight 3,xG of an away shot,Middle,Weaker,Away team leads,0.1372798638
+weight 3,xG of an away shot,Middle,Equal,Level,0.1021274287
+weight 3,xG of an away shot,Middle,Equal,Home team leads,0.1008001894
+weight 3,xG of an away shot,Middle,Equal,Away team leads,0.1342452614
+weight 3,xG of an away shot,Middle,Stronger,Level,0.1002268735
+weight 3,xG of an away shot,Middle,Stronger,Home team leads,0.09879314029
+weight 3,xG of an away shot,Middle,Stronger,Away team leads,0.1322805254
+weight 3,xG of an away shot,High,Weaker,Level,0.1047986904
+weight 3,xG of an away shot,High,Weaker,Home team leads,0.1028633742
+weight 3,xG of an away shot,High,Weaker,Away team leads,0.1380496992
+weight 3,xG of an away shot,High,Equal,Level,0.1018539297
+weight 3,xG of an away shot,High,Equal,Home team leads,0.1003446189
+weight 3,xG of an away shot,High,Equal,Away team leads,0.1343272153
+weight 3,xG of an away shot,High,Stronger,Level,0.09922664088
+weight 3,xG of an away shot,High,Stronger,Home team leads,0.09782615776
+weight 3,xG of an away shot,High,Stronger,Away team leads,0.1312492804
