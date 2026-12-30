@@ -1,6 +1,6 @@
 # 8. Fitting to real data
 
-This chapter fits the model to the Premier League with the method of chapter 7. It first describes the data, then the fit, and then how well the fitted model matches real matches.
+This chapter fits the model to the Premier League with the method of chapter 7. It first describes the data, then the fit, then how well the fitted model matches real matches, and last how well it predicts results.
 
 ## 8.1 The data
 
@@ -159,3 +159,44 @@ The spread of xG over the shots is roughly right, but has a hole. The model neve
 <!-- table 8.3 xg end -->
 
 A tempo pool would remove the first difference. The tempo urn would then be drawn from a larger pool before each match, so that some matches got a redder one than others. This was tried. The number of shots then varied as much as in the Premier League, but the results of the matches were predicted no better. The number of shots says nothing about which team is stronger, so the pool cannot improve the beliefs about the teams either. It was therefore left out, to keep the rules simple.
+
+## 8.4 Predicting results
+
+The model is now tested on what it was made for: saying how probable a home win, a draw and an away win are before a match is played. It is compared with Elo and the fixed rates, as described in section 7.9. The season is the validation season, 2024/25. The test season will replace it when the design is settled.
+
+The first question is whether the probabilities can be trusted. Every match has three outcomes, so each model gave 1140 probabilities. They are put into bins of 10 percentage points. The figure compares the average probability in each bin with the share of those outcomes that happened. The number next to each dot says how many outcomes the bin holds.
+
+![Predicted probabilities against how often the outcome happened in 2024/25](figures/8-calibration.png)
+
+The urn model's probabilities can be trusted. All its dots are within two standard errors of the line. The same is true of Elo, but outcomes that it gave between 50% and 80% happened somewhat less often than it said. The fixed rates are also close to the line, but they give every match the same three probabilities and so say nothing about which team is better.
+
+The second question is which model gives the highest probability to what happens. The table shows the mean difference in log score, where a positive number means that the urn model is better.
+
+<!-- table 8.4 start -->
+**The urn model against Elo and fixed rates**
+
+| Seasons | Other model | Score, urn | Score, other | Mean of Δ | $s_\Delta$ | Accuracy d | Conclusion |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Validation | Elo | -0.9816 | -0.9877 | 0.0061 | 0.1926 | 0.0099 | Cannot tell |
+| Validation | Fixed rates | -0.9816 | -1.0812 | 0.0996 | 0.3586 | 0.0184 | The urn model is better |
+| Training | Elo | -0.9698 | -0.9740 | 0.0042 | 0.2079 | 0.0034 | The urn model is better |
+| Training | Fixed rates | -0.9698 | -1.0632 | 0.0934 | 0.3495 | 0.0057 | The urn model is better |
+<!-- table 8.4 end -->
+
+The urn model is clearly better than the fixed rates. It is also ahead of Elo, but one season is not enough to be sure. The mean difference in the validation season is 0.006, and the accuracy is 0.010. That lead may also be slightly too large, since the same season was used to choose $\lambda$.
+
+The training seasons point the same way. The lead there is 0.004 with an accuracy of 0.003, which is just enough to indicate that the urn model is better. This is no independent test, but its faults pull in different directions. Elo has the advantage that it was fitted to these very results, while the urn model only saw the shots. The urn model has the advantage that $\lambda$ was chosen partly by these results.
+
+The lead over Elo is about half of the 0.011 that appendix B.4 found in simulated matches, where the urn model was exactly right. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
+
+## 8.5 Recommendation for the final test
+
+The final test should use the design and the parameters of this chapter as they are:
+
+- the rules of chapter 4, without a tempo pool
+- $\lambda = 0.3$, and the fitted parameters in section 8.2
+- Elo and the fixed rates, fitted on the same ten training seasons
+
+The parameters should not be fitted again with the validation season included. Ten seasons already decide them, so one more should change them little, and the test would then be of a model that nobody has looked at.
+
+The test will probably not settle whether the urn model is better than Elo. If the true lead is 0.004 to 0.006 and the accuracy is again about 0.010, the most probable conclusion is that one season cannot tell. The urn model should come out as clearly better than the fixed rates. If it does not, something is wrong.

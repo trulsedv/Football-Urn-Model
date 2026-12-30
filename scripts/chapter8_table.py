@@ -1,22 +1,25 @@
-"""Write the tables of chapter 8 into the book, and draw its figure.
+"""Write the tables of chapter 8 into the book, and draw its figures.
 
 Only reads what the other chapter8 scripts wrote to results/chapter8, and the real values of chapter 4. Saving the
-figure needs Chrome or Chromium on the computer:
+figures needs Chrome or Chromium on the computer:
 
     uv run python -m scripts.chapter8_table
 """
 
 import numpy as np
 import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 from scripts.chapter4_figure import draw_figure
 from scripts.chapter4_table import markdown_table, quantity_titles, write_between_markers
+from scripts.chapter5_figure import save
 from scripts.chapter7_table import as_text, symbols
 from scripts.chapter8_compare import best_weight
 
 
 def main() -> None:
-    """Write the tables and draw the figure."""
+    """Write the tables and draw the figures."""
     comparisons = pd.read_csv("results/chapter8/comparisons.csv")
     groups, cells = read_groups(), read_cells()
     chapter = "docs/book/08-fitting-to-real-data.md"
@@ -25,8 +28,10 @@ def main() -> None:
     write_between_markers([parameter_table()], chapter, "table 8.2 parameters")
     write_between_markers([gap_table(groups, cells)], chapter, "table 8.3")
     write_between_markers([xg_table()], chapter, "table 8.3 xg")
+    write_between_markers([comparison_table(comparisons)], chapter, "table 8.4")
     sources = {"premier_league": "Premier League, with two standard errors to each side", "fitted": "Fitted model"}
     draw_figure(groups, sources, "8-premier-league")
+    draw_calibration()
 
 
 def data_table() -> str:
@@ -231,6 +236,81 @@ def xg_table() -> str:
         for (low, high, real, _), model in zip(ranges.to_numpy(), fitted, strict=True)
     ]
     return markdown_table("Share of shots by xG", ["xG", "Premier League", "Fitted model"], rows)
+
+
+def comparison_table(comparisons: pd.DataFrame) -> str:
+    """Lay out the comparison of the chosen urn model with Elo and the fixed rates.
+
+    Parameters
+    ----------
+    comparisons : pd.DataFrame
+        The results of chapter8_compare.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    chosen = comparisons[comparisons["model"].eq(f"Urn model, {best_weight():g}")]
+    chosen = chosen[chosen["other"].isin(["Elo", "Fixed rates"])].sort_values("seasons", ascending=False)
+    rows = []
+    for row in chosen.to_dict("records"):
+        better = "The urn model is better" if row["mean"] > 0 else "The other model is better"
+        conclusion = better if abs(row["mean"]) > row["accuracy"] else "Cannot tell"
+        numbers = [f"{row[name]:.4f}" for name in ("score", "other_score", "mean", "spread", "accuracy")]
+        rows.append([row["seasons"], row["other"], *numbers, conclusion])
+    header = [
+        "Seasons",
+        "Other model",
+        "Score, urn",
+        "Score, other",
+        "Mean of Δ",
+        "$s_\\Delta$",
+        "Accuracy d",
+        "Conclusion",
+    ]
+    return markdown_table("The urn model against Elo and fixed rates", header, rows)
+
+
+def draw_calibration() -> None:
+    """Draw how often outcomes happened in the validation season against how probable each model said they were."""
+    predictions = pd.read_csv("results/chapter8/predictions.csv")
+    models = {f"Urn model, {best_weight():g}": "Urn model", "Elo": "Elo", "Fixed rates": "Fixed rates"}
+    figure = make_subplots(cols=3, subplot_titles=list(models.values()), shared_yaxes=True, horizontal_spacing=0.03)
+    for col, model in enumerate(models, start=1):
+        of_model = predictions[predictions["model"].eq(model)]
+        predicted = of_model[["home_win", "draw", "away_win"]].to_numpy()
+        happened = np.eye(3)[of_model["result"]]
+        events = pd.DataFrame({"predicted": predicted.ravel(), "happened": happened.ravel()})
+        bins = events.groupby((events["predicted"] * 10).astype(int)).agg(["mean", "size"])
+        share, size = bins["happened"]["mean"], bins["happened"]["size"]
+        error = 2 * np.sqrt(bins["predicted"]["mean"] * (1 - bins["predicted"]["mean"]) / size)
+        honest = go.Scatter(
+            x=[0, 1],
+            y=[0, 1],
+            mode="lines",
+            line={"color": "#8a8a8a", "dash": "dot", "width": 1.5},
+            name="As often as predicted",
+            showlegend=col == 1,
+        )
+        dots = go.Scatter(
+            x=bins["predicted"]["mean"],
+            y=share,
+            error_y={"array": error, "thickness": 1.5, "width": 0},
+            mode="markers+text",
+            text=size,
+            textposition="bottom right",
+            marker={"color": "#257de0", "size": 8},
+            name="Outcomes in 2024/25 and their number, with two standard errors to each side",
+            showlegend=col == 1,
+        )
+        figure.add_traces([honest, dots], rows=1, cols=col)
+    figure.update_xaxes(title_text="Predicted probability", range=[0, 1], tickformat=".0%")
+    figure.update_xaxes(tickvals=[0, 0.2, 0.4, 0.6, 0.8])
+    figure.update_yaxes(range=[0, 1.05], tickformat=".0%")
+    figure.update_yaxes(title_text="Share that happened", col=1)
+    save(figure, "8-calibration", height=560)
 
 
 if __name__ == "__main__":
