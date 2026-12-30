@@ -42,7 +42,7 @@ No shot has an xG of 0.00. The lowest is 0.005, so no special rule is needed for
 
 ## 8.2 The fit
 
-The search was run with five values of the weight $\lambda$ from section 7.5. With $\lambda = 0.3$ it started from twenty random points, where each parameter was between 60% and 165% of its value in an early, rough fit (appendix B.7). They ended between 54,198 and 54,333, less than 0.3% apart. With the other weights it started from the six best places where these searches ended.
+The search was run with five values of the weight $\lambda$ from section 7.5. With $\lambda = 0.3$ it started from twenty random points, where each parameter was between 60% and 165% of its value in an early, rough fit (appendix B.5). They ended between 54,198 and 54,333, less than 0.3% apart. With the other weights it started from the six best places where these searches ended.
 
 <!-- table 8.2 weights start -->
 **The best fit with each weight**
@@ -94,7 +94,7 @@ Some of the values can be read as facts about football:
 - Skill changes by about half a red ball from one match to the next, which adds up to about 3 over a season. The teams are not far apart either: nine in ten of the estimates lie between 604 and 622 red balls.
 - Promoted teams start 13 red balls below the average of the first season's teams.
 
-Two of the values are hard to believe. The starting beliefs have standard deviations of only 2 red balls, both for the first season and for promoted teams. The model is therefore too sure of these teams in their first matches. The smaller weights give wider beliefs, but it has not been found out why the large weight makes them so narrow. Appendix B.8 describes this and some possible causes.
+Two of the values are hard to believe. The starting beliefs have standard deviations of only 2 red balls, both for the first season and for promoted teams. The model is therefore too sure of these teams in their first matches. The smaller weights give wider beliefs, but it has not been found out why the large weight makes them so narrow. Appendix B.6 describes this and some possible causes.
 
 A few parameters were fixed beforehand, for the reasons in section 7.7. All the values are in `src/football_urn_model/parameters/fitted.json`.
 
@@ -144,7 +144,7 @@ There are four clear differences:
 - Matches between two weak teams get too good chances, and matches between two strong teams too poor ones. In the model, the xG depends on the difference between the teams and hardly on how good both are. In the Premier League, shots are worse when both teams are weak and better when both are strong. Because of this, a home team that is the weaker of two weak teams scores 1.0 goals per match, and the model gives it 1.3.
 - The number of goals varies too much in matches between weak teams, which follows partly from the last two.
 
-The first difference, that the number of shots varies too little, could be removed with a *tempo pool*. The tempo urn would then be drawn from a larger pool before each match, so that some matches got a redder one than others. This was tried (appendix B.7). The number of shots can then vary as much as in the Premier League, but the results of the matches are predicted no better. The number of shots says nothing about which team is stronger, so the pool cannot improve the beliefs about the teams either. It was therefore left out, to keep the rules simple.
+The first difference, that the number of shots varies too little, could be removed with a *tempo pool*. The tempo urn would then be drawn from a larger pool before each match, so that some matches got a redder one than others. This was tried (appendix B.5). The number of shots can then vary as much as in the Premier League, but the results of the matches are predicted no better. The number of shots says nothing about which team is stronger, so the pool cannot improve the beliefs about the teams either. It was therefore left out, to keep the rules simple.
 
 The spread of xG over the shots is roughly right, and every value from 0.01 to 0.99 can occur. The model is smoother than the real spread. It gives 5.5% of the shots an xG between 0.15 and 0.29, where the Premier League has 2.8%, and too few on both sides of that range.
 
@@ -169,7 +169,7 @@ A higher xG should also be a sign of a better team, and in the model it always i
 
 ![How much stronger the shooting team is than its opponent, by the xG of the shot](figures/8-xg-evidence.png)
 
-Real shots with a high xG do come from stronger teams, and by about as much as in the model. There are two differences. The strength rises already at the lowest xG in the Premier League, and the model hardly sees any difference between shots below 0.10. Between 0.25 and 0.30, the real shots come from weaker teams than those on both sides. This dip rests on 1302 shots and lies more than three standard errors below zero, so it is probably not chance. It may come from the kind of shots that get such an xG, but this has not been examined. The model cannot follow the dip, and is not meant to: a rule where a better chance spoke for a weaker team would make no sense as football. Appendix B.8 says more about both differences.
+Real shots with a high xG do come from stronger teams, and by about as much as in the model. There are two differences. The strength rises already at the lowest xG in the Premier League, and the model hardly sees any difference between shots below 0.10. Between 0.25 and 0.30, the real shots come from weaker teams than those on both sides. This dip rests on 1302 shots and lies more than three standard errors below zero, so it is probably not chance. It may come from the kind of shots that get such an xG, but this has not been examined. The model cannot follow the dip, and is not meant to: a rule where a better chance spoke for a weaker team would make no sense as football. Appendix B.6 says more about both differences.
 
 ## 8.4 Predicting results
 
@@ -198,7 +198,7 @@ The urn model is clearly better than the fixed rates. It is also ahead of Elo, b
 
 The training seasons do not show the same lead. There the two models are equally good, with a mean difference of 0.001 and an accuracy of 0.004. This is no independent test, and Elo has the advantage that it was fitted to these very results, while the urn model only saw the shots.
 
-In the simulated matches of appendix B.4, where the urn model was exactly right, it was 0.019 better than Elo. The lead on real matches is smaller. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
+In the simulated matches of appendix B.3, where the urn model was exactly right, it was 0.019 better than Elo. The lead on real matches is smaller. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
 
 ## 8.5 Recommendation for the final test
 

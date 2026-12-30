@@ -1,6 +1,6 @@
-"""Draw the figures of chapter 5 and appendix B.5.
+"""Draw the figures of chapter 5 and appendix B.4.
 
-They show what an xG says (5.5), a league (5.10) and the signals of skill (B.5).
+They show what an xG says (5.5), a league (5.10) and the signals of skill (B.4).
 
 Reads what the other chapter5 scripts wrote to results/chapter5, and writes the figures to docs/book/figures. Saving a
 PNG needs Chrome or Chromium on the computer:
@@ -113,7 +113,7 @@ def draw_signals() -> None:
     figure.update_yaxes(title_text="Points per match", range=[-0.12, 3.12], dtick=1, secondary_y=True)
     figure.update_yaxes(showgrid=False, secondary_y=True)
     figure.update_layout(legend_traceorder="reversed")
-    save_figure(figure, "B5-signals", height=850)
+    save_figure(figure, "B4-signals", height=850)
 
 
 def season_panels(teams: np.ndarray) -> go.Figure:

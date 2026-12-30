@@ -50,15 +50,15 @@ The book in `docs/book/` is the only description of the model's maths. The code 
 | `scripts/chapter5_check.py` | Section 5.9, the calculation against the simulator, and the evidence of section 5.5 | `uv run python -m scripts.chapter5_check` |
 | `scripts/league.py` | The simulated leagues of chapters 5 to 7 and appendix B | – |
 | `scripts/chapter5_league.py` | Sections 5.10, 5.11 and 6.6, twenty teams in two seasons | `uv run python -m scripts.chapter5_league` |
-| `scripts/chapter5_signals.py` | Appendix B.5, one team through ten seasons, with `chapter5_points.py` | `uv run python -m scripts.chapter5_signals` |
-| `scripts/chapter5_table.py` | Writes the numbers of 5.9 and A.2 and the tables of 5.11 and B.5 into the book | `uv run python -m scripts.chapter5_table` |
-| `scripts/chapter5_figure.py` | The figures of chapter 5 and appendix B.5 | `uv run python -m scripts.chapter5_figure` |
+| `scripts/chapter5_signals.py` | Appendix B.4, one team through ten seasons, with `chapter5_points.py` | `uv run python -m scripts.chapter5_signals` |
+| `scripts/chapter5_table.py` | Writes the numbers of 5.9 and A.2 and the tables of 5.11 and B.4 into the book | `uv run python -m scripts.chapter5_table` |
+| `scripts/chapter5_figure.py` | The figures of chapter 5 and appendix B.4 | `uv run python -m scripts.chapter5_figure` |
 | `scripts/chapter6_matchups.py` | Section 6.5, the formulas against simulated matches | `uv run python -m scripts.chapter6_matchups` |
 | `scripts/chapter6_table.py` | The table, the numbers and the figure of chapter 6 | `uv run python -m scripts.chapter6_table` |
-| `scripts/chapter7_search.py` | Appendix B.4, twenty searches (about 15 minutes) | `uv run python -m scripts.chapter7_search` |
-| `scripts/chapter7_precision.py` | Appendix B.4, the standard errors and the rise of the error | `uv run python -m scripts.chapter7_precision` |
-| `scripts/chapter7_validation.py` | Appendix B.4, what one season can tell apart | `uv run python -m scripts.chapter7_validation` |
-| `scripts/chapter7_table.py` | The tables and figures of appendix B.4 | `uv run python -m scripts.chapter7_table` |
+| `scripts/chapter7_search.py` | Appendix B.3, twenty searches (about 15 minutes) | `uv run python -m scripts.chapter7_search` |
+| `scripts/chapter7_precision.py` | Appendix B.3, the standard errors and the rise of the error | `uv run python -m scripts.chapter7_precision` |
+| `scripts/chapter7_validation.py` | Appendix B.3, what one season can tell apart | `uv run python -m scripts.chapter7_validation` |
+| `scripts/chapter7_table.py` | The tables and figures of appendix B.3 | `uv run python -m scripts.chapter7_table` |
 | `scripts/chapter8_data.py` | Section 8.1, the checks of the data | `uv run python -m scripts.chapter8_data` |
 | `scripts/chapter8_fit.py` | Section 8.2, the fit to the training seasons (about half an hour) | `uv run python -m scripts.chapter8_fit` |
 | `scripts/chapter8_compare.py` | Sections 7.9, 8.2 and 8.4, the choice of λ, Elo and fixed rates | `uv run python -m scripts.chapter8_compare` |

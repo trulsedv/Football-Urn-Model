@@ -4,7 +4,7 @@
 
 This book describes a model of football where a match is played by drawing red and white balls from urns. A good team has many red balls and a weak team has few. The draws decide how many shots there are, who takes them, how good they are and whether they go in.
 
-The model is made to answer two questions. How good is each team, and how sure can we be of it? And how probable are a home win, a draw and an away win in the next match? A league table answers neither. It counts points, and points hold so much luck that a whole season is not enough to even it out (appendix B.5). The model looks at the shots instead, and at how good each of them was.
+The model is made to answer two questions. How good is each team, and how sure can we be of it? And how probable are a home win, a draw and an away win in the next match? A league table answers neither. It counts points, and points hold so much luck that a whole season is not enough to even it out (appendix B.4). The model looks at the shots instead, and at how good each of them was.
 
 A game with urns has two advantages over a formula that is only fitted to results. Every rule can be understood and questioned by anyone who knows football, because each draw stands for something that happens in a match. The game is also simple enough that all its probabilities can be calculated exactly. It can therefore be run backwards: from the shots of real matches to how many red balls each team probably has.
 

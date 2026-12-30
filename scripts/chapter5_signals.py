@@ -1,4 +1,4 @@
-"""Appendix B.5: one team plays ten seasons, and its points and expected points are compared with its true skill.
+"""Appendix B.4: one team plays ten seasons, and its points and expected points are compared with its true skill.
 
 Every team's skill is constant through the first season. Through the next nine, the first team's skill rises and falls
 twice, and the other teams' skill follows smooth curves. Uses the fitted parameters. Writes the first team's

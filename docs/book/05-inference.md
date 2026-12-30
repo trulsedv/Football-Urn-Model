@@ -138,7 +138,7 @@ The simulated share lies within two standard errors of the calculated probabilit
 
 ## 5.10 Testing with a league
 
-In the second test, twenty teams play two seasons. Their skill lies between about 600 and 625 red balls, like that of the real teams (appendix B.8). Every team's skill is constant through the first season and follows its own smooth curve through the second. The inference is not told this. It starts with the same belief about every team, spread evenly from 599 to 627 red balls, and assumes the fitted drift all the time, which is about half a red ball between matches.
+In the second test, twenty teams play two seasons. Their skill lies between about 600 and 625 red balls, like that of the real teams (appendix B.6). Every team's skill is constant through the first season and follows its own smooth curve through the second. The inference is not told this. It starts with the same belief about every team, spread evenly from 599 to 627 red balls, and assumes the fitted drift all the time, which is about half a red ball between matches.
 
 ![True skill, match urns and estimated skill of twenty teams through two seasons](figures/5-season.png)
 
@@ -150,7 +150,7 @@ Blue does not follow orange exactly, and green shows the main reason. A weak tea
 
 When the skill changes, the estimate follows with a delay. This is not luck. A few good matches can just as well be good form, so the inference has to see more of them before it moves far. Team 6 is the clearest example: its skill falls by 6 red balls in the first half of the second season, and the estimate has hardly moved by then.
 
-Appendix B.5 follows one team through ten seasons, and compares the estimate with points and other signs of skill.
+Appendix B.4 follows one team through ten seasons, and compares the estimate with points and other signs of skill.
 
 ## 5.11 Does the inference know how uncertain it is?
 

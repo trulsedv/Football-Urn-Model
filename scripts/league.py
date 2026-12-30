@@ -263,7 +263,7 @@ def list_estimates(
 
 
 def true_parameters() -> dict[str, int]:
-    """List the parameters that the ten seasons of appendix B.4 are simulated with.
+    """List the parameters that the ten seasons of appendix B.3 are simulated with.
 
     Returns
     -------

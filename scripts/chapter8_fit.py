@@ -39,7 +39,7 @@ def middle_of_starts() -> dict[str, int]:
     Returns
     -------
     dict
-        The parameters. They come from a rough fit that was made during the development of the model (appendix B.7).
+        The parameters. They come from a rough fit that was made during the development of the model (appendix B.5).
 
     """
     return {
