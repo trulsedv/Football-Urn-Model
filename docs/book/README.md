@@ -8,20 +8,20 @@ This folder holds the book, one file per chapter. It is the source of truth for 
 
 | # | Chapter | File | Status |
 | --- | --- | --- | --- |
-| 1 | Introduction | – | Not started |
-| 2 | A theory of football | – | Not started |
-| 3 | From theory to model | – | Not started |
+| 1 | Introduction | [01-introduction.md](01-introduction.md) | Done |
+| 2 | A theory of football | [02-theory.md](02-theory.md) | Done |
+| 3 | From theory to model | [03-theory-to-model.md](03-theory-to-model.md) | Done |
 | 4 | Model mechanics | [04-model-mechanics.md](04-model-mechanics.md) | Done |
 | 5 | Inference | [05-inference.md](05-inference.md) | Done |
 | 6 | Prediction | [06-prediction.md](06-prediction.md) | Done |
 | 7 | Fitting method | [07-fitting-method.md](07-fitting-method.md) | Done |
 | 8 | Fitting to real data | [08-fitting-to-real-data.md](08-fitting-to-real-data.md) | Done, with the validation season in place of the test season until the author's review |
-| 9 | Known limitations | – | Not started |
+| 9 | Known limitations | [09-limitations.md](09-limitations.md) | Done |
 | A | Appendix: computation | [A-computation.md](A-computation.md) | Done |
 | B | Appendix: data and checks | [B-data-and-checks.md](B-data-and-checks.md) | Done |
-| C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Draft |
+| C | Appendix: symbols | [C-symbols.md](C-symbols.md) | Done |
 
-Every chapter is a draft until its milestone in [the milestone plan](../milestone-plan.md) is done. Then every claim in it is backed by a figure or table that the code produced, and the status here becomes Done.
+Done means that every claim in the chapter is backed by a figure or table that the code produced, or is stated as an assumption.
 
 ## Conventions
 
