@@ -47,18 +47,20 @@ The search was run with five values of the weight $\lambda$ from section 7.5. Wi
 <!-- table 8.2 weights start -->
 **The best fit with each weight**
 
-| λ | Score, validation season | Against the best, with accuracy d | Score, training seasons | Typical gap (section 8.3) | SD of the home share of shots |
-| ---: | ---: | --- | ---: | ---: | ---: |
-| 0.03 | -0.9851 | -0.0065 ± 0.0042 | -0.9717 | 2.4 | 0.150 |
-| 0.1 | -0.9853 | -0.0067 ± 0.0043 | -0.9719 | 2.4 | 0.153 |
-| 0.3 | -0.9839 | -0.0053 ± 0.0036 | -0.9710 | 2.3 | 0.153 |
-| 1 | -0.9835 | -0.0049 ± 0.0037 | -0.9713 | 2.3 | 0.154 |
-| 3 | -0.9786 |  | -0.9733 | 2.1 | 0.163 |
+| λ | Score, validation season, with standard error | Against the best, with accuracy d | Score, training seasons | Typical gap (section 8.3) | SD of the home share of shots |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 0.03 | -0.9851 ± 0.0226 | -0.0065 ± 0.0042 | -0.9717 | 2.4 | 0.150 |
+| 0.1 | -0.9853 ± 0.0225 | -0.0067 ± 0.0043 | -0.9719 | 2.4 | 0.153 |
+| 0.3 | -0.9839 ± 0.0226 | -0.0053 ± 0.0036 | -0.9710 | 2.3 | 0.153 |
+| 1 | -0.9835 ± 0.0220 | -0.0049 ± 0.0037 | -0.9713 | 2.3 | 0.154 |
+| 3 | -0.9786 ± 0.0223 |  | -0.9733 | 2.1 | 0.163 |
 
 In the Premier League, the last column is 0.145.
 <!-- table 8.2 weights end -->
 
-The weight was chosen by the rule in section 7.9. The validation season gives the best score to $\lambda = 3$, and the other four are behind by more than the accuracy, so the rule chooses 3. The choice is not a safe one. The results of the training seasons are predicted best with 0.3, and the lead of 3 in the validation season is small. It also depends on details of the fit. In a test where the match urn was allowed to be larger, the search ended with 1458 balls and nearly the same error, but its score in the validation season was -0.9813 instead of -0.9786. The rule was still followed, since a rule that is changed after seeing the results is no rule.
+The weight was chosen by the rule in section 7.9. The validation season gives the best score to $\lambda = 3$, and the other four are behind by more than the accuracy, so the rule chooses 3. Each score has a standard error of about 0.022, which is far more than the differences between them, but most of it is luck that the five fits share. What counts is the accuracy of the differences, about 0.004.
+
+The choice is not a safe one. The other four are behind by only 1.3 to 1.6 times the accuracy. With two validation seasons, the accuracy would be about 0.003, and the same differences would be about twice as large as it. The differences could also turn out smaller, since the best of five values has probably had some luck. The results of the training seasons are predicted best with 0.3, and the lead of 3 in the validation season is small. It also depends on details of the fit. In a test where the match urn was allowed to be larger, the search ended with 1458 balls and nearly the same error, but its score in the validation season was -0.9813 instead of -0.9786. The rule was still followed, since a rule that is changed after seeing the results is no rule.
 
 The next table shows the fitted parameters. The best searches are those that ended within 5 of the lowest error, which is 366,242.
 

@@ -116,7 +116,9 @@ The search can end in a place that is only the lowest nearby. The reason is the 
 
 The seasons are split in three, in the order they were played. The last season is the *test season*, the one before it is the *validation season*, and all the earlier ones are the *training seasons*. The parameters are fitted on the training seasons only. The inference then runs on through the other two with these parameters, so the beliefs about the teams are always up to date.
 
-The validation season chooses $\lambda$ and judges changes to the model, because the training error cannot do so. This is done in rounds: something is changed, judged on the validation season and changed again. Every round makes the score in that season a little too good, since the choices adapt to it. That does no harm as long as the final verdict comes from a season that has not been used. This is the test season, which is used once, at the end.
+The validation season chooses $\lambda$ and judges changes to the model, because the training error cannot do so. This is the usual way to choose a hyperparameter, and it is done in rounds: something is changed, judged on the validation season and changed again.
+
+A choice made on one season has two weaknesses. The first is that luck plays a part. A season has only 380 matches, so a value of $\lambda$ can win because it happened to suit those matches, and another season might have chosen a different one. The second is that the winner's score in the validation season is probably a little too good, since it was chosen for being high there. Every new round adds to this. The test season deals with the second weakness. It has had no part in any choice, so its score favours no model, and it is used once, at the end. It does not show whether another $\lambda$ would have been better, and it must not be used to change the choice.
 
 One season cannot tell similar models apart. Among the values of $\lambda$ that it cannot tell from its best one, the choice is therefore the one that predicts the results of the training seasons best. These results are not part of the error, so the fit has not seen them.
 
@@ -142,3 +144,7 @@ d = z \thinspace \frac{s_\Delta}{\sqrt{R}}
 $$
 
 where $s_\Delta$ is the standard deviation of $\Delta$ over the matches. With $z = 1$, the mean lies within $d$ of its expected value with a probability of 68%. That is enough for an indication, which is all that one season can give. A mean above $d$ indicates that the urn model is better, and a mean below $-d$ that the other model is. In between, the season cannot tell them apart.
+
+The values of $\lambda$ are compared in the same way, each with the best one. The score of a single model also has a standard error, which is the standard deviation of its log scores over the matches, divided by $\sqrt{R}$. It is much larger than $d$, but it is mostly luck that the models share: a surprising result lowers the score of all of them. This luck cancels in $\Delta$, so $d$ is the one that says whether two values of $\lambda$ can be told apart.
+
+A larger validation set would make the choice of $\lambda$ safer. Both errors shrink with $\sqrt{R}$, so they would be about 30% smaller with two seasons and half as large with four. The price is that the extra seasons must be taken from the training. With two validation seasons, nine would be left to fit the parameters on instead of ten, and the standard errors of the parameters would be about 5% larger. One season is kept here, since the gain is not large enough to be clearly worth this.
