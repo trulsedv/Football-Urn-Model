@@ -34,8 +34,8 @@ def main() -> None:
     full_time = " · full time" if state["is_over"] else ""
     st.header(f"Home {score[True]} - {score[False]} Away (round {played} of {state['rounds']}{full_time})")
     for is_home, (size, red, extra) in state["urns"].items():
-        h_marked = f", plus {extra} h-marked red" if extra else ""
-        st.write(f"{'Home' if is_home else 'Away'} match urn: {red} red of {size} from the skill pool{h_marked}")
+        from_box = f", plus {extra} red from the box" if extra else ""
+        st.write(f"{'Home' if is_home else 'Away'} match urn: {red} red of {size} from the skill pool{from_box}")
     show_rounds(state["rows"])
 
 
