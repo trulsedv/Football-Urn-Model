@@ -1,4 +1,4 @@
-"""M3B: in simulated leagues, how often home wins, draws and away wins happen against how probable they were predicted.
+"""In simulated leagues, how often home wins, draws and away wins happen against how probable they were predicted.
 
 The leagues are those of chapter5_season in which skill changes as the inference assumes. Before each match, the result
 is predicted from what the shots of the earlier matches have shown. Writes to results/chapter6 the predictions in bins,
@@ -12,11 +12,13 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
+from football_urn_model.comparison import log_scores, results
 from football_urn_model.inference import follow_skill, lookup_tables, match_likelihoods
 from football_urn_model.prediction import average, match_urn_pairs, result_table
 from football_urn_model.simulate import load_parameters
 from football_urn_model.simulate_league import play_schedule, round_robin
-from scripts.chapter5_estimates import even_belief, save_results
+from scripts.book import save_results
+from scripts.chapter5_estimates import even_belief
 from scripts.chapter5_season import skill_as_assumed
 
 
@@ -55,10 +57,10 @@ def predict_league(number: int) -> pd.DataFrame:
     rng = np.random.default_rng([2, number])  # other draws than in chapter5_season
     teams = [f"Team {team:02d}" for team in range(1, 21)]
     schedule = round_robin(teams, 2)
-    true_skill = skill_as_assumed(teams, schedule["round"].max() + 1, s, sigma, rng)
+    belief = even_belief(s)
+    true_skill = skill_as_assumed(teams, schedule["round"].max() + 1, belief, sigma, rng)
     matches, shots = play_schedule(schedule, true_skill, s, rng)
 
-    belief = even_belief(s)
     tables = lookup_tables(s, belief[np.newaxis])
     likelihoods = match_likelihoods(s, tables, shots.rename(columns={"game_id": "match"}))
     beliefs = {
@@ -93,9 +95,8 @@ def score_results(matches: pd.DataFrame, probabilities: np.ndarray) -> pd.DataFr
 
     """
     names = np.array(["Home win", "Draw", "Away win"])
-    result = 1 - np.sign(matches["home_goals"] - matches["away_goals"]).to_numpy()  # its place among the names
-    score = np.log(probabilities[np.arange(len(matches)), result])
-    return pd.DataFrame(probabilities, columns=names).assign(result=names[result], score=score)
+    scored = pd.DataFrame(probabilities, columns=names)
+    return scored.assign(result=names[results(matches)], score=log_scores(probabilities, matches))
 
 
 def certain_beliefs(matches: pd.DataFrame, true_skill: pd.DataFrame, levels: int) -> np.ndarray:

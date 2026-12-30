@@ -25,7 +25,7 @@ Done means that every claim in the chapter is backed by a figure or table that t
 
 ## Conventions
 
-- **No values in the theory.** The formulas of chapters 4 to 7 are written in symbols and hold for any parameter values. Chapter 4 also gives example values, so that the game can be played. Fitted values first appear in chapter 8.
-- **What, not how.** The theory chapters say what is computed. Appendix A says how it is computed exactly and cheaply.
-- **Every number is reproducible.** Every number in the book comes from a command listed in the code map of the root README.
-- **A report, not a recipe.** The method is given in enough detail that a careful reader could reproduce it with some work. Every detail that can change a result is kept, and the rest is left to the code.
+- The theory has no values. The formulas of chapters 4 to 7 are written in symbols and hold for any parameter values. Chapter 4 also gives example values, so that the game can be played. Fitted values first appear in chapter 8.
+- The theory chapters say what is computed, and appendix A says how it is computed exactly and cheaply.
+- Every number can be reproduced. They all come from the commands listed in the code map of the root README.
+- The book is a report, not a recipe. The method is given in enough detail that a careful reader could reproduce it with some work. Every detail that can change a result is kept, and the rest is left to the code.

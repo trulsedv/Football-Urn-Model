@@ -1,4 +1,4 @@
-"""M1B: the nine matchups of appendix B.1 played many times by the simulator, with the example parameters.
+"""The nine matchups of appendix B.1 played many times by the simulator, with the example parameters.
 
 Writes the Simulation column, results/chapter4/simulation.csv:
 
@@ -13,7 +13,8 @@ import pandas as pd
 
 from football_urn_model.mechanics import central_moments
 from football_urn_model.simulate import load_parameters, simulate_match
-from scripts.chapter4_formulas import example_matchups, matchup_rows, result_rows, save_column
+from scripts.book import save_results
+from scripts.chapter4_formulas import example_matchups, matchup_rows, result_rows
 
 
 def main() -> None:
@@ -32,7 +33,7 @@ def main() -> None:
         columns.extend([moments, results])
     simulation = pd.concat(columns, ignore_index=True)
 
-    save_column(simulation, "simulation")
+    save_results(simulation, "simulation", chapter=4)
 
 
 def play_batch(task: tuple[int, int, int]) -> np.ndarray:

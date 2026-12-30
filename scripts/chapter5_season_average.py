@@ -1,4 +1,4 @@
-"""M2B: the league of the season figure plays its two seasons 100 times, and the results are averaged.
+"""The league of the season figure plays its two seasons 100 times, and the results are averaged.
 
 The true skills are the same every time, read from what chapter5_season wrote, but all the draws are new. The average
 shows how the match urns and the inference follow the true skill when form and luck even out. Writes
@@ -15,7 +15,8 @@ import pandas as pd
 from football_urn_model.inference import lookup_tables, match_likelihoods
 from football_urn_model.simulate import load_parameters
 from football_urn_model.simulate_league import play_schedule, round_robin
-from scripts.chapter5_estimates import even_belief, save_results
+from scripts.book import save_results
+from scripts.chapter5_estimates import even_belief
 from scripts.chapter5_season import estimate_skill
 
 
@@ -27,7 +28,8 @@ def main() -> None:
     average = average.rename(columns={"middle": "average_middle", "urn_red": "average_urn_red"})
 
     season = pd.read_csv("results/chapter5/season.csv")
-    save_results(average.merge(season[["team", "matches", "true"]], on=["team", "matches"]), "season_average")
+    average = average.merge(season[["team", "matches", "true"]], on=["team", "matches"])
+    save_results(average, "season_average", chapter=5)
 
 
 def estimate_again(time: int) -> pd.DataFrame:

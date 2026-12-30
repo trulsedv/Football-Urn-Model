@@ -27,9 +27,7 @@ print(predict_fixtures(fixtures, matches, shots))
 
 ## Code map
 
-The book in `docs/book/` is the only description of the model's maths. The code says where it follows the book: each
-module below names the part of the book it implements, and docstrings cite section numbers, for example "section
-5.4". The check scripts show that the code and the book agree.
+The book in `docs/book/` is the only description of the model's maths. The code says where it follows the book: each module below names the part of the book it implements, and docstrings cite section numbers, for example "section 5.4". The check scripts show that the code and the book agree.
 
 | Module | Book | Command |
 | --- | --- | --- |
@@ -38,6 +36,7 @@ module below names the part of the book it implements, and docstrings cite secti
 | `simulate_league.py` | Made-up teams whose skill changes over time, stored in SQLite | `uv run simulate-league` |
 | `app.py` | Section 4.1, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
 | `data.py` | Section 8.1: real Premier League matches and shots, from copies of Understat | – |
+| `scripts/book.py` | What the scripts share: saving results, and writing tables and figures into the book | – |
 | `scripts/chapter4_formulas.py` | Section 4.9 and appendix B.1, formula columns | `uv run python -m scripts.chapter4_formulas` |
 | `scripts/chapter4_simulation.py` | Section 4.9 and appendix B.1, simulation columns | `uv run python -m scripts.chapter4_simulation` |
 | `scripts/chapter4_premier_league.py` | Appendix B.2 and B.3, the nine groups | `uv run python -m scripts.chapter4_premier_league` |
@@ -71,7 +70,10 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter8_fit.py` | Section 8.2, the fit to the training seasons (about half an hour) | `uv run python -m scripts.chapter8_fit` |
 | `scripts/chapter8_compare.py` | Sections 7.9, 8.2 and 8.4, the choice of λ, Elo and fixed rates | `uv run python -m scripts.chapter8_compare` |
 | `scripts/chapter8_premier_league.py` | Section 8.3, and `fitted.json` | `uv run python -m scripts.chapter8_premier_league` |
-| `scripts/chapter8_table.py` | The tables and the figures of chapter 8 | `uv run python -m scripts.chapter8_table` |
+| `scripts/chapter8_tempo_pool.py` | Appendix B.7, the fitted model with a tempo pool | `uv run python -m scripts.chapter8_tempo_pool` |
+| `scripts/chapter8_gap_rule.py` | Appendix B.7, other weights in the rule of section 5.5 | `uv run python -m scripts.chapter8_gap_rule` |
+| `scripts/chapter8_inference.py` | Appendix B.6, the inference with the fitted parameters | `uv run python -m scripts.chapter8_inference` |
+| `scripts/chapter8_table.py` | The tables and the figures of chapter 8 and appendices B.6 and B.7 | `uv run python -m scripts.chapter8_table` |
 
 The scripts write their results to `results/`, and the table and figure scripts only read them. They are listed in the order they have to run. The figures need Chrome or Chromium on the computer; if there is none, `uv run plotly_get_chrome` installs one.
 
@@ -91,8 +93,7 @@ uv sync
 uv run streamlit run src/football_urn_model/app.py   # play one match by hand in the browser
 ```
 
-The app plays one match by hand: each press of "Next draw" makes one draw (a number of balls from one urn), the
-same steps as playing with real urns. Every model parameter and both teams' red balls are adjustable in the sidebar.
+The app plays one match by hand: each press of "Next draw" makes one draw (a number of balls from one urn), the same steps as playing with real urns. Every model parameter and both teams' red balls are adjustable in the sidebar.
 
 ### Run a season
 

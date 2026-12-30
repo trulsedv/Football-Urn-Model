@@ -120,4 +120,6 @@ The dots lie on the line in all three panels. The predictions are honest, from t
 The predictions are also nearly as sharp as they can be. The probability given to what really happened is 41.5% on average, against 42.6% if the true skills had been known. These are geometric means, which fit probabilities because they punish a prediction that was almost sure and wrong.
 <!-- score 6.6 end -->
 
-No draw is predicted with a probability above 30%, although about one match in five is a draw. That is how the model works: a draw is never the most probable result, even between equal teams.
+No draw is predicted with a probability above 30%. That is how the model works: a draw is never the most probable result, even between equal teams.
+
+Like the tests of chapter 5, this one uses the rough fit and a drift of 0.002. Appendix B.6 repeats it with the fitted parameters.

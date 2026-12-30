@@ -1,4 +1,4 @@
-"""M1C: the quantities of appendix B.1 in the training seasons, 2014/15 to 2023/24, with the matches in nine groups.
+"""The quantities of appendix B.1 in the training seasons, 2014/15 to 2023/24, with the matches in nine groups.
 
 Writes the Premier League column, results/chapter4/premier_league.csv, and what each group holds,
 results/chapter4/groups.csv. How the shots are spread over ranges of xG goes to results/chapter4/xg_ranges.csv:
@@ -10,7 +10,8 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.data import final_points, load_seasons
-from scripts.chapter4_formulas import example_matchups, save_column
+from scripts.book import save_results
+from scripts.chapter4_formulas import example_matchups
 from scripts.chapter4_simulation import describe_matches, match_sums
 
 
@@ -26,9 +27,9 @@ def main() -> None:
         columns.append(describe_matches(sums, strength, home_team))
         groups.append(describe_group(group, strength, home_team))
 
-    save_column(pd.concat(columns, ignore_index=True), "premier_league")
-    save_column(pd.DataFrame(groups), "groups")
-    save_column(xg_ranges(shots), "xg_ranges")
+    save_results(pd.concat(columns, ignore_index=True), "premier_league", chapter=4)
+    save_results(pd.DataFrame(groups), "groups", chapter=4)
+    save_results(xg_ranges(shots), "xg_ranges", chapter=4)
 
 
 def load_matches() -> tuple[pd.DataFrame, pd.DataFrame]:

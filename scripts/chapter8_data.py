@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.data import load_seasons, read_archive, read_xgtables
-from scripts.chapter5_estimates import save_results
+from scripts.book import save_results
 
 
 def main() -> None:
@@ -29,6 +29,7 @@ def main() -> None:
     checks["shots_in_both"], checks["equal_shots"] = compare_copies(archive)
     checks["penalty_xg"] = shots[shots["situation"].eq("Penalty")].groupby("season")["xg"].mean()
     checks["relative_xg"], checks["relative_xg_error"] = relative_xg(shots)
+    checks["mean_xg"] = by_season["xg"].mean()
     checks["xg_per_goal"] = by_season["xg"].sum() / shots[shots["result"].eq("Goal")].groupby("season").size()
     save_results(checks.reset_index(), "data", chapter=8)
     print(checks.round(4).to_string())

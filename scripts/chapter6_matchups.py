@@ -1,4 +1,4 @@
-"""M3A: the predictions of chapter 6 next to two million simulated matches of each of three matchups, from given skills.
+"""The predictions of chapter 6 next to two million simulated matches of each of three matchups, from given skills.
 
 Uses the rough-fit parameters. The matches are played by the rules of section 4.1, many at a time, and share no code
 with the formulas. Writes results/chapter6/matchups.csv:
@@ -15,7 +15,7 @@ import pandas as pd
 from football_urn_model.inference import lookup_tables
 from football_urn_model.prediction import average, count_table, match_urn_pairs, mean_xg, result_table, surplus_of_shots
 from football_urn_model.simulate import load_parameters
-from scripts.chapter5_estimates import save_results
+from scripts.book import save_results
 
 
 def main() -> None:

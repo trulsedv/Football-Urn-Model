@@ -11,7 +11,7 @@ import pandas as pd
 from football_urn_model.comparison import compare, elo, fit_elo, fixed_rates, log_scores, results
 from football_urn_model.data import load_seasons
 from football_urn_model.fitting import observe, predict_results
-from scripts.chapter5_estimates import save_results
+from scripts.book import save_results
 
 
 def main() -> None:

@@ -1,6 +1,6 @@
 """Draw the figures of chapter 5 and appendix B.5.
 
-They show what an xG says (5.5), the tiny case (M2A), the season and its average (M2B) and the signals of skill (B.5).
+They show what an xG says (5.5), the two teams (5.9), the season and its average (5.10) and the signals of skill (B.5).
 
 Reads what the other chapter5 scripts wrote to results/chapter5, and writes the figures to docs/book/figures. Saving a
 PNG needs Chrome or Chromium on the computer:
@@ -8,14 +8,13 @@ PNG needs Chrome or Chromium on the computer:
     uv run python -m scripts.chapter5_figure
 """
 
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from football_urn_model.simulate import load_parameters
+from scripts.book import save_figure
 
 
 def main() -> None:
@@ -41,7 +40,7 @@ def draw_xg_evidence() -> None:
     figure.update_xaxes(title_text="xG of the shot", range=[0, 1])
     title = "Times more probable with<br>a good match urn than a bad one"
     figure.update_yaxes(title_text=title, type="log", tickvals=[0.5, 1, 2, 4, 8], range=[-0.31, 1])
-    save(figure, "5-xg-evidence", height=480)
+    save_figure(figure, "5-xg-evidence", height=480)
 
 
 def draw_tiny_case() -> None:
@@ -74,7 +73,7 @@ def draw_tiny_case() -> None:
             figure.add_traces([estimate, truth], rows=1, cols=col)
     figure.update_xaxes(title_text="Matches played", dtick=2)
     figure.update_yaxes(title_text="Red balls in the skill pool", col=1)
-    save(figure, "5-tiny-case", height=560)
+    save_figure(figure, "5-tiny-case", height=560)
 
 
 def draw_season() -> None:
@@ -115,7 +114,7 @@ def draw_season() -> None:
             )
             figure.add_trace(line, *place)
     line_up_axes(figure)
-    save(figure, "5-season", height=1600)
+    save_figure(figure, "5-season", height=1600)
 
 
 def draw_season_average() -> None:
@@ -149,7 +148,7 @@ def draw_season_average() -> None:
             )
             figure.add_trace(line, *place)
     line_up_axes(figure)
-    save(figure, "5-season-average", height=1300)
+    save_figure(figure, "5-season-average", height=1300)
 
 
 def draw_signals() -> None:
@@ -188,7 +187,7 @@ def draw_signals() -> None:
     figure.update_yaxes(title_text="Points per match", range=[-0.12, 3.12], dtick=1, secondary_y=True)
     figure.update_yaxes(showgrid=False, secondary_y=True)
     figure.update_layout(legend_traceorder="reversed")
-    save(figure, "B5-signals", height=850)
+    save_figure(figure, "B5-signals", height=850)
 
 
 def season_panels(teams: np.ndarray) -> go.Figure:
@@ -272,32 +271,6 @@ def add_band(figure: go.Figure, estimates: pd.DataFrame, color: str, place: tupl
         showlegend=bool(name),
     )
     figure.add_trace(band, *place)
-
-
-def save(figure: go.Figure, name: str, height: int) -> None:
-    """Set the style and save the figure.
-
-    Parameters
-    ----------
-    figure : go.Figure
-        The finished panels.
-    name : str
-        The file's name in docs/book/figures, without .png.
-    height : int
-        The height in pixels.
-
-    """
-    figure.update_xaxes(showgrid=False, zeroline=False)
-    figure.update_yaxes(gridcolor="#e8e8e8", zeroline=False)
-    figure.update_layout(
-        template="plotly_white",
-        font={"family": "Arial, sans-serif", "size": 14, "color": "#191919"},
-        legend={"orientation": "h", "x": 0, "y": 1 + 60 / height, "yanchor": "bottom", "font_size": 15},
-        margin={"l": 80, "r": 20, "t": 130, "b": 70},
-    )
-    path = Path("docs/book/figures") / f"{name}.png"
-    figure.write_image(path, width=1300, height=height)
-    print(f"Wrote {path}")
 
 
 if __name__ == "__main__":

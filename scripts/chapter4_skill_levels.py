@@ -10,7 +10,7 @@ Writes results/chapter4/skill_levels.csv:
 import numpy as np
 import pandas as pd
 
-from scripts.chapter4_formulas import save_column
+from scripts.book import save_results
 from scripts.chapter4_premier_league import load_matches
 
 
@@ -19,7 +19,7 @@ def main() -> None:
     matches, _ = load_matches()
     rows = [rate_teams(matches, change) for change in range(21)]
     levels = pd.DataFrame(rows)
-    save_column(levels, "skill_levels")
+    save_results(levels, "skill_levels", chapter=4)
 
     best = levels.loc[levels["log_likelihood"].idxmax()]
     print(levels.round(1).to_string(index=False))

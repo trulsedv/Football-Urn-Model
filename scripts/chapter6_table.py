@@ -11,8 +11,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from scripts.chapter4_table import markdown_table, write_between_markers
-from scripts.chapter5_figure import save
+from scripts.book import markdown_table, save_figure, write_between_markers
 
 
 def main() -> None:
@@ -101,7 +100,7 @@ def draw_calibration() -> None:
     figure.update_xaxes(tickvals=[0, 0.2, 0.4, 0.6, 0.8])
     figure.update_yaxes(range=[0, 1], tickformat=".0%")
     figure.update_yaxes(title_text="Share that happened", col=1)
-    save(figure, "6-calibration", height=560)
+    save_figure(figure, "6-calibration", height=560)
 
 
 if __name__ == "__main__":

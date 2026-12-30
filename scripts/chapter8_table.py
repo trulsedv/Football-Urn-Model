@@ -11,9 +11,9 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+from scripts.book import markdown_table, save_figure, write_between_markers
 from scripts.chapter4_figure import draw_figure
-from scripts.chapter4_table import markdown_table, quantity_titles, write_between_markers
-from scripts.chapter5_figure import save
+from scripts.chapter4_table import quantity_titles
 from scripts.chapter7_table import as_text, symbols
 from scripts.chapter8_compare import best_weight
 
@@ -29,6 +29,10 @@ def main() -> None:
     write_between_markers([gap_table(groups, cells)], chapter, "table 8.3")
     write_between_markers([xg_table()], chapter, "table 8.3 xg")
     write_between_markers([comparison_table(comparisons)], chapter, "table 8.4")
+    appendix = "docs/book/B-data-and-checks.md"
+    write_between_markers([inference_table(), confidence_sentence()], appendix, "table B.6")
+    write_between_markers([tempo_pool_table()], appendix, "table B.7 tempo pool")
+    write_between_markers([gap_rule_table()], appendix, "table B.7 gap rule")
     sources = {"premier_league": "Premier League, with two standard errors to each side", "fitted": "Fitted model"}
     draw_figure(groups, sources, "8-premier-league")
     draw_calibration()
@@ -53,6 +57,7 @@ def data_table() -> str:
             "" if np.isnan(season["shots_in_both"]) else in_both,
             f"{season['matches_with_right_score']:.0f} of 380",
             f"{season['penalty_xg']:.3f}",
+            f"{season['mean_xg']:.3f}",
             f"{season['relative_xg']:.2f}",
             f"{season['xg_per_goal']:.2f}",
         ]
@@ -63,6 +68,7 @@ def data_table() -> str:
         "Equal in both copies",
         "Goals add up",
         "xG of a penalty",
+        "Average xG",
         "xG against the same shots in all seasons",
         "xG per goal",
     ]
@@ -273,6 +279,106 @@ def comparison_table(comparisons: pd.DataFrame) -> str:
     return markdown_table("The urn model against Elo and fixed rates", header, rows)
 
 
+def inference_table() -> str:
+    """Lay out how often the true skill lies inside the 80% interval with the fitted parameters.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    coverage = pd.read_csv("results/chapter8/coverage.csv").set_index(["skill", "matches"])
+    names = {"As assumed": "As the inference assumes", "Curves": "Constant, then curves"}
+    measures = {"inside_league": "Against the league average", "inside": "Number of red balls"}
+    rows = [
+        [measure, name, *(f"{coverage[column][skill, matches]:.0%}" for matches in (1, 10, 38, 48, 76))]
+        for column, measure in measures.items()
+        for skill, name in names.items()
+    ]
+    header = [
+        "Skill measured as",
+        "How skill changes",
+        "1 match",
+        "10 matches",
+        "38 matches",
+        "48 matches",
+        "76 matches",
+    ]
+    return markdown_table("Share of true skills inside the 80% interval, with the fitted parameters", header, rows)
+
+
+def confidence_sentence() -> str:
+    """Say how often the most probable results happened with the fitted parameters.
+
+    Returns
+    -------
+    str
+        Two sentences.
+
+    """
+    bins = pd.read_csv("results/chapter8/simulated_calibration.csv")
+    lowest = 14  # the bins hold 5 percentage points each, so this one starts at 70%
+    probable = bins[bins["bin"].ge(lowest)]
+    sums = probable[["predicted", "happened"]].mul(probable["matches"], axis=0).assign(matches=probable["matches"])
+    totals = sums.groupby(probable["skill"]).sum()
+    predicted, happened = totals["predicted"] / totals["matches"], totals["happened"] / totals["matches"]
+    assumed, curves = "As assumed", "Curves"
+    return (
+        f"Results that were predicted with a probability of 70% or more happened in {happened[assumed]:.1%} of the "
+        f"cases when skill changed as the inference assumes, and the average prediction was {predicted[assumed]:.1%}. "
+        f"When skill followed the curves, they happened in {happened[curves]:.1%}, and the average prediction was "
+        f"{predicted[curves]:.1%}."
+    )
+
+
+def tempo_pool_table() -> str:
+    """Lay out how the number of shots varies with a tempo pool, and how much better the results are predicted.
+
+    Returns
+    -------
+    str
+        The table as Markdown, and a sentence with the real variation.
+
+    """
+    pools = pd.read_csv("results/chapter8/tempo_pool.csv")
+    rows = []
+    for size, of_size in pools.groupby("tempo_urn_size", sort=False):
+        gains = [f"{round(row['mean'], 4) + 0:.4f} ± {row['accuracy']:.4f}" for row in of_size.to_dict("records")]
+        rows.append([str(size), f"{of_size['shots_spread'].iloc[0]:.1f}", *gains])
+    header = [
+        "Balls in the tempo urn",
+        "SD of the number of shots",
+        "Gain, training seasons",
+        "Gain, validation season",
+    ]
+    table = markdown_table("What a tempo pool changes", header, rows)
+    return f"{table}\n\nIn the Premier League, the second column is {pools['real_shots_spread'].iloc[0]:.1f}."
+
+
+def gap_rule_table() -> str:
+    """Lay out how well the results are predicted with other weights in the rule of section 5.5.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    chosen = pd.read_csv("results/chapter8/gap_rule.csv").query("xg_weight == @best_weight()")
+    by_season = chosen.set_index(["seasons", "gap_weight"])
+    names = {1: "1", 0.1: "1/10", 0.01: "1/100", 0.001: "1/1000", 1e-6: "1/1,000,000", 0: "0, no rule"}
+    rows = []
+    for weight, name in names.items():
+        cells = []
+        for seasons in ("Training", "Validation"):
+            score, gain, accuracy = by_season.loc[(seasons, weight), ["score", "gain", "accuracy"]]
+            cells += [f"{score:.4f}", f"{gain:.4f} ± {accuracy:.4f}" if gain else ""]
+        rows.append([name, *cells])
+    header = ["Weight", "Score, training", "Gain, training", "Score, validation", "Gain, validation"]
+    return markdown_table("Other weights in the rule for the gap", header, rows)
+
+
 def draw_calibration() -> None:
     """Draw how often outcomes happened in the validation season against how probable each model said they were."""
     predictions = pd.read_csv("results/chapter8/predictions.csv")
@@ -310,7 +416,7 @@ def draw_calibration() -> None:
     figure.update_xaxes(tickvals=[0, 0.2, 0.4, 0.6, 0.8])
     figure.update_yaxes(range=[0, 1.05], tickformat=".0%")
     figure.update_yaxes(title_text="Share that happened", col=1)
-    save(figure, "8-calibration", height=560)
+    save_figure(figure, "8-calibration", height=560)
 
 
 if __name__ == "__main__":

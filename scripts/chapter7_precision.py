@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.fitting import Observations, gaps, limits, moved_by, observe
-from scripts.chapter5_estimates import save_results
+from scripts.book import save_results
 from scripts.chapter7_league import play_seasons, true_parameters
 
 

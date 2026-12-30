@@ -8,7 +8,7 @@ The model is made to answer two questions. How good is each team, and how sure c
 
 A game with urns has two advantages over a formula that is only fitted to results. Every rule can be understood and questioned by anyone who knows football, because each draw stands for something that happens in a match. The game is also simple enough that all its probabilities can be calculated exactly. It can therefore be run backwards: from the shots of real matches to how many red balls each team probably has.
 
-The answer to the first question is a probability for every number of red balls a team could have. The answer to the second follows from it. In matches played by the model's own rules, both are close to what they should be (chapters 5 and 6). In the Premier League, the model's probabilities can be trusted, and they are clearly better than giving every match the same three probabilities. They are also slightly better than those of Elo, a well-known rating system, but one season is not enough to be sure of that (chapter 8).
+The answer to the first question is a probability for every number of red balls a team could have. The answer to the second follows from it. In matches played by the model's own rules, both are close to what they should be (chapters 5 and 6). In a season of the Premier League that the parameters were not fitted to, the model's probabilities agreed with what happened, and they were clearly better than giving every match the same three probabilities. They were also slightly better than those of Elo, a well-known rating system, but one season is not enough to be sure of that (chapter 8).
 
 The model is deliberately simple. Each simplification is stated where it is made, and chapter 9 gathers them and says what they cost.
 

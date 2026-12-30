@@ -17,10 +17,10 @@ import pandas as pd
 
 from football_urn_model.fitting import Observations, follow_teams, observe
 from football_urn_model.prediction import match_urn_pairs
+from scripts.book import save_results
 from scripts.chapter4_formulas import example_matchups
 from scripts.chapter4_premier_league import load_matches
 from scripts.chapter4_rough_fit import fitted_column, order_cells, shot_values
-from scripts.chapter5_estimates import save_results
 from scripts.chapter7_league import true_parameters
 from scripts.chapter8_compare import best_fits, best_weight
 

@@ -10,7 +10,7 @@ histograms, game_state_histograms.csv, and a check of the data, game_state_check
 import numpy as np
 import pandas as pd
 
-from scripts.chapter4_formulas import save_column
+from scripts.book import save_results
 from scripts.chapter4_premier_league import load_matches
 
 
@@ -18,7 +18,7 @@ def main() -> None:
     """Cut the matches into segments, and save the values, changes, histograms and check."""
     matches, shots = load_matches()
     shots = add_game_state(shots)
-    save_column(check_seasons(matches, shots), "game_state_checks")
+    save_results(check_seasons(matches, shots), "game_state_checks", chapter=4)
 
     segments = cut_into_segments(matches, shots)
     shots = shots[~shots["is_own_goal"]]
@@ -26,9 +26,9 @@ def main() -> None:
     segments = segments.merge(matches[["game_id", "strength", "home_team_is"]], on="game_id")
 
     cells = describe_cells(segments, shots)
-    save_column(cells, "game_state_cells")
-    save_column(changes_with_lead(cells), "game_state_lead")
-    save_column(all_histograms(segments, shots), "game_state_histograms")
+    save_results(cells, "game_state_cells", chapter=4)
+    save_results(changes_with_lead(cells), "game_state_lead", chapter=4)
+    save_results(all_histograms(segments, shots), "game_state_histograms", chapter=4)
 
 
 def add_game_state(shots: pd.DataFrame) -> pd.DataFrame:

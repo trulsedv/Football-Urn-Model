@@ -15,7 +15,7 @@ A match is observed as a list of shots. For each shot we know which team took it
 - The number of shots comes from the tempo urn, which is the same whoever plays (section 4.4).
 - Whether a shot becomes a goal depends only on its xG (section 4.8). Once the xG is known, the goals and the result are luck. A goal still matters for the shots that follow, but only through the game state, which we know.
 
-The observed match is written $D = (g_1, t_1, v_1), \dots, (g_N, t_N, v_N)$, where $g_i$ is the game state at shot $i$, $t_i$ is $H$ or $A$ for the team that took it, and $v_i$ is its xG. Real matches also have own goals. They are not shots and are left out of the list, but they count in the score.
+The observed match is written $D = (g_1, t_1, v_1), \dots, (g_N, t_N, v_N)$, where $g_i$ is the game state at shot $i$, $t_i$ is $H$ or $A$ for the team that took it, and $v_i$ is its xG. Real matches also have own goals. They are not shots and are left out of the list, but they count in the score. Penalties are shots like all others, although the rules of the game have no penalties. Their xG is always 0.76, so the inference reads a penalty as a very good chance, and as a small sign that the team is good.
 
 ## 5.2 One shot
 
@@ -67,19 +67,23 @@ $$
 
 The factor $X$ is there because the two kinds of chance have steps of different length. Each value stands for the real xG around it, and the shorter the steps, the narrower the range it covers. The same probability on a narrower range means that the real xG lies closer together there. Below the lowest value and above the highest, a real xG counts as the lowest or the highest.
 
-One case needs a rule of its own. There is a gap between the values that ordinary chances usually give and the lowest value of a big chance, $u_b = x_b / X_b$, and some real shots fall in it. The model can only explain such a shot as an ordinary chance with a very large surplus. That almost never happens, and when it does, the shooting team's match urn is probably very good. The shot would therefore count as strong evidence of skill, although it is only a shot that the model's values do not cover.
+One case needs a rule of its own, because the urns leave a gap. An ordinary chance almost never gets an xG above 0.20, and a big chance never gets one below $u_b = x_b / X_b$, which is about 0.3 or 0.4. About one real shot in fifty falls between the two.
 
-The figure shows how much a shot's xG says about the shooting team. It compares a good match urn with a bad one, one standard deviation above and below the average. Along the orange line, every shot is read as an ordinary chance.
+Take a shot with an xG of 0.25. The model can only explain it as an ordinary chance where the shooting team drew far more red balls than the defending team. That almost never happens, and when it does, the shooting team's match urn is probably very good. The shot would therefore count as strong evidence of skill, much stronger than most other shots. The reason may instead be that the urns have no value there.
+
+The figure shows how much a shot's xG says about the shooting team. It compares a good match urn with a bad one, one standard deviation above and below the average. Along the orange line, every shot is read as an ordinary chance. An xG of 0.10 is then 1.3 times as probable from the good match urn as from the bad one, and an xG of 0.25 is 2.9 times as probable.
 
 ![How much the xG of a shot says about the shooting team's match urn](figures/5-xg-evidence.png)
 
-To avoid such false evidence, the lowest value of a big chance also stands for the real xG below it, but with a hundredth of the weight:
+The rule gives the model a second explanation: the shot may be a big chance that was a little worse than the urns can show. The lowest value of a big chance then also stands for the real xG below it. Real shots there are rare, so this explanation must be made much less probable than a big chance at $u_b$ itself. It gets a hundredth of the weight:
 
 $$
 P^b(v) = \frac{1}{100} \thinspace X_b \thinspace P^b(u_b), \qquad v \lt u_b
 $$
 
-The weight is so small that it changes nothing where ordinary chances are common. In the gap, it is larger than the probability of an ordinary chance. A shot there is therefore read as a big chance without a surplus, as the blue line shows.
+The two explanations are added together, and the more probable one decides what the shot says. At an xG of 0.10, ordinary chances are so common that the hundredth makes no difference. In the middle of the gap, an ordinary chance is even rarer than the hundredth. The shot is then read as a big chance without a surplus, which says little about the team, as the blue line shows.
+
+The number 1/100 was chosen by hand and is not fitted. Appendix B.7 tries other values on real matches. They show that the rule goes too far: the results are predicted slightly better with a smaller weight, and best without the rule. A shot in the gap thus seems to say something about the team after all. The rule is still used everywhere in this book, and section 8.5 says what should be done about it.
 
 ## 5.6 Updating the beliefs after a match
 
@@ -196,3 +200,5 @@ When skill is first constant and then changes, no single $\sigma$ suits both sea
 The shares after one match are high when skill follows the curves, because the first belief is then wider than it needs to be: few of these teams have a skill near the ends of its range.
 
 With $\sigma = 0.002$, the 80% interval is still about 25 red balls wide after two seasons. That is about a third of the distance between the weak and the strong team of section 5.9. More matches would not make it much narrower, because the old ones say less and less when skill may be changing.
+
+These tests use the rough fit and a drift that was chosen before the real one was known. The fit in chapter 8 gives a drift of 0.0009, less than half of 0.002. Appendix B.6 therefore repeats the test with the fitted parameters, and the inference passes it there too.

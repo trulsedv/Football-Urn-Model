@@ -10,8 +10,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from scripts.chapter4_table import markdown_table, write_between_markers
-from scripts.chapter5_figure import save
+from scripts.book import markdown_table, save_figure, write_between_markers
 
 
 def main() -> None:
@@ -188,7 +187,7 @@ def draw_searches(searches: pd.DataFrame) -> None:
     figure.add_trace(at_truth)
     figure.update_xaxes(title_text="Move")
     figure.update_yaxes(title_text="Error above the lowest found, plus 1", type="log", dtick=1)
-    save(figure, "B4-searches", height=560)
+    save_figure(figure, "B4-searches", height=560)
 
 
 def draw_slices(slices: pd.DataFrame, true_values: pd.Series) -> None:
@@ -227,7 +226,7 @@ def draw_slices(slices: pd.DataFrame, true_values: pd.Series) -> None:
         style = {"color": "#8a8a8a", "dash": "dot", "width": 1.5}
         figure.add_vline(true / scale, line=style, row=place // 6 + 1, col=place % 6 + 1)
     figure.update_yaxes(title_text="Rise of the error", col=1)
-    save(figure, "B4-slices", height=820)
+    save_figure(figure, "B4-slices", height=820)
 
 
 if __name__ == "__main__":

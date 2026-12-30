@@ -87,6 +87,8 @@ The number of rounds would grow without limit in a fit. With $p_t$ as the red sh
 
 The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by drawing fewer balls. Appendix B.4 shows that ten seasons leave $\mu_1$ uncertain by about 185 red balls, which is more than twice the distance between the best and the worst team. It is therefore fixed at the middle of the rough fit, and all other skills are measured from there.
 
+Appendix B.7 lists these and all the other choices that were made by hand.
+
 ## 7.8 The search
 
 The error is a sum of squares, and this makes the search efficient. Write it as $E = \sum_k r_k^2$, where each *gap* $r_k$ is the difference between prediction and observation at one edge, for one match, times $\sqrt{\lambda y}$ for the xG. If parameter $i$ is moved by $\delta_i$ steps, each gap changes by nearly the same amount for every step. Call this change $J_{ki}$. It is found by moving one parameter at a time a little and running through all the matches again. After a move of all the parameters, the error is about
@@ -103,9 +105,9 @@ $$
 
 This is one linear equation for each parameter, and solving them gives the best move of all the parameters at the same time. The search makes this move, finds new $J_{ki}$ there, and goes on until no move lowers the error. This is known as the Gauss–Newton method.
 
-Two things are added to make it work here. The first is caution. Far from the lowest point the approximation is poor, and a long move can make the error larger. The sum $\sum_k J_{ki}^2$ in equation $i$ is therefore multiplied by $1 + c$, which makes the moves shorter. When a move fails, $c$ is made ten times larger and the move is tried again. When it succeeds, $c$ is made ten times smaller. The second is whole balls. The moves have to be whole numbers, but rounding all of them at once can give a poor point, since parameters often have to move together. They are therefore rounded one at a time, starting with the one where a single ball matters most. After each rounding, the equations are solved again for those that are left.
+Two things are added to make it work here. The first is caution. Far from the lowest point the approximation is poor, and a long move can make the error larger. The sum $\sum_k J_{ki}^2$ in equation $i$ is therefore multiplied by $1 + \kappa$, which makes the moves shorter. When a move fails, $\kappa$ is made ten times larger and the move is tried again. When it succeeds, $\kappa$ is made ten times smaller. The second is whole balls. The moves have to be whole numbers, but rounding all of them at once can give a poor point, since parameters often have to move together. They are therefore rounded one at a time, starting with the one where a single ball matters most. After each rounding, the equations are solved again for those that are left.
 
-The search stops when a move lowers the error by less than 1, which is about what is gained when a parameter that is one standard error off is put right.
+The search stops when a move lowers the error by less than 1. That is a small change: in the simulated seasons of appendix B.4, the error typically rises by about 2 when one parameter is moved one standard error away from the truth.
 
 The search can end in a place that is only the lowest nearby. The reason is the small whole numbers, above all the red balls $x_o$ that an ordinary shot urn starts with. A search that arrives at $x_o = 4$ when 3 is best can make up for most of it with a larger urn and larger draws. To get to 3, all of them would have to change by a third at once, and the small moves near the lowest point never do that. The search is therefore run from many starting points, and the end point with the lowest error is kept.
 
@@ -113,7 +115,9 @@ The search can end in a place that is only the lowest nearby. The reason is the 
 
 The seasons are split in three, in the order they were played. The last season is the *test season*, the one before it is the *validation season*, and all the earlier ones are the *training seasons*. The parameters are fitted on the training seasons only. The inference then runs on through the other two with these parameters, so the beliefs about the teams are always up to date.
 
-The validation season chooses $\lambda$ and judges changes to the model, because the training error cannot do so. One season cannot tell similar models apart, though. Among the values of $\lambda$ that it cannot tell from its best one, the choice is therefore the one that predicts the results of the training seasons best. These results are not part of the error, so the fit has not seen them. The test season is used once, at the end.
+The validation season chooses $\lambda$ and judges changes to the model, because the training error cannot do so. This is done in rounds: something is changed, judged on the validation season and changed again. Every round makes the score in that season a little too good, since the choices adapt to it. That does no harm as long as the final verdict comes from a season that has not been used. This is the test season, which is used once, at the end.
+
+One season cannot tell similar models apart. Among the values of $\lambda$ that it cannot tell from its best one, the choice is therefore the one that predicts the results of the training seasons best. These results are not part of the error, so the fit has not seen them.
 
 Validation and test use the results of the matches. Each match is predicted as a home win, a draw or an away win (section 6.4), and the score is the log of the probability given to what happened. Here nothing is close to impossible, so the log is safe, and it also has the property that the best expected score goes to the true probabilities.
 

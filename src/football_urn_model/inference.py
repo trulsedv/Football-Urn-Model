@@ -76,7 +76,7 @@ def lookup_tables(s: dict[str, int], beliefs: np.ndarray) -> Tables:
     )
 
 
-def xg_weights(s: dict[str, int], xg: np.ndarray, leads: np.ndarray) -> np.ndarray:
+def xg_weights(s: dict[str, int], xg: np.ndarray, leads: np.ndarray, gap_weight: float = 0.01) -> np.ndarray:
     """Section 5.5: compute how much each surplus counts in the probability of the observed xG of each shot.
 
     Parameters
@@ -87,6 +87,8 @@ def xg_weights(s: dict[str, int], xg: np.ndarray, leads: np.ndarray) -> np.ndarr
         The xG of each shot.
     leads : np.ndarray
         For each shot, whether the shooting team leads.
+    gap_weight : float
+        How much the lowest value of a big chance counts for an xG below it.
 
     Returns
     -------
@@ -109,12 +111,17 @@ def xg_weights(s: dict[str, int], xg: np.ndarray, leads: np.ndarray) -> np.ndarr
         distance = np.abs(position[:, np.newaxis] - np.minimum(surplus, largest))
         weights_of_kind = (share * size)[:, np.newaxis] * (1 - distance).clip(0)
         if kind == "big_chance":
-            weights_of_kind[below_big_chances] /= 100
+            weights_of_kind[below_big_chances] *= gap_weight
         weights += weights_of_kind
     return weights
 
 
-def match_likelihoods(s: dict[str, int], tables: Tables, shots: pd.DataFrame) -> np.ndarray:
+def match_likelihoods(
+    s: dict[str, int],
+    tables: Tables,
+    shots: pd.DataFrame,
+    gap_weight: float = 0.01,
+) -> np.ndarray:
     """Sections 5.2 and 5.3: compute how probable each match's shots are for every pair of match urns.
 
     Parameters
@@ -126,6 +133,8 @@ def match_likelihoods(s: dict[str, int], tables: Tables, shots: pd.DataFrame) ->
     shots : pd.DataFrame
         The shots without own goals, sorted by match: match (its number, counted from 0), is_home, xg and lead (the home
         team's goals minus the away team's before the shot).
+    gap_weight : float
+        The weight of `xg_weights`.
 
     Returns
     -------
@@ -143,7 +152,7 @@ def match_likelihoods(s: dict[str, int], tables: Tables, shots: pd.DataFrame) ->
         (xg, state), kinds = np.unique(columns, axis=1, return_inverse=True)
         state = state.astype(int)
         leads = state == (1 if side else -1)
-        densities = xg_weights(s, xg, leads) @ tables.surplus[team].reshape(-1, pairs)
+        densities = xg_weights(s, xg, leads, gap_weight) @ tables.surplus[team].reshape(-1, pairs)
         densities *= tables.shooter[team].reshape(3, pairs)[state]
         smallest = 1e-300  # keeps the logarithm finite for a shot that a pair of match urns cannot give
         logs = np.log(densities.clip(smallest))

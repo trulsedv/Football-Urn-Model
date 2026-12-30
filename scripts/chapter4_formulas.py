@@ -1,12 +1,10 @@
-"""M1A: chapter 4's formulas for nine matchups, with the example parameters (appendix B.1).
+"""Chapter 4's formulas for nine matchups, with the example parameters (appendix B.1).
 
 Each value combines the formulas of chapter 4 over the match urns that the skill pools can give. Writes the Formula
 column, results/chapter4/formulas.csv:
 
     uv run python -m scripts.chapter4_formulas
 """
-
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -24,6 +22,7 @@ from football_urn_model.mechanics import (
     xg_moments,
 )
 from football_urn_model.simulate import load_parameters
+from scripts.book import save_results
 
 
 def main() -> None:
@@ -41,7 +40,7 @@ def main() -> None:
         counts, results = given_urns["Result"]
         probabilities = weighted_average(results, weights * counts)
         columns.append(result_rows(probabilities, strength, home_team))
-    save_column(pd.concat(columns, ignore_index=True), "formulas")
+    save_results(pd.concat(columns, ignore_index=True), "formulas", chapter=4)
 
 
 def example_matchups() -> dict[tuple[str, str], tuple[int, int]]:
@@ -221,24 +220,6 @@ def result_rows(probabilities: np.ndarray, strength: str, home_team: str) -> pd.
     rows["strength"] = strength
     rows["home_team"] = home_team
     return rows[["quantity", "strength", "home_team", "statistic", "value"]]
-
-
-def save_column(column: pd.DataFrame, name: str) -> None:
-    """Write one of chapter 4's result files.
-
-    Parameters
-    ----------
-    column : pd.DataFrame
-        The rows to write.
-    name : str
-        The file's name in results/chapter4, without .csv.
-
-    """
-    folder = Path("results/chapter4")
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{name}.csv"
-    column.to_csv(path, index=False, float_format="%.10g")
-    print(f"Wrote {path}")
 
 
 if __name__ == "__main__":

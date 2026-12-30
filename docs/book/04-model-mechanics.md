@@ -141,7 +141,7 @@ This probability does not depend on the teams' skill. Skill decides who gets the
 The xG of a shot is the red share of its shot urn. The shot urn holds $X$ balls, and $x$ of them are red to begin with, where $X$ and $x$ stand for $X_o$ and $x_o$ in an ordinary chance and for $X_b$ and $x_b$ in a big chance. If the attacking team draws $k_a$ red balls out of $K_a$, and the defending team $k_d$ out of $K_d$, the attacking team's *surplus* is $\max(k_a - k_d, 0)$ red balls. The surplus is added to the red balls, but at most $X - 1$ balls can be red. The xG is therefore
 
 $$
-g(k_a, k_d) = \frac{\min\big(x + \max(k_a - k_d, 0), \thinspace X - 1\big)}{X}
+v(k_a, k_d) = \frac{\min\big(x + \max(k_a - k_d, 0), \thinspace X - 1\big)}{X}
 $$
 
 The lowest possible xG is $x / X$, when the attacking team has no surplus. Each red ball in the surplus raises the xG by the same step, $1 / X$, up to the highest possible, $(X - 1) / X$. For the same kind of chance, the same surplus therefore always gives the same xG, and a larger surplus never gives a lower one.
@@ -154,9 +154,9 @@ $$
 
 Before the balls are drawn, the xG can take several values, depending on how many red balls each team gets. The average xG is the sum of these values, each multiplied by its probability. For one kind of chance, the xG has
 
-- Mean: $\mu = \sum_{i, j} P(i, j) \thinspace g(i, j)$
-- Variance: $\sigma^2 = \sum_{i, j} P(i, j) \thinspace \big(g(i, j) - \mu\big)^2$
-- Skewness: $\sum_{i, j} P(i, j) \thinspace \big(g(i, j) - \mu\big)^3 / \sigma^3$
+- Mean: $\mu = \sum_{i, j} P(i, j) \thinspace v(i, j)$
+- Variance: $\sigma^2 = \sum_{i, j} P(i, j) \thinspace \big(v(i, j) - \mu\big)^2$
+- Skewness: $\sum_{i, j} P(i, j) \thinspace \big(v(i, j) - \mu\big)^3 / \sigma^3$
 
 A shot is an ordinary chance with probability $1 - c$ and a big chance with probability $c$. With $\mu_o$ and $\mu_b$ for the means of the two kinds, the average xG of a shot is $(1 - c) \mu_o + c \mu_b$. It is different for the two teams, and higher for a team in the lead, because its $c$ is higher.
 
