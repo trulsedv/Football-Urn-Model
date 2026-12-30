@@ -116,7 +116,11 @@ def starting_belief(s: dict[str, int], group: str, extra_spread: float = 0) -> n
     return belief / belief.sum()
 
 
-def follow_teams(s: dict[str, int], observed: Observations) -> tuple[np.ndarray, Tables]:
+def follow_teams(
+    s: dict[str, int],
+    observed: Observations,
+    gap_weight: float = 0.01,
+) -> tuple[np.ndarray, Tables]:
     """Section 7.2: run the inference through all the matches.
 
     Parameters
@@ -125,6 +129,8 @@ def follow_teams(s: dict[str, int], observed: Observations) -> tuple[np.ndarray,
         The parameters.
     observed : Observations
         The matches and shots.
+    gap_weight : float
+        The weight of `xg_weights`.
 
     Returns
     -------
@@ -136,7 +142,7 @@ def follow_teams(s: dict[str, int], observed: Observations) -> tuple[np.ndarray,
     drift_in_ten_rounds = sigma * s["skill_pool_size"] * np.sqrt(10)
     beliefs = np.stack([starting_belief(s, group, drift_in_ten_rounds) for group in ("first", "promoted")])
     tables = lookup_tables(s, beliefs)
-    likelihoods = match_likelihoods(s, tables, observed.shots)
+    likelihoods = match_likelihoods(s, tables, observed.shots, gap_weight)
     not_played = len(observed.matches) - len(likelihoods)  # they have no shots, and say nothing about the teams
     likelihoods = np.pad(likelihoods, ((0, not_played), (0, 0), (0, 0)), constant_values=1)
 
@@ -396,7 +402,7 @@ def search(start: dict[str, int], observed: Observations, xg_weight: float) -> p
     s, now = start, gaps(start, observed, xg_weight)
     path = [{**s, "error": (now**2).sum()}]
     caution, most_cautious = 0.1, 1e4
-    smallest_gain = 1  # about what is gained when a parameter that is one standard error off is put right
+    smallest_gain = 1  # less than what is typically lost when one parameter is one standard error off (appendix B.4)
     gain = np.inf
     while gain > smallest_gain:
         slope = slopes(s, observed, xg_weight, now)
