@@ -9,7 +9,6 @@ results/chapter5/check.csv, and xg_evidence.csv with what each xG says about the
 """
 
 from collections import Counter
-from collections.abc import Generator
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 
@@ -139,32 +138,11 @@ def play_shot(
         Whether the home team shot, whether it was a big chance, and its xG.
 
     """
-    is_home = last_value(who_shoots(urns, lead, s, rng))
+    is_home, _ = who_shoots(urns, lead, s, rng)
     shooter_leads = lead > 0 if is_home else lead < 0
-    shot_urns = last_value(fill_shot_urns(s, rng))
-    is_big_chance = last_value(choose_shot_urn(urns, s, rng, is_home=is_home, shooter_leads=shooter_leads))
+    shot_urns, _ = fill_shot_urns(s, rng)
+    is_big_chance, _ = choose_shot_urn(urns, s, rng, is_home=is_home, shooter_leads=shooter_leads)
     return is_home, is_big_chance, shot_urns[is_big_chance] / s["shot_urn_size"]
-
-
-def last_value[Value](steps: Generator[tuple, None, Value]) -> Value:
-    """Run one of the simulator's generators to its end.
-
-    Parameters
-    ----------
-    steps : Generator
-        The steps of the draw.
-
-    Returns
-    -------
-    Value
-        What the generator returns after its last step.
-
-    """
-    while True:
-        try:
-            next(steps)
-        except StopIteration as stop:
-            return stop.value
 
 
 def compare_with_long_way(s: dict[str, int]) -> float:

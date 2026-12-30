@@ -174,10 +174,13 @@ def play_match(
         yield ("tempo", round_number, is_shot)
         if not is_shot:
             continue
-        is_home = yield from who_shoots(urns, lead, settings, rng)
+        is_home, draws = who_shoots(urns, lead, settings, rng)
+        yield from draws
         shooter_leads = lead > 0 if is_home else lead < 0
-        shot_urns = yield from fill_shot_urns(settings, rng)
-        is_big_chance = yield from choose_shot_urn(urns, settings, rng, is_home=is_home, shooter_leads=shooter_leads)
+        shot_urns, draws = fill_shot_urns(settings, rng)
+        yield from draws
+        is_big_chance, draws = choose_shot_urn(urns, settings, rng, is_home=is_home, shooter_leads=shooter_leads)
+        yield from draws
         # One ball from the chosen shot urn: red is a goal.
         shot_urn_red, shot_urn_size = shot_urns[is_big_chance], settings["shot_urn_size"]
         is_goal = bool(rng.integers(shot_urn_size) < shot_urn_red)
@@ -236,7 +239,7 @@ def who_shoots(
     lead: int,
     settings: dict[str, int],
     rng: np.random.Generator,
-) -> Generator[tuple, None, bool]:
+) -> tuple[bool, list[tuple]]:
     """Let both teams draw until one of them has more red balls; that team shoots. The leading team draws fewer balls.
 
     Parameters
@@ -252,28 +255,24 @@ def who_shoots(
 
     Returns
     -------
-    bool
-        Whether the home team shoots.
-
-    Yields
-    ------
     tuple
-        Each team's draw, a tie's new draws included.
+        Whether the home team shoots, and each team's draws in order, a tie's new draws included.
 
     """
     (home_red, home_size), (away_red, away_size) = urns[True], urns[False]
     home_draws = settings["who_shoots_draws"] - (settings["lead_fewer_draws"] if lead > 0 else 0)
     away_draws = settings["who_shoots_draws"] - (settings["lead_fewer_draws"] if lead < 0 else 0)
+    draws = []
     while True:
         home_drawn = int(rng.hypergeometric(home_red, home_size - home_red, home_draws))
-        yield ("who shoots", True, home_draws, home_drawn)
+        draws.append(("who shoots", True, home_draws, home_drawn))
         away_drawn = int(rng.hypergeometric(away_red, away_size - away_red, away_draws))
-        yield ("who shoots", False, away_draws, away_drawn)
+        draws.append(("who shoots", False, away_draws, away_drawn))
         if home_drawn != away_drawn:
-            return home_drawn > away_drawn  # ruff: ignore[return-in-generator] - read by play_match with yield from
+            return home_drawn > away_drawn, draws
 
 
-def fill_shot_urns(settings: dict[str, int], rng: np.random.Generator) -> Generator[tuple, None, dict[bool, int]]:
+def fill_shot_urns(settings: dict[str, int], rng: np.random.Generator) -> tuple[dict[bool, int], list[tuple]]:
     """Fill two shot urns that the shot may use: one for an ordinary chance and one for a big chance.
 
     For each of them, balls are drawn from its own urn one at a time, without putting them back, until the second white
@@ -288,24 +287,19 @@ def fill_shot_urns(settings: dict[str, int], rng: np.random.Generator) -> Genera
 
     Returns
     -------
-    dict
-        Whether it is the big chance's, to the red balls in the shot urn.
-
-    Yields
-    ------
     tuple
-        For each shot urn: whether it is the big chance's, the red balls drawn, and the red balls in the shot urn.
+        The red balls in each shot urn, by whether it is the big chance's, and the draws that filled the two urns.
 
     """
     red = settings["shot_urn_size"] - 2
-    shot_urns = {}
+    shot_urns, draws = {}, []
     for is_big_chance, kind in ((False, "ordinary"), (True, "big_chance")):
         white = settings[f"{kind}_urn_white"]
         places_of_white = np.sort(rng.permutation(red + white)[:white])  # in the order that all the balls would come
         red_drawn = int(places_of_white[1]) - 1
         shot_urns[is_big_chance] = 1 + red_drawn
-        yield ("shot urn", is_big_chance, red_drawn, shot_urns[is_big_chance])
-    return shot_urns  # ruff: ignore[return-in-generator] - read by play_match with yield from
+        draws.append(("shot urn", is_big_chance, red_drawn, shot_urns[is_big_chance]))
+    return shot_urns, draws
 
 
 def choose_shot_urn(
@@ -315,7 +309,7 @@ def choose_shot_urn(
     *,
     is_home: bool,
     shooter_leads: bool,
-) -> Generator[tuple, None, bool]:
+) -> tuple[bool, list[tuple]]:
     """Let both teams draw again: the shot is a big chance if the shooting team draws the most red balls.
 
     Parameters
@@ -333,21 +327,18 @@ def choose_shot_urn(
 
     Returns
     -------
-    bool
-        Whether the shot is a big chance.
-
-    Yields
-    ------
     tuple
-        The shooting team's draw, then the defending team's draw with whether the shot is a big chance.
+        Whether the shot is a big chance, and the shooting team's draw followed by the defending team's.
 
     """
     (shooter_red, shooter_size), (defender_red, defender_size) = urns[is_home], urns[not is_home]
     shooter_draws = settings["attacker_draws"]
     defender_draws = settings["defender_draws"] - (settings["lead_fewer_defender_draws"] if shooter_leads else 0)
     shooter_drawn = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, shooter_draws))
-    yield ("attack", is_home, shooter_draws, shooter_drawn)
     defender_drawn = int(rng.hypergeometric(defender_red, defender_size - defender_red, defender_draws))
     is_big_chance = shooter_drawn > defender_drawn
-    yield ("defence", not is_home, defender_draws, defender_drawn, is_big_chance)
-    return is_big_chance  # ruff: ignore[return-in-generator] - read by play_match with yield from
+    draws = [
+        ("attack", is_home, shooter_draws, shooter_drawn),
+        ("defence", not is_home, defender_draws, defender_drawn, is_big_chance),
+    ]
+    return is_big_chance, draws
