@@ -8,7 +8,7 @@ This appendix shows how the inference of chapter 5 and the predictions of chapte
 
 Everything the inference needs from chapter 4 fits in three lookup tables. They depend on the parameters and not on the matches, so they are computed once and used for every match, until the parameters change.
 
-The first two are for shots, and have one number for every pair of match urns. One holds the probability $q_g$ that the home team shoots, for each of the three game states. The other holds the probability of each surplus of red balls, from 0 to $K_a$, for a home and for an away shot. The xG of a shot then only decides how much each surplus counts. That follows from section 5.5, and is the same for every pair of match urns.
+The first two are for shots, and have one number for every pair of match urns. One holds the probability $q_g$ that the home team shoots, for each of the three game states. The other holds the probability $c$ of a big chance, for a home and for an away shot, and for a team that leads and one that does not. The xG of a shot then only decides how probable it is for each kind of chance. That follows from section 5.5, and is the same for every pair of match urns.
 
 The third table, $W$, holds the probability of every match urn for every skill pool, $W_{s j} = h(j \mid s, M_s, M_u)$ from section 4.3. It has a row for each number of red balls in the skill pool, $s$, and a column for each number in the match urn, $j$.
 

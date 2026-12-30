@@ -6,7 +6,7 @@ The book in [`docs/book/`](docs/book/README.md) describes the model, how skill i
 
 ## How to play
 
-A match is played with urns and red and white balls. Each team fills a match urn from its skill pool, and in each round draws decide whether there is a shot, who takes it, whether it is a big chance, how good it is and whether it is a goal. The team in the lead draws a few balls fewer when the teams decide who shoots, and gets more big chances when it does shoot. Section 4.1 of [the book](docs/book/04-model-mechanics.md) gives the rules.
+A match is played with urns and red and white balls. Each team fills a match urn from its skill pool, and in each round draws decide whether there is a shot and who takes it. Luck then creates two possible chances, an ordinary and a big one, and a new draw from the match urns decides which of them the team gets. The last ball decides whether it is a goal. The team in the lead gets fewer shots, but more of them are big chances. Section 4.1 of [the book](docs/book/04-model-mechanics.md) gives the rules.
 
 ## Predict a match
 
@@ -70,8 +70,8 @@ The book in `docs/book/` is the only description of the model's maths. The code 
 | `scripts/chapter8_fit.py` | Section 8.2, the fit to the training seasons (about half an hour) | `uv run python -m scripts.chapter8_fit` |
 | `scripts/chapter8_compare.py` | Sections 7.9, 8.2 and 8.4, the choice of λ, Elo and fixed rates | `uv run python -m scripts.chapter8_compare` |
 | `scripts/chapter8_premier_league.py` | Section 8.3, and `fitted.json` | `uv run python -m scripts.chapter8_premier_league` |
+| `scripts/chapter8_xg_evidence.py` | Section 8.3, whether shots with a higher xG come from better teams | `uv run python -m scripts.chapter8_xg_evidence` |
 | `scripts/chapter8_tempo_pool.py` | Appendix B.7, the fitted model with a tempo pool | `uv run python -m scripts.chapter8_tempo_pool` |
-| `scripts/chapter8_gap_rule.py` | Appendix B.7, other weights in the rule of section 5.5 | `uv run python -m scripts.chapter8_gap_rule` |
 | `scripts/chapter8_inference.py` | Appendix B.6, the inference with the fitted parameters | `uv run python -m scripts.chapter8_inference` |
 | `scripts/chapter8_table.py` | The tables and the figures of chapter 8 and appendices B.6 and B.7 | `uv run python -m scripts.chapter8_table` |
 
