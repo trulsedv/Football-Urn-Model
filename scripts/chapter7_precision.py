@@ -31,8 +31,9 @@ def main() -> None:
         save_results(precision, "precision", chapter=7)
 
         moves = []
-        for name, uncertainty in zip(fitted, precision["uncertainty"], strict=False):
-            steps = [round(max(uncertainty, 1) * away) for away in (-6, -4, -2, -1, 1, 2, 4, 6)]
+        for name in fitted:
+            step_size = max(0.05 * s[name], 1)
+            steps = [round(step_size * away) for away in (-4, -3, -2, -1, 1, 2, 3, 4)]
             values = sorted({moved_by(s, {name: step})[name] for step in steps})  # some may stop at the same limit
             moves += [(name, value) for value in values if is_possible(s | {name: value})]
         errors = np.array(list(pool.map(partial(error_after_move, s, observed), moves)))

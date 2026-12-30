@@ -222,6 +222,7 @@ def draw_slices(slices: pd.DataFrame, true_values: pd.Series) -> None:
         figure.add_trace(line, row=place // 6 + 1, col=place % 6 + 1)
         style = {"color": "#8a8a8a", "dash": "dot", "width": 1.5}
         figure.add_vline(true / scale, line=style, row=place // 6 + 1, col=place % 6 + 1)
+    figure.update_xaxes(exponentformat="none")
     figure.update_yaxes(title_text="Rise of the error", col=1)
     save_figure(figure, "B3-slices", height=820)
 
