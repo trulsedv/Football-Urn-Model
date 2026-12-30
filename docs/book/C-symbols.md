@@ -104,3 +104,22 @@ A few letters have more than one meaning, but never in the same section: $d$ is 
 | $W$ | Hypergeometric probabilities, $W_{sj} = h(j \mid s, M_s, M_u)$ | A.1 |
 | $\Lambda$ | Likelihood of the match for every pair of match urns, $\Lambda_{jk} = L(D \mid j, k)$ | A.2 |
 | $Q$ | One number per pair of match urns, for a prediction | A.3 |
+
+## Names in the code
+
+The parameters are stored in `src/football_urn_model/parameters/`: `example.json` has the example values of chapter 4, and `fitted.json` has the fitted values of chapter 8. The code uses these names for them.
+
+| Symbol | Name in the code |
+| ---------- | ------------------------------------ |
+| $M_s$ | `skill_pool_size` |
+| $M_u$ | `match_urn_size` |
+| $x_H$ | `home_balls` |
+| $n$ | `rounds` |
+| $M_t$, $m_t$ | `tempo_urn_size`, `tempo_urn_red` |
+| $K_s$, $K_L$ | `who_shoots_draws`, `lead_fewer_draws` |
+| $X$ | `shot_urn_size` |
+| $w_o$, $w_b$ | `ordinary_urn_white`, `big_chance_urn_white` |
+| $K_a$, $K_d$, $K_T$ | `attacker_draws`, `defender_draws`, `lead_fewer_defender_draws` |
+| $\sigma$ | `drift`, in hundred-thousandths |
+| $\mu_1$, $\tau_1$ | `first_mean`, `first_sd` |
+| $\mu_2$, $\tau_2$ | `promoted_mean`, `promoted_sd` |

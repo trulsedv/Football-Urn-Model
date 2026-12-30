@@ -54,7 +54,7 @@ $$
 
 The error of the fit, $E$, is the sum over all the matches in the training seasons.
 
-It would seem simpler to score the home and the away shots separately, but that lets one weakness of the model harm another part of it. The number of shots in real matches varies more than the tempo urn can give (appendix B.3). If the two teams' shots were scored separately, the fit could make up for this by letting the share of shots vary too much. When $N$ is known, only the share is left to explain.
+It would seem simpler to score the home and the away shots separately, but that lets one weakness of the model harm another part of it. The number of shots in real matches varies more than the tempo urn can give (section 8.3). If the two teams' shots were scored separately, the fit could make up for this by letting the share of shots vary too much. When $N$ is known, only the share is left to explain.
 
 The weight $\lambda$ sets how much the xG counts against the number of shots. The error cannot choose it, since the error itself depends on it. Such a setting is called a *hyperparameter*, and section 7.9 shows how it is chosen.
 
@@ -81,12 +81,12 @@ Fourteen parameters are fitted: nine ball counts of the rules in section 4.2, th
 | $n$ | 900 | More rounds always fit slightly better (below) |
 | $M_t$ | 9000 | Only the red share of this urn matters |
 | $X$ | 100 | It lets the xG take the same values as in the data, in steps of 0.01 |
-| $M_s$ | 1500 | It only sets how finely skill is divided (appendix B.3) |
+| $M_s$ | 1500 | It only sets how finely skill is divided (appendix B.7) |
 | $\mu_1$ | 616 | Matches show how strong teams are compared with each other, not the level of the whole league (below) |
 
-The number of rounds would grow without limit in a fit. With $p_t$ as the red share of the tempo urn, the number of shots has mean $n p_t$ and variance $n p_t (1 - p_t)$. For a given mean, the variance grows with $n$ and approaches the mean. The number of shots in real matches varies more than that, so a fit would always ask for more rounds. With 900 rounds, there is almost nothing left to gain.
+The number of rounds would grow without limit in a fit. With $p_t$ as the red share of the tempo urn, the number of shots has mean $n p_t$ and variance $n p_t (1 - p_t)$. For a given mean, the variance grows with $n$ and approaches the mean, so with 25 shots on average the standard deviation can never be above 5. In real matches it is about 5.8, so a fit would always ask for more rounds. With 900 rounds, the standard deviation is 1.4% below the limit, and there is almost nothing left to gain.
 
-The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by changing the draws. Appendix B.4 shows that ten seasons leave $\mu_1$ uncertain by about 400 red balls, which is more than ten times the distance between the best and the worst team. It is therefore fixed at the middle of the rough fit, and all other skills are measured from there.
+The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by changing the draws. Appendix B.4 shows that ten seasons leave $\mu_1$ uncertain by about 400 red balls, which is more than ten times the distance between the best and the worst team. It is therefore fixed at 616, and all other skills are measured from there.
 
 Appendix B.7 lists these and all the other choices that were made by hand.
 
