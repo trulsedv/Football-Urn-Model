@@ -102,3 +102,9 @@ uv run simulate       # simulate one season and print the league table
 ```
 
 The script simulates the Premier League 2023/24 fixture list once with the rough-fit parameters and prints the league table: each team's red balls, its real final points and its simulated points, followed by the shots and goals per match. The red balls scale linearly with the real final points, from `red_min` to `red_max`. The data is downloaded to `output/` on the first run. The parameters are in `src/football_urn_model/parameters/`.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE), and the book in `docs/book/` is under [CC BY 4.0](docs/book/LICENSE). Both let you use, change and share the work, as long as you name the author, Truls Edvardsen Aarønes.
+
+If you use the idea of the urn model without the code or the text, please credit the author too. [`CITATION.cff`](CITATION.cff) says how to cite it.
