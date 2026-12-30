@@ -55,9 +55,26 @@ def main() -> None:
     path.write_text(json.dumps(s, indent=4) + "\n", encoding="utf-8")
     print(f"Wrote {path}: {s}")
 
-    groups = list_groups(matches)
-    save_column(fitted_column(s, groups), "rough_fit")
-    cells, _, shares = shot_values(s, groups, every=True)
+    save_fitted_values(s, matches, shots)
+
+
+def save_fitted_values(s: dict[str, int], matches: pd.DataFrame, shots: pd.DataFrame) -> None:
+    """Compute what the model gives with the fitted parameters, and save it.
+
+    Parameters
+    ----------
+    s : dict
+        The parameters.
+    matches : pd.DataFrame
+        The matches, from `load_matches`.
+    shots : pd.DataFrame
+        The shots without own goals.
+
+    """
+    urns = likely_urns(s, every=True)
+    weights = match_urn_weights(s, list_groups(matches), urns)
+    save_column(fitted_column(s, urns, weights), "rough_fit")
+    cells, _, shares = shot_values(s, urns, weights)
     real_cells = pd.read_csv("results/chapter4/game_state_cells.csv")
     fitted_cells = order_cells(real_cells[real_cells["statistic"].eq("Mean")]).assign(value=cells.ravel())
     save_column(fitted_cells.drop(columns=["statistic", "standard_error"]), "rough_fit_cells")
@@ -353,7 +370,8 @@ def fit_gaps(
         Every gap, in the real value's standard errors.
 
     """
-    cells, spreads, shares = shot_values(s, groups, every=False)
+    urns = likely_urns(s, every=False)
+    cells, spreads, shares = shot_values(s, urns, match_urn_weights(s, groups, urns))
     in_ranges = np.add.reduceat(shares, [0, 5, 10, 15, 20, 30, 40, 50, 60, 70])
     fitted = [cells.ravel(), spreads.ravel(), in_ranges]
     gaps = [(values - of_real) / error for values, (of_real, error) in zip(fitted, real, strict=True)]
@@ -362,9 +380,8 @@ def fit_gaps(
 
 def shot_values(
     s: dict[str, int],
-    groups: list[np.ndarray],
-    *,
-    every: bool,
+    urns: np.ndarray,
+    weights: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Compute what the model gives for the home share of shots and the xG of a shot, as in appendix B.1.
 
@@ -372,10 +389,10 @@ def shot_values(
     ----------
     s : dict
         The parameters.
-    groups : list
-        The result of `list_groups`.
-    every : bool
-        Whether to use every possible match urn. The search uses only some of them (see `likely_urns`).
+    urns : np.ndarray
+        The numbers of red balls drawn into a match urn to compute for.
+    weights : np.ndarray
+        How much each pair of match urns counts, by group, home m_u and away m_u.
 
     Returns
     -------
@@ -385,7 +402,6 @@ def shot_values(
         with each xG, in whole hundredths from 0 to 1.
 
     """
-    urns = likely_urns(s, every=every)
     home_shot = home_shot_probability(s, urns)
     xg = xg_moments(s, urns)
     goals = goal_probabilities(home_shot, xg[:, :, 0])
@@ -400,11 +416,11 @@ def shot_values(
         "home_xg": home_shots[:, np.newaxis] * xg[0][[0, 1, 0]],
         "away_xg": away_shots[:, np.newaxis] * xg[1][[0, 0, 1]],
     }
-    weights = np.array([match_urn_weights(s, group, urns).ravel() for group in groups])
-    sums = {name: values.reshape(-1, weights.shape[1]) @ weights.T for name, values in quantities.items()}
-    cells, spreads = divide_sums(sums, weights.sum(axis=1))
+    of_groups = weights.reshape(len(weights), -1)
+    sums = {name: values.reshape(-1, of_groups.shape[1]) @ of_groups.T for name, values in quantities.items()}
+    cells, spreads = divide_sums(sums, of_groups.sum(axis=1))
 
-    all_weights = weights.sum(axis=0).reshape(home_shot.shape[1:])
+    all_weights = weights.sum(axis=0)
     shares = model_xg_shares(s, urns, home_shots * all_weights, away_shots * all_weights)
     return cells, spreads, shares
 
@@ -467,8 +483,8 @@ def likely_urns(s: dict[str, int], *, every: bool) -> np.ndarray:
     return urns if every else urns[:: max(round(spread / 2), 1)]
 
 
-def match_urn_weights(s: dict[str, int], group: np.ndarray, urns: np.ndarray) -> np.ndarray:
-    """Add up the probability of every pair of match urns over a group of matches.
+def match_urn_weights(s: dict[str, int], groups: list[np.ndarray], urns: np.ndarray) -> np.ndarray:
+    """Add up the probability of every pair of match urns over each group of matches.
 
     Each team's red balls follow from its final points that season, from red_min for the lowest team to red_max for the
     highest.
@@ -477,21 +493,21 @@ def match_urn_weights(s: dict[str, int], group: np.ndarray, urns: np.ndarray) ->
     ----------
     s : dict
         The parameters.
-    group : np.ndarray
-        The two teams' scaled final points in every match.
+    groups : list
+        The result of `list_groups`.
     urns : np.ndarray
         The numbers of red balls drawn into a match urn to compute for.
 
     Returns
     -------
     np.ndarray
-        The weights, with the home team's m_u as rows and the away team's as columns.
+        The weights by group, home m_u and away m_u.
 
     """
-    above_lowest = (group * (s["red_max"] - s["red_min"])).round().astype(int)
     skills = np.arange(s["red_min"], s["red_max"] + 1)
     of_skill = hypergeometric(skills, s["skill_pool_size"], s["match_urn_size"])[:, urns]
-    return of_skill[above_lowest[:, 0]].T @ of_skill[above_lowest[:, 1]]
+    above_lowest = [(group * (s["red_max"] - s["red_min"])).round().astype(int) for group in groups]
+    return np.array([of_skill[home_and_away[:, 0]].T @ of_skill[home_and_away[:, 1]] for home_and_away in above_lowest])
 
 
 def model_xg_shares(
@@ -530,15 +546,17 @@ def model_xg_shares(
     return shares / shares.sum()
 
 
-def fitted_column(s: dict[str, int], groups: list[np.ndarray]) -> pd.DataFrame:
+def fitted_column(s: dict[str, int], urns: np.ndarray, weights: np.ndarray) -> pd.DataFrame:
     """Compute the formulas of appendix B.1 for the nine groups of matches.
 
     Parameters
     ----------
     s : dict
         The parameters.
-    groups : list
-        The result of `list_groups`.
+    urns : np.ndarray
+        The numbers of red balls drawn into a match urn to compute for.
+    weights : np.ndarray
+        How much each pair of match urns counts, by group, home m_u and away m_u.
 
     Returns
     -------
@@ -546,11 +564,10 @@ def fitted_column(s: dict[str, int], groups: list[np.ndarray]) -> pd.DataFrame:
         One row per quantity, group and statistic.
 
     """
-    urns = likely_urns(s, every=True)
     given_urns = moments_given_match_urns(s, urns)
     columns = []
-    for (strength, home_team), group in zip(example_matchups(), groups, strict=True):
-        moments = average_over_match_urns(given_urns, match_urn_weights(s, group, urns))
+    for (strength, home_team), of_group in zip(example_matchups(), weights, strict=True):
+        moments = average_over_match_urns(given_urns, of_group)
         columns.append(matchup_rows(moments, strength, home_team))
     return pd.concat(columns, ignore_index=True)
 

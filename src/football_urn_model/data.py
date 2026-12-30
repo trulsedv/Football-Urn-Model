@@ -1,8 +1,9 @@
 """Load Premier League matches and shots from copies of Understat, which is down.
 
-The training seasons, 2014/15 to 2023/24, come from the archive worldfootballR_data.
+The training seasons, 2014/15 to 2023/24, come from the archive worldfootballR_data, and later seasons from xGTables.
 """
 
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -26,8 +27,11 @@ def load_seasons(seasons: range) -> tuple[pd.DataFrame, pd.DataFrame]:
         result, is_own_goal, lead (the home team's goals minus the away team's before the shot) and lead_after.
 
     """
+    first_of_xgtables = 2024
     archive = read_archive()
-    archive = archive[archive["season"].isin(seasons)]
+    copies = [archive[archive["season"].isin(seasons) & archive["season"].lt(first_of_xgtables)]]
+    copies += [read_xgtables(season) for season in seasons if season >= first_of_xgtables]
+    archive = pd.concat([copy for copy in copies if len(copy)], ignore_index=True)
     match_columns = ["season", "game_id", "date", "home_team", "away_team", "home_goals", "away_goals"]
     matches = archive[match_columns].drop_duplicates()
     matches = matches.sort_values(["date", "game_id"], ignore_index=True)
@@ -60,6 +64,39 @@ def read_archive() -> pd.DataFrame:
     side = archive["h_a"].fillna(archive["home_away"])
     archive["is_home"] = side.eq("h")
     return archive
+
+
+def read_xgtables(season: int) -> pd.DataFrame:
+    """Read the shots of one season from xGTables, and download them the first time.
+
+    Parameters
+    ----------
+    season : int
+        The first year of the season.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per shot or own goal, with this project's column names.
+
+    """
+    tables = []
+    for name in ("shots", "fixtures"):
+        path = Path(f"output/xgtables/{season}_{name}.csv")
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(f"https://www.xgtables.io/history/epl/{season}/{name}.csv", path)
+        tables.append(pd.read_csv(path))
+    shots, fixtures = tables
+
+    fixtures[["home_goals", "away_goals"]] = fixtures["score"].str.split("-", expand=True).astype(int)
+    fixtures = fixtures.rename(columns={"home": "home_team", "away": "away_team"})
+    fixture_columns = ["understat_id", "date", "home_team", "away_team", "home_goals", "away_goals"]
+    shots = shots.merge(fixtures[fixture_columns], on="understat_id")
+    shots = shots.rename(columns={"understat_id": "game_id", "understat_xg": "xg"})
+    shots["result"] = shots["result"].replace("OwnGoal", "Own Goal")
+    shots["is_home"] = shots["side"].eq("h")
+    return shots
 
 
 def add_lead(shots: pd.DataFrame) -> pd.DataFrame:

@@ -62,8 +62,6 @@ def shot_table(s: dict[str, int], tables: Tables) -> np.ndarray:
 def count_table(s: dict[str, int], tables: Tables) -> np.ndarray:
     """Section 6.2: compute the probability of each number of shots for every pair of match urns.
 
-    The goal difference and the number of home shots are followed together through the match.
-
     Parameters
     ----------
     s : dict
@@ -77,24 +75,50 @@ def count_table(s: dict[str, int], tables: Tables) -> np.ndarray:
         The probability by team (home, away), number of shots, home m_u and away m_u.
 
     """
-    home_goal, away_goal = goal_chances(s, tables)
     of_number = shot_counts(s)
+    home_counts = home_count_table(s, tables, len(of_number) - 1)
+    counts = np.zeros((2, *home_counts.shape[1:]))
+    for number, probability in enumerate(of_number):
+        of_total = probability * home_counts[number, : number + 1]
+        counts[0, : number + 1] += of_total
+        counts[1, : number + 1] += of_total[::-1]
+    return counts
 
+
+def home_count_table(s: dict[str, int], tables: Tables, largest: int) -> np.ndarray:
+    """Section 6.2: compute the probability of each number of home shots, given the number of shots in the match.
+
+    Parameters
+    ----------
+    s : dict
+        The model parameters.
+    tables : Tables
+        The result of `lookup_tables`, which has the match urns to use.
+    largest : int
+        The largest number of shots in the match to compute for.
+
+    Returns
+    -------
+    np.ndarray
+        The probability by number of shots in the match, number of home shots, home m_u and away m_u.
+
+    """
+    home_goal, away_goal = goal_chances(s, tables)
     # One home match urn at a time keeps the arrays small, which is much faster than all at once.
     of_home_urns = [
-        follow_counts(of_number, tables.shooter[:, :, urn], np.stack([home_goal[:, urn], away_goal[:, urn]]))
+        follow_home_shots(largest, tables.shooter[:, :, urn], np.stack([home_goal[:, urn], away_goal[:, urn]]))
         for urn in range(len(tables.urns))
     ]
     return np.stack(of_home_urns, axis=2)
 
 
-def follow_counts(of_number: np.ndarray, shooter: np.ndarray, goal: np.ndarray) -> np.ndarray:
+def follow_home_shots(largest: int, shooter: np.ndarray, goal: np.ndarray) -> np.ndarray:
     """Section 6.2: follow the goal difference and the number of home shots together through the match.
 
     Parameters
     ----------
-    of_number : np.ndarray
-        The probability of each number of shots in the match.
+    largest : int
+        The largest number of shots in the match to compute for.
     shooter : np.ndarray
         The probability that the next shot is by each team (home, away), by team, game state and away m_u.
     goal : np.ndarray
@@ -103,20 +127,20 @@ def follow_counts(of_number: np.ndarray, shooter: np.ndarray, goal: np.ndarray) 
     Returns
     -------
     np.ndarray
-        The probability by team, number of shots and away m_u.
+        The probability by number of shots in the match, number of home shots and away m_u.
 
     """
-    largest = 7  # further goals hardly ever change who leads
-    state = np.sign(np.arange(-largest, largest + 1))
+    edge = 7  # further goals hardly ever change who leads
+    state = np.sign(np.arange(-edge, edge + 1))
     home_goal, away_goal = goal[:, state]
     home_miss, away_miss = (shooter - goal)[:, state]
 
     # The first axis is the number of home shots, and the second the goal difference.
     together = np.zeros((1, *home_goal.shape))
-    together[0, largest] = 1
-    counts = np.zeros((2, len(of_number), home_goal.shape[1]))
-    counts[:, 0] = of_number[0]
-    for shot in range(1, len(of_number)):
+    together[0, edge] = 1
+    counts = np.zeros((largest + 1, largest + 1, home_goal.shape[1]))
+    counts[0, 0] = 1
+    for shot in range(1, largest + 1):
         after = np.zeros((shot + 1, *home_goal.shape))
         after[:-1] += away_miss * together
         after[1:] += home_miss * together
@@ -127,10 +151,7 @@ def follow_counts(of_number: np.ndarray, shooter: np.ndarray, goal: np.ndarray) 
         after[:-1, :-1] += scored[:, 1:]
         after[:-1, 0] += scored[:, 0]
         together = after
-
-        home_shots = of_number[shot] * together.sum(axis=1)
-        counts[0, : shot + 1] += home_shots
-        counts[1, : shot + 1] += home_shots[::-1]
+        counts[shot, : shot + 1] = together.sum(axis=1)
     return counts
 
 

@@ -22,7 +22,7 @@ module below names the part of the book it implements, and docstrings cite secti
 | `mechanics.py` | The formulas of chapter 4 and appendix B.1 | – |
 | `simulate_league.py` | Made-up teams whose skill changes over time, stored in SQLite | `uv run simulate-league` |
 | `app.py` | Section 4.1, played by hand | `uv run streamlit run src/football_urn_model/app.py` |
-| `data.py` | Real Premier League matches and shots, from a copy of Understat | – |
+| `data.py` | Section 8.1: real Premier League matches and shots, from copies of Understat | – |
 | `scripts/chapter4_formulas.py` | Section 4.9 and appendix B.1, formula columns | `uv run python -m scripts.chapter4_formulas` |
 | `scripts/chapter4_simulation.py` | Section 4.9 and appendix B.1, simulation columns | `uv run python -m scripts.chapter4_simulation` |
 | `scripts/chapter4_premier_league.py` | Appendix B.2 and B.3, the nine groups | `uv run python -m scripts.chapter4_premier_league` |
@@ -51,6 +51,11 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter7_precision.py` | Appendix B.4, the standard errors and the rise of the error | `uv run python -m scripts.chapter7_precision` |
 | `scripts/chapter7_validation.py` | Appendix B.4, what one season can tell apart | `uv run python -m scripts.chapter7_validation` |
 | `scripts/chapter7_table.py` | The tables and figures of appendix B.4 | `uv run python -m scripts.chapter7_table` |
+| `scripts/chapter8_data.py` | Section 8.1, the checks of the data | `uv run python -m scripts.chapter8_data` |
+| `scripts/chapter8_fit.py` | Section 8.2, the fit to the training seasons (about half an hour) | `uv run python -m scripts.chapter8_fit` |
+| `scripts/chapter8_compare.py` | Sections 8.2 and 7.9, the choice of λ, Elo and fixed rates | `uv run python -m scripts.chapter8_compare` |
+| `scripts/chapter8_premier_league.py` | Section 8.3, and `parameters/fitted.json` | `uv run python -m scripts.chapter8_premier_league` |
+| `scripts/chapter8_table.py` | The tables and the figure of chapter 8 | `uv run python -m scripts.chapter8_table` |
 
 The scripts write their results to `results/`, and the table and figure scripts only read them. They are listed in the order they have to run. The figures need Chrome or Chromium on the computer; if there is none, `uv run plotly_get_chrome` installs one.
 

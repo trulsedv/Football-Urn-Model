@@ -11,8 +11,8 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.inference import Tables, follow_skill, lookup_tables, match_likelihoods
-from football_urn_model.mechanics import big_chance_probability, xg_of_surplus
-from football_urn_model.prediction import average, count_table, match_urn_pairs, result_table, surplus_of_shots
+from football_urn_model.mechanics import big_chance_probability, shot_counts, xg_of_surplus
+from football_urn_model.prediction import average, home_count_table, match_urn_pairs, result_table, surplus_of_shots
 
 
 class Observations(NamedTuple):
@@ -189,19 +189,47 @@ def gaps(s: dict[str, int], observed: Observations, xg_weight: float) -> np.ndar
     """
     before, tables = follow_teams(s, observed)
     pairs = match_urn_pairs(before, tables)
-
-    largest_count = 60
-    counts = np.zeros((len(pairs), 2, largest_count))
-    predicted = average(pairs, count_table(s, tables))[:, :, :largest_count]
-    counts[:, :, : predicted.shape[2]] = predicted
-    of_counts = counts.cumsum(axis=2) - (np.arange(largest_count) >= observed.counts[..., np.newaxis])
-
     surplus = surplus_of_shots(s, pairs, tables)
     behind, ahead = xg_below_edges(s)
     below = surplus @ behind
     below[:, 0, 1], below[:, 1, 2] = surplus[:, 0, 1] @ ahead, surplus[:, 1, 2] @ ahead
     of_xg = np.sqrt(xg_weight * observed.group_sizes)[..., np.newaxis] * (below - observed.share_below)
-    return np.hstack([of_counts.reshape(len(pairs), -1), of_xg.reshape(len(pairs), -1)])
+    return np.hstack([count_gaps(s, observed, tables, pairs), of_xg.reshape(len(pairs), -1)])
+
+
+def count_gaps(s: dict[str, int], observed: Observations, tables: Tables, pairs: np.ndarray) -> np.ndarray:
+    """Section 7.5: compute the gaps for the number of shots in the match, and for the home shots given that number.
+
+    Parameters
+    ----------
+    s : dict
+        The parameters.
+    observed : Observations
+        The matches and shots.
+    tables : Tables
+        The lookup tables.
+    pairs : np.ndarray
+        The probability of each pair of match urns before each match.
+
+    Returns
+    -------
+    np.ndarray
+        The gaps, with a row for each match.
+
+    """
+    totals = observed.counts.sum(axis=1).astype(int)
+    numbers = np.arange(totals.max() + 1)
+    of_total = shot_counts(s)[: len(numbers)].cumsum()
+    of_total = np.pad(of_total, (0, len(numbers) - len(of_total)), constant_values=1)
+    of_totals = of_total - (numbers >= totals[:, np.newaxis])
+
+    home_counts = home_count_table(s, tables, totals.max())
+    of_home = np.zeros((len(pairs), len(numbers)))
+    for total in np.unique(totals):
+        with_total = totals == total
+        predicted = average(pairs[with_total], home_counts[total]).cumsum(axis=1)
+        of_home[with_total] = predicted - (numbers >= observed.counts[with_total, :1])
+    return np.hstack([of_totals, of_home])
 
 
 def predict_results(s: dict[str, int], observed: Observations) -> np.ndarray:
