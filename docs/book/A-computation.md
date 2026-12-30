@@ -34,7 +34,7 @@ $$
 This is the sum of section 5.6 taken in another order, so the result is the same.
 
 <!-- check A.2 start -->
-As a check, a simulated match was also computed without the shortcuts of this appendix, with every match urn and every pair of skill pools. The probabilities differ by less than $10^{-7}$ of the largest one.
+As a check, a simulated match was also computed without the shortcuts of this appendix, with every match urn and every pair of skill pools. The probabilities differ by less than $10^{-8}$ of the largest one.
 <!-- check A.2 end -->
 
 The last step is the drift of section 5.7. The probability of a change of a certain size is the same wherever on the scale it happens, except near the ends. The new belief is therefore the old one smoothed with a fixed bell shape, which takes little time. For ten seasons, 3,800 matches, all of this takes less than a second on an ordinary computer.
@@ -43,4 +43,4 @@ The last step is the drift of section 5.7. The probability of a change of a cert
 
 Every prediction of chapter 6 is an average over pairs of match urns, $\sum_{j, k} \omega(j, k) \thinspace Q_{j k}$, where $Q$ is what chapter 4 gives when the match urns are known. This $Q$ does not depend on the teams. It is therefore computed once, with a table for each number of shots, for the xG of a shot in each game state and for each result. After that, a prediction only needs the weights $\omega_H = \pi_H W$ and $\omega_A = \pi_A W$, with $W$ from A.1.
 
-The match is followed shot by shot for all pairs of match urns at the same time. Goal differences beyond 7 are counted as 7 when shots are counted, and beyond 15 as 15 for the result, since what matters is who leads. All the tables together take less than half a second to compute for one set of parameters.
+The match is followed shot by shot for all pairs of match urns at the same time. Goal differences beyond 7 are counted as 7 when shots are counted, beyond 10 as 10 for the time in each game state, and beyond 15 as 15 for the result, since what matters is who leads. All the tables together take less than half a second to compute for one set of parameters.

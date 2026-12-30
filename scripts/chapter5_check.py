@@ -186,8 +186,8 @@ def compare_with_long_way(s: dict[str, int]) -> float:
     home, away = update(belief, belief, match_likelihoods(s, tables, shots)[0], tables.match_urns)
 
     of_skills = hypergeometric(np.arange(len(belief)), s["skill_pool_size"], s["match_urn_size"])
-    urns = np.arange(tables.urns[0], tables.urns[-1] + 1)
-    home_shot = home_shot_probability(s, urns)
+    urns = np.arange(s["match_urn_size"] + 1)
+    home_shot = np.nan_to_num(home_shot_probability(s, urns))  # 0 where who shoots is never decided
     every = tables._replace(
         urns=urns,
         match_urns=of_skills[:, urns],
