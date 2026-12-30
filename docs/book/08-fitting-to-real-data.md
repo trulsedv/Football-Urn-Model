@@ -42,7 +42,7 @@ No shot has an xG of 0.00. The lowest is 0.005, so no special rule is needed for
 
 ## 8.2 The fit
 
-The search was run with five values of the weight $\lambda$ from section 7.5. With $\lambda = 0.3$ it started from twenty random points, where each parameter was between 60% and 165% of its value in the rough fit (appendix B.3). They ended between 54,198 and 54,333, less than 0.3% apart. With the other weights it started from the six best places where these searches ended.
+The search was run with five values of the weight $\lambda$ from section 7.5. With $\lambda = 0.3$ it started from twenty random points, where each parameter was between 60% and 165% of its value in an early, rough fit (appendix B.7). They ended between 54,198 and 54,333, less than 0.3% apart. With the other weights it started from the six best places where these searches ended.
 
 <!-- table 8.2 weights start -->
 **The best fit with each weight**
@@ -100,40 +100,40 @@ A few parameters were fixed beforehand, for the reasons in section 7.7. All the 
 
 ## 8.3 The fitted model against the Premier League
 
-The fitted model is compared with the ten training seasons in the same way as the rough fit in appendix B.3. The matches are divided into nine groups by how strong the two teams were. There is one difference. In appendix B.3 the teams' skill was set from their final points, but here each match is predicted from what the model believed before it was played. To make the comparison fair, the rough fit is run in this way too, with the drift and the starting beliefs that were used in the simulated seasons of appendix B.4.
+The fitted model is compared with the ten training seasons. The matches are divided into nine groups by how strong the two teams were, as in appendix B.2, and into the 27 cells by game state. Each match is predicted from what the model believed before it was played.
 
 ![The fitted model against the Premier League for nine groups of matches](figures/8-premier-league.png)
 
 <!-- table 8.3 start -->
-**Typical gap to the Premier League, in standard errors**
+**Typical gap between the fitted model and the Premier League, in standard errors**
 
-| Quantity | Statistic | Fitted model | Rough fit |
-| --- | --- | ---: | ---: |
-| Shots in a match, N | Mean | 1.8 | 1.8 |
-| Shots in a match, N | Standard deviation | 3.9 | 3.9 |
-| Shots in a match, N | Skewness | 1.6 | 1.6 |
-| Home share of shots, S | Mean | 1.1 | 0.9 |
-| Home share of shots, S | Standard deviation | 4.2 | 4.5 |
-| Home share of shots, S | Skewness | 1.2 | 1.2 |
-| xG of a home shot | Mean | 2.6 | 2.5 |
-| xG of a home shot | Standard deviation | 1.5 | 1.6 |
-| xG of a home shot | Skewness | 2.5 | 2.2 |
-| xG of an away shot | Mean | 2.3 | 2.8 |
-| xG of an away shot | Standard deviation | 1.4 | 1.9 |
-| xG of an away shot | Skewness | 1.9 | 2.5 |
-| Home goals | Mean | 3.4 | 3.3 |
-| Home goals | Standard deviation | 2.6 | 2.9 |
-| Home goals | Skewness | 1.6 | 1.9 |
-| Away goals | Mean | 2.6 | 2.6 |
-| Away goals | Standard deviation | 1.2 | 1.4 |
-| Away goals | Skewness | 2.0 | 2.2 |
-| Home share of shots, 27 cells | Mean | 1.6 | 2.1 |
-| xG of a home shot, 27 cells | Mean | 1.6 | 1.6 |
-| xG of an away shot, 27 cells | Mean | 1.7 | 2.0 |
-| All |  | 2.1 | 2.3 |
+| Quantity | Statistic | Typical gap |
+| --- | --- | ---: |
+| Shots in a match, N | Mean | 1.8 |
+| Shots in a match, N | Standard deviation | 3.9 |
+| Shots in a match, N | Skewness | 1.6 |
+| Home share of shots, S | Mean | 1.1 |
+| Home share of shots, S | Standard deviation | 4.2 |
+| Home share of shots, S | Skewness | 1.2 |
+| xG of a home shot | Mean | 2.6 |
+| xG of a home shot | Standard deviation | 1.5 |
+| xG of a home shot | Skewness | 2.5 |
+| xG of an away shot | Mean | 2.3 |
+| xG of an away shot | Standard deviation | 1.4 |
+| xG of an away shot | Skewness | 1.9 |
+| Home goals | Mean | 3.4 |
+| Home goals | Standard deviation | 2.6 |
+| Home goals | Skewness | 1.6 |
+| Away goals | Mean | 2.6 |
+| Away goals | Standard deviation | 1.2 |
+| Away goals | Skewness | 2.0 |
+| Home share of shots, 27 cells | Mean | 1.6 |
+| xG of a home shot, 27 cells | Mean | 1.6 |
+| xG of an away shot, 27 cells | Mean | 1.7 |
+| All |  | 2.1 |
 <!-- table 8.3 end -->
 
-The fitted model is slightly closer to the Premier League than the rough fit. The typical gap is the root mean square of the gaps, each measured in the standard errors of the real value. It is 2.1 against 2.3. A perfect model would have about 1, so the differences that remain are real and not chance.
+The typical gap is the root mean square of the gaps, each measured in the standard errors of the real value. It is 2.1 in all. A perfect model would have about 1, so the differences are real and not chance.
 
 The home team's share of the shots follows the strength of the teams closely in all nine groups. The average xG and the average number of goals also rise and fall with the teams as they should, but not as much. The largest gap of all is in the matches where the home team is the stronger of two strong teams: it scores 2.5 goals on average, and the model gives it 2.1.
 

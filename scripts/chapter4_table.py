@@ -1,4 +1,4 @@
-"""Write the tables of chapter 4 and of appendices B.1 to B.3 into the book.
+"""Write the tables of chapter 4 and of appendices B.1 and B.2 into the book.
 
 Computes no model values itself: it only reads what the other chapter4 scripts wrote to results/chapter4. Rerunning it
 and seeing no change in the book confirms that the book shows those values:
@@ -6,7 +6,6 @@ and seeing no change in the book confirms that the book shows those values:
     uv run python -m scripts.chapter4_table
 """
 
-import numpy as np
 import pandas as pd
 
 from football_urn_model.simulate import load_parameters
@@ -16,49 +15,32 @@ from scripts.book import markdown_table, write_between_markers
 def main() -> None:
     """Write the tables into the book."""
     columns = read_columns()
-    checks = quantity_tables(columns, {"formulas": "formula", "simulation": "simulation"})
-    real = columns.dropna()  # the results are only in the Formula and Simulation columns
-    fits = quantity_tables(real, {"premier_league": "real", "rough_fit": "fit"})
-    rough_fit = [rough_fit_parameters(), *fits, xg_table()]
-    cells = pd.read_csv("results/chapter4/game_state_cells.csv")
-    spreads = [spread_table(cells, quantity) for quantity in ("xG of a home shot", "xG of an away shot")]
-
     chapter, appendix = "docs/book/04-model-mechanics.md", "docs/book/B-data-and-checks.md"
     write_between_markers([set_up_table()], chapter, "table 4.2")
     write_between_markers([simulation_sentence(columns)], chapter, "table 4.9")
-    write_between_markers(checks, appendix, "table B.1")
+    write_between_markers(quantity_tables(columns), appendix, "table B.1")
     write_between_markers([group_table()], appendix, "table B.2 groups")
-    write_between_markers(spreads, appendix, "table B.2 spread")
-    write_between_markers([gap_table(real)], appendix, "table B.3 gaps")
-    write_between_markers(rough_fit, appendix, "table B.3")
+    write_between_markers([lead_table()], appendix, "table B.2 lead")
 
 
 def read_columns() -> pd.DataFrame:
-    """Read the four columns and put them side by side.
+    """Read the Formula and the Simulation column and put them side by side.
 
     Returns
     -------
     pd.DataFrame
-        One row per quantity, matchup and statistic, with each column's values and the two standard errors. The results
-        have no Premier League or Rough fit values.
+        One row per quantity, matchup and statistic, with both values and the simulation's standard error.
 
     """
     keys = ["quantity", "strength", "home_team", "statistic"]
     columns = pd.read_csv("results/chapter4/formulas.csv").rename(columns={"value": "formulas"})
-    for name in ("simulation", "premier_league", "rough_fit"):
-        column = pd.read_csv(f"results/chapter4/{name}.csv")
-        column = column.rename(columns={"value": name, "standard_error": f"{name}_error"})
-        columns = columns.merge(column, on=keys, how="left", validate="one_to_one")
-    return columns
+    simulation = pd.read_csv("results/chapter4/simulation.csv")
+    simulation = simulation.rename(columns={"value": "simulation", "standard_error": "simulation_error"})
+    return columns.merge(simulation, on=keys, validate="one_to_one")
 
 
-def parameter_values(name: str) -> dict[str, int]:
-    """Read one set of parameter values, named with the symbols of section 4.2.
-
-    Parameters
-    ----------
-    name : str
-        The file's name in parameters, without .json.
+def example_values() -> dict[str, int]:
+    """Read the example values, named with the symbols of section 4.2.
 
     Returns
     -------
@@ -66,7 +48,7 @@ def parameter_values(name: str) -> dict[str, int]:
         Symbol to value.
 
     """
-    s = load_parameters(name)
+    s = load_parameters("example")
     return {
         "M_s": s["skill_pool_size"],
         "M_u": s["match_urn_size"],
@@ -110,24 +92,9 @@ def set_up_table() -> str:
         "K_d": "Balls the defending team draws against it",
         "K_T": "Balls fewer for the defending team if it is behind",
     }
-    values = parameter_values("example")
+    values = example_values()
     rows = [[meaning, f"${symbol}$", str(values[symbol])] for symbol, meaning in meanings.items()]
     return markdown_table("The parameters, with example values", ["Parameter", "Symbol", "Example"], rows)
-
-
-def rough_fit_parameters() -> str:
-    """Lay out the rough fit's parameter values.
-
-    Returns
-    -------
-    str
-        The table as Markdown.
-
-    """
-    rows = [[f"${symbol}$", str(value)] for symbol, value in parameter_values("rough_fit").items()]
-    s = load_parameters("rough_fit")
-    rows.append(["$m_s$ of each season's lowest and highest team", f"{s['red_min']} and {s['red_max']}"])
-    return markdown_table("Rough-fit parameter values", ["Parameter", "Value"], rows)
 
 
 def group_table() -> str:
@@ -149,15 +116,45 @@ def group_table() -> str:
     return markdown_table("The nine groups of Premier League matches", header, rows)
 
 
-def quantity_tables(columns: pd.DataFrame, sources: dict[str, str]) -> list[str]:
-    """Lay out two columns side by side for every quantity, with a row for each matchup.
+def lead_table() -> str:
+    """Lay out how the shots change when a team takes the lead.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    changes = pd.read_csv("results/chapter4/game_state_lead.csv").set_index(["leading_team", "home_team"])
+    order = pd.MultiIndex.from_product([["Home", "Away"], ["Weaker", "Equal", "Stronger"]], names=changes.index.names)
+    changes = changes.loc[order].reset_index()
+    rows = [
+        [
+            f"{change['leading_team']} team",
+            change["home_team"],
+            f"{100 * change['share']:+.0f} points",
+            f"{change['xg']:+.3f}",
+            f"{change['rate']:+.0%}",
+        ]
+        for change in changes.to_dict("records")
+    ]
+    header = [
+        "In the lead",
+        "Home team is",
+        "The leader's share of the shots",
+        "xG of the leader's shots",
+        "Shots per minute",
+    ]
+    return markdown_table("What changes from a level score to a lead", header, rows)
+
+
+def quantity_tables(columns: pd.DataFrame) -> list[str]:
+    """Lay out the two columns side by side for every quantity, with a row for each matchup.
 
     Parameters
     ----------
     columns : pd.DataFrame
         The result of `read_columns`.
-    sources : dict
-        The two columns to compare, each with its name in the table.
 
     Returns
     -------
@@ -166,6 +163,7 @@ def quantity_tables(columns: pd.DataFrame, sources: dict[str, str]) -> list[str]
 
     """
     titles = quantity_titles()
+    sources = {"formulas": "formula", "simulation": "simulation"}
     tables = []
     for quantity in columns["quantity"].unique():
         of_quantity = columns[columns["quantity"] == quantity]
@@ -246,115 +244,6 @@ def simulation_sentence(columns: pd.DataFrame) -> str:
         f"The formula lies inside the bars for {gaps.lt(2).sum()} of the {len(gaps)} values, {gaps.lt(2).mean():.0%}, "
         "as expected from chance alone."
     )
-
-
-def gap_table(columns: pd.DataFrame) -> str:
-    """Lay out how far the rough fit is from the Premier League.
-
-    Parameters
-    ----------
-    columns : pd.DataFrame
-        The result of `read_columns`.
-
-    Returns
-    -------
-    str
-        The table as Markdown.
-
-    """
-    gaps = (columns["rough_fit"] - columns["premier_league"]) / columns["premier_league_error"]
-    squared = columns.assign(squared=gaps**2)
-    typical = np.sqrt(squared.groupby(["quantity", "statistic"])["squared"].mean())
-    rows = []
-    titles = quantity_titles()
-    for quantity in columns["quantity"].unique():
-        values = [f"{typical[quantity, statistic]:.1f}" for statistic in ("Mean", "Standard deviation", "Skewness")]
-        rows.append([titles[quantity], *values])
-    for quantity, gap in cell_gaps().items():
-        rows.append([f"{quantity}, 27 cells", gap, "", ""])
-    title = "Typical gap between the rough fit and the Premier League, in standard errors"
-    return markdown_table(title, ["Quantity", "Mean", "SD", "Skewness"], rows)
-
-
-def cell_gaps() -> dict[str, str]:
-    """Find how far the rough fit is from the Premier League in the means of the 27 cells.
-
-    Returns
-    -------
-    dict
-        Quantity to its typical gap in standard errors, as text.
-
-    """
-    cells = read_cells()
-    squared = ((cells["value_fit"] - cells["value"]) / cells["standard_error"]) ** 2
-    typical = np.sqrt(squared.groupby(cells["quantity"], sort=False).mean())
-    return typical.map("{:.1f}".format).to_dict()
-
-
-def read_cells() -> pd.DataFrame:
-    """Read the means of the 27 cells in the Premier League and in the rough fit.
-
-    Returns
-    -------
-    pd.DataFrame
-        One row per quantity and cell, with the real value, its standard error and the rough fit's value_fit.
-
-    """
-    cells = pd.read_csv("results/chapter4/game_state_cells.csv")
-    means = cells[cells["statistic"].eq("Mean")]
-    fit = pd.read_csv("results/chapter4/rough_fit_cells.csv")
-    keys = ["quantity", "strength", "home_team", "game_state"]
-    return means.merge(fit, on=keys, suffixes=("", "_fit"))
-
-
-def xg_table() -> str:
-    """Lay out how the shots are spread over ranges of xG.
-
-    Returns
-    -------
-    str
-        The table as Markdown.
-
-    """
-    shares = pd.read_csv("results/chapter4/xg_shares.csv")
-    ranges = pd.read_csv("results/chapter4/xg_ranges.csv")
-    model_shares = np.add.reduceat(shares["rough_fit"].to_numpy(), ranges["low"].to_numpy())
-    rows = []
-    for (low, high, real, _), model in zip(ranges.to_numpy(), model_shares, strict=True):
-        rows.append([f"{low / 100:.2f} to {high / 100:.2f}", f"{real:.1%}", f"{model:.1%}"])
-    return markdown_table("Share of shots by xG", ["xG", "Premier League", "Rough fit"], rows)
-
-
-def spread_table(cells: pd.DataFrame, quantity: str) -> str:
-    """Lay out the variance and skewness of the xG, with a row for each group of matches.
-
-    Parameters
-    ----------
-    cells : pd.DataFrame
-        The values of every cell.
-    quantity : str
-        "xG of a home shot" or "xG of an away shot".
-
-    Returns
-    -------
-    str
-        The table.
-
-    """
-    wide = cells[cells["quantity"] == quantity].pivot_table(
-        index=["strength", "home_team"],
-        columns=["statistic", "game_state"],
-        values="value",
-        sort=False,
-    )
-    game_states = ["Home team leads", "Level", "Away team leads"]
-    variances = wide["Variance"][game_states].map("{:.4f}".format)
-    skewnesses = wide["Skewness"][game_states].map("{:.2f}".format)
-    values = pd.concat([variances, skewnesses], axis="columns").to_numpy()
-    rows = [[*group, *row] for group, row in zip(wide.index, values, strict=True)]
-
-    names = [f"{statistic}, {state.lower()}" for statistic in ("Variance", "Skewness") for state in game_states]
-    return markdown_table(quantity, ["Combined strength", "Home team", *names], rows)
 
 
 if __name__ == "__main__":

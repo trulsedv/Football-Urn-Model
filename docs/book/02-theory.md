@@ -24,7 +24,7 @@ It follows that a match between two teams depends only on their two skills and o
 
 ## 2.3 What skill does in a match
 
-A match is seen as a series of shots. For each shot, three questions matter: who takes it, how good the chance is, and whether it goes in. The Premier League shows what skill has to do with each of them (appendices B.2 and B.3).
+A match is seen as a series of shots. For each shot, three questions matter: who takes it, how good the chance is, and whether it goes in. The Premier League shows what skill has to do with each of them (appendix B.2 and section 8.3).
 
 Skill decides above all who shoots. When the home team is clearly stronger, it takes about two thirds of the shots, and when it is clearly weaker, a little under half. The number of shots in the match is almost the same whoever plays, about 25. A better team thus does not make a match with more shots. It takes shots from the other team.
 

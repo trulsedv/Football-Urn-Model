@@ -1,4 +1,4 @@
-"""Draw the figures of section 4.9 (formulas against simulation) and appendix B.3 (rough fit against Premier League).
+"""Draw the figures of section 4.9 (formulas against simulation) and appendix B.2 (shots and the game state).
 
 Reads what the chapter4 scripts wrote to results/chapter4, and writes the figures to docs/book/figures. Saving a PNG
 needs Chrome or Chromium on the computer:
@@ -12,25 +12,15 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from scripts.chapter4_table import quantity_titles, read_cells, read_columns
+from scripts.book import save_figure
+from scripts.chapter4_table import quantity_titles, read_columns
 
 
 def main() -> None:
-    """Draw the three figures."""
-    columns = read_columns()
+    """Draw the two figures."""
     simulation = {"simulation": "Simulated matches, with two standard errors to each side", "formulas": "Formula"}
-    premier_league = {
-        "premier_league": "Premier League, with two standard errors to each side",
-        "rough_fit": "Rough fit",
-    }
-    draw_figure(columns, simulation, "4-formulas-and-simulation")
-    draw_figure(columns.dropna(), premier_league, "B3-rough-fit")
-
-    # The 27 cells are drawn the same way, with the game states in place of the statistics.
-    cells = read_cells().drop(columns="statistic")
-    cells = cells.rename(columns={"value": "premier_league", "value_fit": "rough_fit"})
-    cells = cells.rename(columns={"standard_error": "premier_league_error", "game_state": "statistic"})
-    draw_figure(cells, premier_league, "B3-rough-fit-cells")
+    draw_figure(read_columns(), simulation, "4-formulas-and-simulation")
+    draw_game_states()
 
 
 def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> None:
@@ -77,6 +67,30 @@ def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> No
     path.parent.mkdir(exist_ok=True)
     figure.write_image(path, width=1500, height=height)
     print(f"Wrote {path}")
+
+
+def draw_game_states() -> None:
+    """Draw the mean of each quantity in the 27 cells, with one panel for each quantity."""
+    cells = pd.read_csv("results/chapter4/game_state_cells.csv")
+    means = cells[cells["statistic"].eq("Mean")]
+    quantities = means["quantity"].unique()
+    figure = make_subplots(rows=2, cols=2, subplot_titles=quantities, vertical_spacing=0.16, horizontal_spacing=0.07)
+    game_states = {"Home team leads": "#257de0", "Level": "#8a8a8a", "Away team leads": "#f47230"}
+    for number, quantity in enumerate(quantities):
+        for shift, (game_state, color) in zip((-0.2, 0, 0.2), game_states.items(), strict=True):
+            of_state = means[means["quantity"].eq(quantity) & means["game_state"].eq(game_state)]
+            dots = go.Scatter(
+                x=[position + shift for position in (0, 1, 2, 4, 5, 6, 8, 9, 10)],
+                y=of_state["value"],
+                error_y={"array": 2 * of_state["standard_error"], "thickness": 1.5, "width": 0},
+                mode="markers",
+                marker={"color": color, "size": 9},
+                name=game_state,
+                showlegend=number == 0,
+            )
+            figure.add_trace(dots, row=number // 2 + 1, col=number % 2 + 1)
+    style(figure, height=800)
+    save_figure(figure, "B2-game-state", height=800)
 
 
 def add_panel(figure: go.Figure, panel: pd.DataFrame, sources: dict[str, str], place: tuple[int, int]) -> None:

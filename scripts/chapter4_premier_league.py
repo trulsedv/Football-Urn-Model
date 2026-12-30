@@ -41,20 +41,16 @@ def load_matches() -> tuple[pd.DataFrame, pd.DataFrame]:
     Returns
     -------
     tuple
-        All matches, with the teams' points (points_sum and points_difference), their points scaled from 0 for the
-        lowest to 1 for the highest team of the season (home_scaled and away_scaled), and their group (strength and
+        All matches, with the teams' points (points_sum and points_difference) and their group (strength and
         home_team_is); and all shots, own goals included, with their match's group.
 
     """
     matches, shots = load_seasons(range(2014, 2024))
     for _, season in matches.groupby("season"):
         points = final_points(season)
-        scaled = (points - points.min()) / (points.max() - points.min())
         home_points, away_points = season["home_team"].map(points), season["away_team"].map(points)
         matches.loc[season.index, "points_sum"] = home_points + away_points
         matches.loc[season.index, "points_difference"] = home_points - away_points
-        matches.loc[season.index, "home_scaled"] = season["home_team"].map(scaled)
-        matches.loc[season.index, "away_scaled"] = season["away_team"].map(scaled)
     matches["strength"] = pd.qcut(matches["points_sum"], 3, labels=["Low", "Middle", "High"])
     matches["home_team_is"] = pd.qcut(matches["points_difference"], 3, labels=["Weaker", "Equal", "Stronger"])
     shots = shots.merge(matches[["game_id", "strength", "home_team_is"]], on="game_id")

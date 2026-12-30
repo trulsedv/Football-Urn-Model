@@ -1,8 +1,7 @@
 """Split Premier League matches by game state: the home team leads, the score is level or the away team leads.
 
 The nine groups of matches and the three game states give the 27 cells of appendix B.2. Writes to results/chapter4 the
-values of every cell, game_state_cells.csv, the change from a level score to a lead, game_state_lead.csv, the
-histograms, game_state_histograms.csv, and a check of the data, game_state_checks.csv:
+means of every cell, game_state_cells.csv, and the change from a level score to a lead, game_state_lead.csv:
 
     uv run python -m scripts.chapter4_game_state
 """
@@ -15,11 +14,9 @@ from scripts.chapter4_premier_league import load_matches
 
 
 def main() -> None:
-    """Cut the matches into segments, and save the values, changes, histograms and check."""
+    """Cut the matches into segments, and save the means and the changes."""
     matches, shots = load_matches()
     shots = add_game_state(shots)
-    save_results(check_seasons(matches, shots), "game_state_checks", chapter=4)
-
     segments = cut_into_segments(matches, shots)
     shots = shots[~shots["is_own_goal"]]
     segments = count_shots(segments, shots)
@@ -28,7 +25,6 @@ def main() -> None:
     cells = describe_cells(segments, shots)
     save_results(cells, "game_state_cells", chapter=4)
     save_results(changes_with_lead(cells), "game_state_lead", chapter=4)
-    save_results(all_histograms(segments, shots), "game_state_histograms", chapter=4)
 
 
 def add_game_state(shots: pd.DataFrame) -> pd.DataFrame:
@@ -138,43 +134,6 @@ def list_minutes(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
     return minutes
 
 
-def check_seasons(matches: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
-    """Check that the goals among the shots add up to every match's result, and compare the seasons.
-
-    Parameters
-    ----------
-    matches : pd.DataFrame
-        The matches.
-    shots : pd.DataFrame
-        The result of `add_game_state`.
-
-    Returns
-    -------
-    pd.DataFrame
-        One row per season, with its matches, the matches where the goals give another result, the own goals, the shots
-        and their mean xG.
-
-    """
-    final_lead = shots.groupby("game_id")["lead_after"].last()
-    lead_from_shots = matches["game_id"].map(final_lead)
-    result = matches["home_goals"] - matches["away_goals"]
-    is_wrong = lead_from_shots.ne(result)
-    seasons = (
-        matches
-        .assign(is_wrong=is_wrong)
-        .groupby("season")
-        .agg(
-            matches=("game_id", "size"),
-            wrong_results=("is_wrong", "sum"),
-        )
-    )
-    seasons["own_goals"] = shots.groupby("season")["is_own_goal"].sum()
-    real_shots = shots[~shots["is_own_goal"]].groupby("season")["xg"]
-    seasons["shots"] = real_shots.size()
-    seasons["mean_xg"] = real_shots.mean()
-    return seasons.reset_index()
-
-
 def count_shots(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
     """Count every segment's shots, also those in added time.
 
@@ -196,7 +155,7 @@ def count_shots(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
 
 
 def describe_cells(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
-    """Compute the size of every cell and its values of the four quantities.
+    """Compute the mean of the four quantities in every cell, with its standard error.
 
     Parameters
     ----------
@@ -208,7 +167,8 @@ def describe_cells(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
     Returns
     -------
     pd.DataFrame
-        One row per quantity, cell and statistic. The means have a standard error.
+        One row per quantity, cell and statistic. The statistic is the mean, except for the shots per minute, which also
+        have a row for the shots relative to those expected from the minutes of the match (`list_minutes`).
 
     """
     cells = ["strength", "home_team_is", "state"]
@@ -218,25 +178,13 @@ def describe_cells(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
         cell_shots = shots_of_cell[cell]
         home_xg = cell_shots[cell_shots["is_home"]]
         away_xg = cell_shots[~cell_shots["is_home"]]
-        minutes = cell_segments["minutes"].sum()
         rows = [
-            ("Size", "Matches", cell_segments["game_id"].nunique(), np.nan),
-            ("Size", "Segments", len(cell_segments), np.nan),
-            ("Size", "Minutes", minutes, np.nan),
-            ("Size", "Shots", len(cell_shots), np.nan),
             ("Shots per minute", "Mean", *ratio_of_sums(cell_segments, "timed_shots", "minutes")),
             ("Shots per minute", "Relative to expected", *ratio_of_sums(cell_segments, "open_shots", "expected_shots")),
             ("Home share of shots", "Mean", *ratio_of_sums(cell_segments, "home_shots", "shots")),
         ]
         for quantity, xg_shots in {"xG of a home shot": home_xg, "xG of an away shot": away_xg}.items():
-            deviations = xg_shots["xg"] - xg_shots["xg"].mean()
-            variance = (deviations**2).mean()
-            skewness = (deviations**3).mean() / variance**1.5
-            rows += [
-                (quantity, "Mean", *ratio_of_sums(xg_shots.assign(shots=1), "xg", "shots")),
-                (quantity, "Variance", variance, np.nan),
-                (quantity, "Skewness", skewness, np.nan),
-            ]
+            rows.append((quantity, "Mean", *ratio_of_sums(xg_shots.assign(shots=1), "xg", "shots")))
         description = pd.DataFrame(rows, columns=["quantity", "statistic", "value", "standard_error"])
         description[["strength", "home_team", "game_state"]] = cell
         descriptions.append(description)
@@ -322,51 +270,6 @@ def changes_with_lead(cells: pd.DataFrame) -> pd.DataFrame:
     return changes.groupby(["leading_team", "home_team"], observed=True, sort=False).mean().reset_index()
 
 
-def all_histograms(segments: pd.DataFrame, shots: pd.DataFrame) -> pd.DataFrame:
-    """Compute every cell's histogram of each quantity.
-
-    The shots per minute and the home share have one value per segment, and the xG has one per shot. A segment that no
-    minute among the first 90 belongs to has no shots per minute, and one without shots has no home share. The last
-    range of the shots per minute holds everything from 1 and up. The home share has 11 ranges, so that one half is in
-    the middle of a range.
-
-    Parameters
-    ----------
-    segments : pd.DataFrame
-        The result of `count_shots`, with the columns strength and home_team_is.
-    shots : pd.DataFrame
-        The shots without own goals, with the same two columns.
-
-    Returns
-    -------
-    pd.DataFrame
-        One row per quantity, cell and range: its lowest and highest value, and the number and share of values in it.
-
-    """
-    timed = segments[segments["minutes"] > 0]
-    with_shots = segments[segments["shots"] > 0]
-    rates = timed.assign(value=(timed["timed_shots"] / timed["minutes"]).clip(upper=1.01))
-    home_shares = with_shots.assign(value=with_shots["home_shots"] / with_shots["shots"])
-    xg = shots.assign(value=shots["xg"])
-    twentieths = np.arange(21) / 20
-    quantities = {
-        "Shots per minute": (rates, np.append(twentieths, 1.05)),
-        "Home share of shots": (home_shares, np.linspace(0, 1, 12)),
-        "xG of a home shot": (xg[xg["is_home"]], twentieths),
-        "xG of an away shot": (xg[~xg["is_home"]], twentieths),
-    }
-    histograms = []
-    for quantity, (values, edges) in quantities.items():
-        for cell, in_cell in values.groupby(["strength", "home_team_is", "state"], observed=True):
-            counts, _ = np.histogram(in_cell["value"], edges)
-            histogram = pd.DataFrame({"low": edges[:-1], "high": edges[1:], "count": counts})
-            histogram["share"] = histogram["count"] / len(in_cell)
-            names = dict(zip(["strength", "home_team", "game_state"], cell, strict=True))
-            histograms.append(histogram.assign(quantity=quantity, **names))
-    columns = ["quantity", "strength", "home_team", "game_state", "low", "high", "count", "share"]
-    return name_game_states(pd.concat(histograms)[columns])
-
-
 def name_game_states(rows: pd.DataFrame) -> pd.DataFrame:
     """Replace the numbers of the game states with names, and sort by quantity.
 
@@ -383,7 +286,7 @@ def name_game_states(rows: pd.DataFrame) -> pd.DataFrame:
     """
     names = {1: "Home team leads", 0: "Level", -1: "Away team leads"}
     rows = rows.assign(game_state=rows["game_state"].map(names))
-    quantities = ["Size", "Shots per minute", "Home share of shots", "xG of a home shot", "xG of an away shot"]
+    quantities = ["Shots per minute", "Home share of shots", "xG of a home shot", "xG of an away shot"]
     return rows.sort_values("quantity", key=lambda column: column.map(quantities.index), kind="stable")
 
 

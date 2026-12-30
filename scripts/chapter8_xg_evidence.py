@@ -15,7 +15,7 @@ import pandas as pd
 from football_urn_model.data import load_seasons
 from football_urn_model.simulate import load_parameters
 from scripts.book import save_results
-from scripts.chapter7_league import play_seasons
+from scripts.league import play_seasons
 
 
 def main() -> None:
