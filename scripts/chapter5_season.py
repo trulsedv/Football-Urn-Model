@@ -13,10 +13,10 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from football_urn_model.inference import Tables, drift, follow_skill, lookup_tables, match_likelihoods
+from football_urn_model.inference import Tables, drift, follow_skill, lookup_tables, match_likelihoods, summarise
 from football_urn_model.simulate import load_parameters
 from football_urn_model.simulate_league import play_schedule, round_robin, skill_curves
-from scripts.chapter5_estimates import even_belief, save_results, summarise
+from scripts.chapter5_estimates import even_belief, save_results
 
 
 def main() -> None:

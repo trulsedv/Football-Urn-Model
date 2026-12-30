@@ -12,9 +12,9 @@ from itertools import batched
 import numpy as np
 import pandas as pd
 
-from football_urn_model.inference import follow_skill, lookup_tables, match_likelihoods
+from football_urn_model.inference import follow_skill, lookup_tables, match_likelihoods, summarise
 from football_urn_model.simulate import load_parameters, simulate_match
-from scripts.chapter5_estimates import even_belief, save_results, summarise
+from scripts.chapter5_estimates import even_belief, save_results
 
 
 def main() -> None:

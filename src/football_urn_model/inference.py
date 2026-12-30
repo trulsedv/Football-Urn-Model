@@ -268,3 +268,21 @@ def follow_skill(
         after[number] = update(*before[number], likelihoods[number], match_urns)
         beliefs[home], beliefs[away] = drift(after[number, 0], sigma), drift(after[number, 1], sigma)
     return before, after
+
+
+def summarise(beliefs: np.ndarray) -> np.ndarray:
+    """Find the middle of each belief and its 80% interval.
+
+    Parameters
+    ----------
+    beliefs : np.ndarray
+        One belief per row.
+
+    Returns
+    -------
+    np.ndarray
+        For each row the m_s with 10%, 50% and 90% of the probability at or below it.
+
+    """
+    cumulative = beliefs.cumsum(axis=1)
+    return np.stack([(cumulative < share).sum(axis=1) for share in (0.1, 0.5, 0.9)], axis=1)
