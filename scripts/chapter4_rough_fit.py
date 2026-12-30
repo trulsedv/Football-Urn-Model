@@ -1,10 +1,10 @@
-"""M1D: the rough fit of appendix B.3, and the formulas of appendix B.1 with its parameters.
+"""The rough fit of appendix B.3, and the formulas of appendix B.1 with its parameters.
 
-The fit makes the formulas come close to the training seasons in the 27 cells of appendix B.2, in the standard deviation
-and skewness of the nine groups, and in how the shots are spread over the xG values. Writes the parameters,
-parameters/rough_fit.json, and to results/chapter4 the Rough fit column, rough_fit.csv, its values in the 27 cells,
-rough_fit_cells.csv, its shots by xG, xg_shares.csv, and every search, searches.csv. Run chapter4_premier_league and
-chapter4_game_state first:
+The fit makes the formulas come close to the training seasons in the 27 cells of appendix B.2, in the standard
+deviation and skewness of the nine groups, and in how the shots are spread over the xG values. Writes the parameters,
+src/football_urn_model/parameters/rough_fit.json, and to results/chapter4 the Rough fit column, rough_fit.csv, its
+values in the 27 cells, rough_fit_cells.csv, its shots by xG, xg_shares.csv, and every search, searches.csv. Run
+chapter4_premier_league and chapter4_game_state first:
 
     uv run python -m scripts.chapter4_rough_fit
 """
@@ -51,7 +51,7 @@ def main() -> None:
     save_column(searches, "searches")
 
     _, s = min(fits, key=itemgetter(0))
-    path = Path("parameters/rough_fit.json")
+    path = Path("src/football_urn_model/parameters/rough_fit.json")
     path.write_text(json.dumps(s, indent=4) + "\n", encoding="utf-8")
     print(f"Wrote {path}: {s}")
 

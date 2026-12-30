@@ -93,7 +93,7 @@ Some of the values can be read as facts about football:
 - Skill changes by about 1.4 red balls from one match to the next, which adds up to about 8 over a season. That is a lot compared with the differences between the teams: the starting belief for the first season has a standard deviation of 11 red balls.
 - Promoted teams start 6 red balls below the average of the first season's teams.
 
-The rules of chapter 4 were not changed. A few parameters were fixed beforehand, for the reasons in section 7.7. All the values are in `parameters/fitted.json`.
+The rules of chapter 4 were not changed. A few parameters were fixed beforehand, for the reasons in section 7.7. All the values are in `src/football_urn_model/parameters/fitted.json`.
 
 ## 8.3 The fitted model against the Premier League
 

@@ -4,7 +4,7 @@ Each match counts with the match urns that the model found probable before it wa
 of real predictions. The rough fit is run in the same way, so that the two can be compared, and so is the best fit
 with each weight. Writes to results/chapter8 the nine groups of matches, model_groups.csv, the 27 cells by game state,
 model_cells.csv, and the share of the shots with each xG, xg_shares.csv. The fitted parameters go to
-parameters/fitted.json:
+src/football_urn_model/parameters/fitted.json:
 
     uv run python -m scripts.chapter8_premier_league
 """
@@ -29,7 +29,7 @@ def main() -> None:
     """Save the fitted parameters, and compute what the model gives with them, the rough fit and the other weights."""
     fits = best_fits()
     fitted = fits[best_weight()]
-    path = Path("parameters/fitted.json")
+    path = Path("src/football_urn_model/parameters/fitted.json")
     path.write_text(json.dumps(fitted, indent=4) + "\n", encoding="utf-8")
     print(f"Wrote {path}: {fitted}")
 

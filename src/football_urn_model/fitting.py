@@ -58,7 +58,8 @@ def observe(matches: pd.DataFrame, shots: pd.DataFrame) -> Observations:
     Parameters
     ----------
     matches : pd.DataFrame
-        The matches in the order they were played: season, game_id, home_team and away_team.
+        The matches in the order they were played: season, game_id, home_team and away_team. Matches that are not
+        played yet can come last.
     shots : pd.DataFrame
         The shots without own goals: game_id, is_home, xg and lead.
 
@@ -72,7 +73,8 @@ def observe(matches: pd.DataFrame, shots: pd.DataFrame) -> Observations:
     arrival = {}
     in_league = set()
     for season in matches["season"].unique():
-        teams = set(matches.loc[matches["season"].eq(season), "home_team"])
+        in_season = matches[matches["season"].eq(season)]
+        teams = set(in_season["home_team"]) | set(in_season["away_team"])
         arrival |= {(season, team): arrival[season - 1, team] if team in in_league else season for team in teams}
         in_league = teams
     for side in ("home_team", "away_team"):
@@ -135,6 +137,8 @@ def follow_teams(s: dict[str, int], observed: Observations) -> tuple[np.ndarray,
     beliefs = np.stack([starting_belief(s, group, drift_in_ten_rounds) for group in ("first", "promoted")])
     tables = lookup_tables(s, beliefs)
     likelihoods = match_likelihoods(s, tables, observed.shots)
+    not_played = len(observed.matches) - len(likelihoods)  # they have no shots, and say nothing about the teams
+    likelihoods = np.pad(likelihoods, ((0, not_played), (0, 0), (0, 0)), constant_values=1)
 
     is_first = observed.matches["season"].eq(observed.matches["season"].min())
     first_teams = set(observed.matches.loc[is_first, "home_team"])

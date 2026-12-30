@@ -8,6 +8,23 @@ The book in [`docs/book/`](docs/book/README.md) describes the model, how skill i
 
 A match is played with urns and red and white balls. Each team fills a match urn from its skill pool, and in each round draws decide whether there is a shot, who takes it, whether it is a big chance, how good it is and whether it is a goal. The team in the lead draws a few balls fewer when the teams decide who shoots, and gets more big chances when it does shoot. Section 4.1 of [the book](docs/book/04-model-mechanics.md) gives the rules.
 
+## Predict a match
+
+Install the package with `pip install git+https://github.com/trulsedv/Football-Urn-Model`, or run `uv sync` in a copy of the repository. This example downloads the shots of eleven Premier League seasons, estimates how good the teams are and predicts a match in the next season:
+
+```python
+import pandas as pd
+
+from football_urn_model.data import load_seasons
+from football_urn_model.league import predict_fixtures, rate_teams
+
+matches, shots = load_seasons(range(2014, 2025))  # 2014/15 to 2024/25
+print(rate_teams(matches, shots))
+
+fixtures = pd.DataFrame({"season": [2025], "home_team": ["Arsenal"], "away_team": ["Chelsea"]})
+print(predict_fixtures(fixtures, matches, shots))
+```
+
 ## Code map
 
 The book in `docs/book/` is the only description of the model's maths. The code says where it follows the book: each
@@ -34,6 +51,7 @@ module below names the part of the book it implements, and docstrings cite secti
 | `fitting.py` | Sections 7.1 to 7.8, the error and the search | – |
 | `comparison.py` | Section 7.9, Elo, fixed rates and the comparison | – |
 | `inference.py` | Chapter 5 and appendix A.1 to A.2 | – |
+| `league.py` | The fitted model of chapter 8, used on real matches | – |
 | `scripts/chapter5_check.py` | Section 5.9, the calculation against the simulator, and the evidence of section 5.5 | `uv run python -m scripts.chapter5_check` |
 | `scripts/chapter5_tiny_case.py` | Section 5.9, two teams in ten matches | `uv run python -m scripts.chapter5_tiny_case` |
 | `scripts/chapter5_season.py` | Sections 5.10 and 5.11, twenty teams in two seasons | `uv run python -m scripts.chapter5_season` |
@@ -52,7 +70,7 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter8_data.py` | Section 8.1, the checks of the data | `uv run python -m scripts.chapter8_data` |
 | `scripts/chapter8_fit.py` | Section 8.2, the fit to the training seasons (about half an hour) | `uv run python -m scripts.chapter8_fit` |
 | `scripts/chapter8_compare.py` | Sections 7.9, 8.2 and 8.4, the choice of λ, Elo and fixed rates | `uv run python -m scripts.chapter8_compare` |
-| `scripts/chapter8_premier_league.py` | Section 8.3, and `parameters/fitted.json` | `uv run python -m scripts.chapter8_premier_league` |
+| `scripts/chapter8_premier_league.py` | Section 8.3, and `fitted.json` | `uv run python -m scripts.chapter8_premier_league` |
 | `scripts/chapter8_table.py` | The tables and the figures of chapter 8 | `uv run python -m scripts.chapter8_table` |
 
 The scripts write their results to `results/`, and the table and figure scripts only read them. They are listed in the order they have to run. The figures need Chrome or Chromium on the computer; if there is none, `uv run plotly_get_chrome` installs one.
@@ -82,4 +100,4 @@ same steps as playing with real urns. Every model parameter and both teams' red 
 uv run simulate       # simulate one season and print the league table
 ```
 
-The script simulates the Premier League 2023/24 fixture list once with the rough-fit parameters and prints the league table: each team's red balls, its real final points and its simulated points, followed by the shots and goals per match. The red balls scale linearly with the real final points, from `red_min` to `red_max`. The data is downloaded to `output/` on the first run. The parameters are in `parameters/`.
+The script simulates the Premier League 2023/24 fixture list once with the rough-fit parameters and prints the league table: each team's red balls, its real final points and its simulated points, followed by the shots and goals per match. The red balls scale linearly with the real final points, from `red_min` to `red_max`. The data is downloaded to `output/` on the first run. The parameters are in `src/football_urn_model/parameters/`.

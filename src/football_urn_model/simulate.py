@@ -41,7 +41,7 @@ def load_parameters(name: str) -> dict[str, int]:
         Parameter name to value; parameters/README.md gives the book's symbol for each name.
 
     """
-    path = Path(__file__).parents[2] / "parameters" / f"{name}.json"
+    path = Path(__file__).parent / "parameters" / f"{name}.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
 

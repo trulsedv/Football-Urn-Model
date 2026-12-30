@@ -1,6 +1,6 @@
 # Parameters
 
-Each file holds one set of parameter values, read with `load_parameters()` in `src/football_urn_model/simulate.py`.
+Each file holds one set of parameter values, read with `load_parameters()` in `simulate.py`.
 
 | File | What it is | Used by |
 | --- | --- | --- |

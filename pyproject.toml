@@ -8,10 +8,8 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "kaleido>=1.5.2",
     "numpy>=2.5.4",
     "pandas>=3.0.6",
-    "plotly>=7.1.0",
     "pyreadr>=0.5.9",
     "streamlit>=1.66.0",
 ]
@@ -23,3 +21,9 @@ simulate-league = "football_urn_model.simulate_league:main"
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "kaleido>=1.5.2",
+    "plotly>=7.1.0",
+]
