@@ -80,31 +80,31 @@ and the same for a draw and an away win.
 
 ## 6.5 Testing the formulas
 
-The formulas are tested by letting a computer play three matchups by the rules of section 4.1, two million times each. The skills are known here, so only the match urns and the luck in the match vary. The weak team has 633 red balls in its skill pool, the strong team 707, and the two equal teams have 670 each. As in chapter 5, the parameters are those of the rough fit of appendix B.3.
+The formulas are tested by letting a computer play three matchups by the rules of section 4.1, two million times each. The skills are known here, so only the match urns and the luck in the match vary. The weak team has 598 red balls in its skill pool, the strong team 634, and the two equal teams have 616 each. As in chapter 5, the parameters are those of the rough fit of appendix B.3.
 
 <!-- table 6.5 start -->
 **Predictions from known skill, and simulated matches**
 
 | Quantity | Weak against strong, formula | Weak against strong, simulated | Two equal teams, formula | Two equal teams, simulated | Strong against weak, formula | Strong against weak, simulated |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Shots, home team | 7.14 | 7.14 | 13.88 | 13.88 | 20.28 | 20.28 |
-| Shots, away team | 18.26 | 18.26 | 11.52 | 11.52 | 5.12 | 5.11 |
-| Shots, home team, standard deviation | 3.55 | 3.55 | 4.46 | 4.46 | 4.78 | 4.79 |
-| Shots, away team, standard deviation | 4.72 | 4.72 | 4.24 | 4.24 | 3.04 | 3.04 |
-| xG of home shot, level | 0.0935 | 0.0936 | 0.1084 | 0.1084 | 0.1278 | 0.1279 |
-| xG of home shot, home team leads | 0.1207 | 0.1207 | 0.1378 | 0.1379 | 0.1595 | 0.1595 |
-| xG of home shot, away team leads | 0.0916 | 0.0917 | 0.1053 | 0.1053 | 0.1231 | 0.1229 |
-| xG of away shot, level | 0.1206 | 0.1206 | 0.1029 | 0.1029 | 0.0892 | 0.0892 |
-| xG of away shot, home team leads | 0.1165 | 0.1166 | 0.1002 | 0.1002 | 0.0877 | 0.0878 |
-| xG of away shot, away team leads | 0.1515 | 0.1515 | 0.1315 | 0.1314 | 0.1157 | 0.1157 |
-| Home win | 0.0807 | 0.0808 | 0.4432 | 0.4430 | 0.8468 | 0.8465 |
-| Draw | 0.1769 | 0.1773 | 0.2742 | 0.2744 | 0.1180 | 0.1183 |
-| Away win | 0.7424 | 0.7419 | 0.2826 | 0.2826 | 0.0352 | 0.0351 |
+| Shots, home team | 7.01 | 7.01 | 13.81 | 13.82 | 20.27 | 20.27 |
+| Shots, away team | 18.39 | 18.39 | 11.59 | 11.58 | 5.13 | 5.13 |
+| Shots, home team, standard deviation | 3.54 | 3.54 | 4.49 | 4.49 | 4.79 | 4.79 |
+| Shots, away team, standard deviation | 4.74 | 4.74 | 4.28 | 4.27 | 3.05 | 3.05 |
+| xG of home shot, level | 0.0913 | 0.0913 | 0.1019 | 0.1018 | 0.1146 | 0.1146 |
+| xG of home shot, home team leads | 0.1135 | 0.1138 | 0.1263 | 0.1264 | 0.1410 | 0.1410 |
+| xG of home shot, away team leads | 0.0900 | 0.0899 | 0.0999 | 0.1000 | 0.1117 | 0.1117 |
+| xG of away shot, level | 0.1102 | 0.1102 | 0.0983 | 0.0983 | 0.0882 | 0.0881 |
+| xG of away shot, home team leads | 0.1076 | 0.1076 | 0.0966 | 0.0966 | 0.0871 | 0.0871 |
+| xG of away shot, away team leads | 0.1361 | 0.1360 | 0.1221 | 0.1222 | 0.1097 | 0.1091 |
+| Home win | 0.0866 | 0.0866 | 0.4254 | 0.4257 | 0.8130 | 0.8132 |
+| Draw | 0.1970 | 0.1971 | 0.2882 | 0.2878 | 0.1442 | 0.1442 |
+| Away win | 0.7163 | 0.7163 | 0.2863 | 0.2865 | 0.0428 | 0.0426 |
 
-The formula lies within two standard errors of the simulation for 37 of the 39 values, and the largest gap is 3.1 standard errors.
+The formula lies within two standard errors of the simulation for 37 of the 39 values, and the largest gap is 3.4 standard errors.
 <!-- table 6.5 end -->
 
-The table also shows what the rules lead to. The same team gets clearly better shots when it leads. The strong team wins 85% of its home matches against the weak one, and 74% away.
+The table also shows what the rules lead to. The same team gets clearly better shots when it leads. The strong team wins 81% of its home matches against the weak one, and 72% away.
 
 ## 6.6 Testing the predictions
 
@@ -117,9 +117,9 @@ To test it, 100 leagues of twenty teams played two seasons each, with skill chan
 The dots lie on the line in all three panels. The predictions are honest, from the most certain to the least. The inference makes two simplifications that could have spoiled this: it treats the teams as independent, and it does not know that all its estimates can be too high or too low together (section 5.11). Neither leaves a visible mark on the predictions.
 
 <!-- score 6.6 start -->
-The predictions are also nearly as sharp as they can be. The probability given to what really happened is 41.5% on average, against 42.6% if the true skills had been known. These are geometric means, which fit probabilities because they punish a prediction that was almost sure and wrong.
+The predictions are also nearly as sharp as they can be. The probability given to what really happened is 40.4% on average, against 41.3% if the true skills had been known. These are geometric means, which fit probabilities because they punish a prediction that was almost sure and wrong.
 <!-- score 6.6 end -->
 
 No draw is predicted with a probability above 30%. That is how the model works: a draw is never the most probable result, even between equal teams.
 
-Like the tests of chapter 5, this one uses the rough fit and a drift of 0.002. Appendix B.6 repeats it with the fitted parameters.
+Like the tests of chapter 5, this one uses the rough fit and a drift of 0.001. Appendix B.6 repeats it with the fitted parameters.

@@ -58,7 +58,7 @@ def estimate_again(time: int) -> pd.DataFrame:
     belief = even_belief(s)
     tables = lookup_tables(s, belief[np.newaxis])
     likelihoods = match_likelihoods(s, tables, shots.rename(columns={"game_id": "match"}))
-    return estimate_skill(matches, likelihoods, tables, belief, 0.002)
+    return estimate_skill(matches, likelihoods, tables, belief, 0.001)
 
 
 if __name__ == "__main__":

@@ -16,15 +16,14 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from football_urn_model.inference import lookup_tables, match_likelihoods, update, xg_weights
+from football_urn_model.inference import lookup_tables, match_likelihoods, update, xg_densities
 from football_urn_model.mechanics import (
     big_chance_probability,
     home_shot_probability,
     hypergeometric,
-    surplus_probability,
-    xg_of_surplus,
+    xg_probabilities,
 )
-from football_urn_model.simulate import fill_shot_urn, kind_of_chance, load_parameters, simulate_match, who_shoots
+from football_urn_model.simulate import choose_shot_urn, fill_shot_urns, load_parameters, simulate_match, who_shoots
 from scripts.book import save_results
 from scripts.chapter5_estimates import even_belief
 
@@ -102,14 +101,16 @@ def kinds_of_shot(match_urns: np.ndarray, lead: int, s: dict[str, int]) -> Count
 
     """
     home_shot = home_shot_probability(s, match_urns)[lead, 0, 1]
-    surpluses = dict(zip((True, False), surplus_probability(s, match_urns), strict=True))
+    big_chances = big_chance_probability(s, match_urns)
+    xg = xg_probabilities(s)
     probabilities = Counter()
-    for is_home, is_big_chance, surplus in product((True, False), (True, False), range(s["attacker_draws"] + 1)):
-        big_chance = big_chance_probability(s, leads=lead > 0 if is_home else lead < 0)
+    for is_home, is_big_chance, red in product((True, False), (True, False), range(1, s["shot_urn_size"])):
+        leads = lead > 0 if is_home else lead < 0
+        big_chance = big_chances[int(not is_home), int(leads), 0, 1]
         shooter = home_shot if is_home else 1 - home_shot
         kind = big_chance if is_big_chance else 1 - big_chance
-        xg = xg_of_surplus(s, "big_chance" if is_big_chance else "ordinary")[surplus]
-        probabilities[is_home, is_big_chance, xg] += shooter * kind * surpluses[is_home][surplus, 0, 1]
+        probability = shooter * kind * xg[int(is_big_chance), red - 1]
+        probabilities[is_home, is_big_chance, red / s["shot_urn_size"]] = probability
     return probabilities
 
 
@@ -140,9 +141,9 @@ def play_shot(
     """
     is_home = last_value(who_shoots(urns, lead, s, rng))
     shooter_leads = lead > 0 if is_home else lead < 0
-    is_big_chance = last_value(kind_of_chance(s, rng, shooter_leads=shooter_leads))
-    red, size = last_value(fill_shot_urn(urns, s, rng, is_home=is_home, is_big_chance=is_big_chance))
-    return is_home, is_big_chance, red / size
+    shot_urns = last_value(fill_shot_urns(s, rng))
+    is_big_chance = last_value(choose_shot_urn(urns, s, rng, is_home=is_home, shooter_leads=shooter_leads))
+    return is_home, is_big_chance, shot_urns[is_big_chance] / s["shot_urn_size"]
 
 
 def last_value[Value](steps: Generator[tuple, None, Value]) -> Value:
@@ -192,7 +193,7 @@ def compare_with_long_way(s: dict[str, int]) -> float:
         urns=urns,
         match_urns=of_skills[:, urns],
         shooter=np.stack([home_shot, 1 - home_shot]),
-        surplus=np.stack(surplus_probability(s, urns)),
+        big_chance=big_chance_probability(s, urns),
     )
     of_pairs = every.match_urns @ match_likelihoods(s, every, shots)[0] @ every.match_urns.T
     after = np.outer(belief, belief) * of_pairs
@@ -212,10 +213,9 @@ def xg_evidence(s: dict[str, int]) -> pd.DataFrame:
     Returns
     -------
     pd.DataFrame
-        One row per xG: how many times more probable it is if the home team's match urn holds two standard deviations
-        more red balls, by the rule of section 5.5 (with_rule), and if every shot is read as an ordinary chance
-        (only_ordinary). The match urns are one deviation above and below the average for a team between red_min and
-        red_max, and the away team's is average.
+        One row per xG, with times_more_probable: how many times more probable the xG is from a match urn one standard
+        deviation above the average than from one as far below. The average is that of a team between red_min and
+        red_max, and the away team's match urn is average.
 
     """
     red_share = (s["red_min"] + s["red_max"]) / 2 / s["skill_pool_size"]
@@ -223,15 +223,12 @@ def xg_evidence(s: dict[str, int]) -> pd.DataFrame:
     average = s["match_urn_size"] * red_share
     spread = np.sqrt(average * (1 - red_share) * not_drawn)
     match_urns = np.round([average - spread, average, average + spread]).astype(int)
-    of_home, _ = surplus_probability(s, match_urns)
+    big = big_chance_probability(s, match_urns)[0, 0, :, 1]
 
     xg = np.arange(1, 100) / 100
-    never_leads = np.zeros(len(xg), dtype=bool)
-    evidence = pd.DataFrame({"xg": xg})
-    for name, parameters in (("with_rule", s), ("only_ordinary", {**s, "chance_urn_red": 0})):
-        worse, better = (xg_weights(parameters, xg, never_leads) @ of_home[:, :, 1])[:, [0, 2]].T
-        evidence[name] = np.divide(better, worse, out=np.full(len(xg), np.nan), where=worse > 0)
-    return evidence
+    of_ordinary, of_big = xg_densities(s, xg)
+    worse, _, better = (1 - big[:, np.newaxis]) * of_ordinary + big[:, np.newaxis] * of_big
+    return pd.DataFrame({"xg": xg, "times_more_probable": better / worse})
 
 
 if __name__ == "__main__":

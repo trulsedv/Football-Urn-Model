@@ -34,7 +34,7 @@ def main() -> None:
         for name, uncertainty in zip(fitted, precision["uncertainty"], strict=False):
             steps = [round(max(uncertainty, 1) * away) for away in (-6, -4, -2, -1, 1, 2, 4, 6)]
             values = sorted({moved_by(s, {name: step})[name] for step in steps})  # some may stop at the same limit
-            moves += [(name, value) for value in values]
+            moves += [(name, value) for value in values if is_possible(s | {name: value})]
         errors = np.array(list(pool.map(partial(error_after_move, s, observed), moves)))
     slices = pd.DataFrame(moves, columns=["parameter", "value"]).assign(rise=errors - (now**2).sum())
     save_results(slices, "slices", chapter=7)
@@ -83,6 +83,23 @@ def uncertainties(slopes: np.ndarray, now: np.ndarray) -> np.ndarray:
     pull_of_match = np.einsum("imk,mk->im", slopes, now)
     move_from_match = np.linalg.solve(curvature, pull_of_match)
     return np.sqrt((move_from_match**2).sum(axis=1))
+
+
+def is_possible(s: dict[str, int]) -> bool:
+    """Check that no parameter is outside its limits, which depend on the other parameters.
+
+    Parameters
+    ----------
+    s : dict
+        The parameters.
+
+    Returns
+    -------
+    bool
+        Whether a match can be played with them.
+
+    """
+    return all(low <= s[name] <= high for name, (low, high) in limits(s).items())
 
 
 def error_after_move(s: dict[str, int], observed: Observations, move: tuple[str, int]) -> float:

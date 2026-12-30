@@ -13,7 +13,7 @@ from football_urn_model.mechanics import (
     big_chance_probability,
     home_shot_probability,
     hypergeometric,
-    surplus_probability,
+    xg_probabilities,
 )
 
 
@@ -28,15 +28,15 @@ class Tables(NamedTuple):
         The probability of each of these m_u (column) for each m_s (row).
     shooter : np.ndarray
         The probability that a team shoots, by team (home, away), game state, home m_u and away m_u.
-    surplus : np.ndarray
-        The probability of each surplus of red balls when a team shoots, by team, surplus, home m_u and away m_u.
+    big_chance : np.ndarray
+        The probability that a shot is a big chance, by team, whether it leads (no, yes), home m_u and away m_u.
 
     """
 
     urns: np.ndarray
     match_urns: np.ndarray
     shooter: np.ndarray
-    surplus: np.ndarray
+    big_chance: np.ndarray
 
 
 def lookup_tables(s: dict[str, int], beliefs: np.ndarray) -> Tables:
@@ -72,12 +72,12 @@ def lookup_tables(s: dict[str, int], beliefs: np.ndarray) -> Tables:
         urns=urns,
         match_urns=step * of_skills[:, urns],
         shooter=np.stack([home_shot, 1 - home_shot]),
-        surplus=np.stack(surplus_probability(s, urns)).clip(0),
+        big_chance=big_chance_probability(s, urns),
     )
 
 
-def xg_weights(s: dict[str, int], xg: np.ndarray, leads: np.ndarray, gap_weight: float = 0.01) -> np.ndarray:
-    """Section 5.5: compute how much each surplus counts in the probability of the observed xG of each shot.
+def xg_densities(s: dict[str, int], xg: np.ndarray) -> np.ndarray:
+    """Section 5.5: compute how probable each observed xG is for an ordinary and for a big chance.
 
     Parameters
     ----------
@@ -85,43 +85,51 @@ def xg_weights(s: dict[str, int], xg: np.ndarray, leads: np.ndarray, gap_weight:
         The model parameters.
     xg : np.ndarray
         The xG of each shot.
-    leads : np.ndarray
-        For each shot, whether the shooting team leads.
-    gap_weight : float
-        How much the lowest value of a big chance counts for an xG below it.
 
     Returns
     -------
     np.ndarray
-        A row for each shot, and a column for each surplus from 0 to K_a. The probability density of the shot's xG is
-        the sum of the weights times the probabilities of the surpluses.
+        The probability density, with a row for each kind of chance (ordinary, big) and a column for each shot.
 
     """
-    surplus = np.arange(s["attacker_draws"] + 1)
-    chances = np.array([big_chance_probability(s, leads=False), big_chance_probability(s, leads=True)])
-    big = chances[leads.astype(int)]
-    below_big_chances = xg < s["big_chance_urn_red"] / s["big_chance_urn_size"]
-
-    weights = np.zeros((len(xg), len(surplus)))
-    for kind, share in (("ordinary", 1 - big), ("big_chance", big)):
-        # Where the xG lies on this kind's own scale, counted in red balls of surplus.
-        size, red = s[f"{kind}_urn_size"], s[f"{kind}_urn_red"]
-        largest = size - 1 - red
-        position = (xg * size - red).clip(0, largest)
-        distance = np.abs(position[:, np.newaxis] - np.minimum(surplus, largest))
-        weights_of_kind = (share * size)[:, np.newaxis] * (1 - distance).clip(0)
-        if kind == "big_chance":
-            weights_of_kind[below_big_chances] *= gap_weight
-        weights += weights_of_kind
-    return weights
+    size = s["shot_urn_size"]
+    red_balls = np.arange(1, size)
+    # Where the xG lies between the values that the model can give, counted in red balls in the shot urn.
+    position = (xg * size).clip(1, size - 1)
+    closeness = (1 - np.abs(position - red_balls[:, np.newaxis])).clip(0)
+    return size * xg_probabilities(s) @ closeness
 
 
-def match_likelihoods(
-    s: dict[str, int],
-    tables: Tables,
-    shots: pd.DataFrame,
-    gap_weight: float = 0.01,
-) -> np.ndarray:
+def shot_densities(s: dict[str, int], tables: Tables, team: int, xg: np.ndarray, state: np.ndarray) -> np.ndarray:
+    """Section 5.2: compute how probable it is that a team shoots with a given xG, for every pair of match urns.
+
+    Parameters
+    ----------
+    s : dict
+        The model parameters.
+    tables : Tables
+        The result of `lookup_tables`.
+    team : int
+        The team that shoots, 0 for the home team and 1 for the away team.
+    xg : np.ndarray
+        The xG of each shot.
+    state : np.ndarray
+        The game state of each shot: 1 where the home team leads, 0 where the score is level and -1 otherwise.
+
+    Returns
+    -------
+    np.ndarray
+        The probability density, with a row for each shot and a column for each pair of match urns.
+
+    """
+    leads = state == (1, -1)[team]
+    big = tables.big_chance[team][leads.astype(int)]
+    of_ordinary, of_big = xg_densities(s, xg)[:, :, np.newaxis, np.newaxis]
+    densities = tables.shooter[team][state] * ((1 - big) * of_ordinary + big * of_big)
+    return densities.reshape(len(xg), -1)
+
+
+def match_likelihoods(s: dict[str, int], tables: Tables, shots: pd.DataFrame) -> np.ndarray:
     """Sections 5.2 and 5.3: compute how probable each match's shots are for every pair of match urns.
 
     Parameters
@@ -133,8 +141,6 @@ def match_likelihoods(
     shots : pd.DataFrame
         The shots without own goals, sorted by match: match (its number, counted from 0), is_home, xg and lead (the home
         team's goals minus the away team's before the shot).
-    gap_weight : float
-        The weight of `xg_weights`.
 
     Returns
     -------
@@ -150,12 +156,8 @@ def match_likelihoods(
         # Many shots have the same xG and game state, and each such kind of shot is computed once.
         columns = np.stack([of_team["xg"], np.sign(of_team["lead"])])
         (xg, state), kinds = np.unique(columns, axis=1, return_inverse=True)
-        state = state.astype(int)
-        leads = state == (1 if side else -1)
-        densities = xg_weights(s, xg, leads, gap_weight) @ tables.surplus[team].reshape(-1, pairs)
-        densities *= tables.shooter[team].reshape(3, pairs)[state]
         smallest = 1e-300  # keeps the logarithm finite for a shot that a pair of match urns cannot give
-        logs = np.log(densities.clip(smallest))
+        logs = np.log(shot_densities(s, tables, team, xg, state.astype(int)).clip(smallest))
 
         matches, first_shots = np.unique(of_team["match"], return_index=True)
         for match, kinds_in_match in zip(matches, np.split(kinds, first_shots[1:]), strict=True):

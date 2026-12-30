@@ -74,18 +74,19 @@ These four numbers are parameters like the others. All matches therefore count i
 
 ## 7.7 What is fitted and what is fixed
 
-Seventeen parameters are fitted: twelve ball counts of the rules in section 4.2, the red share of the tempo urn, the drift, and three of the four starting beliefs. The other five are fixed, because the data cannot determine them.
+Fourteen parameters are fitted: nine ball counts of the rules in section 4.2, the red share of the tempo urn, the drift, and three of the four starting beliefs. The other five are fixed.
 
 | Fixed | Value | Why |
 | --- | --- | --- |
 | $n$ | 900 | More rounds always fit slightly better (below) |
-| $M_t$, $M_c$ | 9000, 1000 | Only the red share of these urns matters |
+| $M_t$ | 9000 | Only the red share of this urn matters |
+| $X$ | 100 | It lets the xG take the same values as in the data, in steps of 0.01 |
 | $M_s$ | 1500 | It only sets how finely skill is divided (appendix B.3) |
-| $\mu_1$ | 670 | Matches show how strong teams are compared with each other, not the level of the whole league (below) |
+| $\mu_1$ | 616 | Matches show how strong teams are compared with each other, not the level of the whole league (below) |
 
 The number of rounds would grow without limit in a fit. With $p_t$ as the red share of the tempo urn, the number of shots has mean $n p_t$ and variance $n p_t (1 - p_t)$. For a given mean, the variance grows with $n$ and approaches the mean. The number of shots in real matches varies more than that, so a fit would always ask for more rounds. With 900 rounds, there is almost nothing left to gain.
 
-The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by drawing fewer balls. Appendix B.4 shows that ten seasons leave $\mu_1$ uncertain by about 185 red balls, which is more than twice the distance between the best and the worst team. It is therefore fixed at the middle of the rough fit, and all other skills are measured from there.
+The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by changing the draws. Appendix B.4 shows that ten seasons leave $\mu_1$ uncertain by about 400 red balls, which is more than ten times the distance between the best and the worst team. It is therefore fixed at the middle of the rough fit, and all other skills are measured from there.
 
 Appendix B.7 lists these and all the other choices that were made by hand.
 
@@ -109,7 +110,7 @@ Two things are added to make it work here. The first is caution. Far from the lo
 
 The search stops when a move lowers the error by less than 1. That is a small change: in the simulated seasons of appendix B.4, the error typically rises by about 2 when one parameter is moved one standard error away from the truth.
 
-The search can end in a place that is only the lowest nearby. The reason is the small whole numbers, above all the red balls $x_o$ that an ordinary shot urn starts with. A search that arrives at $x_o = 4$ when 3 is best can make up for most of it with a larger urn and larger draws. To get to 3, all of them would have to change by a third at once, and the small moves near the lowest point never do that. The search is therefore run from many starting points, and the end point with the lowest error is kept.
+The search can end in a place that is only the lowest nearby. The reason is the small whole numbers, above all the draws $K_a$, $K_d$ and $K_T$ that choose between the two shot urns. If $K_T$ is 2 when 3 is best, the other two draws can make up for most of it, and to change all three at once is not a small move. The search is therefore run from many starting points, and the end point with the lowest error is kept.
 
 ## 7.9 Training, validation and test
 

@@ -2,11 +2,11 @@
 
 > **Done.** See the status table in [README.md](README.md).
 
-This appendix lists every symbol used in chapters 4 to 8 and appendices A and B, with the section where it is defined. Summation indices such as $i$ and $r$ are left out, and so are symbols used only inside a single formula whose text defines them there.
+This appendix lists every symbol used in chapters 4 to 8 and appendices A and B, with the section where it is defined. Summation indices such as $i$ are left out, and so are symbols used only inside a single formula whose text defines them there.
 
-The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls and the red balls a team draws, and $X$ and $x$ the balls in a shot urn and the red balls it begins with. The subscripts $H$ and $A$ mark the home and away team, and $a$ and $d$ the attacking and defending team.
+The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls and the red balls a team draws, $X$ the balls in a shot urn, and $w$ with a subscript the white balls in an urn that chances are drawn from. The subscripts $H$ and $A$ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 
-A few letters have more than one meaning, but never in the same section: $d$ is a goal difference in $D_i(d)$ and an accuracy in section 7.9, $D$ alone is an observed match, $\sigma$ is the drift from chapter 5 on and a standard deviation in section 4.7 and appendix B.1, and $w$ is a weight in section 5.5 and a strength in section 7.9.
+A few letters have more than one meaning, but never in the same section: $d$ is a goal difference in $D_i(d)$ and an accuracy in section 7.9, $D$ alone is an observed match, $\sigma$ is the drift from chapter 5 on and a standard deviation in appendix B.1, and $w$ without a subscript is a number of white balls in section 4.7, a weight in section 5.5 and a strength in section 7.9.
 
 ## Model (chapter 4)
 
@@ -19,10 +19,9 @@ A few letters have more than one meaning, but never in the same section: $d$ is 
 | $M_t$, $m_t$ | Balls and red balls in the tempo urn | 4.2 |
 | $K_s$ | Balls each team draws to decide who shoots | 4.2 |
 | $K_L$ | Balls fewer in that draw for the team in the lead | 4.2 |
-| $M_c$, $m_c$ | Balls and red balls in the chance urn | 4.2 |
-| $x_L$ | Extra red balls in the chance urn when the shooting team leads | 4.2 |
-| $X_o$, $x_o$ | Balls in the shot urn of an ordinary chance, and the red balls it begins with | 4.2 |
-| $X_b$, $x_b$ | Balls in the shot urn of a big chance, and the red balls it begins with | 4.2 |
+| $X$ | Balls in a shot urn | 4.2 |
+| $w_o$, $w_b$ | White balls in the ordinary urn and in the big-chance urn | 4.2 |
+| $K_T$ | Balls fewer for the defending team if it is behind, when the shot urn is chosen | 4.2 |
 | $h(i \mid m, M, K)$ | Probability of $i$ red balls when $K$ are drawn from $M$ balls, $m$ of them red (hypergeometric) | 4.3 |
 | $p_s$ | Red share of a skill pool, $m_s / M_s$ | 4.3 |
 | $M_H$, $m_H$, $M_A$, $m_A$ | Balls and red balls in the home and the away team's match urn, the home team's extra balls included | 4.3 |
@@ -35,13 +34,11 @@ A few letters have more than one meaning, but never in the same section: $d$ is 
 | $N_H$ | Home shots in a match | 4.5 |
 | $S$ | Home share of shots, $N_H / N$ | 4.5 |
 | $c$ | Probability that a shot is a big chance | 4.6 |
-| $K_a$, $k_a$ | Balls drawn by the attacking team, and red balls among them | 4.2, 4.7 |
-| $K_d$, $k_d$ | Balls drawn by the defending team, and red balls among them | 4.2, 4.7 |
-| $X$, $x$ | Balls and first red balls in the shot urn, for whichever kind of chance the shot is | 4.7 |
-| $v(k_a, k_d)$ | xG of a shot given the attack and defence draws | 4.7 |
-| $M_a$, $m_a$, $M_d$, $m_d$ | Balls and red balls in the attacking and the defending team's match urn | 4.7 |
-| $P(i, j)$ | Probability of the attack and defence draws $k_a = i$, $k_d = j$ | 4.7 |
-| $\mu$, $\sigma^2$ | Average xG of one kind of chance before the balls are drawn, and its variance | 4.7 |
+| $K_a$, $K_d$ | Balls drawn by the attacking and the defending team to choose the shot urn | 4.2 |
+| $K_d'$ | Balls the defending team draws in the game state, $K_d$ or $K_d - K_T$ | 4.6 |
+| $M_a$, $m_a$, $M_d$, $m_d$ | Balls and red balls in the attacking and the defending team's match urn | 4.6 |
+| $r$ | Red balls drawn before the second white one | 4.7 |
+| $P_w(r)$ | Probability of $r$ when the urn has $w$ white balls | 4.7 |
 | $\mu_o$, $\mu_b$ | Average xG of an ordinary and a big chance | 4.7 |
 | $\bar{v}_{H,g}$, $\bar{v}_{A,g}$ | Average xG of a home and an away shot in game state $g$ | 4.8 |
 | $a_g$, $b_g$ | Probability that the next shot is a home goal, and that it is an away goal, in game state $g$ | 4.8 |
@@ -57,12 +54,13 @@ A few letters have more than one meaning, but never in the same section: $d$ is 
 | $D$ | The observed match, its list of shots | 5.1 |
 | $g_i$, $t_i$, $v_i$ | Game state, team and xG of shot $i$ | 5.1 |
 | $j$, $k$ | Red balls drawn into the home and the away team's match urn, without the home team's extra balls | 5.2 |
-| $P_H^o$, $P_H^b$, $P_A^o$, $P_A^b$ | Probability of an xG value for a home or away ordinary or big chance, given the match urns | 5.2 |
+| $c_H$, $c_A$ | Probability that a home and an away shot is a big chance, given the match urns and the game state | 5.2 |
+| $P^o(v)$, $P^b(v)$ | Probability of an xG for an ordinary and a big chance | 5.2 |
 | $\ell_H(v \mid g, j, k)$, $\ell_A(v \mid g, j, k)$ | Probability that a shot in game state $g$ is taken by the home or the away team and has xG $v$ | 5.2 |
 | $L(D \mid j, k)$ | Likelihood of the match given the match urns | 5.3 |
 | $L(D \mid m_{s,H}, m_{s,A})$ | Likelihood of the match given the skill pools | 5.4 |
-| $u$, $w$ | The nearest lower xG value of one kind of chance, and its weight when a real xG is shared | 5.5 |
-| $u_b$ | Lowest xG of a big chance, $x_b / X_b$ | 5.5 |
+| $u$, $w$ | The nearest lower xG value of the model, and its weight when a real xG is shared | 5.5 |
+| $\rho(v)$ | How many times more probable an xG is for a big chance than for an ordinary one | 5.5 |
 | $\pi_H$, $\pi_A$ | Belief about the home and the away team's skill before the match | 5.6 |
 | $\pi_H'$, $\pi_A'$ | The same after the match | 5.6 |
 | $s$, $s_H$, $s_A$ | Red balls in a skill pool, as a value of the belief | 5.6 |

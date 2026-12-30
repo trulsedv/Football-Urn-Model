@@ -38,13 +38,17 @@ A team in the lead draws a few balls fewer, which gives it a smaller share of th
 
 ## 3.5 How good the chance is
 
-The xG of a shot should depend on both teams, and it should vary a lot from shot to shot. Both teams therefore draw again. The defending team's red balls cancel the attacking team's, and what is left, the surplus, goes into a shot urn. The share of red balls there is the xG, so the last draw, for a goal, needs no rule of its own.
+The xG of a shot should vary a lot from shot to shot, and a better team should have better chances. The model does this in two steps: luck creates two possible chances, and skill decides which of them the team gets.
 
-The shot urn always holds some red and white balls from the start. Without them, a shot without a surplus would have an xG of 0, and there would be many of those. In real matches such shots have a low xG, but not zero.
+Two kinds of chance are needed, because real xG has two groups. Most shots have an xG below 0.15, but there is also a smaller group between about 0.3 and 0.6. Those are the big chances, such as when a player is alone with the goalkeeper. Each kind has its own urn, and a draw from it decides how good the chance is. For every shot, one ordinary and one big chance are drawn. Both urns can give any xG from 0.01 to 0.99, but the big-chance urn usually gives more. A big chance can still turn out poor, and an ordinary one good.
 
-Two kinds of chance are needed, because real xG has two groups. Most shots have an xG below 0.15, but there is also a smaller group between about 0.3 and 0.6. Those are the big chances, such as when a player is alone with the goalkeeper. No single shot urn gives both groups. A draw from the chance urn therefore decides which kind of chance it is, and each kind has its own shot urn.
+Each chance is a shot urn that is filled with red and white balls. The share of red balls there is the xG, so the last draw, for a goal, needs no rule of its own.
 
-The chance urn is also where the second effect of the score enters. When the team in the lead shoots, there are extra red balls in the urn, so it gets a big chance more often. Skill has no influence on this draw. A better team gets better chances of both kinds, but not more of them big.
+Then both teams draw from their match urns again. If the shooting team gets the most red balls, it gets the big chance, and otherwise the ordinary one. Only about one shot in eight is a big chance in real matches, so the shooting team draws fewer balls than the defending team. A better team gets big chances more often, against a weak defence most of all.
+
+This is also where the second effect of the score enters. When the team in the lead shoots, the defending team draws a few balls fewer, so the leading team gets a big chance more often.
+
+Skill never changes how good a chance is once it has been drawn. It only changes how often the team gets the big one. This has an important consequence: the higher the xG of a shot, the more it says that the shooting team is good. That is what we should expect of football, and section 5.5 shows that it always holds in the model. An earlier version let skill add red balls to the shot urn instead. Shots with an xG between the two kinds of chance were then so improbable that they looked like proof of a very good team, while a slightly better shot did not.
 
 ## 3.6 How many balls
 

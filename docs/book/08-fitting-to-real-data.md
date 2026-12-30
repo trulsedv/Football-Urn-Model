@@ -42,60 +42,59 @@ No shot has an xG of 0.00. The lowest is 0.005, so no special rule is needed for
 
 ## 8.2 The fit
 
-The search was run with five values of the weight $\lambda$ from section 7.5. With $\lambda = 0.3$ it started from twenty random points, where each parameter was between 60% and 165% of its value in the rough fit (appendix B.3). With the other weights it started from the six best places where these searches ended.
+The search was run with five values of the weight $\lambda$ from section 7.5. With $\lambda = 0.3$ it started from twenty random points, where each parameter was between 60% and 165% of its value in the rough fit (appendix B.3). They ended between 54,198 and 54,333, less than 0.3% apart. With the other weights it started from the six best places where these searches ended.
 
 <!-- table 8.2 weights start -->
 **The best fit with each weight**
 
 | λ | Score, validation season | Against the best, with accuracy d | Score, training seasons | Typical gap (section 8.3) | SD of the home share of shots |
 | ---: | ---: | --- | ---: | ---: | ---: |
-| 0.03 | -0.9854 | -0.0067 ± 0.0055 | -0.9713 | 2.4 | 0.151 |
-| 0.1 | -0.9835 | -0.0048 ± 0.0055 | -0.9705 | 2.4 | 0.153 |
-| 0.3 | -0.9816 | -0.0029 ± 0.0054 | -0.9698 | 2.3 | 0.160 |
-| 1 | -0.9789 | -0.0001 ± 0.0043 | -0.9714 | 2.7 | 0.182 |
-| 3 | -0.9787 |  | -0.9798 | 4.4 | 0.216 |
+| 0.03 | -0.9851 | -0.0065 ± 0.0042 | -0.9717 | 2.4 | 0.150 |
+| 0.1 | -0.9853 | -0.0067 ± 0.0043 | -0.9719 | 2.4 | 0.153 |
+| 0.3 | -0.9839 | -0.0053 ± 0.0036 | -0.9710 | 2.3 | 0.153 |
+| 1 | -0.9835 | -0.0049 ± 0.0037 | -0.9713 | 2.3 | 0.154 |
+| 3 | -0.9786 |  | -0.9733 | 2.1 | 0.163 |
 
 In the Premier League, the last column is 0.145.
 <!-- table 8.2 weights end -->
 
-The weight was chosen by the rule in section 7.9. The validation season gives the best score to $\lambda = 3$, but cannot tell it from 0.1, 0.3 and 1. Among these four, $\lambda = 0.3$ predicts the results of the training seasons best. The last two columns point the same way. A small weight makes too little use of the xG, while a large one makes the home team's share of the shots vary far more than it does in the Premier League.
+The weight was chosen by the rule in section 7.9. The validation season gives the best score to $\lambda = 3$, and the other four are behind by more than the accuracy, so the rule chooses 3. The choice is not a safe one. The results of the training seasons are predicted best with 0.3, and the lead of 3 in the validation season is small. It also depends on details of the fit. In a test where the match urn was allowed to be larger, the search ended with 1458 balls and nearly the same error, but its score in the validation season was -0.9813 instead of -0.9786. The rule was still followed, since a rule that is changed after seeing the results is no rule.
 
-The next table shows the fitted parameters. The best searches are those that ended within 5 of the lowest error, which is 53,986.
+The next table shows the fitted parameters. The best searches are those that ended within 5 of the lowest error, which is 366,242.
 
 <!-- table 8.2 parameters start -->
 **The fitted parameters**
 
-| Parameter | Best fit | The 3 best searches | All 20 searches |
+| Parameter | Best fit | The 3 best searches | All 6 searches |
 | --- | ---: | --- | --- |
 | $m_t$ | 254 | 254 to 254 | 254 to 254 |
-| $M_u$ | 1168 | 1166 to 1170 | 1065 to 1431 |
-| $x_H$ | 10 | 10 to 10 | 4 to 10 |
-| $K_s$ | 339 | 336 to 339 | 288 to 715 |
-| $K_L$ | 6 | 6 to 6 | 0 to 7 |
-| $m_c$ | 124 | 124 to 125 | 116 to 173 |
-| $x_L$ | 80 | 79 to 80 | 74 to 94 |
-| $K_a$ | 47 | 46 to 47 | 46 to 711 |
-| $K_d$ | 41 | 40 to 41 | 40 to 683 |
-| $X_o$ | 107 | 107 to 107 | 107 to 417 |
-| $x_o$ | 2 | 2 to 2 | 2 to 6 |
-| $X_b$ | 23 | 23 to 23 | 23 to 65 |
-| $x_b$ | 7 | 7 to 7 | 7 to 14 |
-| $\sigma$ | 0.00092 | 0.00092 to 0.00092 | 0.00033 to 0.00104 |
-| $\tau_1$ | 11 | 11 to 11 | 3 to 12 |
-| $\mu_2$ | 664 | 664 to 665 | 663 to 668 |
-| $\tau_2$ | 7 | 7 to 7 | 2 to 7 |
+| $M_u$ | 1449 | 1449 to 1450 | 1441 to 1450 |
+| $x_H$ | 4 | 4 to 4 | 4 to 4 |
+| $K_s$ | 1057 | 1057 to 1079 | 1057 to 1080 |
+| $K_L$ | 12 | 12 to 13 | 12 to 13 |
+| $K_a$ | 23 | 23 to 23 | 23 to 30 |
+| $K_d$ | 31 | 31 to 31 | 31 to 39 |
+| $K_T$ | 3 | 3 to 3 | 3 to 3 |
+| $w_o$ | 47 | 47 to 47 | 47 to 47 |
+| $w_b$ | 4 | 4 to 4 | 4 to 4 |
+| $\sigma$ | 0.00036 | 0.00035 to 0.00036 | 0.00034 to 0.00036 |
+| $\tau_1$ | 2 | 2 to 2 | 2 to 2 |
+| $\mu_2$ | 603 | 603 to 603 | 603 to 605 |
+| $\tau_2$ | 2 | 2 to 2 | 2 to 2 |
 <!-- table 8.2 parameters end -->
 
-The best searches agree on nearly every ball. The other seventeen stopped between 19 and 944 above the lowest error, in valleys like those in appendix B.4. Eleven of them have the right number of red balls $x_o$ in the ordinary shot urn, and all but one of these end within 53. Four have one red ball more, and draws more than twice as large. They end about 33 above, since larger urns with larger draws give almost the same matches. The last two got stuck far away.
+The six searches agree on nearly every ball. The last three ended about 23 above the lowest error, with larger draws $K_a$ and $K_d$.
 
 Some of the values can be read as facts about football:
 
-- Home advantage is 10 extra red balls in a match urn of 1168. The home team's match urn also holds about 520 red balls from its skill pool, so this makes it nearly 2% redder.
-- A lead makes a big chance more probable. The team in the lead gets one from 19% of its shots, and other teams from 12%.
-- Skill changes by about 1.4 red balls from one match to the next, which adds up to about 8 over a season. That is a lot compared with the differences between the teams: the starting belief for the first season has a standard deviation of 11 red balls.
-- Promoted teams start 6 red balls below the average of the first season's teams.
+- Home advantage is 4 extra red balls in a match urn of 1449. The match urn also holds about 595 red balls from the skill pool, so this makes it 0.7% redder. It is enough to give the home team 56% of the shots between equal teams when the score is level.
+- A lead makes a big chance more probable. Between equal teams, the one in the lead gets a big chance from 23% of its shots, and otherwise a team gets one from 14 or 15%.
+- Skill changes by about half a red ball from one match to the next, which adds up to about 3 over a season. The teams are not far apart either: nine in ten of the estimates lie between 604 and 622 red balls.
+- Promoted teams start 13 red balls below the average of the first season's teams.
 
-The rules of chapter 4 were not changed. A few parameters were fixed beforehand, for the reasons in section 7.7. All the values are in `src/football_urn_model/parameters/fitted.json`.
+Two of the values are hard to believe. The starting beliefs have standard deviations of only 2 red balls, both for the first season and for promoted teams. The model is therefore too sure of these teams in their first matches. The smaller weights give wider beliefs, but it has not been found out why the large weight makes them so narrow.
+
+A few parameters were fixed beforehand, for the reasons in section 7.7. All the values are in `src/football_urn_model/parameters/fitted.json`.
 
 ## 8.3 The fitted model against the Premier League
 
@@ -111,56 +110,62 @@ The fitted model is compared with the ten training seasons in the same way as th
 | Shots in a match, N | Mean | 1.8 | 1.8 |
 | Shots in a match, N | Standard deviation | 3.9 | 3.9 |
 | Shots in a match, N | Skewness | 1.6 | 1.6 |
-| Home share of shots, S | Mean | 0.7 | 2.7 |
-| Home share of shots, S | Standard deviation | 3.6 | 2.3 |
-| Home share of shots, S | Skewness | 1.2 | 1.4 |
-| xG of a home shot | Mean | 2.3 | 3.3 |
-| xG of a home shot | Standard deviation | 1.2 | 1.4 |
-| xG of a home shot | Skewness | 2.9 | 3.0 |
-| xG of an away shot | Mean | 2.1 | 2.0 |
-| xG of an away shot | Standard deviation | 1.5 | 1.5 |
-| xG of an away shot | Skewness | 2.2 | 2.9 |
-| Home goals | Mean | 3.5 | 4.4 |
-| Home goals | Standard deviation | 3.9 | 4.1 |
-| Home goals | Skewness | 1.9 | 1.8 |
-| Away goals | Mean | 2.6 | 3.1 |
-| Away goals | Standard deviation | 1.9 | 1.7 |
-| Away goals | Skewness | 2.3 | 2.2 |
-| Home share of shots, 27 cells | Mean | 2.8 | 2.6 |
-| xG of a home shot, 27 cells | Mean | 1.3 | 1.9 |
-| xG of an away shot, 27 cells | Mean | 1.5 | 1.4 |
-| All |  | 2.3 | 2.5 |
+| Home share of shots, S | Mean | 1.1 | 0.9 |
+| Home share of shots, S | Standard deviation | 4.2 | 4.5 |
+| Home share of shots, S | Skewness | 1.2 | 1.2 |
+| xG of a home shot | Mean | 2.6 | 2.5 |
+| xG of a home shot | Standard deviation | 1.5 | 1.6 |
+| xG of a home shot | Skewness | 2.5 | 2.2 |
+| xG of an away shot | Mean | 2.3 | 2.8 |
+| xG of an away shot | Standard deviation | 1.4 | 1.9 |
+| xG of an away shot | Skewness | 1.9 | 2.5 |
+| Home goals | Mean | 3.4 | 3.3 |
+| Home goals | Standard deviation | 2.6 | 2.9 |
+| Home goals | Skewness | 1.6 | 1.9 |
+| Away goals | Mean | 2.6 | 2.6 |
+| Away goals | Standard deviation | 1.2 | 1.4 |
+| Away goals | Skewness | 2.0 | 2.2 |
+| Home share of shots, 27 cells | Mean | 1.6 | 2.1 |
+| xG of a home shot, 27 cells | Mean | 1.6 | 1.6 |
+| xG of an away shot, 27 cells | Mean | 1.7 | 2.0 |
+| All |  | 2.1 | 2.3 |
 <!-- table 8.3 end -->
 
-The fitted model is slightly closer to the Premier League than the rough fit. The typical gap is the root mean square of the gaps, each measured in the standard errors of the real value. It is 2.3 against 2.5. A perfect model would have about 1, so the differences that remain are real and not chance.
+The fitted model is slightly closer to the Premier League than the rough fit. The typical gap is the root mean square of the gaps, each measured in the standard errors of the real value. It is 2.1 against 2.3. A perfect model would have about 1, so the differences that remain are real and not chance.
 
-The home team's share of the shots follows the strength of the teams almost exactly in all nine groups. The average xG and the average number of goals also rise and fall with the teams as they should, but not quite as much, and the average number of home goals has one of the largest gaps in the table. Part of that gap was expected: Understat's xG adds up to about 5% more than the goals, and the fit follows the xG.
+The home team's share of the shots follows the strength of the teams closely in all nine groups. The average xG and the average number of goals also rise and fall with the teams as they should, but not as much. The largest gap of all is in the matches where the home team is the stronger of two strong teams: it scores 2.5 goals on average, and the model gives it 2.1.
 
 There are four clear differences:
 
 - The number of shots varies too little. Its standard deviation is 5.0 in the model and about 5.8 in the Premier League. Every match has the same tempo urn, so the model has no open or closed matches.
-- The share of the shots varies too much. Its standard deviation is 0.16 on average, against 0.145. This is worse than in the rough fit. The xG asks for match urns that differ more from match to match than the shots do, and the fit is a compromise between the two.
-- Matches between two weak teams get too good chances. In the model, the xG depends on the difference between the teams and hardly on how good both are. In the Premier League, shots are worse when both teams are weak and better when both are strong. Because of this, a home team that is the weaker of two weak teams scores 1.0 goals per match, and the model gives it 1.3.
-- The number of goals varies too much. This follows partly from the last two.
+- The share of the shots varies too much. Its standard deviation is 0.16 on average, against 0.145.
+- Matches between two weak teams get too good chances, and matches between two strong teams too poor ones. In the model, the xG depends on the difference between the teams and hardly on how good both are. In the Premier League, shots are worse when both teams are weak and better when both are strong. Because of this, a home team that is the weaker of two weak teams scores 1.0 goals per match, and the model gives it 1.3.
+- The number of goals varies too much in matches between weak teams, which follows partly from the last two.
 
-The spread of xG over the shots is roughly right, but has a hole. The model never gives an xG between 0.20 and 0.29, which 1.7% of the real shots have. Ordinary chances stop below it and big chances start above it.
+The spread of xG over the shots is roughly right, and every value from 0.01 to 0.99 can occur. The model is smoother than the real spread. It gives 5.5% of the shots an xG between 0.15 and 0.29, where the Premier League has 2.8%, and too few on both sides of that range.
 
 <!-- table 8.3 xg start -->
 **Share of shots by xG**
 
 | xG | Premier League | Fitted model |
 | --- | --- | --- |
-| 0.00 to 0.04 | 42.7% | 39.7% |
-| 0.05 to 0.09 | 30.9% | 36.3% |
-| 0.10 to 0.14 | 11.3% | 8.9% |
-| 0.15 to 0.19 | 1.1% | 0.9% |
-| 0.20 to 0.29 | 1.7% | 0.0% |
-| 0.30 to 0.39 | 4.2% | 6.5% |
-| 0.40 to 0.49 | 3.0% | 2.4% |
-| 0.50 to 0.59 | 2.2% | 2.1% |
-| 0.60 to 0.69 | 1.1% | 1.5% |
-| 0.70 to 1.00 | 1.9% | 1.7% |
+| 0.00 to 0.04 | 42.7% | 43.5% |
+| 0.05 to 0.09 | 30.9% | 31.3% |
+| 0.10 to 0.14 | 11.3% | 8.3% |
+| 0.15 to 0.19 | 1.1% | 2.5% |
+| 0.20 to 0.29 | 1.7% | 3.0% |
+| 0.30 to 0.39 | 4.2% | 3.0% |
+| 0.40 to 0.49 | 3.0% | 2.8% |
+| 0.50 to 0.59 | 2.2% | 2.3% |
+| 0.60 to 0.69 | 1.1% | 1.7% |
+| 0.70 to 1.00 | 1.9% | 1.5% |
 <!-- table 8.3 xg end -->
+
+A higher xG should also be a sign of a better team, and in the model it always is (section 5.5). The next figure checks this against the real shots. A team's strength is its average points in the other matches of the season. For every range of xG, the figure shows how much stronger the shooting team is than its opponent, compared with other shots at the same venue and in the same game state. The model is measured in the same way, in a hundred seasons it has played itself.
+
+![How much stronger the shooting team is than its opponent, by the xG of the shot](figures/8-xg-evidence.png)
+
+Real shots with a high xG do come from stronger teams, and by about as much as in the model. There are two differences. The strength rises already at the lowest xG in the Premier League, and the model hardly sees any difference between shots below 0.10. Between 0.25 and 0.30, the real shots come from weaker teams than those on both sides. This dip rests on 1302 shots and lies more than three standard errors below zero, so it is probably not chance. It may come from the kind of shots that get such an xG, but this has not been examined. The model cannot follow the dip, and is not meant to: a rule where a better chance spoke for a weaker team would make no sense as football.
 
 A tempo pool would remove the first difference. The tempo urn would then be drawn from a larger pool before each match, so that some matches got a redder one than others. This was tried (appendix B.7). The number of shots can then vary as much as in the Premier League, but the results of the matches are predicted no better. The number of shots says nothing about which team is stronger, so the pool cannot improve the beliefs about the teams either. It was therefore left out, to keep the rules simple.
 
@@ -181,30 +186,26 @@ The second question is which model gives the highest probability to what happens
 
 | Seasons | Other model | Score, urn | Score, other | Mean of Δ | $s_\Delta$ | Accuracy d | Conclusion |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Validation | Elo | -0.9816 | -0.9877 | 0.0061 | 0.1926 | 0.0099 | Cannot tell |
-| Validation | Fixed rates | -0.9816 | -1.0812 | 0.0996 | 0.3586 | 0.0184 | The urn model is better |
-| Training | Elo | -0.9698 | -0.9740 | 0.0042 | 0.2079 | 0.0034 | The urn model is better |
-| Training | Fixed rates | -0.9698 | -1.0632 | 0.0934 | 0.3495 | 0.0057 | The urn model is better |
+| Validation | Elo | -0.9786 | -0.9877 | 0.0091 | 0.2151 | 0.0110 | Cannot tell |
+| Validation | Fixed rates | -0.9786 | -1.0812 | 0.1026 | 0.3734 | 0.0192 | The urn model is better |
+| Training | Elo | -0.9733 | -0.9740 | 0.0006 | 0.2205 | 0.0036 | Cannot tell |
+| Training | Fixed rates | -0.9733 | -1.0632 | 0.0898 | 0.3931 | 0.0064 | The urn model is better |
 <!-- table 8.4 end -->
 
-The urn model is clearly better than the fixed rates. It is also ahead of Elo, but one season is not enough to be sure. The mean difference in the validation season is 0.006, and the accuracy is 0.010. That lead may also be slightly too large, since the same season was used to choose $\lambda$ and was looked at many times along the way.
+The urn model is clearly better than the fixed rates. It is also ahead of Elo, but one season is not enough to be sure. The mean difference in the validation season is 0.009, and the accuracy is 0.011. That lead is probably too large, since the same season was used to choose $\lambda$ and was looked at many times along the way.
 
-The training seasons point the same way. The lead there is 0.004 with an accuracy of 0.003, which is just enough to indicate that the urn model is better. This is no independent test, but its faults pull in different directions. Elo has the advantage that it was fitted to these very results, while the urn model only saw the shots. The urn model has the advantage that $\lambda$ was chosen partly by these results.
+The training seasons do not show the same lead. There the two models are equally good, with a mean difference of 0.001 and an accuracy of 0.004. This is no independent test, and Elo has the advantage that it was fitted to these very results, while the urn model only saw the shots.
 
-The lead over Elo is about half of the 0.011 that appendix B.4 found in simulated matches, where the urn model was exactly right. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
+In the simulated matches of appendix B.4, where the urn model was exactly right, it was 0.019 better than Elo. The lead on real matches is smaller. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
 
 ## 8.5 Recommendation for the final test
 
-One thing should be decided before the final test: whether to keep the rule for the gap in section 5.5, which reads a shot between the two kinds of chance as weak evidence of skill. Appendix B.7 shows that the results are predicted better without it. In the training seasons the gain is 0.0013 with an accuracy of 0.0008, and in the validation season 0.007 with an accuracy of 0.003. The gain has the same sign for every value of $\lambda$. The lead over Elo in the validation season would then be about 0.013 instead of 0.006.
+The recommendation is to use the design as it is in the final test:
 
-The recommendation is to remove the rule and fit the parameters again, since the present ones were fitted with it. This also makes the inference simpler. It must be done before the test season is opened.
-
-The rest of the design should be used as it is:
-
-- the rules of chapter 4, without a tempo pool
-- $\lambda$ chosen by the rule in section 7.9, which gave 0.3 here
+- the rules of chapter 4, with two urns that shot urns are drawn from, and without a tempo pool
+- $\lambda$ chosen by the rule in section 7.9, which gave 3 here
 - Elo and the fixed rates, fitted on the same ten training seasons
 
 The parameters should not be fitted again with the validation season included. Ten seasons already decide them, so one more should change them little, and the test would then be of a model that nobody has looked at.
 
-The test will probably not settle whether the urn model is better than Elo. If the true lead is about 0.005 and the accuracy is again about 0.010, the most probable conclusion is that one season cannot tell. The urn model should come out as clearly better than the fixed rates. If it does not, something is wrong.
+The test will probably not settle whether the urn model is better than Elo. If the true lead is about 0.005 and the accuracy is again about 0.011, the most probable conclusion is that one season cannot tell. The urn model should come out as clearly better than the fixed rates. If it does not, something is wrong.

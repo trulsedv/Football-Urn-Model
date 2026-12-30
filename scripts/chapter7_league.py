@@ -18,7 +18,7 @@ def true_parameters() -> dict[str, int]:
         The rough fit of appendix B.3, with a drift and starting beliefs that give the league a similar range of skill.
 
     """
-    beliefs = {"first_mean": 670, "first_sd": 20, "promoted_mean": 648, "promoted_sd": 12}
+    beliefs = {"first_mean": 616, "first_sd": 10, "promoted_mean": 605, "promoted_sd": 6}
     rough_fit = load_parameters("rough_fit")
     chapter4 = {name: value for name, value in rough_fit.items() if name not in {"red_min", "red_max"}}
     return {**chapter4, "drift": 100, **beliefs}
@@ -72,7 +72,7 @@ def spread_xg(shots: pd.DataFrame, s: dict[str, int], rng: np.random.Generator) 
     Parameters
     ----------
     shots : pd.DataFrame
-        The shots, with is_big_chance and xg.
+        The shots, with xg.
     s : dict
         The parameters.
     rng : np.random.Generator
@@ -84,5 +84,4 @@ def spread_xg(shots: pd.DataFrame, s: dict[str, int], rng: np.random.Generator) 
         The xG of each shot, at most one ball's share of the shot urn away from what it was.
 
     """
-    urn_size = np.where(shots["is_big_chance"], s["big_chance_urn_size"], s["ordinary_urn_size"])
-    return (shots["xg"] + rng.triangular(-1, 0, 1, len(shots)) / urn_size).clip(0, 1).to_numpy()
+    return (shots["xg"] + rng.triangular(-1, 0, 1, len(shots)) / s["shot_urn_size"]).clip(0, 1).to_numpy()

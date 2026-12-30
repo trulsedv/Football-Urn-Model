@@ -76,15 +76,12 @@ def parameter_values(name: str) -> dict[str, int]:
         "m_t": s["tempo_urn_red"],
         "K_s": s["who_shoots_draws"],
         "K_L": s["lead_fewer_draws"],
-        "M_c": s["chance_urn_size"],
-        "m_c": s["chance_urn_red"],
-        "x_L": s["lead_extra_red"],
+        "X": s["shot_urn_size"],
+        "w_o": s["ordinary_urn_white"],
+        "w_b": s["big_chance_urn_white"],
         "K_a": s["attacker_draws"],
         "K_d": s["defender_draws"],
-        "X_o": s["ordinary_urn_size"],
-        "x_o": s["ordinary_urn_red"],
-        "X_b": s["big_chance_urn_size"],
-        "x_b": s["big_chance_urn_red"],
+        "K_T": s["lead_fewer_defender_draws"],
     }
 
 
@@ -106,15 +103,12 @@ def set_up_table() -> str:
         "m_t": "Red balls among them",
         "K_s": "Balls each team draws to decide who shoots",
         "K_L": "Balls fewer for the team in the lead",
-        "M_c": "Balls in the chance urn",
-        "m_c": "Red balls among them",
-        "x_L": "Extra red balls when the shooting team leads",
-        "K_a": "Balls the shooting team draws to decide how good the chance is",
+        "X": "Balls in a shot urn",
+        "w_o": "White balls in the ordinary urn",
+        "w_b": "White balls in the big-chance urn",
+        "K_a": "Balls the shooting team draws to choose between the shot urns",
         "K_d": "Balls the defending team draws against it",
-        "X_o": "Balls in the shot urn for an ordinary chance",
-        "x_o": "Red balls among them to begin with",
-        "X_b": "Balls in the shot urn for a big chance",
-        "x_b": "Red balls among them to begin with",
+        "K_T": "Balls fewer for the defending team if it is behind",
     }
     values = parameter_values("example")
     rows = [[meaning, f"${symbol}$", str(values[symbol])] for symbol, meaning in meanings.items()]
@@ -319,7 +313,7 @@ def xg_table() -> str:
     Returns
     -------
     str
-        The table as Markdown, and a sentence on the steps between the model's xG values.
+        The table as Markdown.
 
     """
     shares = pd.read_csv("results/chapter4/xg_shares.csv")
@@ -328,16 +322,7 @@ def xg_table() -> str:
     rows = []
     for (low, high, real, _), model in zip(ranges.to_numpy(), model_shares, strict=True):
         rows.append([f"{low / 100:.2f} to {high / 100:.2f}", f"{real:.1%}", f"{model:.1%}"])
-    table = markdown_table("Share of shots by xG", ["xG", "Premier League", "Rough fit"], rows)
-
-    s = parameter_values("rough_fit")
-    ordinary_step = f"1/{s['X_o']}, or {1 / s['X_o']:.3f}"
-    big_chance_step = f"1/{s['X_b']}, or {1 / s['X_b']:.3f}"
-    sentence = (
-        f"In the rough fit, the xG of an ordinary chance moves in steps of {ordinary_step}, "
-        f"and that of a big chance in steps of {big_chance_step}."
-    )
-    return f"{table}\n\n{sentence}"
+    return markdown_table("Share of shots by xG", ["xG", "Premier League", "Rough fit"], rows)
 
 
 def spread_table(cells: pd.DataFrame, quantity: str) -> str:

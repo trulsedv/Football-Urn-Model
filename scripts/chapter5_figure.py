@@ -27,19 +27,14 @@ def main() -> None:
 
 
 def draw_xg_evidence() -> None:
-    """Draw how much the xG of a shot says about the shooting team, by the rule of section 5.5 and without it."""
+    """Draw how much the xG of a shot says about the shooting team."""
     evidence = pd.read_csv("results/chapter5/xg_evidence.csv")
     figure = go.Figure()
-    lines = {
-        "only_ordinary": ("If every shot were an ordinary chance", "#f47230"),
-        "with_rule": ("The rule of this section", "#257de0"),
-    }
-    for column, (name, color) in lines.items():
-        figure.add_scatter(x=evidence["xg"], y=evidence[column], mode="lines", line_color=color, name=name)
+    figure.add_scatter(x=evidence["xg"], y=evidence["times_more_probable"], mode="lines", line_color="#257de0")
     figure.add_hline(y=1, line={"color": "#8a8a8a", "dash": "dot", "width": 1.5})
     figure.update_xaxes(title_text="xG of the shot", range=[0, 1])
     title = "Times more probable with<br>a good match urn than a bad one"
-    figure.update_yaxes(title_text=title, type="log", tickvals=[0.5, 1, 2, 4, 8], range=[-0.31, 1])
+    figure.update_yaxes(title_text=title, range=[0.96, 1.12], dtick=0.02)
     save_figure(figure, "5-xg-evidence", height=480)
 
 

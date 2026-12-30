@@ -53,7 +53,7 @@ def predict_league(number: int) -> pd.DataFrame:
 
     """
     s = load_parameters("rough_fit")
-    sigma = 0.002
+    sigma = 0.001
     rng = np.random.default_rng([2, number])  # other draws than in chapter5_season
     teams = [f"Team {team:02d}" for team in range(1, 21)]
     schedule = round_robin(teams, 2)
