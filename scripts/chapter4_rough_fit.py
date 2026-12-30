@@ -11,6 +11,7 @@ chapter4_premier_league and chapter4_game_state first:
 
 import json
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from itertools import product
 from operator import itemgetter
 from pathlib import Path
@@ -146,8 +147,8 @@ def search(s: dict[str, int]) -> tuple[float, dict[str, int]]:
     improved = True
     while improved:
         improved = False
-        for list_steps in (combined_steps, single_steps):
-            allowed = [tried for tried in list_steps(s, groups, real) if is_allowed(tried)]
+        for list_steps in (partial(combined_steps, s, groups, real), partial(single_steps, s)):
+            allowed = [tried for tried in list_steps() if is_allowed(tried)]
             errors = [(fit_gaps(tried, groups, real) ** 2).sum() for tried in allowed]
             if min(errors) < 0.999 * error:
                 error, s = min(errors), allowed[int(np.argmin(errors))]
@@ -190,11 +191,7 @@ def combined_steps(
     return steps
 
 
-def single_steps(
-    s: dict[str, int],
-    _groups: list[np.ndarray],
-    _real: list[tuple[np.ndarray, np.ndarray]],
-) -> list[dict[str, int]]:
+def single_steps(s: dict[str, int]) -> list[dict[str, int]]:
     """List changes of one parameter, or of two that work against each other.
 
     Parameters

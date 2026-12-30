@@ -29,6 +29,25 @@ def main() -> None:
     in_figure = estimates["time"].eq(0) & estimates["skill"].eq("Curves") & estimates["sigma"].eq(0.002)
     save_results(estimates[in_figure], "season", chapter=5)
 
+    save_results(coverage(estimates), "coverage", chapter=5)
+
+
+def coverage(estimates: pd.DataFrame) -> pd.DataFrame:
+    """Find how often the 80% interval holds the true skill, how wide it is, and how large the errors are.
+
+    Parameters
+    ----------
+    estimates : pd.DataFrame
+        The results of `play_seasons`.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per way for skill to change, assumed drift and number of matches played. inside is for the number of red
+        balls, and inside_league for skill against the league average, where the average error of the league is taken
+        away from every estimate. That error is shared_error.
+
+    """
     estimates["inside"] = estimates["true"].between(estimates["low"], estimates["high"])
     estimates["error"] = estimates["middle"] - estimates["true"]
     shared = estimates.groupby(["time", "skill", "sigma", "matches"])["error"].transform("mean")
@@ -36,8 +55,7 @@ def main() -> None:
     estimates["shared_error"] = shared.abs()
     estimates["width"] = estimates["high"] - estimates["low"]
     values = ["inside", "inside_league", "width", "error", "shared_error"]
-    coverage = estimates.groupby(["skill", "sigma", "matches"])[values].mean().reset_index()
-    save_results(coverage, "coverage", chapter=5)
+    return estimates.groupby(["skill", "sigma", "matches"])[values].mean().reset_index()
 
 
 def play_seasons(time: int) -> pd.DataFrame:
@@ -61,7 +79,7 @@ def play_seasons(time: int) -> pd.DataFrame:
     rounds = schedule["round"].max() + 1
     cases = [
         ("Curves", constant_then_curves(teams, rounds // 2, s, rng), [0.001, 0.002, 0.003]),
-        ("As assumed", skill_as_assumed(teams, rounds, s, 0.002, rng), [0.002]),
+        ("As assumed", skill_as_assumed(teams, rounds, even_belief(s), 0.002, rng), [0.002]),
     ]
     results = []
     for skill, true_skill, sigmas in cases:
@@ -70,11 +88,29 @@ def play_seasons(time: int) -> pd.DataFrame:
         likelihoods = match_likelihoods(s, tables, shots.rename(columns={"game_id": "match"}))
         for sigma in sigmas:
             estimates = estimate_skill(matches, likelihoods, tables, even_belief(s), sigma)
-            estimates["round"] = (estimates["matches"] - 1).clip(lower=0)
-            estimates = estimates.merge(true_skill, on=["team", "round"])
-            results.append(estimates.assign(time=time, skill=skill, sigma=sigma))
-    result = pd.concat(results).rename(columns={"red_balls": "true"})
-    return result[["time", "skill", "sigma", "team", "matches", "true", "urn_red", "low", "middle", "high"]]
+            results.append(add_truth(estimates, true_skill).assign(time=time, skill=skill, sigma=sigma))
+    return pd.concat(results)[["time", "skill", "sigma", "team", "matches", "true", "urn_red", "low", "middle", "high"]]
+
+
+def add_truth(estimates: pd.DataFrame, true_skill: pd.DataFrame) -> pd.DataFrame:
+    """Put the true skill next to each estimate.
+
+    Parameters
+    ----------
+    estimates : pd.DataFrame
+        The result of `estimate_skill`.
+    true_skill : pd.DataFrame
+        One row per team and round: team, round, red_balls.
+
+    Returns
+    -------
+    pd.DataFrame
+        The estimates with the column true, the red balls in the match the estimate follows. Before the first match, it
+        is the red balls in the first.
+
+    """
+    estimates = estimates.assign(round=(estimates["matches"] - 1).clip(lower=0))
+    return estimates.merge(true_skill, on=["team", "round"]).rename(columns={"red_balls": "true"})
 
 
 def constant_then_curves(
@@ -112,7 +148,7 @@ def constant_then_curves(
 def skill_as_assumed(
     teams: list[str],
     rounds: int,
-    s: dict[str, int],
+    belief: np.ndarray,
     sigma: float,
     rng: np.random.Generator,
 ) -> pd.DataFrame:
@@ -124,8 +160,8 @@ def skill_as_assumed(
         The teams.
     rounds : int
         Rounds in the two seasons.
-    s : dict
-        The model parameters.
+    belief : np.ndarray
+        The starting belief about every team, the probability of each m_s.
     sigma : float
         The standard deviation of the change between matches, as a share of the skill pool.
     rng : np.random.Generator
@@ -137,11 +173,11 @@ def skill_as_assumed(
         One row per team and round: team, round, red_balls.
 
     """
-    levels = s["skill_pool_size"] + 1
+    levels = len(belief)
     is_level = np.eye(levels)
     rows = []
     for team in teams:
-        red_balls = rng.choice(levels, p=even_belief(s))
+        red_balls = rng.choice(levels, p=belief)
         for round_number in range(rounds):
             rows.append([team, round_number, red_balls])
             red_balls = rng.choice(levels, p=drift(is_level[red_balls], sigma))
