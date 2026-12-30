@@ -1,10 +1,10 @@
-"""What one season can tell apart: the comparisons of section 7.9 in ten simulated leagues, where the truth is known.
+"""Appendix B.3: what one season can tell apart. The comparisons of section 7.9 in ten simulated leagues.
 
 Each league has ten training seasons, a validation season and a test season, like the real data. The urn model with the
 true parameters is compared with Elo, with fixed rates, and with urn models where one parameter is wrong. Writes
 results/chapter7/validation.csv:
 
-    uv run python -m scripts.chapter7_validation
+    uv run python -m scripts.check_one_season
 """
 
 from concurrent.futures import ProcessPoolExecutor
@@ -13,16 +13,18 @@ import pandas as pd
 
 from football_urn_model.comparison import compare, elo, fit_elo, fixed_rates, log_scores
 from football_urn_model.fitting import observe, predict_results
-from scripts.book import save_results
-from scripts.league import play_seasons, true_parameters
+from scripts.shared.book import markdown_table, save_results, write_between_markers
+from scripts.shared.league import play_seasons, true_parameters
 
 
 def main() -> None:
-    """Compare the models in ten leagues, and save the comparisons."""
+    """Compare the models in ten leagues, and write the comparisons into the book."""
     with ProcessPoolExecutor(max_workers=10) as pool:
         comparisons = pd.concat(pool.map(compare_in_league, range(10)))
     save_results(comparisons, "validation", chapter=7)
-    print(comparisons.groupby("other", sort=False)[["mean", "spread", "accuracy"]].mean())
+
+    table = validation_table(pd.read_csv("results/chapter7/validation.csv"))
+    write_between_markers([table], "docs/book/B-data-and-checks.md", "table B.3 validation")
 
 
 def compare_in_league(league: int) -> pd.DataFrame:
@@ -64,6 +66,35 @@ def compare_in_league(league: int) -> pd.DataFrame:
             comparison = compare(true_scores[in_season], scores[in_season])
             rows.append({"league": league, "season": name, "other": other, **comparison})
     return pd.DataFrame(rows)
+
+
+def validation_table(validation: pd.DataFrame) -> str:
+    """Lay out how the true urn model compares with other models in one season.
+
+    Parameters
+    ----------
+    validation : pd.DataFrame
+        The results of every league, from `compare_in_league`.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    rows = []
+    names = {"drift": r"$\sigma$", "who_shoots_draws": "$K_s$", "home_balls": "$x_H$"}
+    for other in validation["other"].unique():
+        seasons = validation[validation["other"].eq(other)]
+        size, _, parameter = other.partition(" ")
+        label = f"{size} {names[parameter]}" if parameter in names else other
+        better = seasons["mean"].gt(seasons["accuracy"]).sum()
+        worse = seasons["mean"].lt(-seasons["accuracy"]).sum()
+        means = [f"{value:.4f}" for value in seasons[["mean", "accuracy"]].mean()]
+        rows.append([label, *means, str(better), str(len(seasons) - better - worse), str(worse)])
+    header = ["Compared with", "Mean of Δ", "Accuracy d", "Above d", "Between", "Below -d"]
+    title = "The true urn model against others, on average over twenty simulated seasons"
+    return markdown_table(title, header, rows)
 
 
 if __name__ == "__main__":

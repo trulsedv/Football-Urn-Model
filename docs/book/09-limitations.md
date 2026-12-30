@@ -1,7 +1,5 @@
 # 9. Known limitations
 
-> **Done.** See the status table in [README.md](README.md).
-
 This chapter gathers what the model leaves out or gets wrong. It is meant for readers who want to judge how far the model can be trusted, or to build on it.
 
 ## 9.1 The assumptions

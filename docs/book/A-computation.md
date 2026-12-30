@@ -1,7 +1,5 @@
 # Appendix A. Computation
 
-> **Done.** See the status table in [README.md](README.md).
-
 This appendix shows how the inference of chapter 5 and the predictions of chapter 6 are computed. It adds nothing to the model. It only shows how to get the same numbers without doing the same work many times.
 
 ## A.1 The lookup tables

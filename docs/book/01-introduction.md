@@ -1,7 +1,5 @@
 # 1. Introduction
 
-> **Done.** See the status table in [README.md](README.md).
-
 This book describes a model of football where a match is played by drawing red and white balls from urns. A good team has many red balls and a weak team has few. The draws decide how many shots there are, who takes them, how good they are and whether they go in.
 
 The model is made to answer two questions. How good is each team, and how sure can we be of it? And how probable are a home win, a draw and an away win in the next match? A league table answers neither. It counts points, and points hold so much luck that a whole season is not enough to even it out (appendix B.4). The model looks at the shots instead, and at how good each of them was.

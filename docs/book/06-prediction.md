@@ -1,7 +1,5 @@
 # 6. Prediction
 
-> **Done.** See the status table in [README.md](README.md).
-
 This chapter predicts the next match. Chapter 5 went from matches to what we believe about the teams' skill, and now we go the other way: from the beliefs to how many shots each team will take, how good they will be, and how the match will end.
 
 Chapter 4 already gives the answer when the match urns are known. Before a match they are not, so every prediction is an average over the match urns the teams may draw. Sections 6.1 to 6.4 give the formulas, and sections 6.5 and 6.6 test them on simulated matches.

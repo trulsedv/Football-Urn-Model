@@ -1,7 +1,5 @@
 # Appendix C. Symbols
 
-> **Done.** See the status table in [README.md](README.md).
-
 This appendix lists every symbol used in chapters 4 to 8 and appendices A and B, with the section where it is defined. Summation indices such as $i$ are left out, and so are symbols used only inside a single formula whose text defines them there.
 
 The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls and the red balls a team draws, $X$ the balls in a shot urn, and $w$ with a subscript the white balls in an urn that chances are drawn from. The subscripts $H$ and $A$ mark the home and away team, and $a$ and $d$ the attacking and defending team.

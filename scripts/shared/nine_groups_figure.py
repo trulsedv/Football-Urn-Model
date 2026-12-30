@@ -1,10 +1,4 @@
-"""Draw the figures of section 4.9 (formulas against simulation) and appendix B.2 (shots and the game state).
-
-Reads what the chapter4 scripts wrote to results/chapter4, and writes the figures to docs/book/figures. Saving a PNG
-needs Chrome or Chromium on the computer:
-
-    uv run python -m scripts.chapter4_figure
-"""
+"""Figures with a dot for each of the nine groups of matches."""
 
 from pathlib import Path
 
@@ -12,15 +6,25 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from scripts.book import save_figure
-from scripts.chapter4_table import quantity_titles, read_columns
 
+def quantity_titles() -> dict[str, str]:
+    """Name every quantity.
 
-def main() -> None:
-    """Draw the two figures."""
-    simulation = {"simulation": "Simulated matches, with two standard errors to each side", "formulas": "Formula"}
-    draw_figure(read_columns(), simulation, "4-formulas-and-simulation")
-    draw_game_states()
+    Returns
+    -------
+    dict
+        Quantity to its title.
+
+    """
+    return {
+        "N": "Shots in a match, N",
+        "S": "Home share of shots, S",
+        "xG_H": "xG of a home shot",
+        "xG_A": "xG of an away shot",
+        "G_H": "Home goals",
+        "G_A": "Away goals",
+        "Result": "Probability of the result",
+    }
 
 
 def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> None:
@@ -67,30 +71,6 @@ def draw_figure(columns: pd.DataFrame, sources: dict[str, str], name: str) -> No
     path.parent.mkdir(exist_ok=True)
     figure.write_image(path, width=1500, height=height)
     print(f"Wrote {path}")
-
-
-def draw_game_states() -> None:
-    """Draw the mean of each quantity in the 27 cells, with one panel for each quantity."""
-    cells = pd.read_csv("results/chapter4/game_state_cells.csv")
-    means = cells[cells["statistic"].eq("Mean")]
-    quantities = means["quantity"].unique()
-    figure = make_subplots(rows=2, cols=2, subplot_titles=quantities, vertical_spacing=0.16, horizontal_spacing=0.07)
-    game_states = {"Home team leads": "#257de0", "Level": "#8a8a8a", "Away team leads": "#f47230"}
-    for number, quantity in enumerate(quantities):
-        for shift, (game_state, color) in zip((-0.2, 0, 0.2), game_states.items(), strict=True):
-            of_state = means[means["quantity"].eq(quantity) & means["game_state"].eq(game_state)]
-            dots = go.Scatter(
-                x=[position + shift for position in (0, 1, 2, 4, 5, 6, 8, 9, 10)],
-                y=of_state["value"],
-                error_y={"array": 2 * of_state["standard_error"], "thickness": 1.5, "width": 0},
-                mode="markers",
-                marker={"color": color, "size": 9},
-                name=game_state,
-                showlegend=number == 0,
-            )
-            figure.add_trace(dots, row=number // 2 + 1, col=number % 2 + 1)
-    style(figure, height=800)
-    save_figure(figure, "B2-game-state", height=800)
 
 
 def add_panel(figure: go.Figure, panel: pd.DataFrame, sources: dict[str, str], place: tuple[int, int]) -> None:
@@ -164,7 +144,3 @@ def style(figure: go.Figure, height: int) -> None:
         legend={"orientation": "h", "x": 0, "y": 1 + 90 / height, "font_size": 15},
         margin={"l": 80, "r": 20, "t": 100, "b": 80},
     )
-
-
-if __name__ == "__main__":
-    main()

@@ -2,19 +2,20 @@
 
 Every team's skill is constant through the first season. Through the next nine, the first team's skill rises and falls
 twice, and the other teams' skill follows smooth curves. Uses the fitted parameters. Writes the first team's
-estimates and points to results/chapter5/signals.csv, and its place in every season's league to
+estimates and points to results/chapter5/signals.csv, its place in every season's league to
 results/chapter5/places.csv, and the points that two levels of skill give, points_of_skill.csv:
 
-    uv run python -m scripts.chapter5_signals
+    uv run python -m scripts.show_signals
 """
 
 import numpy as np
 import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 from football_urn_model.simulate import load_parameters
-from scripts.book import save_results
-from scripts.chapter5_points import points_from_shots, points_of_skill, points_per_team
-from scripts.league import (
+from scripts.shared.book import add_band, markdown_table, save_figure, save_results, write_between_markers
+from scripts.shared.league import (
     constant_then_curves,
     even_belief,
     follow_league,
@@ -22,10 +23,11 @@ from scripts.league import (
     play_schedule,
     round_robin,
 )
+from scripts.shared.points import points_from_shots, points_of_skill, points_per_team
 
 
 def main() -> None:
-    """Play the seasons, estimate every team's skill, and save the first team's results."""
+    """Play the seasons, estimate every team's skill, and show the first team's results in the book."""
     s = load_parameters("fitted")
     rng = np.random.default_rng(1)
     teams = [f"Team {number:02d}" for number in range(1, 21)]
@@ -43,8 +45,10 @@ def main() -> None:
     of_first = signals[signals["team"].eq(teams[0])]
     shot_points = first_team_points_from_shots(matches, shots, estimates, s)
     save_results(of_first.merge(shot_points, on="matches", how="left"), "signals", chapter=5)
-
     save_results(points_of_two_levels(s), "points_of_skill", chapter=5)
+
+    write_between_markers([places_table()], "docs/book/B-data-and-checks.md", "table B.4")
+    draw_signals()
 
 
 def points_of_two_levels(s: dict[str, int]) -> pd.DataFrame:
@@ -150,6 +154,60 @@ def league_places(signals: pd.DataFrame) -> pd.DataFrame:
     places = totals.groupby("season")[["points", "true"]].rank(ascending=False, method="min").astype(int)
     totals[["place_by_points", "place_by_skill"]] = places
     return totals.xs("Team 01", level="team").drop(columns="true").reset_index()
+
+
+def places_table() -> str:
+    """Lay out the team's place in the league in each season of appendix B.4.
+
+    Returns
+    -------
+    str
+        The table as Markdown.
+
+    """
+    places = pd.read_csv("results/chapter5/places.csv").round(0).astype(int)
+    header = ["Season", "Points", "Points its skill would give", "Place by points", "Place by true skill"]
+    rows = places.astype(str).to_numpy().tolist()
+    return markdown_table("The team's ten seasons", header, rows)
+
+
+def draw_signals() -> None:
+    """Draw one team's true skill and estimate through ten seasons, with its points and expected points."""
+    signals = pd.read_csv("results/chapter5/signals.csv")
+    matches = signals["matches"]
+    figure = make_subplots(specs=[[{"secondary_y": True}]])
+    add_band(figure, signals, "#b9d4f5", (1, 1), name="Estimate, 80% interval")
+
+    points = [
+        ("points", "#404040", "Points"),
+        ("shot_points", "#c2347a", "Expected points from shots and estimate"),
+        ("urn_points", "#1baf7a", "Expected points from match urn"),
+    ]
+    for column, color, name in points:
+        each = go.Scatter(x=matches, y=signals[column], mode="markers", showlegend=False)
+        each.marker = {"color": color, "size": 6, "opacity": 0.2}
+        average = go.Scatter(x=matches, y=signals[column].rolling(5).mean(), mode="lines", name=name)
+        average.line = {"color": color, "width": 1.5}
+        figure.add_traces([each, average], secondary_ys=[True, True])
+    for column, color, width, name in (("middle", "#257de0", 4, "Estimate"), ("true", "#f47230", 5, "True skill")):
+        line = go.Scatter(x=matches, y=signals[column], mode="lines", line={"color": color, "width": width}, name=name)
+        figure.add_trace(line)
+
+    for season in range(1, 10):
+        figure.add_vline(x=38 * season, line={"color": "#8a8a8a", "dash": "dot", "width": 1})
+    middle_of_season = [38 * season + 19 for season in range(10)]
+    figure.update_xaxes(tickvals=middle_of_season, ticktext=list(range(1, 11)), range=[-2, 382])
+    figure.update_xaxes(title_text="Season (dots: each match; thin lines: average of five matches)")
+
+    # Equal heights mean equal skill: the points are those the red balls give against an average team.
+    scale = pd.read_csv("results/chapter5/points_of_skill.csv")
+    line = np.polynomial.Polynomial.fit(scale["points"], scale["red_balls"], deg=1)
+    red_balls = [line(-0.12), line(3.12)]
+    figure.update_yaxes(title_text="Red balls in the skill pool", range=red_balls, secondary_y=False)
+    figure.update_yaxes(title_text="Points per match", range=[-0.12, 3.12], dtick=1, secondary_y=True)
+    figure.update_yaxes(showgrid=False, secondary_y=True)
+    figure.update_layout(legend_traceorder="reversed")
+    save_figure(figure, "B4-signals", height=850)
 
 
 if __name__ == "__main__":

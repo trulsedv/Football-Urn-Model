@@ -1,7 +1,5 @@
 # Appendix B. Data and checks
 
-> **Done.** See the status table in [README.md](README.md).
-
 This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and simulated matches are compared through (B.1). Then come the real shots by game state, which are the reason for the rules about the team in the lead (B.2). B.3 and B.4 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.5 lists the choices that were made by hand, and B.6 describes places where the fitted model does not fit reality and the cause is not known.
 
 ## B.1 The formulas over the match urns

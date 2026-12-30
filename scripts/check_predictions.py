@@ -1,8 +1,8 @@
-"""The predictions of chapter 6 next to 200,000 simulated matches of each of three matchups, from given skills.
+"""Section 6.5: the predictions of chapter 6 against simulated matches between teams whose skill is known.
 
 Uses the fitted parameters. Writes results/chapter6/matchups.csv:
 
-    uv run python -m scripts.chapter6_matchups
+    uv run python -m scripts.check_predictions
 """
 
 from concurrent.futures import ProcessPoolExecutor
@@ -21,11 +21,11 @@ from football_urn_model.prediction import (
     result_table,
 )
 from football_urn_model.simulate import load_parameters, simulate_match
-from scripts.book import save_results
+from scripts.shared.book import markdown_table, save_results, write_between_markers
 
 
 def main() -> None:
-    """Predict and play the three matchups, and save both."""
+    """Predict and play the three matchups, and put them next to each other in the book."""
     s = load_parameters("fitted")
     weak, middle, strong = 604, 613, 622
     matchups = {
@@ -42,11 +42,10 @@ def main() -> None:
         values = pd.DataFrame({"formula": predict(skills, s), "simulation": of_matchup.mean()})
         values["standard_error"] = of_matchup.std() / np.sqrt(batches)
         rows.append(values.rename_axis("quantity").reset_index().assign(matchup=name))
-    results = pd.concat(rows)
-    save_results(results, "matchups", chapter=6)
-    gaps = (results["simulation"] - results["formula"]).abs() / results["standard_error"]
-    print(results.to_string(index=False))
-    print(f"{gaps.lt(2).sum()} of {len(gaps)} within two standard errors, the largest gap is {gaps.max():.1f}")
+    save_results(pd.concat(rows), "matchups", chapter=6)
+
+    table = matchup_table(pd.read_csv("results/chapter6/matchups.csv"))
+    write_between_markers([table], "docs/book/06-prediction.md", "table 6.5")
 
 
 def predict(skills: tuple[int, int], s: dict[str, int]) -> dict[str, float]:
@@ -130,6 +129,36 @@ def play_batch(batch: tuple[tuple[int, int], int]) -> dict[str, float]:
     result = [(lead > 0).mean(), (lead == 0).mean(), (lead < 0).mean()]
     values = [*counts.mean()[::-1], *counts.std(ddof=0)[::-1], *of_states, *result]  # the home team first
     return dict(zip(quantities(), values, strict=True))
+
+
+def matchup_table(matchups: pd.DataFrame) -> str:
+    """Lay out the formulas next to the simulated matches.
+
+    Parameters
+    ----------
+    matchups : pd.DataFrame
+        The formulas and the simulated matches.
+
+    Returns
+    -------
+    str
+        The table as Markdown, and a sentence on how well the two agree.
+
+    """
+    names = matchups["matchup"].unique()
+    rows = []
+    for quantity in matchups["quantity"].unique():
+        places = 2 if quantity.startswith("Shots") else 4
+        of_quantity = matchups[matchups["quantity"].eq(quantity)].set_index("matchup")
+        pairs = of_quantity.loc[names, ["formula", "simulation"]].to_numpy()
+        rows.append([quantity, *(f"{value:.{places}f}" for value in pairs.ravel())])
+    header = ["Quantity", *(f"{name}, {source}" for name in names for source in ("formula", "simulated"))]
+    gaps = (matchups["simulation"] - matchups["formula"]).abs() / matchups["standard_error"]
+    sentence = (
+        f"The formula lies within two standard errors of the simulation for {gaps.lt(2).sum()} of the {len(gaps)} "
+        f"values, and the largest gap is {gaps.max():.1f} standard errors."
+    )
+    return f"{markdown_table('Predictions from known skill, and simulated matches', header, rows)}\n\n{sentence}"
 
 
 if __name__ == "__main__":
