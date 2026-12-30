@@ -198,7 +198,7 @@ The urn model is clearly better than the fixed rates. It is also ahead of Elo, b
 
 The training seasons do not show the same lead. There the two models are equally good, with a mean difference of 0.001 and an accuracy of 0.004. This is no independent test, and Elo has the advantage that it was fitted to these very results, while the urn model only saw the shots.
 
-In the simulated matches of appendix B.3, where the urn model was exactly right, it was 0.019 better than Elo. The lead on real matches is smaller. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
+In the simulated matches of appendix B.3, where the urn model was exactly right, it was 0.016 better than Elo. The lead on real matches is smaller. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
 
 ## 8.5 Recommendation for the final test
 

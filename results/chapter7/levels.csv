@@ -1,0 +1,6 @@
+change,skill_pool_size,rounds,tempo_urn_size,tempo_urn_red,shot_urn_size,match_urn_size,home_balls,who_shoots_draws,lead_fewer_draws,attacker_draws,defender_draws,lead_fewer_defender_draws,ordinary_urn_white,big_chance_urn_white,drift,first_mean,first_sd,promoted_mean,promoted_sd,error
+-200,1500,900,9000,255,100,1385,3,921,17,22,33,4,46,4,43,416,5,402,4,322495.0719
+-100,1500,900,9000,255,100,1418,4,991,14,23,32,3,47,4,43,516,4,508,3,322632.978
+0,1500,900,9000,255,100,1444,4,1062,12,23,31,3,47,4,36,616,4,605,3,322324.6663
+100,1500,900,9000,255,100,1450,4,1127,6,23,30,3,47,4,31,716,3,707,2,322551.7047
+200,1500,900,9000,255,100,1419,6,988,9,24,30,2,47,4,44,816,4,807,3,322522.6201

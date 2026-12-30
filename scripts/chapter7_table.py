@@ -16,13 +16,13 @@ from scripts.book import markdown_table, save_figure, write_between_markers
 def main() -> None:
     """Write the tables and draw the figures."""
     searches = pd.read_csv("results/chapter7/searches.csv")
-    precision = pd.read_csv("results/chapter7/precision.csv")
+    other_sets = pd.read_csv("results/chapter7/other_sets.csv")
     validation = pd.read_csv("results/chapter7/validation.csv")
     appendix = "docs/book/B-data-and-checks.md"
-    write_between_markers([recovery_table(searches, precision)], appendix, "table B.3 parameters")
+    write_between_markers([recovery_table(searches, other_sets)], appendix, "table B.3 parameters")
     write_between_markers([validation_table(validation)], appendix, "table B.3 validation")
     draw_searches(searches)
-    draw_slices(pd.read_csv("results/chapter7/slices.csv"), precision.set_index("parameter")["true"])
+    draw_slices(pd.read_csv("results/chapter7/slices.csv"), searches[searches["search"].eq(0)].iloc[0])
 
 
 def symbols() -> dict[str, str]:
@@ -91,15 +91,15 @@ def last_moves(searches: pd.DataFrame) -> pd.DataFrame:
     return ends[ends["search"].gt(0)].sort_values("error")
 
 
-def recovery_table(searches: pd.DataFrame, precision: pd.DataFrame) -> str:
+def recovery_table(searches: pd.DataFrame, other_sets: pd.DataFrame) -> str:
     """Lay out the true parameters next to the fitted ones.
 
     Parameters
     ----------
     searches : pd.DataFrame
         The results of chapter7_search.
-    precision : pd.DataFrame
-        The uncertainties of chapter7_precision.
+    other_sets : pd.DataFrame
+        The best fit to each of the other sets of seasons, from chapter7_precision.
 
     Returns
     -------
@@ -108,16 +108,23 @@ def recovery_table(searches: pd.DataFrame, precision: pd.DataFrame) -> str:
 
     """
     ends = last_moves(searches)
-    best = ends[ends["error"] < ends["error"].min() + 5]
-    of_parameter = precision.set_index("parameter")
+    best = ends.iloc[0]
+    near = ends[ends["error"] < 1.01 * best["error"]]
+    true = searches[searches["search"].eq(0)].iloc[0]
     rows = []
     for name, symbol in symbols().items():
-        true, uncertainty = of_parameter.loc[name, ["true", "uncertainty"]]
         ranges = [
-            f"{as_text(name, values.min())} to {as_text(name, values.max())}" for values in (best[name], ends[name])
+            f"{as_text(name, values.min())} to {as_text(name, values.max())}"
+            for values in (near[name], other_sets[name])
         ]
-        rows.append([f"${symbol}$", as_text(name, true), as_text(name, uncertainty), *ranges])
-    header = ["Parameter", "True", "Standard error", f"The {len(best)} best searches", f"All {len(ends)} searches"]
+        rows.append([f"${symbol}$", as_text(name, true[name]), as_text(name, best[name]), *ranges])
+    header = [
+        "Parameter",
+        "True",
+        "Best search",
+        f"{len(near)} of the {len(ends)} searches",
+        f"{len(other_sets)} other sets of seasons",
+    ]
     return markdown_table("True and fitted parameters in ten simulated seasons", header, rows)
 
 

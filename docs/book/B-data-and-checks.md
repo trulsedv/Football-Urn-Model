@@ -192,71 +192,74 @@ The rules of section 4.1 take the game state into account in the two places wher
 
 ## B.3 What the fit can recover
 
-This section tests the fitting method of chapter 7 on matches where the right answer is known. A computer played ten seasons by the rules of chapter 4, as many as the training seasons have. The three weakest teams were replaced after each season. The true parameters are the rough fit of B.3, with $\sigma = 0.001$ and starting beliefs that give the teams about the same range of skill as in the Premier League. As section 7.3 assumes, the xG of each shot was moved a random distance from the urn's value, within the triangle. The weight is $\lambda = 0.3$. Chapter 8 ends up with 3, so this test says how well the search works, and not exactly how certain the parameters of chapter 8 are.
+This section tests the fitting method of chapter 7 on matches where the right answer is known. A computer played ten seasons by the rules of chapter 4, as many as the training seasons have. The three weakest teams were replaced after each season. The true parameters are the fitted ones of chapter 8, and the weight is $\lambda = 3$, so the test says what can be expected of the fit to the Premier League. Only the starting beliefs are different. Their standard deviations are 6 red balls in the first season and 4 for promoted teams, instead of 2, because one question is whether the fit can find them (B.6). As section 7.3 assumes, the xG of each shot was moved a random distance from the urn's value, within the triangle.
 
 ### The parameters
 
-The search was run from twenty random starting points, where each parameter was between 60% and 165% of its true value. The figure shows how the error fell. Most of the way is covered in the first few moves.
+The search was run from twenty random starting points, where each parameter was between 60% and 165% of its true value. One of them never finished, as explained below. The figure shows how the error fell in the other nineteen.
 
-![The error of twenty searches after each move](figures/B3-searches.png)
+![The error of nineteen searches after each move](figures/B3-searches.png)
 
-The table compares the results with the truth. The standard error shows how much the fitted value would vary from one set of ten seasons to another. It is found from the equations of section 7.8, by asking how far each match on its own pulls the parameters.
+The table compares the results with the truth. The last column is another test: the model was fitted to 18 other sets of ten seasons, played with the same true parameters. These searches started from the truth, since the question here is how much luck in the matches moves the best fit.
 
 <!-- table B.3 parameters start -->
 **True and fitted parameters in ten simulated seasons**
 
-| Parameter | True | Standard error | The 4 best searches | All 20 searches |
+| Parameter | True | Best search | 18 of the 19 searches | 18 other sets of seasons |
 | --- | ---: | ---: | --- | --- |
-| $m_t$ | 254 | 0.822 | 254 to 254 | 254 to 254 |
-| $M_u$ | 1227 | 105 | 1221 to 1244 | 1083 to 1278 |
-| $x_H$ | 8 | 1.27 | 8 to 8 | 7 to 9 |
-| $K_s$ | 432 | 145 | 407 to 441 | 300 to 479 |
-| $K_L$ | 9 | 1.9 | 7 to 8 | 5 to 10 |
-| $K_a$ | 17 | 8.31 | 17 to 17 | 11 to 27 |
-| $K_d$ | 24 | 10.1 | 24 to 24 | 17 to 36 |
-| $K_T$ | 2 | 0.41 | 2 to 2 | 2 to 2 |
-| $w_o$ | 48 | 0.176 | 48 to 48 | 47 to 49 |
-| $w_b$ | 4 | 0.0225 | 4 to 4 | 4 to 4 |
-| $\sigma$ | 0.00100 | 0.00024 | 0.00100 to 0.00104 | 0.00093 to 0.00133 |
-| $\tau_1$ | 10 | 4.66 | 8 to 11 | 5 to 11 |
-| $\mu_2$ | 605 | 4.3 | 605 to 607 | 595 to 611 |
-| $\tau_2$ | 6 | 2.15 | 5 to 6 | 1 to 12 |
+| $m_t$ | 254 | 255 | 255 to 255 | 252 to 257 |
+| $M_u$ | 1449 | 1444 | 1304 to 1450 | 1419 to 1450 |
+| $x_H$ | 4 | 4 | 3 to 6 | 3 to 6 |
+| $K_s$ | 1057 | 1063 | 713 to 1266 | 986 to 1135 |
+| $K_L$ | 12 | 12 | 9 to 16 | 10 to 17 |
+| $K_a$ | 23 | 23 | 14 to 35 | 23 to 23 |
+| $K_d$ | 31 | 31 | 20 to 45 | 31 to 31 |
+| $K_T$ | 3 | 3 | 2 to 4 | 3 to 3 |
+| $w_o$ | 47 | 47 | 46 to 48 | 47 to 47 |
+| $w_b$ | 4 | 4 | 4 to 4 | 4 to 4 |
+| $\sigma$ | 0.00036 | 0.00036 | 0.00029 to 0.00067 | 0.00031 to 0.00040 |
+| $\tau_1$ | 6 | 4 | 3 to 7 | 3 to 26 |
+| $\mu_2$ | 603 | 605 | 590 to 610 | 595 to 607 |
+| $\tau_2$ | 4 | 3 | 2 to 4 | 2 to 7 |
 <!-- table B.3 parameters end -->
 
-The searches find the truth. The best four ended within 2 of each other, and all their parameters are close to the true ones. The lowest error is 47,515, slightly less than the 47,516 of the true parameters, as it should be: the best fit to a set of matches always fits them a little better than the truth does.
+The best search ends close to the truth in every parameter. Its error is 322,325, slightly less than the 322,338 of the true parameters, as it should be: the best fit to a set of matches always fits them a little better than the truth does. In the 18 other sets, the best fit was between 12 and 136 below the truth.
 
-The other sixteen ended between 4 and 53 above the lowest error, most of them with other draws $K_a$ and $K_d$. All twenty have the right number of white balls in the big-chance urn, and the right $K_T$. In the ordinary urn they are at most one ball off. A single search can end some way from the truth, but no valley is far from it.
+A single search is not to be trusted. Eighteen of the twenty came near the truth, but only the best one beat the true parameters. The others stopped between 64 and 564 above it, in places that are only the lowest nearby (section 7.8). That is often more than what luck in the matches amounts to, so the search must be run from many places and the best end point used.
 
-The numbers $M_u$, $K_s$ and $K_L$ are among the least certain, and they are off together, because they do nearly the same thing. A smaller match urn gives more form on the day, which makes the stronger team's advantage less certain. So does deciding who shoots with fewer balls. The draws $K_a$ and $K_d$ can also be changed together with little effect. The fit therefore says more about such groups than about each parameter in them.
+The last two searches failed. In their first moves, both jumped to starting beliefs with a standard deviation of more than 80 red balls. One of them found no way down from there and stopped with more than twice the error of the others. The other one became so slow and needed so much memory that the computer stopped it, since the inference must consider far more match urns when the beliefs are that wide. The fit in chapter 8 did not start this way. It searched from random places with $\lambda = 0.3$, and used $\lambda = 3$ only from the best places where those searches ended. All its searches finished, and close to each other.
+
+The numbers $M_u$, $K_s$ and $\sigma$ are off together, because they do nearly the same thing. A smaller match urn gives more form on the day, which makes the stronger team's advantage less certain. So does deciding who shoots with fewer balls. The draws $K_a$ and $K_d$ can also be changed together with little effect. The fit therefore says more about such groups than about each parameter in them.
+
+The starting beliefs are found less well than the rest. In the 18 other sets, the standard deviation in the first season ended anywhere from 3 to 26 red balls, where the truth was 6. For promoted teams it ended from 2 to 7, where the truth was 4. Twenty teams that start once say little about how different teams are when they start.
 
 The next figure shows how the error rises when one parameter is moved away from the truth and the others stay. Every curve has its lowest point close to the true value, so there is something in the data that holds each parameter in place.
 
 ![The rise of the error when one parameter is moved](figures/B3-slices.png)
 
-The level of the league, $\mu_1$, is the exception. If it is fitted with the others, its standard error is 404 red balls, and that of $\mu_2$ grows from 4 to 406. This is why $\mu_1$ is fixed in section 7.7.
+The level of the league, $\mu_1$, is not in the figure, because it cannot be found. All teams were moved 100 or 200 red balls up or down, and the other parameters were fitted again. The error then ended between 170 and 310 above the lowest one, and it was no higher for 200 than for 100. Searches on the same seasons that start from different places differ by more than that. This is why $\mu_1$ is fixed in section 7.7.
 
 ### What one season can tell apart
 
-The validation and the test each have one season of 380 matches. To see what that is enough for, ten leagues were played for twelve seasons each. Elo and the fixed rates were fitted on the first ten, and the urn model used the true parameters. The last two seasons of each league give twenty comparisons of the kind in section 7.9. The table also compares the true urn model with versions where one parameter is half or twice what it should be. The last three columns count the seasons where the mean of $\Delta$ was above $d$, between $-d$ and $d$, and below $-d$.
+The validation and the test each have one season of 380 matches. To see what that is enough for, ten leagues were played for twelve seasons each. Elo and the fixed rates were fitted on the first ten, and the urn model used the true parameters. The last two seasons of each league give twenty comparisons of the kind in section 7.9. The table also compares the true urn model with versions where one parameter is half or twice what it should be. Twice $K_s$ is left out, since that would be more balls than a match urn holds. The last three columns count the seasons where the mean of $\Delta$ was above $d$, between $-d$ and $d$, and below $-d$.
 
 <!-- table B.3 validation start -->
 **The true urn model against others, on average over twenty simulated seasons**
 
 | Compared with | Mean of Δ | Accuracy d | Above d | Between | Below -d |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Elo | 0.0190 | 0.0098 | 16 | 4 | 0 |
-| Fixed rates | 0.2236 | 0.0275 | 20 | 0 | 0 |
-| Half $\sigma$ | 0.0026 | 0.0036 | 10 | 9 | 1 |
-| Twice $\sigma$ | 0.0031 | 0.0039 | 7 | 13 | 0 |
-| Half $K_s$ | 0.0059 | 0.0055 | 11 | 9 | 0 |
-| Twice $K_s$ | 0.0146 | 0.0078 | 16 | 4 | 0 |
-| Half $x_H$ | 0.0022 | 0.0036 | 7 | 12 | 1 |
-| Twice $x_H$ | 0.0097 | 0.0070 | 13 | 7 | 0 |
+| Elo | 0.0163 | 0.0089 | 17 | 3 | 0 |
+| Fixed rates | 0.2446 | 0.0289 | 20 | 0 | 0 |
+| Half $\sigma$ | 0.0126 | 0.0084 | 14 | 5 | 1 |
+| Twice $\sigma$ | 0.0031 | 0.0036 | 9 | 11 | 0 |
+| Half $K_s$ | 0.0051 | 0.0060 | 8 | 12 | 0 |
+| Half $x_H$ | 0.0027 | 0.0034 | 8 | 11 | 1 |
+| Twice $x_H$ | 0.0077 | 0.0067 | 12 | 8 | 0 |
 <!-- table B.3 validation end -->
 
-One season is usually enough to tell the urn model from Elo. With the true parameters, the mean of $\Delta$ is 0.019, and $d$ is 0.010. The urn model came out as better in 16 of the 20 seasons, and in the other four the season could not tell. Against the fixed rates there was never any doubt. These numbers are the best that can be hoped for, since real matches do not follow the rules of the urns exactly, and the real parameters are not known.
+One season is usually enough to tell the urn model from Elo. With the true parameters, the mean of $\Delta$ is 0.016, and $d$ is 0.009. The urn model came out as better in 17 of the 20 seasons, and in the other three the season could not tell. Against the fixed rates there was never any doubt. These numbers are the best that can be hoped for, since real matches do not follow the rules of the urns exactly, and the real parameters are not known.
 
-One season says little about a single parameter. In most of these tests, a parameter was half or twice what it should be, and the season could not see it in about half of the cases. The parameters must therefore be chosen on the training seasons, where shots and xG say far more than the results do. The validation season can only reveal large mistakes, and the choice of $\lambda$ will matter little unless it leads to very different parameters.
+One season says little about a single parameter. In these tests, a parameter was half or twice what it should be, and the season could not see it in about half of the cases. The parameters must therefore be chosen on the training seasons, where shots and xG say far more than the results do. The validation season can only reveal large mistakes, and the choice of $\lambda$ will matter little unless it leads to very different parameters.
 
 ## B.4 How noisy the signals of skill are
 
@@ -364,7 +367,7 @@ The starting beliefs also depend on the weight of the xG:
 
 How much the teams differed at the start is a fact about football, so it should not depend much on how the errors are weighted. There are three possible causes:
 
-- The data may say little about these widths. In the simulated seasons of B.3, with $\lambda = 0.3$, the standard errors were 4.7 for $\tau_1$ and 2.2 for $\tau_2$. The value 2 can then be partly chance.
+- The data say little about these widths, so chance may be part of it. This is the case in the simulated seasons of B.3. A true value of 4 for promoted teams was fitted as 2 in four of 18 sets. For the first season chance is a weaker explanation: with a true value of 6, no set gave less than 3.
 - The model may read the xG of real shots slightly wrong. A narrow starting belief makes the model learn more slowly, which limits the damage. The more the xG counts in the error, the stronger this effect would be, and that agrees with the table.
 - The error may be a poor guide to the widths. It scores every shot on its own and does not ask how well all the shots of a match fit together.
 
