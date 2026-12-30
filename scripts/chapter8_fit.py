@@ -13,7 +13,7 @@ import pandas as pd
 
 from football_urn_model.data import load_seasons
 from football_urn_model.fitting import Observations, observe, search
-from scripts.chapter5_estimates import save_results
+from scripts.book import save_results
 from scripts.chapter7_league import true_parameters
 from scripts.chapter7_search import random_start
 

@@ -1,4 +1,4 @@
-"""M3B: in simulated leagues, how often home wins, draws and away wins happen against how probable they were predicted.
+"""In simulated leagues, how often home wins, draws and away wins happen against how probable they were predicted.
 
 The leagues are those of chapter5_season in which skill changes as the inference assumes. Before each match, the result
 is predicted from what the shots of the earlier matches have shown. Writes to results/chapter6 the predictions in bins,
@@ -16,7 +16,8 @@ from football_urn_model.inference import follow_skill, lookup_tables, match_like
 from football_urn_model.prediction import average, match_urn_pairs, result_table
 from football_urn_model.simulate import load_parameters
 from football_urn_model.simulate_league import play_schedule, round_robin
-from scripts.chapter5_estimates import even_belief, save_results
+from scripts.book import save_results
+from scripts.chapter5_estimates import even_belief
 from scripts.chapter5_season import skill_as_assumed
 
 

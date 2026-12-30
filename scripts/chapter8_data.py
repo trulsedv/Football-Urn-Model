@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.data import load_seasons, read_archive, read_xgtables
-from scripts.chapter5_estimates import save_results
+from scripts.book import save_results
 
 
 def main() -> None:

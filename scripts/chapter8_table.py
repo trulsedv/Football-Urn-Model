@@ -11,9 +11,9 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+from scripts.book import markdown_table, save_figure, write_between_markers
 from scripts.chapter4_figure import draw_figure
-from scripts.chapter4_table import markdown_table, quantity_titles, write_between_markers
-from scripts.chapter5_figure import save
+from scripts.chapter4_table import quantity_titles
 from scripts.chapter7_table import as_text, symbols
 from scripts.chapter8_compare import best_weight
 
@@ -310,7 +310,7 @@ def draw_calibration() -> None:
     figure.update_xaxes(tickvals=[0, 0.2, 0.4, 0.6, 0.8])
     figure.update_yaxes(range=[0, 1.05], tickformat=".0%")
     figure.update_yaxes(title_text="Share that happened", col=1)
-    save(figure, "8-calibration", height=560)
+    save_figure(figure, "8-calibration", height=560)
 
 
 if __name__ == "__main__":

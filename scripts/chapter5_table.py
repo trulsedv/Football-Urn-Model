@@ -10,7 +10,7 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from scripts.chapter4_table import markdown_table, write_between_markers
+from scripts.book import markdown_table, write_between_markers
 
 
 def main() -> None:

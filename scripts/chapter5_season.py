@@ -1,4 +1,4 @@
-"""M2B: twenty teams play two seasons, and the inference follows their skill from the shots alone.
+"""Twenty teams play two seasons, and the inference follows their skill from the shots alone.
 
 Uses the rough-fit parameters. In one case the skill is constant through the first season and follows the season
 simulator's curves through the second. In the other it changes exactly as the inference assumes. Each case is played
@@ -16,7 +16,8 @@ import pandas as pd
 from football_urn_model.inference import Tables, drift, follow_skill, lookup_tables, match_likelihoods, summarise
 from football_urn_model.simulate import load_parameters
 from football_urn_model.simulate_league import play_schedule, round_robin, skill_curves
-from scripts.chapter5_estimates import even_belief, save_results
+from scripts.book import save_results
+from scripts.chapter5_estimates import even_belief
 
 
 def main() -> None:
@@ -26,7 +27,7 @@ def main() -> None:
     estimates = pd.concat(played, ignore_index=True)
 
     in_figure = estimates["time"].eq(0) & estimates["skill"].eq("Curves") & estimates["sigma"].eq(0.002)
-    save_results(estimates[in_figure], "season")
+    save_results(estimates[in_figure], "season", chapter=5)
 
     estimates["inside"] = estimates["true"].between(estimates["low"], estimates["high"])
     estimates["error"] = estimates["middle"] - estimates["true"]
@@ -36,7 +37,7 @@ def main() -> None:
     estimates["width"] = estimates["high"] - estimates["low"]
     values = ["inside", "inside_league", "width", "error", "shared_error"]
     coverage = estimates.groupby(["skill", "sigma", "matches"])[values].mean().reset_index()
-    save_results(coverage, "coverage")
+    save_results(coverage, "coverage", chapter=5)
 
 
 def play_seasons(time: int) -> pd.DataFrame:

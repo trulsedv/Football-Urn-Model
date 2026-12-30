@@ -25,7 +25,8 @@ from football_urn_model.mechanics import (
     xg_of_surplus,
 )
 from football_urn_model.simulate import fill_shot_urn, kind_of_chance, load_parameters, simulate_match, who_shoots
-from scripts.chapter5_estimates import even_belief, save_results
+from scripts.book import save_results
+from scripts.chapter5_estimates import even_belief
 
 
 def main() -> None:
@@ -37,9 +38,9 @@ def main() -> None:
         rows = list(pool.map(compare_with_simulator, product(urns, (-1, 0, 1))))
     check = pd.DataFrame(rows)
     check["shortcut_gap"] = compare_with_long_way(s)
-    save_results(check, "check")
+    save_results(check, "check", chapter=5)
     print(check.to_string(index=False))
-    save_results(xg_evidence(s), "xg_evidence")
+    save_results(xg_evidence(s), "xg_evidence", chapter=5)
 
 
 def compare_with_simulator(case: tuple[tuple[int, int], int]) -> dict[str, float]:

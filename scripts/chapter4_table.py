@@ -6,12 +6,11 @@ and seeing no change in the book confirms that the book shows those values:
     uv run python -m scripts.chapter4_table
 """
 
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 
 from football_urn_model.simulate import load_parameters
+from scripts.book import markdown_table, write_between_markers
 
 
 def main() -> None:
@@ -371,54 +370,6 @@ def spread_table(cells: pd.DataFrame, quantity: str) -> str:
 
     names = [f"{statistic}, {state.lower()}" for statistic in ("Variance", "Skewness") for state in game_states]
     return markdown_table(quantity, ["Combined strength", "Home team", *names], rows)
-
-
-def markdown_table(title: str, header: list[str], rows: list[list[str]]) -> str:
-    """Format a table as Markdown, with its title above it.
-
-    Parameters
-    ----------
-    title : str
-        The title.
-    header : list
-        The name of each column.
-    rows : list
-        The cells of each row.
-
-    Returns
-    -------
-    str
-        The title and the table.
-
-    """
-    is_number = [cell.replace(".", "").lstrip("-").isdigit() for cell in rows[0]]
-    alignment = ["---:" if number else "---" for number in is_number]
-    lines = [header, alignment, *rows]
-    table = "\n".join("| " + " | ".join(line) + " |" for line in lines)
-    return f"**{title}**\n\n{table}"
-
-
-def write_between_markers(parts: list[str], chapter: str, marker: str) -> None:
-    """Replace the text between a chapter's two markers.
-
-    Parameters
-    ----------
-    parts : list
-        The tables and sentences to write, with a blank line between them.
-    chapter : str
-        The path of the chapter.
-    marker : str
-        The name in the chapter's start and end markers.
-
-    """
-    path = Path(chapter)
-    text = path.read_text(encoding="utf-8")
-    start, end = f"<!-- {marker} start -->", f"<!-- {marker} end -->"
-    before = text.split(start)[0]
-    after = text.split(end)[1]
-    tables = "\n\n".join(parts)
-    path.write_text(f"{before}{start}\n{tables}\n{end}{after}", encoding="utf-8")
-    print(f"Wrote {chapter}")
 
 
 if __name__ == "__main__":

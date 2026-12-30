@@ -1,9 +1,6 @@
-"""What chapter 5's tests share: the first belief about the simulated teams, and saving the results."""
-
-from pathlib import Path
+"""What chapter 5's tests share: the first belief about the simulated teams."""
 
 import numpy as np
-import pandas as pd
 
 
 def even_belief(s: dict[str, int]) -> np.ndarray:
@@ -25,23 +22,3 @@ def even_belief(s: dict[str, int]) -> np.ndarray:
     skill = np.arange(s["skill_pool_size"] + 1)
     possible = (skill >= s["red_min"] - reach) & (skill <= s["red_max"] + reach)
     return possible / possible.sum()
-
-
-def save_results(results: pd.DataFrame, name: str, chapter: int = 5) -> None:
-    """Write one of a chapter's result files.
-
-    Parameters
-    ----------
-    results : pd.DataFrame
-        The results.
-    name : str
-        The file's name in the chapter's folder in results, without .csv.
-    chapter : int
-        The chapter.
-
-    """
-    folder = Path(f"results/chapter{chapter}")
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{name}.csv"
-    results.to_csv(path, index=False, float_format="%.10g")
-    print(f"Wrote {path}")

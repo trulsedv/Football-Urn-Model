@@ -1,4 +1,4 @@
-"""M2A: two teams whose skill is known and constant play ten matches, and the inference estimates their skill.
+"""Two teams whose skill is known and constant play ten matches, and the inference estimates their skill.
 
 Uses the rough-fit parameters. One series of matches shows the estimates with their uncertainty, and 1,000 series show
 where the estimates go on average. Writes results/chapter5/tiny_case.csv:
@@ -14,7 +14,8 @@ import pandas as pd
 
 from football_urn_model.inference import follow_skill, lookup_tables, match_likelihoods, summarise
 from football_urn_model.simulate import load_parameters, simulate_match
-from scripts.chapter5_estimates import even_belief, save_results
+from scripts.book import save_results
+from scripts.chapter5_estimates import even_belief
 
 
 def main() -> None:
@@ -32,7 +33,7 @@ def main() -> None:
             average = estimates[:, match, team, 1].mean()
             rows.append([name, match, red_balls, low, middle, high, average])
     columns = ["team", "matches", "true", "low", "middle", "high", "average_middle"]
-    save_results(pd.DataFrame(rows, columns=columns), "tiny_case")
+    save_results(pd.DataFrame(rows, columns=columns), "tiny_case", chapter=5)
 
     strong_is_higher = (estimates[:, :, 1, 1] > estimates[:, :, 0, 1]).mean(axis=0)
     print("Share of the series with the strong team's estimate highest, after each match:", strong_is_higher)

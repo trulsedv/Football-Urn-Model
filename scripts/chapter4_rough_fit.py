@@ -29,13 +29,8 @@ from football_urn_model.mechanics import (
     xg_moments,
     xg_of_surplus,
 )
-from scripts.chapter4_formulas import (
-    average_over_match_urns,
-    example_matchups,
-    matchup_rows,
-    moments_given_match_urns,
-    save_column,
-)
+from scripts.book import save_results
+from scripts.chapter4_formulas import average_over_match_urns, example_matchups, matchup_rows, moments_given_match_urns
 from scripts.chapter4_premier_league import load_matches
 
 
@@ -48,7 +43,7 @@ def main() -> None:
     with ProcessPoolExecutor(max_workers=10) as pool:
         fits = list(pool.map(search, starts))
     searches = pd.DataFrame([{"error": error, **s} for error, s in fits]).sort_values("error")
-    save_column(searches, "searches")
+    save_results(searches, "searches", chapter=4)
 
     _, s = min(fits, key=itemgetter(0))
     path = Path("src/football_urn_model/parameters/rough_fit.json")
@@ -73,13 +68,14 @@ def save_fitted_values(s: dict[str, int], matches: pd.DataFrame, shots: pd.DataF
     """
     urns = likely_urns(s, every=True)
     weights = match_urn_weights(s, list_groups(matches), urns)
-    save_column(fitted_column(s, urns, weights), "rough_fit")
+    save_results(fitted_column(s, urns, weights), "rough_fit", chapter=4)
     cells, _, shares = shot_values(s, urns, weights)
     real_cells = pd.read_csv("results/chapter4/game_state_cells.csv")
     fitted_cells = order_cells(real_cells[real_cells["statistic"].eq("Mean")]).assign(value=cells.ravel())
-    save_column(fitted_cells.drop(columns=["statistic", "standard_error"]), "rough_fit_cells")
+    save_results(fitted_cells.drop(columns=["statistic", "standard_error"]), "rough_fit_cells", chapter=4)
     real = (100 * shots["xg"]).round().astype(int).value_counts(normalize=True).reindex(range(101), fill_value=0)
-    save_column(pd.DataFrame({"xg": np.arange(101) / 100, "premier_league": real, "rough_fit": shares}), "xg_shares")
+    of_xg = pd.DataFrame({"xg": np.arange(101) / 100, "premier_league": real, "rough_fit": shares})
+    save_results(of_xg, "xg_shares", chapter=4)
 
 
 def starting_parameters(mean_shots: float, who_shoots_draws: int, red_share: float) -> dict[str, int]:

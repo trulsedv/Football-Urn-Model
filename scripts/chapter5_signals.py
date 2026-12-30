@@ -14,7 +14,8 @@ import pandas as pd
 from football_urn_model.inference import lookup_tables, match_likelihoods
 from football_urn_model.simulate import load_parameters
 from football_urn_model.simulate_league import play_schedule, round_robin, skill_curves
-from scripts.chapter5_estimates import even_belief, save_results
+from scripts.book import save_results
+from scripts.chapter5_estimates import even_belief
 from scripts.chapter5_points import points_from_shots, points_of_skill, points_per_team
 from scripts.chapter5_season import estimate_skill
 
@@ -34,13 +35,13 @@ def main() -> None:
     signals = estimates.merge(points, on=["team", "matches"], how="left")  # no points before the first match
     signals["round"] = (signals["matches"] - 1).clip(lower=0)
     signals = signals.merge(true_skill, on=["team", "round"]).rename(columns={"red_balls": "true"})
-    save_results(league_places(signals), "places")
+    save_results(league_places(signals), "places", chapter=5)
 
     of_first = signals[signals["team"].eq(teams[0])].drop(columns="round")
     shot_points = first_team_points_from_shots(matches, shots, estimates, s)
-    save_results(of_first.merge(shot_points, on="matches", how="left"), "signals")
+    save_results(of_first.merge(shot_points, on="matches", how="left"), "signals", chapter=5)
 
-    save_results(points_of_two_levels(s), "points_of_skill")
+    save_results(points_of_two_levels(s), "points_of_skill", chapter=5)
 
 
 def estimate_from_shots(matches: pd.DataFrame, shots: pd.DataFrame, s: dict[str, int]) -> pd.DataFrame:
