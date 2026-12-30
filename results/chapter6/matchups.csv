@@ -1,40 +1,40 @@
 quantity,formula,simulation,standard_error,matchup
-"Shots, home team",7.012340032,7.0126775,0.002210787096,Weak against strong
-"Shots, away team",18.38765997,18.388115,0.002993250934,Weak against strong
-"Shots, home team, standard deviation",3.538598273,3.541296364,0.002155637709,Weak against strong
-"Shots, away team, standard deviation",4.739399953,4.737625738,0.002405624045,Weak against strong
-"xG of home shot, level",0.09129027375,0.09126348473,6.119282944e-05,Weak against strong
-"xG of home shot, home team leads",0.1135023666,0.1137520159,0.0001636254142,Weak against strong
-"xG of home shot, away team leads",0.08998268742,0.08990330951,4.960478393e-05,Weak against strong
-"xG of away shot, level",0.1102259651,0.1101818201,3.93380235e-05,Weak against strong
-"xG of away shot, home team leads",0.1076498248,0.1076450334,8.749236999e-05,Weak against strong
-"xG of away shot, away team leads",0.1360520025,0.1360246762,5.00780612e-05,Weak against strong
-Home win,0.08663513946,0.0865875,0.0002217872479,Weak against strong
-Draw,0.1970232386,0.197096,0.000224378572,Weak against strong
-Away win,0.716341622,0.7163165,0.000330802356,Weak against strong
-"Shots, home team",13.81364423,13.8165675,0.003017023893,Two equal teams
-"Shots, away team",11.58635577,11.584072,0.002998055079,Two equal teams
-"Shots, home team, standard deviation",4.487456291,4.494458933,0.002068847128,Two equal teams
-"Shots, away team, standard deviation",4.276589376,4.274998445,0.001997730294,Two equal teams
-"xG of home shot, level",0.1018561601,0.1018367009,4.021454844e-05,Two equal teams
-"xG of home shot, home team leads",0.1263143172,0.1264174525,5.962084197e-05,Two equal teams
-"xG of home shot, away team leads",0.09988429892,0.09998454955,6.371341651e-05,Two equal teams
-"xG of away shot, level",0.09830860901,0.09830480969,4.035624657e-05,Two equal teams
-"xG of away shot, home team leads",0.09656572466,0.09662050361,3.261307582e-05,Two equal teams
-"xG of away shot, away team leads",0.1220631737,0.1222281868,8.292559786e-05,Two equal teams
-Home win,0.4254189026,0.42574,0.000385892904,Two equal teams
-Draw,0.2882486096,0.2877655,0.0002907946562,Two equal teams
-Away win,0.2863324878,0.2864945,0.0003148805125,Two equal teams
-"Shots, home team",20.27183745,20.274554,0.00354310122,Strong against weak
-"Shots, away team",5.128162545,5.1278235,0.001994913132,Strong against weak
-"Shots, home team, standard deviation",4.790213023,4.789879601,0.002396158927,Strong against weak
-"Shots, away team, standard deviation",3.050330646,3.054044196,0.001964370991,Strong against weak
-"xG of home shot, level",0.1146192287,0.1146013916,4.091709729e-05,Strong against weak
-"xG of home shot, home team leads",0.1410221853,0.1410435462,3.48954249e-05,Strong against weak
-"xG of home shot, away team leads",0.1116682887,0.1116578859,0.0001225665998,Strong against weak
-"xG of away shot, level",0.08821124427,0.08807911808,8.613361953e-05,Strong against weak
-"xG of away shot, home team leads",0.08710569551,0.087132496,4.610366747e-05,Strong against weak
-"xG of away shot, away team leads",0.1096777382,0.1090903201,0.0002836772226,Strong against weak
-Home win,0.8129963381,0.81321,0.0003130912868,Strong against weak
-Draw,0.144206342,0.1441605,0.0002667981927,Strong against weak
-Away win,0.04279731988,0.0426295,0.0001527709657,Strong against weak
+"Shots, home team",6.078476889,6.077525,0.0093726079,Weak against strong
+"Shots, away team",19.32152311,19.338855,0.007450303685,Weak against strong
+"Shots, home team, standard deviation",3.30511293,3.300867463,0.005779898091,Weak against strong
+"Shots, away team, standard deviation",4.726174811,4.745692658,0.008099880605,Weak against strong
+"xG of home shot, level",0.09692422643,0.09674905048,0.0002200418653,Weak against strong
+"xG of home shot, home team leads",0.1270869345,0.1274892327,0.0009348324664,Weak against strong
+"xG of home shot, away team leads",0.09633545791,0.09628661055,0.0001695219714,Weak against strong
+"xG of away shot, level",0.1085710282,0.1083800166,0.0001152045602,Weak against strong
+"xG of away shot, home team leads",0.1074335477,0.1076559634,0.0003232441591,Weak against strong
+"xG of away shot, away team leads",0.1415877776,0.1414617311,0.0001287068056,Weak against strong
+Home win,0.06193185889,0.061475,0.0004976708571,Weak against strong
+Draw,0.184161556,0.18422,0.000933639144,Weak against strong
+Away win,0.7539065851,0.754305,0.001030060678,Weak against strong
+"Shots, home team",13.77411723,13.776,0.009800641005,Two equal teams
+"Shots, away team",11.62588277,11.62669,0.0084999727,Two equal teams
+"Shots, home team, standard deviation",4.475131698,4.481929676,0.007222351701,Two equal teams
+"Shots, away team, standard deviation",4.283117126,4.303098223,0.008002560284,Two equal teams
+"xG of home shot, level",0.1033706892,0.1034459985,0.0001195854388,Two equal teams
+"xG of home shot, home team leads",0.1352342104,0.1349357458,0.0002512746569,Two equal teams
+"xG of home shot, away team leads",0.1024985118,0.102308346,0.0001762067006,Two equal teams
+"xG of away shot, level",0.1015689364,0.1014425888,0.0001148027775,Two equal teams
+"xG of away shot, home team leads",0.1007730517,0.1006705255,0.0001932727292,Two equal teams
+"xG of away shot, away team leads",0.1329770445,0.1332254153,0.0003352102927,Two equal teams
+Home win,0.4152219784,0.414925,0.001162527915,Two equal teams
+Draw,0.3032771654,0.30281,0.0009433967542,Two equal teams
+Away win,0.2815008562,0.282265,0.001043278548,Two equal teams
+"Shots, home team",21.08250751,21.09062,0.01024179171,Strong against weak
+"Shots, away team",4.317492491,4.31919,0.006558235965,Strong against weak
+"Shots, home team, standard deviation",4.767210766,4.760004631,0.007549927051,Strong against weak
+"Shots, away team, standard deviation",2.777846633,2.774733946,0.005017565315,Strong against weak
+"xG of home shot, level",0.1106786756,0.110605006,0.0001128200466,Strong against weak
+"xG of home shot, home team leads",0.1441067054,0.1443010982,0.0001188035278,Strong against weak
+"xG of home shot, away team leads",0.1094053675,0.1100138189,0.0004122698791,Strong against weak
+"xG of away shot, level",0.09523819949,0.09485658817,0.0003396827786,Strong against weak
+"xG of away shot, home team leads",0.09473250317,0.09465410705,0.0001499348536,Strong against weak
+"xG of away shot, away team leads",0.124930811,0.1229158563,0.00150416012,Strong against weak
+Home win,0.8327083274,0.832715,0.0007809884434,Strong against weak
+Draw,0.1366917982,0.136795,0.00064611214,Strong against weak
+Away win,0.03059987445,0.03049,0.0003894078345,Strong against weak

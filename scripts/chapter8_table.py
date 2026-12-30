@@ -29,9 +29,6 @@ def main() -> None:
     write_between_markers([gap_table(groups, cells)], chapter, "table 8.3")
     write_between_markers([xg_table()], chapter, "table 8.3 xg")
     write_between_markers([comparison_table(comparisons)], chapter, "table 8.4")
-    appendix = "docs/book/B-data-and-checks.md"
-    write_between_markers([inference_table(), confidence_sentence()], appendix, "table B.6")
-    write_between_markers([tempo_pool_table()], appendix, "table B.7 tempo pool")
     sources = {"premier_league": "Premier League, with two standard errors to each side", "fitted": "Fitted model"}
     draw_figure(groups, sources, "8-premier-league")
     draw_xg_evidence()
@@ -151,8 +148,8 @@ def read_groups() -> pd.DataFrame:
     Returns
     -------
     pd.DataFrame
-        One row per quantity, group and statistic: premier_league, premier_league_error, fitted, rough_fit
-        and the best fit with each weight.
+        One row per quantity, group and statistic: premier_league, premier_league_error, fitted and
+        the best fit with each weight.
 
     """
     keys = ["quantity", "strength", "home_team", "statistic"]
@@ -179,7 +176,7 @@ def read_cells() -> pd.DataFrame:
 
 
 def gap_table(groups: pd.DataFrame, cells: pd.DataFrame) -> str:
-    """Lay out how far the two models are from the Premier League.
+    """Lay out how far the fitted model is from the Premier League.
 
     Parameters
     ----------
@@ -202,9 +199,10 @@ def gap_table(groups: pd.DataFrame, cells: pd.DataFrame) -> str:
     for quantity in cells["quantity"].unique():
         parts[f"{quantity}, 27 cells", "Mean"] = cells[cells["quantity"].eq(quantity)]
     parts["All", ""] = pd.concat([groups, cells])
-    rows = [[*names, typical_gap(part, "fitted"), typical_gap(part, "rough_fit")] for names, part in parts.items()]
-    header = ["Quantity", "Statistic", "Fitted model", "Rough fit"]
-    return markdown_table("Typical gap to the Premier League, in standard errors", header, rows)
+    rows = [[*names, typical_gap(part, "fitted")] for names, part in parts.items()]
+    header = ["Quantity", "Statistic", "Typical gap"]
+    title = "Typical gap between the fitted model and the Premier League, in standard errors"
+    return markdown_table(title, header, rows)
 
 
 def typical_gap(values: pd.DataFrame, model: str) -> str:
@@ -279,83 +277,6 @@ def comparison_table(comparisons: pd.DataFrame) -> str:
         "Conclusion",
     ]
     return markdown_table("The urn model against Elo and fixed rates", header, rows)
-
-
-def inference_table() -> str:
-    """Lay out how often the true skill lies inside the 80% interval with the fitted parameters.
-
-    Returns
-    -------
-    str
-        The table as Markdown.
-
-    """
-    coverage = pd.read_csv("results/chapter8/coverage.csv").set_index(["skill", "matches"])
-    names = {"As assumed": "As the inference assumes", "Curves": "Constant, then curves"}
-    measures = {"inside_league": "Against the league average", "inside": "Number of red balls"}
-    rows = [
-        [measure, name, *(f"{coverage[column][skill, matches]:.0%}" for matches in (1, 10, 38, 48, 76))]
-        for column, measure in measures.items()
-        for skill, name in names.items()
-    ]
-    header = [
-        "Skill measured as",
-        "How skill changes",
-        "1 match",
-        "10 matches",
-        "38 matches",
-        "48 matches",
-        "76 matches",
-    ]
-    return markdown_table("Share of true skills inside the 80% interval, with the fitted parameters", header, rows)
-
-
-def confidence_sentence() -> str:
-    """Say how often the most probable results happened with the fitted parameters.
-
-    Returns
-    -------
-    str
-        Two sentences.
-
-    """
-    bins = pd.read_csv("results/chapter8/simulated_calibration.csv")
-    lowest = 14  # the bins hold 5 percentage points each, so this one starts at 70%
-    probable = bins[bins["bin"].ge(lowest)]
-    sums = probable[["predicted", "happened"]].mul(probable["matches"], axis=0).assign(matches=probable["matches"])
-    totals = sums.groupby(probable["skill"]).sum()
-    predicted, happened = totals["predicted"] / totals["matches"], totals["happened"] / totals["matches"]
-    assumed, curves = "As assumed", "Curves"
-    return (
-        f"Results that were predicted with a probability of 70% or more happened in {happened[assumed]:.1%} of the "
-        f"cases when skill changed as the inference assumes, and the average prediction was {predicted[assumed]:.1%}. "
-        f"When skill followed the curves, they happened in {happened[curves]:.1%}, and the average prediction was "
-        f"{predicted[curves]:.1%}."
-    )
-
-
-def tempo_pool_table() -> str:
-    """Lay out how the number of shots varies with a tempo pool, and how much better the results are predicted.
-
-    Returns
-    -------
-    str
-        The table as Markdown, and a sentence with the real variation.
-
-    """
-    pools = pd.read_csv("results/chapter8/tempo_pool.csv")
-    rows = []
-    for size, of_size in pools.groupby("tempo_urn_size", sort=False):
-        gains = [f"{round(row['mean'], 4) + 0:.4f} ± {row['accuracy']:.4f}" for row in of_size.to_dict("records")]
-        rows.append([str(size), f"{of_size['shots_spread'].iloc[0]:.1f}", *gains])
-    header = [
-        "Balls in the tempo urn",
-        "SD of the number of shots",
-        "Gain, training seasons",
-        "Gain, validation season",
-    ]
-    table = markdown_table("What a tempo pool changes", header, rows)
-    return f"{table}\n\nIn the Premier League, the second column is {pools['real_shots_spread'].iloc[0]:.1f}."
 
 
 def draw_xg_evidence() -> None:

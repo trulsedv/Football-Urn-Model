@@ -2,7 +2,7 @@
 
 > **Done.** See the status table in [README.md](README.md).
 
-This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and data are compared through (B.1). Then come the real data by game state (B.2) and a first, rough fit of the model to it (B.3). B.4 to B.6 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.7 lists the choices that were made by hand, and B.8 describes places where the fitted model does not fit reality and the cause is not known.
+This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and simulated matches are compared through (B.1). Then come the real shots by game state, which are the reason for the rules about the team in the lead (B.2). B.3 and B.4 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.5 lists the choices that were made by hand, and B.6 describes places where the fitted model does not fit reality and the cause is not known.
 
 ## B.1 The formulas over the match urns
 
@@ -143,8 +143,6 @@ The tables give the numbers. A matchup is given by the red balls in the two skil
 
 This section looks at how the shots in the Premier League change with the game state. It is the reason why the rules of section 4.1 treat a team in the lead differently.
 
-### Method
-
 The data is all 3,800 matches from 2014/15 to 2023/24, with shots and xG from Understat. Chapter 8 says where they come from and how they were checked. The two seasons after these are left out, since they are kept for validation and test.
 
 The matches are put in nine groups, with final points standing in for skill: three levels of the two teams' combined strength, and in each of them the home team is weaker, equal or stronger. The first split is by the two teams' summed final points, and the second by the home team's final points minus the away team's. Own goals count as goals, but not as shots.
@@ -165,334 +163,109 @@ The matches are put in nine groups, with final points standing in for skill: thr
 | High | Stronger | 465 | 116 to 181 | 12 to 78 |
 <!-- table B.2 groups end -->
 
-Each group is then split by game state: the home team leads, the score is level or the away team leads. This gives 27 cells.
+Each group is then split by game state: the home team leads, the score is level or the away team leads. This gives 27 cells. A match can visit several cells, and the goal that changes the game state belongs to the state it ends.
 
-A match can visit several cells, so it is cut into segments, with a new one each time the game state changes. The goal that changes the game state belongs to the segment it ends.
+The figure shows four averages in each cell. The bars are two standard errors to each side, found by drawing the cell's matches again at random 2,000 times.
 
-Four quantities are measured in each cell. The shots per minute are the cell's shots divided by its minutes, in the first 90 minutes, since Understat does not say when a match ended. The home share of shots is the home team's shots divided by all shots. The xG of a home shot and of an away shot are the averages over those shots, penalties included. Long segments therefore count more than short ones in the first two.
+![Shots per minute, home share of shots and average xG in the 27 cells](figures/B2-game-state.png)
 
-Each mean has a standard error, which shows how much it would vary with another set of matches. The cell's matches are drawn again at random with replacement 2,000 times, and the standard error is the standard deviation of the mean over these draws.
+The table shows what changes when a team takes the lead, averaged over the three levels of combined strength. The shots per minute are corrected for two other things: shots do not come equally often in every minute of a match, and there are few of them in the two minutes after a goal, while play restarts.
 
-Each quantity has a figure with a histogram for each cell. The shots per minute and the home share have one value per segment, and the xG has one per shot. Of the 10,228 segments, 341 have no whole minute among the first 90 and 267 have no shots, so they are missing from the first and the second of these.
+<!-- table B.2 lead start -->
+**What changes from a level score to a lead**
 
-The background of a cell is darker the higher its mean, on a scale of its own for each figure. An arrow points from a cell to its neighbour when the neighbour's mean is higher by more than two standard errors of the difference, $\sqrt{s_1^2 + s_2^2}$, where $s_1$ and $s_2$ are the standard errors of the two means. Cells above each other are only compared within the same combined strength, so that only one thing changes at a time. Each figure has 36 comparisons, so one or two arrows can be expected by chance.
+| In the lead | Home team is | The leader's share of the shots | xG of the leader's shots | Shots per minute |
+| --- | --- | --- | --- | --- |
+| Home team | Weaker | -6 points | +0.023 | -2% |
+| Home team | Equal | -10 points | +0.031 | -3% |
+| Home team | Stronger | -7 points | +0.025 | -6% |
+| Away team | Weaker | -5 points | +0.029 | -2% |
+| Away team | Equal | -5 points | +0.028 | +1% |
+| Away team | Stronger | -6 points | +0.027 | +5% |
+<!-- table B.2 lead end -->
 
-### Findings
+The leading team takes a smaller share of the shots, by 5 to 10 percentage points. It gets better shots: the xG is 0.023 to 0.031 higher. The number of shots hardly changes, and it goes in both directions.
 
-The home share of shots depends on both the teams and the game state. It rises when the home team is stronger, and falls when the home team leads. Of the 36 possible arrows, 33 are drawn, and every arrow between game states points away from the leading team. Averaged over the combined strength, the leading team's share is 5 to 10 percentage points lower than when the score is level. Stronger teams show no sign of losing less than weaker teams.
+The game state itself is the likely cause. The main other explanation is form: a team having a good day both leads more often and has more and better shots. Form would raise the leading team's share of the shots, but the share falls. Form would raise the xG, but hardly by this much. At a level score, the xG of a stronger team's shots is only 0.013 higher than a weaker team's, and the leading team gains about twice that. Red cards can change both the score and the shots, but the data does not show them.
 
-![Home share of shots in the 27 cells](figures/B2-home-share.png)
+The rules of section 4.1 take the game state into account in the two places where the data calls for it. The leading team draws fewer balls to decide who shoots, which gives it a smaller share of the shots. When the leading team shoots, the defending team draws fewer balls against it, so its shots are big chances more often and have a higher xG. The tempo urn is the same in every game state.
 
-The number of shots hardly changes. Only 6 arrows are drawn, and two of them are between game states. Both point to a stronger home team that is behind. Two other things affect these means: shots do not come equally often in every minute of a match, and there are few shots in the two minutes after a goal, while play restarts. With both taken out, the shots per minute change by between -6% and +5% from a level score to a lead. The clearest change is the fall of 6% when a stronger home team leads.
+## B.3 What the fit can recover
 
-![Shots per minute in the 27 cells](figures/B2-shots-per-minute.png)
-
-The leading team gets better shots. In all nine groups, the xG of a home shot is clearly higher when the home team leads than when the score is level. The same holds for an away shot when the away team leads, in eight of the nine. On average the xG is 0.023 to 0.031 higher. The team that is behind gets slightly worse shots, but the difference is only clear in one group for home shots and three for away shots.
-
-![xG of a home shot in the 27 cells](figures/B2-home-xg.png)
-
-![xG of an away shot in the 27 cells](figures/B2-away-xg.png)
-
-The game state itself is the likely cause. The main other explanation is form: a team having a good day both leads more often and has more and better shots. Form would raise the leading team's share of the shots, but the share falls. Form would raise the xG, but hardly by this much. At a level score, the xG of a stronger team's shots is only 0.013 higher than a weaker team's, and the leading team gains about twice that.
-
-The mean xG of a shot also rises over the ten seasons, from 0.099 to 0.125. This does not explain the difference, since the game states are spread evenly over the seasons. Red cards can change both the score and the shots, but the data does not show them.
-
-### Conclusion
-
-The rules of section 4.1 take the game state into account in the two places where the data calls for it. The leading team draws fewer balls to decide who shoots, which gives it a smaller share of the shots. When the leading team shoots, the defending team draws fewer balls against it, so its shots are big chances more often and have a higher xG. The tempo urn is the same in every game state, since the changes in the number of shots are small and go in both directions. Nothing here calls for a change in how the match urns are drawn.
-
-### Variance and skewness of the xG
-
-The means are printed in the figures. These tables give the variance and skewness of the xG, which a fit should also reproduce. The other two quantities have none, since theirs would depend on how many short segments a cell has.
-
-<!-- table B.2 spread start -->
-**xG of a home shot**
-
-| Combined strength | Home team | Variance, home team leads | Variance, level | Variance, away team leads | Skewness, home team leads | Skewness, level | Skewness, away team leads |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.0229 | 0.0195 | 0.0214 | 2.63 | 2.97 | 2.95 |
-| Low | Equal | 0.0309 | 0.0223 | 0.0232 | 2.48 | 2.92 | 3.07 |
-| Low | Stronger | 0.0278 | 0.0260 | 0.0283 | 2.33 | 2.58 | 2.83 |
-| Middle | Weaker | 0.0315 | 0.0208 | 0.0231 | 2.31 | 2.95 | 3.15 |
-| Middle | Equal | 0.0292 | 0.0243 | 0.0241 | 2.17 | 2.69 | 2.75 |
-| Middle | Stronger | 0.0318 | 0.0263 | 0.0241 | 2.14 | 2.57 | 2.59 |
-| High | Weaker | 0.0251 | 0.0240 | 0.0245 | 2.33 | 2.77 | 2.79 |
-| High | Equal | 0.0316 | 0.0250 | 0.0245 | 1.93 | 2.69 | 2.61 |
-| High | Stronger | 0.0332 | 0.0290 | 0.0234 | 2.13 | 2.50 | 2.68 |
-
-**xG of an away shot**
-
-| Combined strength | Home team | Variance, home team leads | Variance, level | Variance, away team leads | Skewness, home team leads | Skewness, level | Skewness, away team leads |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.0237 | 0.0243 | 0.0349 | 3.13 | 2.49 | 2.06 |
-| Low | Equal | 0.0226 | 0.0216 | 0.0295 | 3.09 | 3.01 | 2.36 |
-| Low | Stronger | 0.0197 | 0.0215 | 0.0237 | 3.24 | 2.91 | 2.40 |
-| Middle | Weaker | 0.0193 | 0.0257 | 0.0291 | 2.91 | 2.55 | 2.21 |
-| Middle | Equal | 0.0252 | 0.0260 | 0.0270 | 2.80 | 2.65 | 2.30 |
-| Middle | Stronger | 0.0198 | 0.0208 | 0.0257 | 3.14 | 2.75 | 2.36 |
-| High | Weaker | 0.0210 | 0.0286 | 0.0316 | 2.73 | 2.61 | 2.17 |
-| High | Equal | 0.0217 | 0.0251 | 0.0336 | 2.77 | 2.48 | 2.07 |
-| High | Stronger | 0.0232 | 0.0219 | 0.0308 | 2.83 | 2.62 | 2.15 |
-<!-- table B.2 spread end -->
-
-## B.3 The rough fit
-
-This section chooses parameter values so that the model comes close to the Premier League. The fit is rough because each team's final points stand in for its skill. The lowest and the highest team of a season get a fixed number of red balls, and the others are placed between them in proportion to their points. The values are the starting point of the search of section 7.8, and they generate the simulated data of B.4. Only the training seasons are used, 2014/15 to 2023/24.
-
-### What is chosen beforehand
-
-Four numbers are set before the fit, since they decide how finely the model is divided and not what it does.
-
-The number of rounds is $n = 900$, or ten a minute. In a match with a given average number of shots, more rounds let the number vary more, but its standard deviation can never be larger than the square root of the mean. That is 5.0 shots here. With 900 rounds the standard deviation is 1.4% below that limit, so more rounds would change almost nothing. In the Premier League it is 5.4 to 6.1, so a fit would always ask for more rounds.
-
-The tempo urn holds $M_t = 9000$ balls. Only its red share matters. With so many balls, one ball more or less changes the number of shots by 0.1 a match. A shot urn holds $X = 100$ balls, so the xG moves in steps of 0.01.
-
-The skill pool has $M_s = 1500$ balls. Its size decides how finely skill can be measured, since a team can only get better or worse by whole balls. Elo ratings show how fine that has to be. Rated from the results of the ten seasons, the lowest and the highest team are about 396 Elo points apart, and the results are predicted best if a team's strength changes by about 7 points from one match to the next. One red ball should not be worth more than such a change, which takes at least 396 / 7, or 57, skill levels between the lowest and the highest team. This is uncertain, since changes from 5 to 9 points predict the results almost as well, and they would give 75 and 46 levels. In the fit below, 1500 balls give only 36 levels, so one red ball is worth about 11 Elo points. That is coarser than this argument asks for. The inference still works with it: skill can stay the same or change by a ball with some probability, and the tests in section 5.11 and appendix B.6 come out right.
-
-### The fit
-
-The other parameters are fitted. The tempo urn's red balls are set directly from the mean number of shots. The rest are changed for as long as an error falls. The error adds up the squared gaps between the model and the Premier League in three things:
-
-- the average home share of shots, and the average xG of a home and an away shot, in each of the 27 cells of B.2
-- the standard deviation and skewness of the same three quantities in each of the nine groups
-- the share of the shots in each of ten ranges of xG
-
-Each gap is measured in the real value's standard errors. The standard errors show how much the real values would vary with another set of matches, so uncertain values count less.
-
-Goals are not part of the error. Understat's xG adds up to about 5% more than the goals scored from the shots, so the model cannot match both. The fit follows the xG, since the inference of chapter 5 reads Understat's xG.
-
-The search was run from 15 starting points. The best ended with an error of 4333, and the others between 4337 and 4460. They agree on the urns that chances are drawn from, with 47 or 48 white balls in the ordinary urn and 4 in the big-chance urn. Quite different values of the rest fit almost equally well: $M_u$ ended between 1041 and 1264 and $K_s$ between 253 and 487, and the teams' share of red balls anywhere between 20% and 60%. For a rough fit this is good enough.
-
-### How well it fits
-
-The first figure shows the 27 cells, and the second the mean, standard deviation and skewness in the nine groups. In both, the bars are two standard errors of the real value to each side. Where the fitted value lies outside them, the gap is more than chance would usually give. The table sums up the gaps. A typical gap is the root mean square of the gaps in the nine groups or the 27 cells. A model without any flaws would have typical gaps of about 1.
-
-![The rough fit against the Premier League in the 27 cells](figures/B3-rough-fit-cells.png)
-
-![The rough fit against the Premier League for nine groups of matches](figures/B3-rough-fit.png)
-
-<!-- table B.3 gaps start -->
-**Typical gap between the rough fit and the Premier League, in standard errors**
-
-| Quantity | Mean | SD | Skewness |
-| --- | ---: | ---: | ---: |
-| Shots in a match, N | 1.8 | 3.9 | 1.6 |
-| Home share of shots, S | 2.2 | 1.2 | 1.5 |
-| xG of a home shot | 2.6 | 1.8 | 2.2 |
-| xG of an away shot | 2.9 | 2.1 | 2.6 |
-| Home goals | 3.0 | 2.1 | 1.5 |
-| Away goals | 2.0 | 0.7 | 1.8 |
-| Home share of shots, 27 cells | 1.8 |  |  |
-| xG of a home shot, 27 cells | 1.6 |  |  |
-| xG of an away shot, 27 cells | 2.1 |  |  |
-<!-- table B.3 gaps end -->
-
-The model follows both the teams and the game state. The home share of shots changes with the teams' strength and with the lead nearly as much as in the Premier League, and the team in the lead gets better shots.
-
-There are three clear differences. The first is that the number of shots varies more in the Premier League than in the model, where every match uses the same tempo urn.
-
-The second is that the average xG of a shot rises with the two teams' combined strength in the Premier League, but not in the model. There it depends on the difference between the teams, and hardly on how good both are. In matches between two weak teams, the model therefore gives too high xG and too many goals.
-
-The third is in how the shots are spread over the xG values, shown in the last table below. The real shares fall sharply at 0.13 and rise again at 0.30, with few shots between. The model falls and rises more gently. It has 5.2% of its shots between 0.15 and 0.29, against 2.8% in the Premier League, and too few just below and just above that range. This makes up almost nine tenths of the error, because the real shares are known so precisely. It is the price of two simple draws that can both give every xG.
-
-### The values
-
-In the tables, "real" is the Premier League and "fit" the rough fit. The fitted values come from the formulas of B.1, averaged over the skill pools of each group's matches.
-
-<!-- table B.3 start -->
-**Rough-fit parameter values**
-
-| Parameter | Value |
-| --- | ---: |
-| $M_s$ | 1500 |
-| $M_u$ | 1227 |
-| $x_H$ | 8 |
-| $n$ | 900 |
-| $M_t$ | 9000 |
-| $m_t$ | 254 |
-| $K_s$ | 432 |
-| $K_L$ | 9 |
-| $X$ | 100 |
-| $w_o$ | 48 |
-| $w_b$ | 4 |
-| $K_a$ | 17 |
-| $K_d$ | 24 |
-| $K_T$ | 2 |
-| $m_s$ of each season's lowest and highest team | 598 and 634 |
-
-**Shots in a match, N**
-
-| Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 25.2 | 25.4 | 6.0 | 5.0 | 0.67 | 0.19 |
-| Low | Equal | 25.2 | 25.4 | 5.5 | 5.0 | 0.30 | 0.19 |
-| Low | Stronger | 25.2 | 25.4 | 6.1 | 5.0 | 0.40 | 0.19 |
-| Middle | Weaker | 25.3 | 25.4 | 5.4 | 5.0 | 0.17 | 0.19 |
-| Middle | Equal | 25.0 | 25.4 | 5.8 | 5.0 | 0.35 | 0.19 |
-| Middle | Stronger | 26.3 | 25.4 | 6.0 | 5.0 | 0.22 | 0.19 |
-| High | Weaker | 25.1 | 25.4 | 5.6 | 5.0 | 0.22 | 0.19 |
-| High | Equal | 24.9 | 25.4 | 6.0 | 5.0 | 0.50 | 0.19 |
-| High | Stronger | 26.3 | 25.4 | 6.0 | 5.0 | 0.48 | 0.19 |
-
-**Home share of shots, S**
-
-| Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.490 | 0.454 | 0.141 | 0.148 | -0.09 | 0.06 |
-| Low | Equal | 0.554 | 0.546 | 0.136 | 0.144 | -0.01 | -0.08 |
-| Low | Stronger | 0.611 | 0.638 | 0.140 | 0.142 | -0.39 | -0.23 |
-| Middle | Weaker | 0.447 | 0.433 | 0.149 | 0.149 | 0.08 | 0.08 |
-| Middle | Equal | 0.541 | 0.546 | 0.143 | 0.144 | -0.27 | -0.07 |
-| Middle | Stronger | 0.652 | 0.655 | 0.140 | 0.143 | -0.21 | -0.25 |
-| High | Weaker | 0.404 | 0.413 | 0.156 | 0.150 | 0.35 | 0.14 |
-| High | Equal | 0.546 | 0.545 | 0.156 | 0.144 | -0.20 | -0.07 |
-| High | Stronger | 0.688 | 0.672 | 0.141 | 0.142 | -0.56 | -0.31 |
-
-**xG of a home shot**
-
-| Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.097 | 0.103 | 0.144 | 0.151 | 2.90 | 2.77 |
-| Low | Equal | 0.105 | 0.109 | 0.157 | 0.158 | 2.83 | 2.60 |
-| Low | Stronger | 0.116 | 0.116 | 0.165 | 0.165 | 2.53 | 2.42 |
-| Middle | Weaker | 0.102 | 0.101 | 0.153 | 0.149 | 2.90 | 2.83 |
-| Middle | Equal | 0.111 | 0.108 | 0.160 | 0.157 | 2.56 | 2.62 |
-| Middle | Stronger | 0.122 | 0.117 | 0.169 | 0.166 | 2.38 | 2.40 |
-| High | Weaker | 0.106 | 0.099 | 0.156 | 0.147 | 2.71 | 2.89 |
-| High | Equal | 0.119 | 0.107 | 0.165 | 0.156 | 2.40 | 2.64 |
-| High | Stronger | 0.128 | 0.117 | 0.175 | 0.167 | 2.32 | 2.38 |
-
-**xG of an away shot**
-
-| Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.120 | 0.109 | 0.167 | 0.158 | 2.43 | 2.59 |
-| Low | Equal | 0.102 | 0.103 | 0.153 | 0.151 | 2.89 | 2.78 |
-| Low | Stronger | 0.095 | 0.098 | 0.145 | 0.145 | 2.98 | 2.95 |
-| Middle | Weaker | 0.115 | 0.110 | 0.160 | 0.159 | 2.49 | 2.57 |
-| Middle | Equal | 0.111 | 0.102 | 0.161 | 0.150 | 2.62 | 2.80 |
-| Middle | Stronger | 0.097 | 0.096 | 0.145 | 0.143 | 2.87 | 3.00 |
-| High | Weaker | 0.122 | 0.111 | 0.169 | 0.160 | 2.45 | 2.55 |
-| High | Equal | 0.115 | 0.101 | 0.161 | 0.149 | 2.48 | 2.82 |
-| High | Stronger | 0.104 | 0.095 | 0.153 | 0.141 | 2.69 | 3.06 |
-
-**Home goals**
-
-| Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.99 | 1.19 | 0.98 | 1.10 | 0.88 | 1.00 |
-| Low | Equal | 1.46 | 1.51 | 1.14 | 1.25 | 0.72 | 0.92 |
-| Low | Stronger | 1.81 | 1.88 | 1.27 | 1.42 | 0.56 | 0.86 |
-| Middle | Weaker | 1.04 | 1.11 | 0.99 | 1.07 | 0.92 | 1.03 |
-| Middle | Equal | 1.40 | 1.50 | 1.15 | 1.24 | 0.78 | 0.92 |
-| Middle | Stronger | 2.09 | 1.94 | 1.49 | 1.45 | 0.94 | 0.85 |
-| High | Weaker | 1.00 | 1.04 | 1.06 | 1.03 | 1.29 | 1.06 |
-| High | Equal | 1.62 | 1.48 | 1.31 | 1.24 | 0.73 | 0.92 |
-| High | Stronger | 2.48 | 2.00 | 1.48 | 1.48 | 0.58 | 0.84 |
-
-**Away goals**
-
-| Combined strength | Home team | Mean, real | Mean, fit | SD, real | SD, fit | Skewness, real | Skewness, fit |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 1.69 | 1.51 | 1.34 | 1.26 | 0.87 | 0.93 |
-| Low | Equal | 1.12 | 1.18 | 1.08 | 1.09 | 0.77 | 0.99 |
-| Low | Stronger | 0.78 | 0.90 | 0.90 | 0.95 | 1.33 | 1.10 |
-| Middle | Weaker | 1.70 | 1.58 | 1.32 | 1.30 | 0.77 | 0.93 |
-| Middle | Equal | 1.19 | 1.18 | 1.09 | 1.09 | 1.61 | 0.99 |
-| Middle | Stronger | 0.78 | 0.84 | 0.93 | 0.93 | 1.41 | 1.14 |
-| High | Weaker | 1.89 | 1.65 | 1.37 | 1.33 | 0.59 | 0.92 |
-| High | Equal | 1.26 | 1.17 | 1.08 | 1.08 | 0.73 | 0.99 |
-| High | Stronger | 0.79 | 0.79 | 0.90 | 0.90 | 1.41 | 1.18 |
-
-**Share of shots by xG**
-
-| xG | Premier League | Rough fit |
-| --- | --- | --- |
-| 0.00 to 0.04 | 42.7% | 44.8% |
-| 0.05 to 0.09 | 30.9% | 31.3% |
-| 0.10 to 0.14 | 11.3% | 8.0% |
-| 0.15 to 0.19 | 1.1% | 2.3% |
-| 0.20 to 0.29 | 1.7% | 2.9% |
-| 0.30 to 0.39 | 4.2% | 2.9% |
-| 0.40 to 0.49 | 3.0% | 2.7% |
-| 0.50 to 0.59 | 2.2% | 2.2% |
-| 0.60 to 0.69 | 1.1% | 1.6% |
-| 0.70 to 1.00 | 1.9% | 1.5% |
-<!-- table B.3 end -->
-
-## B.4 What the fit can recover
-
-This section tests the fitting method of chapter 7 on matches where the right answer is known. A computer played ten seasons by the rules of chapter 4, as many as the training seasons have. The three weakest teams were replaced after each season. The true parameters are the rough fit of B.3, with $\sigma = 0.001$ and starting beliefs that give the teams about the same range of skill as in the Premier League. As section 7.3 assumes, the xG of each shot was moved a random distance from the urn's value, within the triangle. The weight is $\lambda = 0.3$. Chapter 8 ends up with 3, so this test says how well the search works, and not exactly how certain the parameters of chapter 8 are.
+This section tests the fitting method of chapter 7 on matches where the right answer is known. A computer played ten seasons by the rules of chapter 4, as many as the training seasons have. The three weakest teams were replaced after each season. The true parameters are the fitted ones of chapter 8, and the weight is $\lambda = 3$, so the test says what can be expected of the fit to the Premier League. Only the starting beliefs are different. Their standard deviations are 6 red balls in the first season and 4 for promoted teams, instead of 2, because one question is whether the fit can find them (B.6). As section 7.3 assumes, the xG of each shot was moved a random distance from the urn's value, within the triangle.
 
 ### The parameters
 
-The search was run from twenty random starting points, where each parameter was between 60% and 165% of its true value. The figure shows how the error fell. Most of the way is covered in the first few moves.
+The search was run from twenty random starting points, where each parameter was between 60% and 165% of its true value. One of them never finished, as explained below. The figure shows how the error fell in the other nineteen.
 
-![The error of twenty searches after each move](figures/B4-searches.png)
+![The error of nineteen searches after each move](figures/B3-searches.png)
 
-The table compares the results with the truth. The standard error shows how much the fitted value would vary from one set of ten seasons to another. It is found from the equations of section 7.8, by asking how far each match on its own pulls the parameters.
+The table compares the results with the truth. The last column is another test: the model was fitted to 18 other sets of ten seasons, played with the same true parameters. These searches started from the truth, since the question here is how much luck in the matches moves the best fit.
 
-<!-- table B.4 parameters start -->
+<!-- table B.3 parameters start -->
 **True and fitted parameters in ten simulated seasons**
 
-| Parameter | True | Standard error | The 4 best searches | All 20 searches |
+| Parameter | True | Best search | 18 of the 19 searches | 18 other sets of seasons |
 | --- | ---: | ---: | --- | --- |
-| $m_t$ | 254 | 0.822 | 254 to 254 | 254 to 254 |
-| $M_u$ | 1227 | 105 | 1221 to 1244 | 1083 to 1278 |
-| $x_H$ | 8 | 1.27 | 8 to 8 | 7 to 9 |
-| $K_s$ | 432 | 145 | 407 to 441 | 300 to 479 |
-| $K_L$ | 9 | 1.9 | 7 to 8 | 5 to 10 |
-| $K_a$ | 17 | 8.31 | 17 to 17 | 11 to 27 |
-| $K_d$ | 24 | 10.1 | 24 to 24 | 17 to 36 |
-| $K_T$ | 2 | 0.41 | 2 to 2 | 2 to 2 |
-| $w_o$ | 48 | 0.176 | 48 to 48 | 47 to 49 |
-| $w_b$ | 4 | 0.0225 | 4 to 4 | 4 to 4 |
-| $\sigma$ | 0.00100 | 0.00024 | 0.00100 to 0.00104 | 0.00093 to 0.00133 |
-| $\tau_1$ | 10 | 4.66 | 8 to 11 | 5 to 11 |
-| $\mu_2$ | 605 | 4.3 | 605 to 607 | 595 to 611 |
-| $\tau_2$ | 6 | 2.15 | 5 to 6 | 1 to 12 |
-<!-- table B.4 parameters end -->
+| $m_t$ | 254 | 255 | 255 to 255 | 252 to 257 |
+| $M_u$ | 1449 | 1444 | 1304 to 1450 | 1419 to 1450 |
+| $x_H$ | 4 | 4 | 3 to 6 | 3 to 6 |
+| $K_s$ | 1057 | 1063 | 713 to 1266 | 986 to 1135 |
+| $K_L$ | 12 | 12 | 9 to 16 | 10 to 17 |
+| $K_a$ | 23 | 23 | 14 to 35 | 23 to 23 |
+| $K_d$ | 31 | 31 | 20 to 45 | 31 to 31 |
+| $K_T$ | 3 | 3 | 2 to 4 | 3 to 3 |
+| $w_o$ | 47 | 47 | 46 to 48 | 47 to 47 |
+| $w_b$ | 4 | 4 | 4 to 4 | 4 to 4 |
+| $\sigma$ | 0.00036 | 0.00036 | 0.00029 to 0.00067 | 0.00031 to 0.00040 |
+| $\tau_1$ | 6 | 4 | 3 to 7 | 3 to 26 |
+| $\mu_2$ | 603 | 605 | 590 to 610 | 595 to 607 |
+| $\tau_2$ | 4 | 3 | 2 to 4 | 2 to 7 |
+<!-- table B.3 parameters end -->
 
-The searches find the truth. The best four ended within 2 of each other, and all their parameters are close to the true ones. The lowest error is 47,515, slightly less than the 47,516 of the true parameters, as it should be: the best fit to a set of matches always fits them a little better than the truth does.
+The best search ends close to the truth in every parameter. Its error is 322,325, slightly less than the 322,338 of the true parameters, as it should be: the best fit to a set of matches always fits them a little better than the truth does. In the 18 other sets, the best fit was between 12 and 136 below the truth.
 
-The other sixteen ended between 4 and 53 above the lowest error, most of them with other draws $K_a$ and $K_d$. All twenty have the right number of white balls in the big-chance urn, and the right $K_T$. In the ordinary urn they are at most one ball off. A single search can end some way from the truth, but no valley is far from it.
+A single search is not to be trusted. Eighteen of the twenty came near the truth, but only the best one beat the true parameters. The others stopped between 64 and 564 above it, in places that are only the lowest nearby (section 7.8). That is often more than what luck in the matches amounts to, so the search must be run from many places and the best end point used.
 
-The numbers $M_u$, $K_s$ and $K_L$ are among the least certain, and they are off together, because they do nearly the same thing. A smaller match urn gives more form on the day, which makes the stronger team's advantage less certain. So does deciding who shoots with fewer balls. The draws $K_a$ and $K_d$ can also be changed together with little effect. The fit therefore says more about such groups than about each parameter in them.
+The last two searches failed. In their first moves, both jumped to starting beliefs with a standard deviation of more than 80 red balls. One of them found no way down from there and stopped with more than twice the error of the others. The other one became so slow and needed so much memory that the computer stopped it, since the inference must consider far more match urns when the beliefs are that wide. The fit in chapter 8 did not start this way. It searched from random places with $\lambda = 0.3$, and used $\lambda = 3$ only from the best places where those searches ended. All its searches finished, and close to each other.
+
+The numbers $M_u$, $K_s$ and $\sigma$ are off together, because they do nearly the same thing. A smaller match urn gives more form on the day, which makes the stronger team's advantage less certain. So does deciding who shoots with fewer balls. The draws $K_a$ and $K_d$ can also be changed together with little effect. The fit therefore says more about such groups than about each parameter in them.
+
+The starting beliefs are found less well than the rest. In the 18 other sets, the standard deviation in the first season ended anywhere from 3 to 26 red balls, where the truth was 6. For promoted teams it ended from 2 to 7, where the truth was 4. Twenty teams that start once say little about how different teams are when they start.
 
 The next figure shows how the error rises when one parameter is moved away from the truth and the others stay. Every curve has its lowest point close to the true value, so there is something in the data that holds each parameter in place.
 
-![The rise of the error when one parameter is moved](figures/B4-slices.png)
+![The rise of the error when one parameter is moved](figures/B3-slices.png)
 
-The level of the league, $\mu_1$, is the exception. If it is fitted with the others, its standard error is 404 red balls, and that of $\mu_2$ grows from 4 to 406. This is why $\mu_1$ is fixed in section 7.7.
+The level of the league, $\mu_1$, is not in the figure, because it cannot be found. All teams were moved 100 or 200 red balls up or down, and the other parameters were fitted again. The error then ended between 170 and 310 above the lowest one, and it was no higher for 200 than for 100. Searches on the same seasons that start from different places differ by more than that. This is why $\mu_1$ is fixed in section 7.7.
 
 ### What one season can tell apart
 
-The validation and the test each have one season of 380 matches. To see what that is enough for, ten leagues were played for twelve seasons each. Elo and the fixed rates were fitted on the first ten, and the urn model used the true parameters. The last two seasons of each league give twenty comparisons of the kind in section 7.9. The table also compares the true urn model with versions where one parameter is half or twice what it should be. The last three columns count the seasons where the mean of $\Delta$ was above $d$, between $-d$ and $d$, and below $-d$.
+The validation and the test each have one season of 380 matches. To see what that is enough for, ten leagues were played for twelve seasons each. Elo and the fixed rates were fitted on the first ten, and the urn model used the true parameters. The last two seasons of each league give twenty comparisons of the kind in section 7.9. The table also compares the true urn model with versions where one parameter is half or twice what it should be. Twice $K_s$ is left out, since that would be more balls than a match urn holds. The last three columns count the seasons where the mean of $\Delta$ was above $d$, between $-d$ and $d$, and below $-d$.
 
-<!-- table B.4 validation start -->
+<!-- table B.3 validation start -->
 **The true urn model against others, on average over twenty simulated seasons**
 
 | Compared with | Mean of Δ | Accuracy d | Above d | Between | Below -d |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Elo | 0.0190 | 0.0098 | 16 | 4 | 0 |
-| Fixed rates | 0.2236 | 0.0275 | 20 | 0 | 0 |
-| Half $\sigma$ | 0.0026 | 0.0036 | 10 | 9 | 1 |
-| Twice $\sigma$ | 0.0031 | 0.0039 | 7 | 13 | 0 |
-| Half $K_s$ | 0.0059 | 0.0055 | 11 | 9 | 0 |
-| Twice $K_s$ | 0.0146 | 0.0078 | 16 | 4 | 0 |
-| Half $x_H$ | 0.0022 | 0.0036 | 7 | 12 | 1 |
-| Twice $x_H$ | 0.0097 | 0.0070 | 13 | 7 | 0 |
-<!-- table B.4 validation end -->
+| Elo | 0.0163 | 0.0089 | 17 | 3 | 0 |
+| Fixed rates | 0.2446 | 0.0289 | 20 | 0 | 0 |
+| Half $\sigma$ | 0.0126 | 0.0084 | 14 | 5 | 1 |
+| Twice $\sigma$ | 0.0031 | 0.0036 | 9 | 11 | 0 |
+| Half $K_s$ | 0.0051 | 0.0060 | 8 | 12 | 0 |
+| Half $x_H$ | 0.0027 | 0.0034 | 8 | 11 | 1 |
+| Twice $x_H$ | 0.0077 | 0.0067 | 12 | 8 | 0 |
+<!-- table B.3 validation end -->
 
-One season is usually enough to tell the urn model from Elo. With the true parameters, the mean of $\Delta$ is 0.019, and $d$ is 0.010. The urn model came out as better in 16 of the 20 seasons, and in the other four the season could not tell. Against the fixed rates there was never any doubt. These numbers are the best that can be hoped for, since real matches do not follow the rules of the urns exactly, and the real parameters are not known.
+One season is usually enough to tell the urn model from Elo. With the true parameters, the mean of $\Delta$ is 0.016, and $d$ is 0.009. The urn model came out as better in 17 of the 20 seasons, and in the other three the season could not tell. Against the fixed rates there was never any doubt. These numbers are the best that can be hoped for, since real matches do not follow the rules of the urns exactly, and the real parameters are not known.
 
-One season says little about a single parameter. In most of these tests, a parameter was half or twice what it should be, and the season could not see it in about half of the cases. The parameters must therefore be chosen on the training seasons, where shots and xG say far more than the results do. The validation season can only reveal large mistakes, and the choice of $\lambda$ will matter little unless it leads to very different parameters.
+One season says little about a single parameter. In these tests, a parameter was half or twice what it should be, and the season could not see it in about half of the cases. The parameters must therefore be chosen on the training seasons, where shots and xG say far more than the results do. The validation season can only reveal large mistakes, and the choice of $\lambda$ will matter little unless it leads to very different parameters.
 
-## B.5 How noisy the signals of skill are
+## B.4 How noisy the signals of skill are
 
-This section shows how much luck there is in everything that tells us about a team's skill. One team is followed through ten simulated seasons, where its true skill is known. The estimate comes from the inference of chapter 5, with the rough-fit parameters and $\sigma = 0.001$.
+This section shows how much luck there is in everything that tells us about a team's skill. One team is followed through ten simulated seasons, where its true skill is known. The estimate comes from the inference of chapter 5, with the fitted parameters. This is therefore what can be expected from the inference with real teams, if they follow the rules of the model.
 
-The team's skill is constant in the first season, and then rises and falls twice, between 602 and 630 red balls. Over a season, that makes it anything from the 4th to the 18th best team in the league. The other teams' skill changes too, along the same kind of curves as in section 5.10.
+The team's skill is constant in the first season, and then rises and falls twice, between 606 and 620 red balls. Over a season, that makes it anything from the 4th to the 18th best team in the league. The other teams' skill changes too, along the same kind of curves as in section 5.10.
 
 The estimate and the true skill are compared with three signals:
 
@@ -500,78 +273,53 @@ The estimate and the true skill are compared with three signals:
 - *Expected points from the match urn* are what the two match urns of a match would give on average, by the formulas of section 4.8. They include the luck of the day's form, but no luck in the match itself. Nobody can see them in real football.
 - *Expected points from the shots and the estimate* remove the luck of whether a shot goes in. The real match is followed shot by shot. With the probability given by its xG, each shot could have ended the other way. Then the match would have continued differently, so the later shots no longer count. The rest of that match is filled in with what the two teams' estimates from before the match lead us to expect in the rounds left, given the score. The expected points are the average over the real match and all these alternatives.
 
-![One team's true skill, estimate, points and expected points through ten seasons](figures/B5-signals.png)
+![One team's true skill, estimate, points and expected points through ten seasons](figures/B4-signals.png)
 
 Orange is the true skill and blue is the estimate, read on the left axis. The signals are read on the right axis. The axes are lined up so that equal heights mean equal skill: a team with that many red balls would average that many points against an average team.
 
-Points are by far the noisiest signal. Over five matches, the team averages anything from 0 to 2.6 points per match. Not even a whole season is enough to even out the luck, as the table shows. In season 4 its skill would give 45 points on average, but it gets 57 and finishes 9th with the 13th best skill. In season 2 it gets 14 points fewer than its skill would give and finishes 13th with the 6th best.
+Points are by far the noisiest signal. Over five matches, the team averages anything from 0 to 3 points per match. Not even a whole season is enough to even out the luck, as the table shows. In season 8 its skill would give 57 points on average, but it gets 75 and finishes 4th with the 9th best skill. In season 7 it gets 6 points fewer than its skill would give and finishes 9th with the 4th best.
 
-<!-- table B.5 start -->
+<!-- table B.4 start -->
 **The team's ten seasons**
 
 | Season | Points | Points its skill would give | Place by points | Place by true skill |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 54 | 50 | 9 | 10 |
-| 2 | 48 | 62 | 13 | 6 |
-| 3 | 54 | 64 | 10 | 6 |
-| 4 | 57 | 45 | 9 | 13 |
-| 5 | 45 | 35 | 14 | 18 |
-| 6 | 40 | 52 | 15 | 12 |
-| 7 | 62 | 66 | 5 | 4 |
-| 8 | 54 | 57 | 10 | 9 |
-| 9 | 36 | 37 | 17 | 17 |
-| 10 | 38 | 40 | 14 | 12 |
-<!-- table B.5 end -->
+| 1 | 45 | 49 | 14 | 10 |
+| 2 | 71 | 63 | 3 | 6 |
+| 3 | 60 | 65 | 8 | 6 |
+| 4 | 48 | 44 | 11 | 13 |
+| 5 | 41 | 33 | 14 | 18 |
+| 6 | 52 | 52 | 9 | 11 |
+| 7 | 61 | 67 | 9 | 4 |
+| 8 | 75 | 57 | 4 | 9 |
+| 9 | 30 | 35 | 20 | 17 |
+| 10 | 36 | 39 | 13 | 12 |
+<!-- table B.4 end -->
 
-Even the match urn is a noisy signal. In a single match, its expected points are typically 0.42 away from what the true skill would give, against 1.22 for the points. In the first season the skill never changes, and still the average over five matches moves between 0.6 and 1.6, while the changing opponents alone would only move it between 0.9 and 1.7. In this model, a run of good or bad form can be nothing but luck.
+Even the match urn is a noisy signal. In a single match, its expected points are typically 0.37 away from what the true skill would give, against 1.15 for the points. Averaged over five matches in the first season, when the skill never changes, it still goes from 0.6 too low to 0.4 too high. In this model, a run of good or bad form can be nothing but luck.
 
-Expected points from the shots and the estimate are calmer, but late. They are typically only 0.33 away from what the true skill would give. That is not because the shots say more than the match urn, but because the estimate builds on all the earlier matches. For the same reason they fall behind when the skill changes: on average they are 0.14 too low while it rises, and 0.07 too high while it falls. The match urn has no such delay.
+Expected points from the shots and the estimate are calmer, but late. They are typically only 0.31 away from what the true skill would give. That is not because the shots say more than the match urn, but because the estimate builds on all the earlier matches. For the same reason they fall behind when the skill changes: on average they are 0.09 too low while it rises, and 0.09 too high while it falls. The match urn has no such delay.
 
-The estimate has the same two faults, an error and a delay. The error comes from the luck in the signals: in the first season it is on average 4 red balls too low. The delay comes from the inference being careful. A few good matches can just as well be luck, so it has to see more of them before it moves far. On average the estimate is 5 red balls too low while the skill rises, and 2 too high while it falls.
+The estimate has the same two faults, an error and a delay. The error comes from the luck in the signals: in the first season it is on average 3 red balls too low. The delay comes from the inference being careful. A few good matches can just as well be luck, so it has to see more of them before it moves far. On average the estimate is 1.6 red balls too low while the skill rises, and 1.6 too high while it falls. That is about a tenth of the 14 red balls between the team's best and its worst.
 
-The estimate can therefore never follow the true skill exactly. A larger $\sigma$ would shorten the delay, but the estimate would then follow more of the luck. The 80% interval holds the true skill in 78% of the matches here. That is a little less than it should be, because the inference expects skill to change at random from match to match, while this team's skill keeps moving the same way for more than two seasons at a time.
+The estimate can therefore never follow the true skill exactly. A larger $\sigma$ would shorten the delay, but the estimate would then follow more of the luck. The 80% interval holds the true skill in 77% of the matches here. That is a little less than it should be, because the inference expects skill to change at random from match to match, while this team's skill keeps moving the same way for more than two seasons at a time.
 
-## B.6 The inference with the fitted parameters
-
-The tests in chapters 5 and 6 use the rough fit and a drift of 0.001. The fit in chapter 8 gives other parameters, and a drift of only 0.00036. This section repeats the two most important tests with the fitted parameters: whether the 80% interval holds the true skill 80% of the time, and whether the predicted probabilities are right.
-
-As in section 5.11, 100 leagues of twenty teams play two seasons, in two ways. In one, the skill starts from the fitted starting belief and changes at random by the fitted drift, exactly as the inference assumes. In the other, it is constant in the first season and follows smooth curves in the second, between teams that are spread as much as the starting belief says.
-
-<!-- table B.6 start -->
-**Share of true skills inside the 80% interval, with the fitted parameters**
-
-| Skill measured as | How skill changes | 1 match | 10 matches | 38 matches | 48 matches | 76 matches |
-| --- | --- | --- | --- | --- | --- | --- |
-| Against the league average | As the inference assumes | 81% | 82% | 81% | 83% | 82% |
-| Against the league average | Constant, then curves | 81% | 90% | 92% | 90% | 90% |
-| Number of red balls | As the inference assumes | 88% | 88% | 86% | 85% | 84% |
-| Number of red balls | Constant, then curves | 89% | 95% | 96% | 95% | 94% |
-
-Results that were predicted with a probability of 70% or more happened in 75.3% of the cases when skill changed as the inference assumes, and the average prediction was 74.3%. When skill followed the curves, they happened in 66.7%, and the average prediction was 71.9%.
-<!-- table B.6 end -->
-
-When skill changes as assumed, the share stays between 81% and 83% against the league average, so the inference knows how uncertain it is. For the number of red balls it is a little higher, between 84% and 88%. When skill follows curves, the interval holds the truth more often than it should.
-
-The small drift does not make the inference too sure of itself here. The teams of the fitted model are closer to each other than those of the rough fit, and their curves move less. How real teams change is not known. If they change more than the fitted drift says, the intervals are too narrow.
-
-The predictions are right when skill changes as assumed. When it follows curves, predictions of a clear favourite are too sure by about 5 percentage points, because the estimates lag behind.
-
-## B.7 Choices made by hand
+## B.5 Choices made by hand
 
 Most numbers in the model are fitted, but some were set by hand, and so were parts of the method. This section lists them. The first table has the choices that could change the results.
 
 | Choice | Value | How it was made | Section |
 | --- | --- | --- | --- |
-| Rounds in a match, $n$ | 900 | Ten a minute. More always fits slightly better, but almost nothing is left to gain. | 7.7, B.3 |
-| Balls in the tempo urn, $M_t$ | 9000 | Large enough that one ball hardly matters. Only the red share counts. | 7.7, B.3 |
-| Balls in a shot urn, $X$ | 100 | The xG then moves in steps of 0.01, as in the data. | 7.7, B.3 |
+| Rounds in a match, $n$ | 900 | Ten a minute. More always fits slightly better, but almost nothing is left to gain. | 7.7 |
+| Balls in the tempo urn, $M_t$ | 9000 | Large enough that one ball hardly matters: it changes the number of shots by 0.1 a match. Only the red share counts. | 7.7 |
+| Balls in a shot urn, $X$ | 100 | The xG then moves in steps of 0.01, as in the data. | 7.7 |
 | Red balls in the two urns that shot urns are drawn from | $X - 2$ in both | Both kinds of chance can then give every xG from 0.01 to 0.99. | 4.1 |
 | When a shot urn is full | At the second white ball | Tried from the second to the sixth, and with one more or fewer for the ordinary urn. The second gave the lowest error. | 4.1 |
-| Balls in the skill pool, $M_s$ | 1500 | One ball should be less than a team's typical change from match to match. | 7.7, B.3 |
-| Level of the first season's teams, $\mu_1$ | 616 | The middle of the rough fit. The data cannot determine it. | 7.7, B.4 |
+| Balls in the skill pool, $M_s$ | 1500 | One ball should not be worth more than a team's typical change from match to match. See below. | 7.7 |
+| Level of the first season's teams, $\mu_1$ | 616 | The middle of an early, rough fit. The data cannot determine it. | 7.7, B.3 |
 | What the error counts | Shots, the home team's share of them, and xG | Goals and results are left out, since they are mostly luck and are needed to choose $\lambda$. The first version scored the home and the away shots separately. It was changed because the home share then varied far too much on real data. | 7.5 |
 | Weight of the xG, $\lambda$ | 3 | Chosen among five values with the training and the validation season. The rule for this was made after the first fits had been seen, but before the final ones. | 7.9, 8.2 |
-| Tempo pool | Not used | Tried on the fitted model. It does not improve the predictions, as shown below. | 8.3 |
+| Tempo pool | Not used | Tried on the fitted model. It does not improve the predictions. See below. | 8.3 |
 | Correction of the xG | None | A correction for a season is not known until the season is over. | 8.1 |
 | Teams that are relegated and come back | Count as new teams | Much may have happened in the meantime. | 7.6 |
 | Drift over the summer | The same as between two matches | Keeps the model simple. It has not been tested. | 5.7 |
@@ -584,47 +332,22 @@ The second table has the choices that only decide how the numbers are computed. 
 | Distance between the match urns that are used | Two thirds of a standard deviation of the draw | A.1 |
 | Largest goal difference that is followed | 7, 10 or 15 | A.3 |
 | Edges on the scale for xG | One for every hundredth | 7.3 |
-| Where the searches start | Between 60% and 165% of the rough fit | 8.2 |
+| Where the searches start | Between 60% and 165% of the values in the rough fit. See below. | 8.2 |
 | When a search stops | When a move lowers the error by less than 1 | 7.8 |
 
-### The tempo pool
+### Tried during development
 
-With a tempo pool, the tempo urn is drawn from a larger pool before each match. The fewer balls are drawn, the more the urns differ from match to match, and the more the number of shots varies. The table shows what happens to the predicted results. A gain is the mean difference in log score to the model without a pool, with its accuracy $d$ (section 7.9).
+Some pieces of work are not part of the model, but decided something about it. Their code is only in the git history, so the numbers here cannot be reproduced with the scripts.
 
-<!-- table B.7 tempo pool start -->
-**What a tempo pool changes**
+One is a rough fit, which was made to see whether the model was able to fit the data at all. Each team's final points stood in for its skill, and the parameters were changed until the average shots and xG in the 27 cells of B.2, and the spread of the xG, came as close to the Premier League as possible. The model could follow both the teams and the game state, and its typical gap (section 8.3) was 2.3, against 2.1 for the present fit. Two things remain from it: the level $\mu_1 = 616$, and the values that the searches of section 8.2 start around.
 
-| Balls in the tempo urn | SD of the number of shots | Gain, training seasons | Gain, validation season |
-| ---: | ---: | --- | --- |
-| 5000 | 5.4 | -0.0002 ± 0.0000 | -0.0001 ± 0.0001 |
-| 3500 | 5.5 | -0.0003 ± 0.0000 | -0.0002 ± 0.0001 |
-| 2500 | 5.8 | -0.0004 ± 0.0001 | -0.0002 ± 0.0002 |
-| 2000 | 6.0 | -0.0005 ± 0.0001 | -0.0003 ± 0.0003 |
+The size of the skill pool was judged from Elo ratings of the training seasons. The lowest and the highest team are about 396 Elo points apart, and the results are predicted best if a team's strength changes by about 7 points from one match to the next. That calls for at least 57 levels of skill between the lowest and the highest team. With 1500 balls there are fewer. Nine in ten of the estimates lie within 18 red balls (appendix B.6). The skill pool is thus coarser than this argument asks for. The inference still works with it, since skill can stay the same or change by a ball with some probability, and the test in section 5.11 comes out right.
 
-In the Premier League, the second column is 5.8.
-<!-- table B.7 tempo pool end -->
+Another is a *tempo pool*, from which the tempo urn is drawn before each match, so that some matches have more shots than others. A tempo urn of about 2,500 balls gives the number of shots the same variation as in the Premier League. The results are then predicted slightly worse in the training seasons and no better in the validation season, so the pool was left out. The other parameters were not fitted again with it.
 
-A tempo urn of about 2,500 balls gives the right variation. The results are predicted slightly worse with it in the training seasons, and no better in the validation season. The parameters were not fitted again with the pool.
+The last is an earlier rule for how good a chance is. A ball from a separate urn decided whether the chance was big, without looking at the teams, and the difference in red balls between the two teams' draws was then added to a small or a large shot urn. This rule left a hole in the xG between 0.20 and 0.29. A real shot in the hole could only be read as an unusually good ordinary chance, which counted as strong evidence of a good team, and a weight of 1/100 had to be set by hand to weaken it. Evidence that jumps like this makes no sense as football, and the weight was a workaround. The present rule needs no such weight, and a higher xG always speaks for a better team. It follows the matches as well as the earlier one with 14 fitted parameters instead of 17. It does not predict better: with the same $\lambda = 0.3$ it is slightly worse in the training seasons, by 0.0013 with an accuracy of 0.0007, and the validation season cannot tell the two apart. It was chosen because it makes sense, not because it scores better.
 
-### The earlier rule for the xG
-
-An earlier version of the model had another rule for how good a chance is. A ball from a separate urn decided whether the chance was big, without looking at the teams. The shooting team then drew balls from its match urn and the defending team from its own, and the difference in red balls was added to a small shot urn for an ordinary chance or a large one for a big chance.
-
-This rule left a hole in the xG between 0.20 and 0.29. A real shot in the hole could only be read as an unusually good ordinary chance, which counted as strong evidence of a good team. A weight of 1/100 was therefore set by hand to weaken it. Evidence that jumps like this makes no sense as football, and the weight was a workaround. The present rule was made so that a higher xG always speaks for a better team, without any such weight. The table compares the two.
-
-| | Earlier rule, $\lambda = 0.3$ | Present rule, $\lambda = 0.3$ | Present rule, $\lambda = 3$ |
-| --- | ---: | ---: | ---: |
-| Fitted parameters | 17 | 14 | 14 |
-| Error of the fit with $\lambda = 0.3$ | 53,986 | 54,198 | |
-| Typical gap (section 8.3) | 2.3 | 2.3 | 2.1 |
-| Score, training seasons | -0.9698 | -0.9710 | -0.9733 |
-| Gain, training seasons | | -0.0013 ± 0.0007 | -0.0036 ± 0.0019 |
-| Score, validation season | -0.9816 | -0.9839 | -0.9786 |
-| Gain, validation season | | -0.0023 ± 0.0022 | 0.0030 ± 0.0037 |
-
-The present rule follows the matches as well as the earlier one, with three parameters fewer. It does not predict the results better. In the training seasons it is slightly worse, and in the validation season the two cannot be told apart. The earlier rule without the weight, fitted again, scored -0.9695 in the training seasons and -0.9767 in the validation season. The present rule was chosen because it makes sense and needs no workaround, not because it scores better.
-
-## B.8 Where the model does not fit reality
+## B.6 Where the model does not fit reality
 
 Section 8.3 compares the fitted model with the Premier League and explains the largest differences. This section describes three observations that are not understood. They are written down for later work, and the model has not been changed because of them. The causes below are ideas and have not been tested.
 
@@ -644,7 +367,7 @@ The starting beliefs also depend on the weight of the xG:
 
 How much the teams differed at the start is a fact about football, so it should not depend much on how the errors are weighted. There are three possible causes:
 
-- The data may say little about these widths. In the simulated seasons of B.4, with $\lambda = 0.3$, the standard errors were 4.7 for $\tau_1$ and 2.2 for $\tau_2$. The value 2 can then be partly chance.
+- The data say little about these widths, so chance may be part of it. This is the case in the simulated seasons of B.3. A true value of 4 for promoted teams was fitted as 2 in four of 18 sets. For the first season chance is a weaker explanation: with a true value of 6, no set gave less than 3.
 - The model may read the xG of real shots slightly wrong. A narrow starting belief makes the model learn more slowly, which limits the damage. The more the xG counts in the error, the stronger this effect would be, and that agrees with the table.
 - The error may be a poor guide to the widths. It scores every shot on its own and does not ask how well all the shots of a match fit together.
 

@@ -1,4 +1,4 @@
-"""Appendix B.5: every team's points, and the points expected from its true skill, its match urns and its shots.
+"""Appendix B.4: every team's points, and the points expected from its true skill, its match urns and its shots.
 
 Used by chapter5_signals.
 """

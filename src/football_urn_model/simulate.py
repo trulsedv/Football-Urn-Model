@@ -5,26 +5,6 @@ from collections.abc import Generator
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
-
-from football_urn_model.data import final_points, load_seasons
-
-
-def main() -> None:
-    """Play one season and print the league table."""
-    settings = load_parameters("rough_fit")
-    rng = np.random.default_rng(1)
-    schedule, _ = load_seasons(range(2023, 2024))  # the real fixture list of 2023/24
-    real_points = final_points(schedule)
-    red_balls = starting_red_balls(real_points, settings)
-
-    shots, matches = simulate_season(schedule, red_balls, settings, rng)
-    columns = {"red balls": red_balls, "real points": real_points, "simulated points": final_points(matches)}
-    table = pd.DataFrame(columns).sort_values("simulated points", ascending=False)
-    print(f"One simulated season (red balls of {settings['skill_pool_size']}):\n")
-    print(table.to_string())
-    goals_per_match = (matches["home_goals"] + matches["away_goals"]).mean()
-    print(f"\nShots per match: {len(shots) / len(matches):.2f}, goals per match: {goals_per_match:.2f}")
 
 
 def load_parameters(name: str) -> dict[str, int]:
@@ -38,70 +18,11 @@ def load_parameters(name: str) -> dict[str, int]:
     Returns
     -------
     dict
-        Parameter name to value; parameters/README.md gives the book's symbol for each name.
+        Parameter name to value; appendix C gives the book's symbol for each name.
 
     """
     path = Path(__file__).parent / "parameters" / f"{name}.json"
     return json.loads(path.read_text(encoding="utf-8"))
-
-
-def starting_red_balls(points: pd.Series, settings: dict[str, int]) -> dict[str, int]:
-    """Give each team red balls scaling linearly with its final points, from red_min to red_max.
-
-    Parameters
-    ----------
-    points : pd.Series
-        Each team's final points.
-    settings : dict
-        The model parameters.
-
-    Returns
-    -------
-    dict
-        Team to red balls in its skill pool.
-
-    """
-    scaled = (points - points.min()) / (points.max() - points.min())
-    red_balls = settings["red_min"] + scaled * (settings["red_max"] - settings["red_min"])
-    return red_balls.round().astype(int).to_dict()
-
-
-def simulate_season(
-    schedule: pd.DataFrame,
-    red_balls: dict[str, int],
-    settings: dict[str, int],
-    rng: np.random.Generator,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Play every fixture of the schedule; skill pools do not change during the season.
-
-    Parameters
-    ----------
-    schedule : pd.DataFrame
-        The matches, with game_id, home_team and away_team.
-    red_balls : dict
-        Team to red balls in its skill pool.
-    settings : dict
-        The model parameters.
-    rng : np.random.Generator
-        The source of the draws.
-
-    Returns
-    -------
-    tuple
-        One row per shot, with the values of `simulate_match`, and the schedule with the simulated goals.
-
-    """
-    rows = []
-    for game_id, home_team, away_team in schedule[["game_id", "home_team", "away_team"]].itertuples(index=False):
-        match_shots = simulate_match(red_balls[home_team], red_balls[away_team], settings, rng)
-        rows.extend({"game_id": game_id, **shot} for shot in match_shots)
-
-    shots = pd.DataFrame(rows)
-    goals = shots[shots["is_goal"]].groupby(["game_id", "is_home"]).size()
-    matches = schedule[["game_id", "home_team", "away_team"]].copy()
-    matches["home_goals"] = [goals.get((game_id, True), 0) for game_id in matches["game_id"]]
-    matches["away_goals"] = [goals.get((game_id, False), 0) for game_id in matches["game_id"]]
-    return shots, matches
 
 
 def simulate_match(

@@ -1,7 +1,7 @@
 """Write chapter 6's table into the book, and draw its figure.
 
-Computes no model values itself: it only reads what the other chapter6 scripts wrote to results/chapter6. Saving the
-figure needs Chrome or Chromium on the computer:
+Computes no model values itself: it only reads what chapter6_matchups and chapter5_league wrote to results/chapter6.
+Saving the figure needs Chrome or Chromium on the computer:
 
     uv run python -m scripts.chapter6_table
 """
@@ -20,6 +20,7 @@ def main() -> None:
     chapter = "docs/book/06-prediction.md"
     write_between_markers([matchup_table(matchups)], chapter, "table 6.5")
     write_between_markers([score_sentence()], chapter, "score 6.6")
+    write_between_markers([favourite_sentence()], chapter, "favourites 6.6")
     draw_calibration()
 
 
@@ -62,7 +63,8 @@ def score_sentence() -> str:
         One paragraph.
 
     """
-    scores = pd.read_csv("results/chapter6/calibration_scores.csv").set_index("source")["mean"]
+    scores = pd.read_csv("results/chapter6/calibration_scores.csv")
+    scores = scores[scores["skill"].eq("As assumed")].set_index("source")["mean"]
     estimated, true = np.exp(scores["Estimated skill"]), np.exp(scores["True skill"])
     return (
         "The predictions are also nearly as sharp as they can be. The probability given to what really happened is "
@@ -71,9 +73,34 @@ def score_sentence() -> str:
     )
 
 
+def favourite_sentence() -> str:
+    """Say how often the most probable results happened.
+
+    Returns
+    -------
+    str
+        Two sentences.
+
+    """
+    bins = pd.read_csv("results/chapter6/calibration.csv")
+    lowest = 14  # the bins hold 5 percentage points each, so this one starts at 70%
+    probable = bins[bins["bin"].ge(lowest)]
+    sums = probable[["predicted", "happened"]].mul(probable["matches"], axis=0).assign(matches=probable["matches"])
+    totals = sums.groupby(probable["skill"]).sum()
+    predicted, happened = totals["predicted"] / totals["matches"], totals["happened"] / totals["matches"]
+    assumed, curves = "As assumed", "Curves"
+    return (
+        f"Results that were predicted with a probability of 70% or more happened in {happened[assumed]:.1%} of the "
+        f"cases when skill changed as the inference assumes, and the average prediction was {predicted[assumed]:.1%}. "
+        f"When skill followed the curves, they happened in {happened[curves]:.1%}, and the average prediction was "
+        f"{predicted[curves]:.1%}."
+    )
+
+
 def draw_calibration() -> None:
     """Draw how often each result happened against how probable it was predicted, with a panel for each result."""
     bins = pd.read_csv("results/chapter6/calibration.csv")
+    bins = bins[bins["skill"].eq("As assumed")]
     outcomes = ["Home win", "Draw", "Away win"]
     figure = make_subplots(cols=3, subplot_titles=outcomes, shared_yaxes=True, horizontal_spacing=0.03)
     for col, outcome in enumerate(outcomes, start=1):

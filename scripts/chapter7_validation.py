@@ -14,7 +14,7 @@ import pandas as pd
 from football_urn_model.comparison import compare, elo, fit_elo, fixed_rates, log_scores
 from football_urn_model.fitting import observe, predict_results
 from scripts.book import save_results
-from scripts.chapter7_league import play_seasons, true_parameters
+from scripts.league import play_seasons, true_parameters
 
 
 def main() -> None:
@@ -50,9 +50,11 @@ def compare_in_league(league: int) -> pd.DataFrame:
         "Elo": elo(matches, fit_elo(matches[is_training])),
         "Fixed rates": fixed_rates(matches, is_training),
     }
-    for name in ("drift", "who_shoots_draws", "home_balls"):
-        predictions[f"Half {name}"] = predict_results(s | {name: s[name] // 2}, observed)
-        predictions[f"Twice {name}"] = predict_results(s | {name: s[name] * 2}, observed)
+    # Twice as many draws to decide who shoots would be more than a match urn holds, so that case is left out.
+    changes = [("Half", "drift"), ("Twice", "drift"), ("Half", "who_shoots_draws"), ("Half", "home_balls")]
+    for size, name in [*changes, ("Twice", "home_balls")]:
+        value = s[name] // 2 if size == "Half" else 2 * s[name]
+        predictions[f"{size} {name}"] = predict_results(s | {name: value}, observed)
     true_scores = log_scores(predict_results(s, observed), matches)
     rows = []
     for other, probabilities in predictions.items():

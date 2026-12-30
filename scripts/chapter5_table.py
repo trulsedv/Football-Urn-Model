@@ -5,8 +5,6 @@ Computes no model values itself: it only reads what the other chapter5 scripts w
     uv run python -m scripts.chapter5_table
 """
 
-from itertools import product
-
 import numpy as np
 import pandas as pd
 
@@ -19,7 +17,7 @@ def main() -> None:
     write_between_markers([check_sentence()], chapter, "check 5.9")
     write_between_markers([shortcut_sentence()], "docs/book/A-computation.md", "check A.2")
     write_between_markers([coverage_table()], chapter, "table 5.11")
-    write_between_markers([places_table()], "docs/book/B-data-and-checks.md", "table B.5")
+    write_between_markers([places_table()], "docs/book/B-data-and-checks.md", "table B.4")
 
 
 def check_sentence() -> str:
@@ -66,19 +64,17 @@ def coverage_table() -> str:
 
     """
     coverage = pd.read_csv("results/chapter5/coverage.csv")
+    coverage = coverage.set_index(["skill", "matches"])
     names = {"As assumed": "As the inference assumes", "Curves": "Constant, then curves"}
     measures = {"inside_league": "Against the league average", "inside": "Number of red balls"}
-    rows = []
-    cases = coverage[["skill", "sigma"]].drop_duplicates().to_numpy()
-    for (column, measure), (skill, sigma) in product(measures.items(), cases):
-        of_case = coverage["skill"].eq(skill) & coverage["sigma"].eq(sigma)
-        inside = coverage[of_case].set_index("matches")[column]
-        after = [f"{inside[matches]:.0%}" for matches in (1, 10, 38, 48, 76)]
-        rows.append([measure, names[skill], str(sigma), *after])
+    rows = [
+        [measure, name, *(f"{coverage[column][skill, matches]:.0%}" for matches in (1, 10, 38, 48, 76))]
+        for column, measure in measures.items()
+        for skill, name in names.items()
+    ]
     header = [
         "Skill measured as",
         "How skill changes",
-        "Assumed $\\sigma$",
         "1 match",
         "10 matches",
         "38 matches",
@@ -89,7 +85,7 @@ def coverage_table() -> str:
 
 
 def places_table() -> str:
-    """Lay out the team's place in the league in each season of appendix B.5.
+    """Lay out the team's place in the league in each season of appendix B.4.
 
     Returns
     -------

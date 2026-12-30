@@ -2,7 +2,7 @@
 
 > **Done.** See the status table in [README.md](README.md).
 
-This chapter shows how the parameters of the model are found from real matches. The idea is simple: good parameters give good predictions. Every match is predicted before it is played, the predictions are compared with what happened, and the parameters that give the smallest error are chosen. The chapter defines the error, says which parameters are fitted, and describes the search. Appendix B.4 tests the method on simulated matches, where the right answer is known, and chapter 8 uses it on the Premier League.
+This chapter shows how the parameters of the model are found from real matches. The idea is simple: good parameters give good predictions. Every match is predicted before it is played, the predictions are compared with what happened, and the parameters that give the smallest error are chosen. The chapter defines the error, says which parameters are fitted, and describes the search. Appendix B.3 tests the method on simulated matches, where the right answer is known, and chapter 8 uses it on the Premier League.
 
 ## 7.1 Two levels
 
@@ -54,7 +54,7 @@ $$
 
 The error of the fit, $E$, is the sum over all the matches in the training seasons.
 
-It would seem simpler to score the home and the away shots separately, but that lets one weakness of the model harm another part of it. The number of shots in real matches varies more than the tempo urn can give (appendix B.3). If the two teams' shots were scored separately, the fit could make up for this by letting the share of shots vary too much. When $N$ is known, only the share is left to explain.
+It would seem simpler to score the home and the away shots separately, but that lets one weakness of the model harm another part of it. The number of shots in real matches varies more than the tempo urn can give (section 8.3). If the two teams' shots were scored separately, the fit could make up for this by letting the share of shots vary too much. When $N$ is known, only the share is left to explain.
 
 The weight $\lambda$ sets how much the xG counts against the number of shots. The error cannot choose it, since the error itself depends on it. Such a setting is called a *hyperparameter*, and section 7.9 shows how it is chosen.
 
@@ -81,14 +81,14 @@ Fourteen parameters are fitted: nine ball counts of the rules in section 4.2, th
 | $n$ | 900 | More rounds always fit slightly better (below) |
 | $M_t$ | 9000 | Only the red share of this urn matters |
 | $X$ | 100 | It lets the xG take the same values as in the data, in steps of 0.01 |
-| $M_s$ | 1500 | It only sets how finely skill is divided (appendix B.3) |
+| $M_s$ | 1500 | It only sets how finely skill is divided (appendix B.5) |
 | $\mu_1$ | 616 | Matches show how strong teams are compared with each other, not the level of the whole league (below) |
 
-The number of rounds would grow without limit in a fit. With $p_t$ as the red share of the tempo urn, the number of shots has mean $n p_t$ and variance $n p_t (1 - p_t)$. For a given mean, the variance grows with $n$ and approaches the mean. The number of shots in real matches varies more than that, so a fit would always ask for more rounds. With 900 rounds, there is almost nothing left to gain.
+The number of rounds would grow without limit in a fit. With $p_t$ as the red share of the tempo urn, the number of shots has mean $n p_t$ and variance $n p_t (1 - p_t)$. For a given mean, the variance grows with $n$ and approaches the mean, so with 25 shots on average the standard deviation can never be above 5. In real matches it is about 5.8, so a fit would always ask for more rounds. With 900 rounds, the standard deviation is 1.4% below the limit, and there is almost nothing left to gain.
 
-The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by changing the draws. Appendix B.4 shows that ten seasons leave $\mu_1$ uncertain by about 400 red balls, which is more than ten times the distance between the best and the worst team. It is therefore fixed at the middle of the rough fit, and all other skills are measured from there.
+The level of the league is hidden because everything in a match compares two teams. If all teams get the same number of extra red balls, the shares of shots stay nearly the same, and the small change in xG can be made up for by changing the draws. Appendix B.3 shows that $\mu_1$ can be moved by 200 red balls in either direction while the error rises by less than 0.1%, and that is about ten times the distance between a weak and a strong team. It is therefore fixed at 616, and all other skills are measured from there.
 
-Appendix B.7 lists these and all the other choices that were made by hand.
+Appendix B.5 lists these and all the other choices that were made by hand.
 
 ## 7.8 The search
 
@@ -108,7 +108,7 @@ This is one linear equation for each parameter, and solving them gives the best 
 
 Two things are added to make it work here. The first is caution. Far from the lowest point the approximation is poor, and a long move can make the error larger. The sum $\sum_k J_{ki}^2$ in equation $i$ is therefore multiplied by $1 + \kappa$, which makes the moves shorter. When a move fails, $\kappa$ is made ten times larger and the move is tried again. When it succeeds, $\kappa$ is made ten times smaller. The second is whole balls. The moves have to be whole numbers, but rounding all of them at once can give a poor point, since parameters often have to move together. They are therefore rounded one at a time, starting with the one where a single ball matters most. After each rounding, the equations are solved again for those that are left.
 
-The search stops when a move lowers the error by less than 1. That is a small change: in the simulated seasons of appendix B.4, the error typically rises by about 2 when one parameter is moved one standard error away from the truth.
+The search stops when a move lowers the error by less than 1. That is a small change: in the simulated seasons of appendix B.3, luck alone made the best fit about 12 or more better than the true parameters.
 
 The search can end in a place that is only the lowest nearby. The reason is the small whole numbers, above all the draws $K_a$, $K_d$ and $K_T$ that choose between the two shot urns. If $K_T$ is 2 when 3 is best, the other two draws can make up for most of it, and to change all three at once is not a small move. The search is therefore run from many starting points, and the end point with the lowest error is kept.
 

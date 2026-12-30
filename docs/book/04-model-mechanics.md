@@ -196,4 +196,4 @@ The formula lies inside the bars for 180 of the 189 values, 95%, as expected fro
 
 The formulas therefore agree with the rules. The panels for the number of shots look worse than the rest only because their axes cover a very small range: the formula gives a mean of exactly 25 shots in every matchup, so luck is all the panel shows.
 
-The check does not say whether the model looks like real football, since the parameters are only examples. Appendix B.3 compares the model with the Premier League.
+The check does not say whether the model looks like real football, since the parameters are only examples. Section 8.3 compares the fitted model with the Premier League.

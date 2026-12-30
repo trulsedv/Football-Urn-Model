@@ -335,7 +335,9 @@ def slopes(s: dict[str, int], observed: Observations, xg_weight: float, now: np.
         steps = max(round(0.01 * s[name]), 1)
         if s[name] + steps > limits(s)[name][1]:
             steps = -steps
-        changes.append((gaps(s | {name: s[name] + steps}, observed, xg_weight) - now).ravel() / steps)
+        others = dict.fromkeys(limits(s), 0)  # they stay, unless the step moves one of their limits past them
+        moved = moved_by(s, others | {name: steps})
+        changes.append((gaps(moved, observed, xg_weight) - now).ravel() / steps)
     return np.array(changes)
 
 
@@ -389,7 +391,7 @@ def search(start: dict[str, int], observed: Observations, xg_weight: float) -> p
     s, now = start, gaps(start, observed, xg_weight)
     path = [{**s, "error": (now**2).sum()}]
     caution, most_cautious = 0.1, 1e4
-    smallest_gain = 1  # less than what is typically lost when one parameter is one standard error off (appendix B.4)
+    smallest_gain = 1  # far less than luck gives the best fit over the true parameters (appendix B.3)
     gain = np.inf
     while gain > smallest_gain:
         slope = slopes(s, observed, xg_weight, now)

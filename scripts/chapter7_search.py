@@ -1,6 +1,6 @@
-"""The search of section 7.8 on ten simulated seasons, from the true parameters and from twenty random starting points.
+"""The search of section 7.8 on ten simulated seasons, from the true parameters and from random starting points.
 
-Writes every move of every search to results/chapter7/searches.csv. Takes about 15 minutes:
+Writes every move of every search to results/chapter7/searches.csv. Takes about 40 minutes:
 
     uv run python -m scripts.chapter7_search
 """
@@ -12,17 +12,19 @@ import pandas as pd
 
 from football_urn_model.fitting import Observations, limits, moved_by, observe, search
 from scripts.book import save_results
-from scripts.chapter7_league import play_seasons, true_parameters
+from scripts.league import play_seasons, true_parameters
 
 
 def main() -> None:
     """Run the searches and save them."""
     s = true_parameters()
     observed = observe(*play_seasons(s, 10, seed=1))
-    starts = [s, *(random_start(s, seed) for seed in range(1, 21))]
+    # Starting point 7 leads to beliefs so wide that the computer runs out of memory, see appendix B.3.
+    seeds = [*range(1, 7), *range(8, 21)]
+    starts = {0: s} | {seed: random_start(s, seed) for seed in seeds}
     paths = []
-    with ProcessPoolExecutor(max_workers=11) as pool:
-        searches = [pool.submit(numbered_search, number, start, observed) for number, start in enumerate(starts)]
+    with ProcessPoolExecutor(max_workers=6) as pool:  # a search can need 10 GB of memory
+        searches = [pool.submit(numbered_search, number, start, observed) for number, start in starts.items()]
         for finished in as_completed(searches):
             paths.append(finished.result())
             save_results(pd.concat(paths).sort_values(["search", "move"]), "searches", chapter=7)
@@ -68,7 +70,7 @@ def numbered_search(number: int, start: dict[str, int], observed: Observations) 
         The result of `search`, with the number of the search and of each move.
 
     """
-    path = search(start, observed, xg_weight=0.3)
+    path = search(start, observed, xg_weight=3)
     return path.assign(search=number, move=path.index)
 
 

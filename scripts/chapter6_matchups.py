@@ -1,7 +1,6 @@
-"""The predictions of chapter 6 next to two million simulated matches of each of three matchups, from given skills.
+"""The predictions of chapter 6 next to 200,000 simulated matches of each of three matchups, from given skills.
 
-Uses the rough-fit parameters. The matches are played by the rules of section 4.1, many at a time, and share no code
-with the formulas. Writes results/chapter6/matchups.csv:
+Uses the fitted parameters. Writes results/chapter6/matchups.csv:
 
     uv run python -m scripts.chapter6_matchups
 """
@@ -13,7 +12,6 @@ import numpy as np
 import pandas as pd
 
 from football_urn_model.inference import lookup_tables
-from football_urn_model.mechanics import xg_probabilities
 from football_urn_model.prediction import (
     average,
     big_chance_shares,
@@ -22,21 +20,20 @@ from football_urn_model.prediction import (
     mean_xg,
     result_table,
 )
-from football_urn_model.simulate import load_parameters
+from football_urn_model.simulate import load_parameters, simulate_match
 from scripts.book import save_results
 
 
 def main() -> None:
     """Predict and play the three matchups, and save both."""
-    s = load_parameters("rough_fit")
-    weak, strong = s["red_min"], s["red_max"]
-    middle = (weak + strong) // 2
+    s = load_parameters("fitted")
+    weak, middle, strong = 604, 613, 622
     matchups = {
         "Weak against strong": (weak, strong),
         "Two equal teams": (middle, middle),
         "Strong against weak": (strong, weak),
     }
-    batches = 40  # of 50,000 matches each
+    batches = 40  # of 5,000 matches each
     with ProcessPoolExecutor(max_workers=10) as pool:
         played = list(pool.map(play_batch, product(matchups.values(), range(batches))))
     rows = []
@@ -103,7 +100,7 @@ def quantities() -> list[str]:
 
 
 def play_batch(batch: tuple[tuple[int, int], int]) -> dict[str, float]:
-    """Play 50,000 matches between the same two teams, all of them one shot at a time.
+    """Play 5,000 matches between the same two teams with the simulator.
 
     Parameters
     ----------
@@ -116,73 +113,23 @@ def play_batch(batch: tuple[tuple[int, int], int]) -> dict[str, float]:
         Quantity to its average over the matches.
 
     """
-    s = load_parameters("rough_fit")
-    matches = 50_000
-    skills = np.array(batch[0])
-    rng = np.random.default_rng([*skills, batch[1]])
+    s = load_parameters("fitted")
+    skills, number = batch
+    rng = np.random.default_rng([*skills, number])
+    matches = 5_000
+    shots = pd.DataFrame(
+        [{"match": match, **shot} for match in range(matches) for shot in simulate_match(*skills, s, rng)],
+    )
+    shots["state"] = np.sign(shots["lead"])
 
-    # The columns are the home and the away team, here and below.
-    urns = rng.hypergeometric(skills, s["skill_pool_size"] - skills, s["match_urn_size"], (matches, 2))
-    urns[:, 0] += s["home_balls"]
-    number_of_shots = rng.binomial(s["rounds"], s["tempo_urn_red"] / s["tempo_urn_size"], matches)  # from the tempo urn
-
-    lead = np.zeros(matches, dtype=int)
-    shots = np.zeros((matches, 2))
-    xg = np.zeros((2, 2, 3))  # the sum of the xG and the number of shots, by team and game state
-    for shot in range(number_of_shots.max()):
-        playing = np.flatnonzero(number_of_shots > shot)
-        state = np.sign(lead[playing])
-        team, xg_of_shot = play_shot(urns[playing], state, s, rng)
-        lead[playing] += np.where(team == 0, 1, -1) * (rng.random(len(playing)) < xg_of_shot)
-        shots[playing, team] += 1
-        np.add.at(xg[0], (team, state), xg_of_shot)
-        np.add.at(xg[1], (team, state), 1)
-
-    values = [*shots.mean(axis=0), *shots.std(axis=0), *(xg[0] / xg[1]).ravel()]
-    values += [(lead > 0).mean(), (lead == 0).mean(), (lead < 0).mean()]
+    counts = pd.crosstab(shots["match"], shots["is_home"])
+    xg = shots.groupby(["is_home", "state"])["xg"].mean()
+    of_states = [xg[is_home, state] for is_home in (True, False) for state in (0, 1, -1)]
+    last = shots.groupby("match").tail(1)
+    lead = last["lead"] + last["is_goal"] * np.where(last["is_home"], 1, -1)
+    result = [(lead > 0).mean(), (lead == 0).mean(), (lead < 0).mean()]
+    values = [*counts.mean()[::-1], *counts.std(ddof=0)[::-1], *of_states, *result]  # the home team first
     return dict(zip(quantities(), values, strict=True))
-
-
-def play_shot(
-    urns: np.ndarray,
-    state: np.ndarray,
-    s: dict[str, int],
-    rng: np.random.Generator,
-) -> tuple[np.ndarray, np.ndarray]:
-    """Play the next shot of many matches: who shoots, which kind of chance it is, and how good it is.
-
-    Parameters
-    ----------
-    urns : np.ndarray
-        The red balls in the home and the away team's match urn, in each match.
-    state : np.ndarray
-        1 where the home team leads, 0 where the score is level and -1 where the away team leads.
-    s : dict
-        The model parameters.
-    rng : np.random.Generator
-        The source of the draws.
-
-    Returns
-    -------
-    tuple
-        The team that shoots, 0 for the home team and 1 for the away team, and the xG of the shot, for each match.
-
-    """
-    white = s["match_urn_size"] + np.array([s["home_balls"], 0]) - urns
-    leads = np.stack([state > 0, state < 0], axis=1)
-    draws = s["who_shoots_draws"] - s["lead_fewer_draws"] * leads
-    drawn = np.zeros_like(urns)
-    while (drawn[:, 0] == drawn[:, 1]).any():
-        tied = drawn[:, 0] == drawn[:, 1]
-        drawn[tied] = rng.hypergeometric(urns[tied], white[tied], draws[tied])
-    shooter = drawn.argmax(axis=1)
-
-    match = np.arange(len(urns))
-    defender_draws = s["defender_draws"] - s["lead_fewer_defender_draws"] * leads[match, shooter]
-    drawn_for = rng.hypergeometric(urns[match, shooter], white[match, shooter], s["attacker_draws"])
-    drawn_against = rng.hypergeometric(urns[match, 1 - shooter], white[match, 1 - shooter], defender_draws)
-    ordinary, big = (rng.choice(np.arange(1, len(p) + 1), len(urns), p=p) for p in xg_probabilities(s))
-    return shooter, np.where(drawn_for > drawn_against, big, ordinary) / s["shot_urn_size"]
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Write the tables of appendix B.4 into the book, and draw its two figures.
+"""Write the tables of appendix B.3 into the book, and draw its two figures.
 
 Only reads what the other chapter7 scripts wrote to results/chapter7. Saving the figures needs Chrome or Chromium on the
 computer:
@@ -16,13 +16,13 @@ from scripts.book import markdown_table, save_figure, write_between_markers
 def main() -> None:
     """Write the tables and draw the figures."""
     searches = pd.read_csv("results/chapter7/searches.csv")
-    precision = pd.read_csv("results/chapter7/precision.csv")
+    other_sets = pd.read_csv("results/chapter7/other_sets.csv")
     validation = pd.read_csv("results/chapter7/validation.csv")
     appendix = "docs/book/B-data-and-checks.md"
-    write_between_markers([recovery_table(searches, precision)], appendix, "table B.4 parameters")
-    write_between_markers([validation_table(validation)], appendix, "table B.4 validation")
+    write_between_markers([recovery_table(searches, other_sets)], appendix, "table B.3 parameters")
+    write_between_markers([validation_table(validation)], appendix, "table B.3 validation")
     draw_searches(searches)
-    draw_slices(pd.read_csv("results/chapter7/slices.csv"), precision.set_index("parameter")["true"])
+    draw_slices(pd.read_csv("results/chapter7/slices.csv"), searches[searches["search"].eq(0)].iloc[0])
 
 
 def symbols() -> dict[str, str]:
@@ -91,15 +91,15 @@ def last_moves(searches: pd.DataFrame) -> pd.DataFrame:
     return ends[ends["search"].gt(0)].sort_values("error")
 
 
-def recovery_table(searches: pd.DataFrame, precision: pd.DataFrame) -> str:
+def recovery_table(searches: pd.DataFrame, other_sets: pd.DataFrame) -> str:
     """Lay out the true parameters next to the fitted ones.
 
     Parameters
     ----------
     searches : pd.DataFrame
         The results of chapter7_search.
-    precision : pd.DataFrame
-        The uncertainties of chapter7_precision.
+    other_sets : pd.DataFrame
+        The best fit to each of the other sets of seasons, from chapter7_precision.
 
     Returns
     -------
@@ -108,16 +108,23 @@ def recovery_table(searches: pd.DataFrame, precision: pd.DataFrame) -> str:
 
     """
     ends = last_moves(searches)
-    best = ends[ends["error"] < ends["error"].min() + 5]
-    of_parameter = precision.set_index("parameter")
+    best = ends.iloc[0]
+    near = ends[ends["error"] < 1.01 * best["error"]]
+    true = searches[searches["search"].eq(0)].iloc[0]
     rows = []
     for name, symbol in symbols().items():
-        true, uncertainty = of_parameter.loc[name, ["true", "uncertainty"]]
         ranges = [
-            f"{as_text(name, values.min())} to {as_text(name, values.max())}" for values in (best[name], ends[name])
+            f"{as_text(name, values.min())} to {as_text(name, values.max())}"
+            for values in (near[name], other_sets[name])
         ]
-        rows.append([f"${symbol}$", as_text(name, true), as_text(name, uncertainty), *ranges])
-    header = ["Parameter", "True", "Standard error", f"The {len(best)} best searches", f"All {len(ends)} searches"]
+        rows.append([f"${symbol}$", as_text(name, true[name]), as_text(name, best[name]), *ranges])
+    header = [
+        "Parameter",
+        "True",
+        "Best search",
+        f"{len(near)} of the {len(ends)} searches",
+        f"{len(other_sets)} other sets of seasons",
+    ]
     return markdown_table("True and fitted parameters in ten simulated seasons", header, rows)
 
 
@@ -184,7 +191,7 @@ def draw_searches(searches: pd.DataFrame) -> None:
     figure.add_trace(at_truth)
     figure.update_xaxes(title_text="Move")
     figure.update_yaxes(title_text="Error above the lowest found, plus 1", type="log", dtick=1)
-    save_figure(figure, "B4-searches", height=560)
+    save_figure(figure, "B3-searches", height=560)
 
 
 def draw_slices(slices: pd.DataFrame, true_values: pd.Series) -> None:
@@ -222,8 +229,9 @@ def draw_slices(slices: pd.DataFrame, true_values: pd.Series) -> None:
         figure.add_trace(line, row=place // 6 + 1, col=place % 6 + 1)
         style = {"color": "#8a8a8a", "dash": "dot", "width": 1.5}
         figure.add_vline(true / scale, line=style, row=place // 6 + 1, col=place % 6 + 1)
+    figure.update_xaxes(exponentformat="none")
     figure.update_yaxes(title_text="Rise of the error", col=1)
-    save_figure(figure, "B4-slices", height=820)
+    save_figure(figure, "B3-slices", height=820)
 
 
 if __name__ == "__main__":
