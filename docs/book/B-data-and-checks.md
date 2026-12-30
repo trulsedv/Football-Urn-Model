@@ -2,7 +2,7 @@
 
 > **Done.** See the status table in [README.md](README.md).
 
-This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and data are compared through (B.1). Then come the real data by game state (B.2) and a first, rough fit of the model to it (B.3). B.4 to B.6 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.7 lists the choices that were made by hand.
+This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and data are compared through (B.1). Then come the real data by game state (B.2) and a first, rough fit of the model to it (B.3). B.4 to B.6 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.7 lists the choices that were made by hand, and B.8 describes places where the fitted model does not fit reality and the cause is not known.
 
 ## B.1 The formulas over the match urns
 
@@ -623,3 +623,43 @@ This rule left a hole in the xG between 0.20 and 0.29. A real shot in the hole c
 | Gain, validation season | | -0.0023 ± 0.0022 | 0.0030 ± 0.0037 |
 
 The present rule follows the matches as well as the earlier one, with three parameters fewer. It does not predict the results better. In the training seasons it is slightly worse, and in the validation season the two cannot be told apart. The earlier rule without the weight, fitted again, scored -0.9695 in the training seasons and -0.9767 in the validation season. The present rule was chosen because it makes sense and needs no workaround, not because it scores better.
+
+## B.8 Where the model does not fit reality
+
+Section 8.3 compares the fitted model with the Premier League and explains the largest differences. This section describes three observations that are not understood. They are written down for later work, and the model has not been changed because of them. The causes below are ideas and have not been tested.
+
+### The starting beliefs are too narrow
+
+Before its first match, every team in the first season is believed to have 616 red balls with a standard deviation of 2. Later, nine in ten of the estimates lie between 604 and 622 red balls, which is a standard deviation of 5 or 6. The model thus starts out far too sure that the teams are equal. A promoted team starts at 603, also with a standard deviation of 2. That is probably too narrow as well, although promoted teams may be more alike than the whole league. Skill drifts by only half a ball per match, so it takes the model a long time to discover that a new team is much better or worse than expected.
+
+The starting beliefs also depend on the weight of the xG:
+
+| λ | $\tau_1$, first season | $\mu_2$, promoted teams | $\tau_2$, promoted teams |
+| ---: | ---: | ---: | ---: |
+| 0.03 | 7 | 612 | 4 |
+| 0.1 | 5 | 613 | 3 |
+| 0.3 | 5 | 612 | 3 |
+| 1 | 4 | 609 | 2 |
+| 3 | 2 | 603 | 2 |
+
+How much the teams differed at the start is a fact about football, so it should not depend much on how the errors are weighted. There are three possible causes:
+
+- The data may say little about these widths. In the simulated seasons of B.4, with $\lambda = 0.3$, the standard errors were 4.7 for $\tau_1$ and 2.2 for $\tau_2$. The value 2 can then be partly chance.
+- The model may read the xG of real shots slightly wrong. A narrow starting belief makes the model learn more slowly, which limits the damage. The more the xG counts in the error, the stronger this effect would be, and that agrees with the table.
+- The error may be a poor guide to the widths. It scores every shot on its own and does not ask how well all the shots of a match fit together.
+
+A better fitting method could be to choose the parameters that make everything that happened in the matches as probable as possible. This is called *maximum likelihood*, and it is a common way to fit starting beliefs. It needs no $\lambda$, since shots and xG get their weights from the model itself. Section 7.4 gives the reason why it was not used: a few shots that the urns can hardly give could decide the parameters. That is less of a problem with the present rule for the xG, which can give every value from 0.01 to 0.99, but the method would still be more sensitive to the places where the model is wrong. A first step would be to try different widths, with the other parameters as they are, and see which ones each method prefers on real and on simulated seasons.
+
+### The poorest shots come from weaker teams
+
+In the Premier League, shots with an xG below 0.02 come from teams that are weaker than for the average shot. The difference is 0.047 points per match, with a standard error of 0.006. In the model it is 0.008. The figure in section 8.3 shows this at its left edge.
+
+The cause lies in the rules. Skill decides which of the two shot urns is used, but not how good the chance in each of them is. In the model, 99% of the shots below 0.10 are ordinary chances, so within this range the xG is only luck and says nothing more about the teams.
+
+This may cost something, since 75% of the real shots are below 0.10. How much better the predictions could be has not been measured. To use this information, skill would also have to affect how good an ordinary chance is, and that needs a change of the rules. If the model is to be improved, this is a natural place to begin.
+
+### Shots with an xG between 0.25 and 0.30 come from weaker teams
+
+These shots come from teams that are weaker than for the average shot by 0.063 points per match, with a standard error of 0.018. The shots just below and just above this range show no such difference. The dip rests on 1302 shots. It was found by looking at many ranges, so it may be partly chance.
+
+If it is real, it may come from a certain kind of shot that often gets such an xG and that weaker teams depend more on, such as shots from set pieces. The data have the situation and the body part of every shot, so this can be examined. The model should not follow the dip in any case, since a higher xG is meant to always speak for a better team (section 5.5).
