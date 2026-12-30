@@ -2,7 +2,7 @@
 
 > **Done.** See the status table in [README.md](README.md).
 
-This appendix holds the evidence behind chapters 4 to 7. It starts with the averages that formulas and data are compared through (B.1). Then come the real data by game state (B.2) and a first, rough fit of the model to it (B.3). B.4 and B.5 use simulated matches, where the truth is known, to show what the fit and the inference can find out.
+This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and data are compared through (B.1). Then come the real data by game state (B.2) and a first, rough fit of the model to it (B.3). B.4 to B.6 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.7 lists the choices that were made by hand.
 
 ## B.1 The formulas over the match urns
 
@@ -265,7 +265,7 @@ The search was run from 15 starting points. The best ended with an error of 2387
 
 ### How well it fits
 
-The first figure shows the 27 cells, and the second the mean, standard deviation and skewness in the nine groups. In both, the bars are two standard errors of the real value to each side. Where the fitted value lies outside them, the gap is more than chance would usually give. The table sums up the gaps. A model without any flaws would have gaps of about 1.
+The first figure shows the 27 cells, and the second the mean, standard deviation and skewness in the nine groups. In both, the bars are two standard errors of the real value to each side. Where the fitted value lies outside them, the gap is more than chance would usually give. The table sums up the gaps. A typical gap is the root mean square of the gaps in the nine groups or the 27 cells. A model without any flaws would have typical gaps of about 1.
 
 ![The rough fit against the Premier League in the 27 cells](figures/B3-rough-fit-cells.png)
 
@@ -538,3 +538,95 @@ Expected points from the shots and the estimate are calmer, but late. They are t
 The estimate has the same two faults, an error and a delay. The error comes from the luck in the signals: in the first season it is on average 6 red balls too low. The delay comes from the inference being careful. A few good matches can just as well be luck, so it has to see more of them before it moves far. On average the estimate is 5 red balls too low while the skill rises, and 10 too high while it falls.
 
 The estimate can therefore never follow the true skill exactly. A larger $\sigma$ would shorten the delay, but the estimate would then follow more of the luck. The 80% interval holds the true skill in 74% of the matches here. That is a little less than it should be, because the inference expects skill to change at random from match to match, while this team's skill keeps moving the same way for more than two seasons at a time.
+
+## B.6 The inference with the fitted parameters
+
+The tests in chapters 5 and 6 use the rough fit and a drift of 0.002. The fit in chapter 8 gives other parameters, and a drift of only 0.0009. This section repeats the two most important tests with the fitted parameters: whether the 80% interval holds the true skill 80% of the time, and whether the predicted probabilities are right.
+
+As in section 5.11, 100 leagues of twenty teams play two seasons, in two ways. In one, the skill starts from the fitted starting belief and changes at random by the fitted drift, exactly as the inference assumes. In the other, it is constant in the first season and follows smooth curves in the second, between teams that are spread as much as the starting belief says.
+
+<!-- table B.6 start -->
+**Share of true skills inside the 80% interval, with the fitted parameters**
+
+| Skill measured as | How skill changes | 1 match | 10 matches | 38 matches | 48 matches | 76 matches |
+| --- | --- | --- | --- | --- | --- | --- |
+| Against the league average | As the inference assumes | 82% | 84% | 82% | 83% | 82% |
+| Against the league average | Constant, then curves | 76% | 86% | 93% | 88% | 84% |
+| Number of red balls | As the inference assumes | 83% | 83% | 79% | 79% | 77% |
+| Number of red balls | Constant, then curves | 76% | 85% | 88% | 85% | 82% |
+
+Results that were predicted with a probability of 70% or more happened in 76.3% of the cases when skill changed as the inference assumes, and the average prediction was 76.1%. When skill followed the curves, they happened in 72.0%, and the average prediction was 74.6%.
+<!-- table B.6 end -->
+
+When skill changes as assumed, the share stays between 82% and 84% against the league average, so the inference knows how uncertain it is. For the number of red balls it falls to 77%, for the same reason as in section 5.11, but less than there. When skill follows curves, the interval holds the truth more often than it should, except after one match.
+
+The small drift does not make the inference too sure of itself here, although 0.001 did so in section 5.11. The teams of the fitted model are closer to each other than those of the rough fit, and their curves move less. How real teams change is not known. If they change more than the fitted drift says, the intervals are too narrow.
+
+The predictions are right when skill changes as assumed. When it follows curves, predictions of a clear favourite are a little too sure, because the estimates lag behind.
+
+## B.7 Choices made by hand
+
+Most numbers in the model are fitted, but some were set by hand, and so were parts of the method. This section lists them. The first table has the choices that could change the results.
+
+| Choice | Value | How it was made | Section |
+| --- | --- | --- | --- |
+| Rounds in a match, $n$ | 900 | Ten a minute. More always fits slightly better, but almost nothing is left to gain. | 7.7, B.3 |
+| Balls in the tempo urn and the chance urn, $M_t$ and $M_c$ | 9000 and 1000 | Large enough that one ball hardly matters. Only the red shares count. | 7.7, B.3 |
+| Balls in the skill pool, $M_s$ | 1500 | One ball should be less than a team's typical change from match to match. | 7.7, B.3 |
+| Level of the first season's teams, $\mu_1$ | 670 | The middle of the rough fit. The data cannot determine it. | 7.7, B.4 |
+| What the error counts | Shots, the home team's share of them, and xG | Goals and results are left out, since they are mostly luck and are needed to choose $\lambda$. The first version scored the home and the away shots separately. It was changed because the home share then varied far too much on real data. | 7.5 |
+| Weight of the xG, $\lambda$ | 0.3 | Chosen among five values with the training and the validation season. The rule for this was made after the first fits had been seen, but before the final ones. | 7.9, 8.2 |
+| Weight in the rule for the gap | 1/100 | Set by hand before the fit. The results are better without the rule, as shown below. | 5.5 |
+| Tempo pool | Not used | Tried on the fitted model. It does not improve the predictions, as shown below. | 8.3 |
+| Correction of the xG | None | A correction for a season is not known until the season is over. | 8.1 |
+| Teams that are relegated and come back | Count as new teams | Much may have happened in the meantime. | 7.6 |
+| Drift over the summer | The same as between two matches | Keeps the model simple. It has not been tested. | 5.7 |
+
+The second table has the choices that only decide how the numbers are computed. They should not matter for the conclusions. Appendix A.2 checks the first two.
+
+| Choice | Value | Section |
+| --- | --- | --- |
+| Match urns that are left out | Those with a probability below $10^{-9}$ | A.1 |
+| Distance between the match urns that are used | Two thirds of a standard deviation of the draw | A.1 |
+| Largest goal difference that is followed | 7, 10 or 15 | A.3 |
+| Edges on the scale for xG | One for every hundredth | 7.3 |
+| Where the searches start | Between 60% and 165% of the rough fit | 8.2 |
+| When a search stops | When a move lowers the error by less than 1 | 7.8 |
+
+### The tempo pool
+
+With a tempo pool, the tempo urn is drawn from a larger pool before each match. The fewer balls are drawn, the more the urns differ from match to match, and the more the number of shots varies. The table shows what happens to the predicted results. A gain is the mean difference in log score to the model without a pool, with its accuracy $d$ (section 7.9).
+
+<!-- table B.7 tempo pool start -->
+**What a tempo pool changes**
+
+| Balls in the tempo urn | SD of the number of shots | Gain, training seasons | Gain, validation season |
+| ---: | ---: | --- | --- |
+| 5000 | 5.4 | -0.0001 ± 0.0000 | 0.0000 ± 0.0001 |
+| 3500 | 5.5 | -0.0001 ± 0.0000 | 0.0000 ± 0.0002 |
+| 2500 | 5.8 | -0.0002 ± 0.0001 | 0.0000 ± 0.0002 |
+| 2000 | 6.0 | -0.0002 ± 0.0001 | 0.0000 ± 0.0003 |
+
+In the Premier League, the second column is 5.8.
+<!-- table B.7 tempo pool end -->
+
+A tempo urn of about 2,500 balls gives the right variation. The results are predicted no better with it, and in the training seasons very slightly worse. The parameters were not fitted again with the pool.
+
+### The rule for the gap
+
+Section 5.5 lets the lowest value of a big chance stand for the real xG below it, with a weight of 1/100. The table shows how well the results are predicted with other weights, compared with 1/100. The parameters are the fitted ones in every row.
+
+<!-- table B.7 gap rule start -->
+**Other weights in the rule for the gap**
+
+| Weight | Score, training | Gain, training | Score, validation | Gain, validation |
+| ---: | ---: | --- | ---: | --- |
+| 1 | -0.9755 | -0.0057 ± 0.0009 | -0.9950 | -0.0134 ± 0.0041 |
+| 1/10 | -0.9706 | -0.0008 ± 0.0002 | -0.9836 | -0.0020 ± 0.0008 |
+| 1/100 | -0.9698 |  | -0.9816 |  |
+| 1/1000 | -0.9694 | 0.0004 ± 0.0001 | -0.9806 | 0.0010 ± 0.0004 |
+| 1/1,000,000 | -0.9688 | 0.0009 ± 0.0005 | -0.9768 | 0.0048 ± 0.0020 |
+| 0, no rule | -0.9684 | 0.0013 ± 0.0008 | -0.9747 | 0.0070 ± 0.0031 |
+<!-- table B.7 gap rule end -->
+
+The smaller the weight, the better the results are predicted, in the training seasons as well as in the validation season. The same holds for the best fits with the other four values of $\lambda$. The rule was meant to avoid false evidence, but a shot in the gap seems to be a real sign of a good team. The gain is small in the training seasons, and in one season it is uncertain. The parameters were also fitted with the rule in place, so a new fit is needed to know the full effect. Section 8.5 recommends removing the rule before the final test.

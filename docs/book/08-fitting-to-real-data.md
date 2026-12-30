@@ -14,27 +14,29 @@ The copies are good. Three things were checked, and the table shows the results:
 
 - The copies agree. Both have the seasons from 2017/18 and the first half of 2024/25. Every shot and own goal in those matches has the same minute, team, outcome and xG in both.
 - No goals are missing. In every match, the goals among the shots, own goals included, add up to the final score.
-- The xG means nearly the same in every season. A penalty always has an xG of 0.761. Other shots are compared with the average xG of shots with the same distance, angle, body part and situation in all the seasons. A value of 1.05 means that a season's shots were given 5% more xG than the same kinds of shot usually get.
+- The xG means nearly the same in every season. A penalty always has an xG of 0.761. All the shots are also compared with the average xG of shots with the same distance, angle, body part and situation in all the seasons. A value of 1.05 means that a season's shots were given 5% more xG than the same kinds of shot usually get.
 
 <!-- table 8.1 start -->
 **The seasons, and the checks of their data**
 
-| Season | Shots | Equal in both copies | Goals add up | xG of a penalty | xG against the same shots in all seasons | xG per goal |
-| --- | ---: | --- | --- | ---: | ---: | ---: |
-| 2014/15 | 9881 |  | 380 of 380 | 0.761 | 0.97 | 1.04 |
-| 2015/16 | 9781 |  | 380 of 380 | 0.761 | 0.98 | 1.00 |
-| 2016/17 | 9725 |  | 380 of 380 | 0.761 | 0.96 | 0.97 |
-| 2017/18 | 9257 | 9287 of 9287 | 380 of 380 | 0.761 | 0.99 | 1.02 |
-| 2018/19 | 9629 | 9661 of 9661 | 380 of 380 | 0.761 | 1.02 | 1.06 |
-| 2019/20 | 9394 | 9427 of 9427 | 380 of 380 | 0.761 | 0.99 | 1.10 |
-| 2020/21 | 9197 | 9235 of 9235 | 380 of 380 | 0.761 | 1.00 | 1.07 |
-| 2021/22 | 9741 | 9775 of 9775 | 380 of 380 | 0.761 | 1.00 | 1.06 |
-| 2022/23 | 9598 | 9644 of 9644 | 380 of 380 | 0.761 | 1.01 | 1.10 |
-| 2023/24 | 10474 | 10524 of 10524 | 380 of 380 | 0.761 | 1.01 | 1.09 |
-| 2024/25 | 9844 | 5211 of 5211 | 380 of 380 | 0.761 | 1.05 | 1.14 |
+| Season | Shots | Equal in both copies | Goals add up | xG of a penalty | Average xG | xG against the same shots in all seasons | xG per goal |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 2014/15 | 9881 |  | 380 of 380 | 0.761 | 0.099 | 0.97 | 1.04 |
+| 2015/16 | 9781 |  | 380 of 380 | 0.761 | 0.101 | 0.98 | 1.00 |
+| 2016/17 | 9725 |  | 380 of 380 | 0.761 | 0.102 | 0.96 | 0.97 |
+| 2017/18 | 9257 | 9287 of 9287 | 380 of 380 | 0.761 | 0.109 | 0.99 | 1.02 |
+| 2018/19 | 9629 | 9661 of 9661 | 380 of 380 | 0.761 | 0.115 | 1.02 | 1.06 |
+| 2019/20 | 9394 | 9427 of 9427 | 380 of 380 | 0.761 | 0.117 | 0.99 | 1.10 |
+| 2020/21 | 9197 | 9235 of 9235 | 380 of 380 | 0.761 | 0.115 | 1.00 | 1.07 |
+| 2021/22 | 9741 | 9775 of 9775 | 380 of 380 | 0.761 | 0.113 | 1.00 | 1.06 |
+| 2022/23 | 9598 | 9644 of 9644 | 380 of 380 | 0.761 | 0.119 | 1.01 | 1.10 |
+| 2023/24 | 10474 | 10524 of 10524 | 380 of 380 | 0.761 | 0.125 | 1.01 | 1.09 |
+| 2024/25 | 9844 | 5211 of 5211 | 380 of 380 | 0.761 | 0.126 | 1.05 | 1.14 |
 <!-- table 8.1 end -->
 
-The xG has risen a little over the years. The same kind of shot got about 3% less than average in the first seasons and 5% more in the validation season, with a standard error of about 1%. The xG per goal has risen even more. Nothing is done about this. Both teams in a match get the same increase, so it hardly changes which of them looks stronger, and a correction for each season would not be known until the season was over.
+The average xG of a shot has risen a lot, from 0.099 in the first season to 0.125 in the last training season. Only a small part of this is Understat's doing. The same kind of shot got about 3% less than average in the first seasons and 5% more in the validation season, with a standard error of about 1%. The rest is a change in football: teams take better shots than they did ten years ago.
+
+The model does not know this. It has the same parameters in every season, so its average xG is too high in the first seasons and too low in the last. This should matter little for which team looks stronger, since both teams in a match get the same increase. The number of goals suffers more, and with it the probability of a draw, which falls when there are more goals. Nothing is done about it here, and chapter 9 lists it among the limitations. A correction for each season would not be known until the season was over.
 
 No shot has an xG of 0.00. The lowest is 0.005, so no special rule is needed for such shots.
 
@@ -89,7 +91,7 @@ The best searches agree on nearly every ball. The other seventeen stopped betwee
 Some of the values can be read as facts about football:
 
 - Home advantage is 10 extra red balls in a match urn of 1168. The home team's match urn also holds about 520 red balls from its skill pool, so this makes it nearly 2% redder.
-- A lead makes a big chance more probable. The team in the lead gets one from 20% of its shots, and other teams from 12%.
+- A lead makes a big chance more probable. The team in the lead gets one from 19% of its shots, and other teams from 12%.
 - Skill changes by about 1.4 red balls from one match to the next, which adds up to about 8 over a season. That is a lot compared with the differences between the teams: the starting belief for the first season has a standard deviation of 11 red balls.
 - Promoted teams start 6 red balls below the average of the first season's teams.
 
@@ -130,9 +132,9 @@ The fitted model is compared with the ten training seasons in the same way as th
 | All |  | 2.3 | 2.5 |
 <!-- table 8.3 end -->
 
-The fitted model is slightly closer to the Premier League than the rough fit. The typical gap is 2.3 standard errors against 2.5. A perfect model would have about 1, so the differences that remain are real and not chance.
+The fitted model is slightly closer to the Premier League than the rough fit. The typical gap is the root mean square of the gaps, each measured in the standard errors of the real value. It is 2.3 against 2.5. A perfect model would have about 1, so the differences that remain are real and not chance.
 
-The averages fit well. The home team's share of the shots follows the strength of the teams almost exactly in all nine groups. The average xG and the average number of goals also rise and fall with the teams as they should, although not quite as much.
+The home team's share of the shots follows the strength of the teams almost exactly in all nine groups. The average xG and the average number of goals also rise and fall with the teams as they should, but not quite as much, and the average number of home goals has one of the largest gaps in the table. Part of that gap was expected: Understat's xG adds up to about 5% more than the goals, and the fit follows the xG.
 
 There are four clear differences:
 
@@ -160,7 +162,7 @@ The spread of xG over the shots is roughly right, but has a hole. The model neve
 | 0.70 to 1.00 | 1.9% | 1.7% |
 <!-- table 8.3 xg end -->
 
-A tempo pool would remove the first difference. The tempo urn would then be drawn from a larger pool before each match, so that some matches got a redder one than others. This was tried. The number of shots then varied as much as in the Premier League, but the results of the matches were predicted no better. The number of shots says nothing about which team is stronger, so the pool cannot improve the beliefs about the teams either. It was therefore left out, to keep the rules simple.
+A tempo pool would remove the first difference. The tempo urn would then be drawn from a larger pool before each match, so that some matches got a redder one than others. This was tried (appendix B.7). The number of shots can then vary as much as in the Premier League, but the results of the matches are predicted no better. The number of shots says nothing about which team is stronger, so the pool cannot improve the beliefs about the teams either. It was therefore left out, to keep the rules simple.
 
 ## 8.4 Predicting results
 
@@ -170,7 +172,7 @@ The first question is whether the probabilities can be trusted. Every match has 
 
 ![Predicted probabilities against how often the outcome happened in 2024/25](figures/8-calibration.png)
 
-The urn model's probabilities can be trusted. All its dots are within two standard errors of the line. The same is true of Elo, but outcomes that it gave between 50% and 80% happened somewhat less often than it said. The fixed rates are also close to the line, but they give every match the same three probabilities and so say nothing about which team is better.
+The urn model's probabilities agree with what happened. All its dots are within two standard errors of the line. One season cannot show more than that, since the bins with high probabilities hold few outcomes. The same is true of Elo, but outcomes that it gave between 50% and 80% happened somewhat less often than it said. The fixed rates are also close to the line, but they give every match the same three probabilities and so say nothing about which team is better.
 
 The second question is which model gives the highest probability to what happens. The table shows the mean difference in log score, where a positive number means that the urn model is better.
 
@@ -185,7 +187,7 @@ The second question is which model gives the highest probability to what happens
 | Training | Fixed rates | -0.9698 | -1.0632 | 0.0934 | 0.3495 | 0.0057 | The urn model is better |
 <!-- table 8.4 end -->
 
-The urn model is clearly better than the fixed rates. It is also ahead of Elo, but one season is not enough to be sure. The mean difference in the validation season is 0.006, and the accuracy is 0.010. That lead may also be slightly too large, since the same season was used to choose $\lambda$.
+The urn model is clearly better than the fixed rates. It is also ahead of Elo, but one season is not enough to be sure. The mean difference in the validation season is 0.006, and the accuracy is 0.010. That lead may also be slightly too large, since the same season was used to choose $\lambda$ and was looked at many times along the way.
 
 The training seasons point the same way. The lead there is 0.004 with an accuracy of 0.003, which is just enough to indicate that the urn model is better. This is no independent test, but its faults pull in different directions. Elo has the advantage that it was fitted to these very results, while the urn model only saw the shots. The urn model has the advantage that $\lambda$ was chosen partly by these results.
 
@@ -193,12 +195,16 @@ The lead over Elo is about half of the 0.011 that appendix B.4 found in simulate
 
 ## 8.5 Recommendation for the final test
 
-The final test should use the design and the parameters of this chapter as they are:
+One thing should be decided before the final test: whether to keep the rule for the gap in section 5.5, which reads a shot between the two kinds of chance as weak evidence of skill. Appendix B.7 shows that the results are predicted better without it. In the training seasons the gain is 0.0013 with an accuracy of 0.0008, and in the validation season 0.007 with an accuracy of 0.003. The gain has the same sign for every value of $\lambda$. The lead over Elo in the validation season would then be about 0.013 instead of 0.006.
+
+The recommendation is to remove the rule and fit the parameters again, since the present ones were fitted with it. This also makes the inference simpler. It must be done before the test season is opened.
+
+The rest of the design should be used as it is:
 
 - the rules of chapter 4, without a tempo pool
-- $\lambda = 0.3$, and the fitted parameters in section 8.2
+- $\lambda$ chosen by the rule in section 7.9, which gave 0.3 here
 - Elo and the fixed rates, fitted on the same ten training seasons
 
 The parameters should not be fitted again with the validation season included. Ten seasons already decide them, so one more should change them little, and the test would then be of a model that nobody has looked at.
 
-The test will probably not settle whether the urn model is better than Elo. If the true lead is 0.004 to 0.006 and the accuracy is again about 0.010, the most probable conclusion is that one season cannot tell. The urn model should come out as clearly better than the fixed rates. If it does not, something is wrong.
+The test will probably not settle whether the urn model is better than Elo. If the true lead is about 0.005 and the accuracy is again about 0.010, the most probable conclusion is that one season cannot tell. The urn model should come out as clearly better than the fixed rates. If it does not, something is wrong.

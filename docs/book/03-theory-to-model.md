@@ -52,4 +52,4 @@ The number of balls has two effects that are easy to confuse. The number of ball
 
 Because of this, the model can be both fine and random at the same time. Large urns give many possible values, and the size of the draws is then chosen to give the right amount of luck.
 
-There is a limit to how random a draw can be. One ball per round is as much as the tempo urn can give, and the number of shots in real matches varies slightly more than that. Such a difference can only be removed with another layer of randomness (section 8.3).
+There is a limit to how random a draw can be. One ball per round is as much as the tempo urn can give, and the number of shots in real matches varies more than that. Such a difference can only be removed with another layer of randomness (section 8.3).

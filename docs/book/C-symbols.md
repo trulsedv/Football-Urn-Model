@@ -6,6 +6,8 @@ This appendix lists every symbol used in chapters 4 to 8 and appendices A and B,
 
 The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls and the red balls a team draws, and $X$ and $x$ the balls in a shot urn and the red balls it begins with. The subscripts $H$ and $A$ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 
+A few letters have more than one meaning, but never in the same section: $d$ is a goal difference in $D_i(d)$ and an accuracy in section 7.9, $D$ alone is an observed match, $\sigma$ is the drift from chapter 5 on and a standard deviation in section 4.7 and appendix B.1, and $w$ is a weight in section 5.5 and a strength in section 7.9.
+
 ## Model (chapter 4)
 
 | Symbol | Meaning | Section |
@@ -36,7 +38,7 @@ The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an
 | $K_a$, $k_a$ | Balls drawn by the attacking team, and red balls among them | 4.2, 4.7 |
 | $K_d$, $k_d$ | Balls drawn by the defending team, and red balls among them | 4.2, 4.7 |
 | $X$, $x$ | Balls and first red balls in the shot urn, for whichever kind of chance the shot is | 4.7 |
-| $g(k_a, k_d)$ | xG of a shot given the attack and defence draws | 4.7 |
+| $v(k_a, k_d)$ | xG of a shot given the attack and defence draws | 4.7 |
 | $M_a$, $m_a$, $M_d$, $m_d$ | Balls and red balls in the attacking and the defending team's match urn | 4.7 |
 | $P(i, j)$ | Probability of the attack and defence draws $k_a = i$, $k_d = j$ | 4.7 |
 | $\mu$, $\sigma^2$ | Average xG of one kind of chance before the balls are drawn, and its variance | 4.7 |
@@ -90,7 +92,10 @@ The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an
 | $r_k$ | Gap between prediction and observation | 7.8 |
 | $J_{ki}$ | Change of gap $k$ per step of parameter $i$ | 7.8 |
 | $\delta_i$ | Number of steps that parameter $i$ is moved | 7.8 |
-| $c$ | Caution of the search | 7.8 |
+| $\kappa$ | Caution of the search | 7.8 |
+| $R_H$, $R_A$, $a$ | Elo ratings of the home and the away team, and the home advantage | 7.9 |
+| $w$, $\nu$ | Strength of the home team in Elo, and the weight of a draw | 7.9 |
+| $K_E$ | How much an Elo rating can change after a match | 7.9 |
 | $\Delta$ | Difference between the log scores of two models in a match | 7.9 |
 | $s_\Delta$, $R$, $d$ | Standard deviation of $\Delta$, number of matches, and accuracy of the mean | 7.9 |
 

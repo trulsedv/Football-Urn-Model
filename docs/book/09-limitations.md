@@ -14,13 +14,16 @@ The table lists the assumptions the model rests on, where they are made and what
 | Some opponents do not suit a team, but this counts as form | 2.2 | Not measured |
 | Finishing is luck once the xG is given | 2.3 | Not measured. Teams with very good finishers or goalkeepers are rated too low. |
 | Understat's xG is right | 2.5 | In all ten training seasons together it is about 5% higher than the goals from the shots, and more in 2024/25. |
+| The parameters are the same in every season | 7.7 | The average xG of a shot rose by about a quarter over the ten training seasons, and the model does not follow. It gives too many goals in most of the first seasons and too few in the last (section 8.1). |
+| Penalties are shots like all others | 5.1 | Not measured. A penalty counts as a small sign that the team is good. |
+| A shot with an xG between the two kinds of chance says little about the team | 5.5 | The results are predicted slightly worse (appendix B.7). |
 | The number of shots does not depend on the teams or the score | 3.3 | Small. Matches where the home team is stronger have about one shot more when the two teams are not both weak. |
 | All matches have the same tempo urn | 3.3 | The number of shots varies too little (section 8.3). |
 | Skill does not decide how often a chance is big | 3.5 | Not measured |
 | Only who leads matters, not by how much or how late in the match | 3.4, 3.5 | Not measured |
 | Skill changes by the same amount between any two matches, also over the summer | 5.7 | Not measured. Teams that have changed much over the summer are probably rated wrongly for a while. |
 | The beliefs about the teams are independent | 5.6 | The inference is too sure of the level of the whole league, but not of the differences between teams (section 5.11). |
-| All promoted teams start with the same belief | 7.6 | Not measured. The first matches of a very good or very weak promoted team are predicted poorly. |
+| All promoted teams start with the same belief | 7.6 | Not measured. The first matches of a very good or very weak promoted team are probably predicted poorly. |
 
 ## 9.2 What the fitted model gets wrong
 
