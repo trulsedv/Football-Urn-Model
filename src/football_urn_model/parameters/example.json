@@ -1,7 +1,5 @@
 {
     "skill_pool_size": 100,
-    "red_min": 10,
-    "red_max": 25,
     "match_urn_size": 20,
     "home_balls": 1,
     "rounds": 100,

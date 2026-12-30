@@ -16,10 +16,6 @@ dependencies = [
     "streamlit>=1.66.0",
 ]
 
-[project.scripts]
-simulate = "football_urn_model.simulate:main"
-simulate-league = "football_urn_model.simulate_league:main"
-
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]
 build-backend = "uv_build"

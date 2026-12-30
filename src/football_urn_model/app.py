@@ -58,7 +58,6 @@ def sidebar_settings() -> tuple[dict[str, int], int, int, int]:
     settings = {
         name: int(st.sidebar.number_input(name, min_value=0, value=value))
         for name, value in load_parameters("example").items()
-        if name not in {"red_min", "red_max"}  # only used to give a whole league starting red balls
     }
     return settings, int(home_red_balls), int(away_red_balls), int(seed)
 
