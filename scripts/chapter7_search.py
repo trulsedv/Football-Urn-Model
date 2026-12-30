@@ -12,7 +12,7 @@ import pandas as pd
 
 from football_urn_model.fitting import Observations, limits, moved_by, observe, search
 from scripts.book import save_results
-from scripts.chapter7_league import play_seasons, true_parameters
+from scripts.league import play_seasons, true_parameters
 
 
 def main() -> None:
@@ -68,7 +68,7 @@ def numbered_search(number: int, start: dict[str, int], observed: Observations) 
         The result of `search`, with the number of the search and of each move.
 
     """
-    path = search(start, observed, xg_weight=0.3)
+    path = search(start, observed, xg_weight=3)
     return path.assign(search=number, move=path.index)
 
 

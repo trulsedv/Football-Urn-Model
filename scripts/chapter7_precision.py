@@ -13,7 +13,7 @@ import pandas as pd
 
 from football_urn_model.fitting import Observations, gaps, limits, moved_by, observe
 from scripts.book import save_results
-from scripts.chapter7_league import play_seasons, true_parameters
+from scripts.league import play_seasons, true_parameters
 
 
 def main() -> None:
@@ -22,7 +22,7 @@ def main() -> None:
     observed = observe(*play_seasons(s, 10, seed=1))
     fitted = list(limits(s))
     with ProcessPoolExecutor(max_workers=10) as pool:
-        now = gaps(s, observed, 0.3)
+        now = gaps(s, observed, 3)
         slopes = np.array(list(pool.map(partial(slope, s, observed), [*fitted, "first_mean"])))
         precision = pd.DataFrame({"parameter": [*fitted, "first_mean"]})
         precision["true"] = precision["parameter"].map(s)
@@ -59,12 +59,12 @@ def slope(s: dict[str, int], observed: Observations, name: str) -> np.ndarray:
 
     """
     steps = max(round(0.02 * s[name]), 1)
-    above, below = (gaps(s | {name: s[name] + step}, observed, 0.3) for step in (steps, -steps))
+    above, below = (gaps(s | {name: s[name] + step}, observed, 3) for step in (steps, -steps))
     return (above - below) / (2 * steps)
 
 
 def uncertainties(slopes: np.ndarray, now: np.ndarray) -> np.ndarray:
-    """Find the standard error of each fitted parameter, when all of them are fitted together (appendix B.4).
+    """Find the standard error of each fitted parameter, when all of them are fitted together (appendix B.3).
 
     Parameters
     ----------
@@ -121,7 +121,7 @@ def error_after_move(s: dict[str, int], observed: Observations, move: tuple[str,
 
     """
     name, value = move
-    return (gaps(s | {name: value}, observed, 0.3) ** 2).sum()
+    return (gaps(s | {name: value}, observed, 3) ** 2).sum()
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Write the tables of appendix B.4 into the book, and draw its two figures.
+"""Write the tables of appendix B.3 into the book, and draw its two figures.
 
 Only reads what the other chapter7 scripts wrote to results/chapter7. Saving the figures needs Chrome or Chromium on the
 computer:
@@ -19,8 +19,8 @@ def main() -> None:
     precision = pd.read_csv("results/chapter7/precision.csv")
     validation = pd.read_csv("results/chapter7/validation.csv")
     appendix = "docs/book/B-data-and-checks.md"
-    write_between_markers([recovery_table(searches, precision)], appendix, "table B.4 parameters")
-    write_between_markers([validation_table(validation)], appendix, "table B.4 validation")
+    write_between_markers([recovery_table(searches, precision)], appendix, "table B.3 parameters")
+    write_between_markers([validation_table(validation)], appendix, "table B.3 validation")
     draw_searches(searches)
     draw_slices(pd.read_csv("results/chapter7/slices.csv"), precision.set_index("parameter")["true"])
 
@@ -184,7 +184,7 @@ def draw_searches(searches: pd.DataFrame) -> None:
     figure.add_trace(at_truth)
     figure.update_xaxes(title_text="Move")
     figure.update_yaxes(title_text="Error above the lowest found, plus 1", type="log", dtick=1)
-    save_figure(figure, "B4-searches", height=560)
+    save_figure(figure, "B3-searches", height=560)
 
 
 def draw_slices(slices: pd.DataFrame, true_values: pd.Series) -> None:
@@ -223,7 +223,7 @@ def draw_slices(slices: pd.DataFrame, true_values: pd.Series) -> None:
         style = {"color": "#8a8a8a", "dash": "dot", "width": 1.5}
         figure.add_vline(true / scale, line=style, row=place // 6 + 1, col=place % 6 + 1)
     figure.update_yaxes(title_text="Rise of the error", col=1)
-    save_figure(figure, "B4-slices", height=820)
+    save_figure(figure, "B3-slices", height=820)
 
 
 if __name__ == "__main__":
