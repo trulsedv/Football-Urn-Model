@@ -53,9 +53,9 @@ module below names the part of the book it implements, and docstrings cite secti
 | `scripts/chapter7_table.py` | The tables and figures of appendix B.4 | `uv run python -m scripts.chapter7_table` |
 | `scripts/chapter8_data.py` | Section 8.1, the checks of the data | `uv run python -m scripts.chapter8_data` |
 | `scripts/chapter8_fit.py` | Section 8.2, the fit to the training seasons (about half an hour) | `uv run python -m scripts.chapter8_fit` |
-| `scripts/chapter8_compare.py` | Sections 8.2 and 7.9, the choice of λ, Elo and fixed rates | `uv run python -m scripts.chapter8_compare` |
+| `scripts/chapter8_compare.py` | Sections 7.9, 8.2 and 8.4, the choice of λ, Elo and fixed rates | `uv run python -m scripts.chapter8_compare` |
 | `scripts/chapter8_premier_league.py` | Section 8.3, and `parameters/fitted.json` | `uv run python -m scripts.chapter8_premier_league` |
-| `scripts/chapter8_table.py` | The tables and the figure of chapter 8 | `uv run python -m scripts.chapter8_table` |
+| `scripts/chapter8_table.py` | The tables and the figures of chapter 8 | `uv run python -m scripts.chapter8_table` |
 
 The scripts write their results to `results/`, and the table and figure scripts only read them. They are listed in the order they have to run. The figures need Chrome or Chromium on the computer; if there is none, `uv run plotly_get_chrome` installs one.
 
