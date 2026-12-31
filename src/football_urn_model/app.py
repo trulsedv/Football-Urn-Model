@@ -106,8 +106,8 @@ def record(step: tuple) -> None:
             {
                 "shot": balls(values[1], 1),
                 "shooter": {True: "", False: ""},
-                "shot urns": {True: "", False: ""},
-                "chosen by": {True: "", False: ""},
+                "kind": {True: "", False: ""},
+                "shot urn": "",
                 "xg": "",
                 "goal": "",
             },
@@ -116,16 +116,16 @@ def record(step: tuple) -> None:
         is_home, draws, red = values
         # ↺: the draw before was a tie, so all balls went back and both teams draw again.
         row["shooter"][is_home] += f"{' ↺ ' if row['shooter'][is_home] else ''}{balls(red, draws)}"
-    elif name == "shot urn":
-        is_big_chance, red_drawn, shot_urn_red = values
-        # The draw ends with the second white ball; the red ones are written first.
-        row["shot urns"][is_big_chance] = f"{balls(red_drawn, red_drawn + 2)} → {shot_urn_red} red"
     elif name == "attack":
         is_home, draws, red = values
-        row["chosen by"][is_home] = balls(red, draws)
+        row["kind"][is_home] = balls(red, draws)
     elif name == "defence":
         is_home, draws, red, is_big_chance = values
-        row["chosen by"][is_home] = f"{balls(red, draws)} → {'big' if is_big_chance else 'ordinary'}"
+        row["kind"][is_home] = f"{balls(red, draws)} → {'big' if is_big_chance else 'ordinary'}"
+    elif name == "shot urn":
+        red_drawn, shot_urn_red = values
+        # The draw ends with the second white ball; the red ones are written first.
+        row["shot urn"] = f"{balls(red_drawn, red_drawn + 2)} → {shot_urn_red} red"
     elif name == "goal":
         _, is_home, _, xg, is_goal = values
         row["xg"] = f"{xg:.2f}"
@@ -147,8 +147,8 @@ def show_rounds(rows: list[dict]) -> None:
             "Round": range(1, len(rows) + 1),
             "Shot": [row["shot"] for row in rows],
             "Who shoots": [both_teams(row["shooter"]) for row in rows],
-            "Two shot urns": [both_shot_urns(row["shot urns"]) for row in rows],
-            "Which one": [both_teams(row["chosen by"]) for row in rows],
+            "Ordinary or big": [both_teams(row["kind"]) for row in rows],
+            "Shot urn": [row["shot urn"] for row in rows],
             "xG": [row["xg"] for row in rows],
             "Goal": [row["goal"] for row in rows],
         },
@@ -174,23 +174,6 @@ def balls(red: int, total: int) -> str:
     """
     red_balls = f'<span style="color: #d62728">{"R" * red}</span>'
     return f'<span style="font-family: monospace">{red_balls}{"W" * (total - red)}</span>'
-
-
-def both_shot_urns(cell: dict[bool, str]) -> str:
-    """Put the ordinary chance's shot urn above the big chance's, or nothing if there is no shot.
-
-    Parameters
-    ----------
-    cell : dict
-        Whether it is the big chance's, to its balls as HTML.
-
-    Returns
-    -------
-    str
-        HTML for one table cell.
-
-    """
-    return f"Ordinary: {cell[False]}<br>Big: {cell[True]}" if cell[True] or cell[False] else ""
 
 
 def both_teams(cell: dict[bool, str]) -> str:

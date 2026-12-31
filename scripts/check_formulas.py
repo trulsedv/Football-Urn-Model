@@ -1,6 +1,7 @@
-"""Section 4.9 and appendix B.1: the formulas of chapter 4 against the simulator, for nine matchups.
+"""Chapter 4 and appendix B.1: the xG of a shot, and the formulas against the simulator for nine matchups.
 
-Uses the example parameters. Writes results/chapter4/formulas.csv and simulation.csv, and puts them in the book:
+Uses the example parameters. Writes results/chapter4/formulas_and_simulation.csv, and puts the tables
+and figures in chapter 4:
 
     uv run python -m scripts.check_formulas
 """
@@ -10,10 +11,12 @@ from itertools import batched
 
 import numpy as np
 import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
-from football_urn_model.mechanics import hypergeometric
+from football_urn_model.mechanics import big_chance_probability, hypergeometric, xg_probabilities
 from football_urn_model.simulate import load_parameters, simulate_match
-from scripts.shared.book import markdown_table, save_results, write_between_markers
+from scripts.shared.book import markdown_table, save_figure, save_results, write_between_markers
 from scripts.shared.nine_groups import (
     average_over_match_urns,
     describe_matches,
@@ -23,25 +26,28 @@ from scripts.shared.nine_groups import (
     moments_given_match_urns,
     weighted_average,
 )
-from scripts.shared.nine_groups_figure import draw_figure, quantity_titles
+from scripts.shared.nine_groups_figure import draw_figure
 
 
 def main() -> None:
     """Compute and play the nine matchups, and put them next to each other in the book."""
-    save_results(compute_matchups(), "formulas", chapter=4)
-    save_results(play_matchups(), "simulation", chapter=4)
+    keys = ["quantity", "strength", "home_team", "statistic"]
+    formulas = compute_matchups().rename(columns={"value": "formulas"})
+    simulation = play_matchups().rename(columns={"value": "simulation", "standard_error": "simulation_error"})
+    columns = formulas.merge(simulation, on=keys, validate="one_to_one")
+    save_results(columns, "formulas_and_simulation", chapter=4)
 
-    columns = read_columns()
     chapter = "docs/book/04-model-mechanics.md"
     write_between_markers([set_up_table()], chapter, "table 4.2")
+    write_between_markers([xg_table()], chapter, "table 4.7")
     write_between_markers([simulation_sentence(columns)], chapter, "table 4.9")
-    write_between_markers(quantity_tables(columns), "docs/book/B-data-and-checks.md", "table B.1")
+    draw_xg()
     names = {"simulation": "Simulated matches, with two standard errors to each side", "formulas": "Formula"}
     draw_figure(columns, names, "4-formulas-and-simulation")
 
 
 def compute_matchups() -> pd.DataFrame:
-    """Compute the Formula column.
+    """Compute the matchups with the formulas.
 
     Returns
     -------
@@ -66,7 +72,7 @@ def compute_matchups() -> pd.DataFrame:
 
 
 def result_rows(probabilities: np.ndarray, strength: str, home_team: str) -> pd.DataFrame:
-    """Lay out one matchup's results as rows of a column of the tables of appendix B.1.
+    """Lay out one matchup's results in rows, like those of `matchup_rows`.
 
     Parameters
     ----------
@@ -91,7 +97,7 @@ def result_rows(probabilities: np.ndarray, strength: str, home_team: str) -> pd.
 
 
 def play_matchups() -> pd.DataFrame:
-    """Play the matchups, and make the Simulation column.
+    """Play the matchups, and describe the matches.
 
     Returns
     -------
@@ -169,22 +175,6 @@ def describe_results(matches: np.ndarray, strength: str, home_team: str) -> pd.D
     return rows
 
 
-def read_columns() -> pd.DataFrame:
-    """Read the Formula and the Simulation column and put them side by side.
-
-    Returns
-    -------
-    pd.DataFrame
-        One row per quantity, matchup and statistic, with both values and the simulation's standard error.
-
-    """
-    keys = ["quantity", "strength", "home_team", "statistic"]
-    columns = pd.read_csv("results/chapter4/formulas.csv").rename(columns={"value": "formulas"})
-    simulation = pd.read_csv("results/chapter4/simulation.csv")
-    simulation = simulation.rename(columns={"value": "simulation", "standard_error": "simulation_error"})
-    return columns.merge(simulation, on=keys, validate="one_to_one")
-
-
 def example_values() -> dict[str, int]:
     """Read the example values, named with the symbols of section 4.2.
 
@@ -234,7 +224,7 @@ def set_up_table() -> str:
         "X": "Balls in a shot urn",
         "w_o": "White balls in the ordinary urn",
         "w_b": "White balls in the big-chance urn",
-        "K_a": "Balls the shooting team draws to choose between the shot urns",
+        "K_a": "Balls the shooting team draws to decide if it is a big chance",
         "K_d": "Balls the defending team draws against it",
         "K_T": "Balls fewer for the defending team if it is behind",
     }
@@ -243,70 +233,69 @@ def set_up_table() -> str:
     return markdown_table("The parameters, with example values", ["Parameter", "Symbol", "Example"], rows)
 
 
-def quantity_tables(columns: pd.DataFrame) -> list[str]:
-    """Lay out the two columns side by side for every quantity, with a row for each matchup.
-
-    Parameters
-    ----------
-    columns : pd.DataFrame
-        The result of `read_columns`.
+def xg_of_kinds() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Section 4.7: compute the xG of a home shot at a level score, when both teams have drawn four red balls.
 
     Returns
     -------
-    list
-        One Markdown table for each quantity.
+    tuple
+        The values of xG; how often each occurs, for an ordinary chance, a big chance and any shot; and the share of all
+        shots that are of each kind.
 
     """
-    titles = quantity_titles()
-    sources = {"formulas": "formula", "simulation": "simulation"}
-    tables = []
-    for quantity in columns["quantity"].unique():
-        of_quantity = columns[columns["quantity"] == quantity]
-        statistics = of_quantity["statistic"].unique()
-        short_names = [statistic.replace("Standard deviation", "SD") for statistic in statistics]
-        header = ["Combined strength", "Home team"]
-        header += [f"{statistic}, {name}" for statistic in short_names for name in sources.values()]
-        rows = []
-        for (strength, home_team), matchup in of_quantity.groupby(["strength", "home_team"], sort=False):
-            values = matchup.set_index("statistic")[list(sources)]
-            cells = []
-            for statistic in statistics:
-                places = decimals(quantity, statistic)
-                cells += [f"{value:.{places}f}" for value in values.loc[statistic]]
-            rows.append([strength, home_team, *cells])
-        tables.append(markdown_table(titles[quantity], header, rows))
-    return tables
+    s = load_parameters("example")
+    xg = np.arange(1, s["shot_urn_size"]) / s["shot_urn_size"]
+    ordinary, big = xg_probabilities(s)
+    home_shot, not_leading = 0, 0
+    c = big_chance_probability(s, urns=np.array([4]))[home_shot, not_leading].item()
+    return xg, np.array([ordinary, big, (1 - c) * ordinary + c * big]), np.array([1 - c, c, 1])
 
 
-def decimals(quantity: str, statistic: str) -> int:
-    """Choose how many decimals a statistic is shown with, the same down a whole column.
-
-    Parameters
-    ----------
-    quantity : str
-        The quantity.
-    statistic : str
-        "Mean", "Standard deviation" or "Skewness", or a result.
+def xg_table() -> str:
+    """Lay out the mean, standard deviation and skewness of the xG for each kind of chance and for any shot.
 
     Returns
     -------
-    int
-        The number of decimals.
+    str
+        The table as Markdown.
 
     """
-    if statistic == "Skewness":
-        return 2
-    places = {"N": 1, "S": 3, "xG_H": 3, "xG_A": 3, "G_H": 2, "G_A": 2, "Result": 3}
-    return places[quantity]
+    xg, kinds, shares = xg_of_kinds()
+    rows = []
+    for name, probabilities, share in zip(["Ordinary chance", "Big chance", "Any shot"], kinds, shares, strict=True):
+        mean = probabilities @ xg
+        deviation = np.sqrt(probabilities @ (xg - mean) ** 2)
+        skewness = probabilities @ (xg - mean) ** 3 / deviation**3
+        rows.append([name, f"{share:.0%}", f"{mean:.3f}", f"{deviation:.3f}", f"{skewness:.2f}"])
+    header = ["Kind", "Share of the shots", "Mean", "Standard deviation", "Skewness"]
+    return markdown_table("The xG of a shot, with example values", header, rows)
+
+
+def draw_xg() -> None:
+    """Draw how often each xG occurs, for each kind of chance alone and for any shot."""
+    xg, kinds, shares = xg_of_kinds()
+    titles = ["Each kind of chance alone", "Any shot, on a logarithmic scale"]
+    figure = make_subplots(cols=2, subplot_titles=titles, horizontal_spacing=0.1)
+    colors = {"Ordinary chance": "#257de0", "Big chance": "#f47230"}
+    figure.add_trace(go.Bar(x=xg, y=kinds[2], marker_color="#d0d0d0", name="Any shot"), row=1, col=2)
+    for (name, color), alone, share in zip(colors.items(), kinds, shares, strict=False):
+        style = {"mode": "lines+markers", "line_color": color, "name": name}
+        figure.add_trace(go.Scatter(x=xg, y=alone, showlegend=False, **style), row=1, col=1)
+        figure.add_trace(go.Scatter(x=xg, y=share * alone, **style), row=1, col=2)
+    figure.update_xaxes(title_text="xG", range=[0, 1])
+    figure.update_yaxes(title_text="Probability", tickformat=".1~%")
+    figure.update_yaxes(rangemode="tozero", col=1)
+    figure.update_yaxes(type="log", range=[-4, 0], tickvals=[0.0001, 0.001, 0.01, 0.1, 1], tickformat=".2~%", col=2)
+    save_figure(figure, "4-xg", height=480)
 
 
 def simulation_sentence(columns: pd.DataFrame) -> str:
-    """Say how far the Simulation column is from the Formula column.
+    """Say how far the simulation is from the formulas.
 
     Parameters
     ----------
     columns : pd.DataFrame
-        The result of `read_columns`.
+        One row per quantity, matchup and statistic, with the formula, the simulation and its standard error.
 
     Returns
     -------

@@ -96,6 +96,20 @@ Two of the values are hard to believe. The starting beliefs have standard deviat
 
 A few parameters were fixed beforehand, for the reasons in section 7.7. All the values are in `src/football_urn_model/parameters/fitted.json`.
 
+### How good the teams have been
+
+With these parameters, the inference follows all 35 teams that played in the training and validation seasons. The figure shows the estimate of each team before each of its matches, and has a gap where the team was not in the league. The grey field is the validation season. Nobody knows the true skill of a real team, so unlike the figure in section 5.10, this one cannot show whether the estimates are right.
+
+![The estimated skill of every Premier League team from 2014/15 to 2024/25](figures/8-team-skill.png)
+
+The estimates agree with what is known about the teams. The highest of all is 628 red balls, reached by Manchester City in 2017/18 and again in 2018/19, two seasons when they won the league. The lowest is 600, and one of the teams that reached it is Southampton in 2024/25, who finished last. Leicester won the league in 2015/16, but their estimate was never above 618 that season, and five teams were on average more than two red balls better. If the model is right, luck had much to do with their title.
+
+The figure also shows the narrow starting beliefs. All the teams of the first season start at 616, and it takes many matches before the best and the worst are told apart.
+
+Red balls in different seasons should not be compared directly. The average of the league falls from 616 to 610 over the eleven seasons, and nearly all of it happens between the seasons. A relegated team leaves with an estimate of 607 on average, and the promoted team that takes its place starts at 603. The matches say who is better, but hardly how good the whole league is (appendix B.3), so nothing brings the average back up. It may be that the league has become weaker, but the model cannot know. What counts is therefore how far a team is above or below the grey line. Predictions are hardly affected, since they depend on the difference between the two teams.
+
+Appendix B.8 takes a closer look at the team that changed the most within a season.
+
 ## 8.3 The fitted model against the Premier League
 
 The fitted model is compared with the ten training seasons. The matches are divided into nine groups by how strong the two teams were, as in appendix B.2, and into the 27 cells by game state. Each match is predicted from what the model believed before it was played.
@@ -163,7 +177,9 @@ The spread of xG over the shots is roughly right, and every value from 0.01 to 0
 | 0.70 to 1.00 | 1.9% | 1.5% |
 <!-- table 8.3 xg end -->
 
-A higher xG should also be a sign of a better team, and in the model it always is (section 5.5). The next figure checks this against the real shots. A team's strength is its average points in the other matches of the season. For every range of xG, the figure shows how much stronger the shooting team is than its opponent, compared with other shots at the same venue and in the same game state. The model is measured in the same way, in a hundred seasons it has played itself.
+Appendix B.7 shows the same comparison as histograms, for each group of matches and game state.
+
+A higher xG should also be a sign of a better team, and in the model it always is (section 5.5). The next figure checks this against the real shots. A team's strength is its average points in the other matches of the season. For every range of xG, the figure shows how much stronger the shooting team is than its opponent, compared with other shots at the same venue and in the same game state. The model is measured in the same way, in a hundred seasons it has played itself. The small dip in its line near 0.55 is chance, since the xG should make almost no difference above 0.25 in the model (section 5.5).
 
 ![How much stronger the shooting team is than its opponent, by the xG of the shot](figures/8-xg-evidence.png)
 
@@ -196,7 +212,7 @@ The urn model is clearly better than the fixed rates. It is also ahead of Elo, b
 
 The training seasons do not show the same lead. There the two models are equally good, with a mean difference of 0.001 and an accuracy of 0.004. This is no independent test, and Elo has the advantage that it was fitted to these very results, while the urn model only saw the shots.
 
-In the simulated matches of appendix B.3, where the urn model was exactly right, it was 0.016 better than Elo. The lead on real matches is smaller. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
+In the simulated matches of appendix B.3, where the urn model was exactly right, it was 0.017 better than Elo. The lead on real matches is smaller. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
 
 ## 8.5 Recommendation for the final test
 

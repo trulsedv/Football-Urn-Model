@@ -4,7 +4,7 @@ This appendix lists every symbol used in chapters 4 to 8 and appendices A and B,
 
 The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls and the red balls a team draws, $X$ the balls in a shot urn, and $w$ with a subscript the white balls in an urn that chances are drawn from. The subscripts $H$ and $A$ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 
-A few letters have more than one meaning, but never in the same section: $d$ is a goal difference in $D_i(d)$ and an accuracy in section 7.9, $D$ alone is an observed match, $\sigma$ is the drift from chapter 5 on and a standard deviation in appendix B.1, and $w$ without a subscript is a number of white balls in section 4.7, a weight in section 5.5 and a strength in section 7.9.
+A few letters have more than one meaning, but never in the same section: $d$ is a goal difference in $D_i(d)$ and an accuracy in section 7.9, $D$ alone is an observed match, $\sigma$ is the drift from chapter 5 on and a standard deviation in section 4.7 and appendix B.1, and $w$ without a subscript is a number of white balls in section 4.7, a weight in section 5.5 and a strength in section 7.9.
 
 ## Model (chapter 4)
 
@@ -19,7 +19,7 @@ A few letters have more than one meaning, but never in the same section: $d$ is 
 | $K_L$ | Balls fewer in that draw for the team in the lead | 4.2 |
 | $X$ | Balls in a shot urn | 4.2 |
 | $w_o$, $w_b$ | White balls in the ordinary urn and in the big-chance urn | 4.2 |
-| $K_T$ | Balls fewer for the defending team if it is behind, when the shot urn is chosen | 4.2 |
+| $K_T$ | Balls fewer for the defending team if it is behind, when the kind of chance is decided | 4.2 |
 | $h(i \mid m, M, K)$ | Probability of $i$ red balls when $K$ are drawn from $M$ balls, $m$ of them red (hypergeometric) | 4.3 |
 | $p_s$ | Red share of a skill pool, $m_s / M_s$ | 4.3 |
 | $M_H$, $m_H$, $M_A$, $m_A$ | Balls and red balls in the home and the away team's match urn, the home team's extra balls included | 4.3 |
@@ -32,12 +32,13 @@ A few letters have more than one meaning, but never in the same section: $d$ is 
 | $N_H$ | Home shots in a match | 4.5 |
 | $S$ | Home share of shots, $N_H / N$ | 4.5 |
 | $c$ | Probability that a shot is a big chance | 4.6 |
-| $K_a$, $K_d$ | Balls drawn by the attacking and the defending team to choose the shot urn | 4.2 |
+| $K_a$, $K_d$ | Balls drawn by the attacking and the defending team to decide if the shot is a big chance | 4.2 |
 | $K_d'$ | Balls the defending team draws in the game state, $K_d$ or $K_d - K_T$ | 4.6 |
 | $M_a$, $m_a$, $M_d$, $m_d$ | Balls and red balls in the attacking and the defending team's match urn | 4.6 |
 | $r$ | Red balls drawn before the second white one | 4.7 |
 | $P_w(r)$ | Probability of $r$ when the urn has $w$ white balls | 4.7 |
-| $\mu_o$, $\mu_b$ | Average xG of an ordinary and a big chance | 4.7 |
+| $\mu_w$, $\sigma_w^2$ | Mean and variance of the xG when the urn has $w$ white balls | 4.7 |
+| $\mu_o$, $\sigma_o^2$, $\mu_b$, $\sigma_b^2$ | Mean and variance of the xG of an ordinary and a big chance | 4.7 |
 | $\bar{v}_{H,g}$, $\bar{v}_{A,g}$ | Average xG of a home and an away shot in game state $g$ | 4.8 |
 | $a_g$, $b_g$ | Probability that the next shot is a home goal, and that it is an away goal, in game state $g$ | 4.8 |
 | $D_i(d)$ | Probability that the home team is $d$ goals ahead after $i$ shots | 4.8 |
