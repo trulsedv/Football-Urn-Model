@@ -183,7 +183,7 @@ A higher xG should also be a sign of a better team, and in the model it always i
 
 ![How much stronger the shooting team is than its opponent, by the xG of the shot](figures/8-xg-evidence.png)
 
-Real shots with a high xG do come from stronger teams, and by about as much as in the model. There are two differences. The strength rises already at the lowest xG in the Premier League, and the model hardly sees any difference between shots below 0.10. Between 0.25 and 0.30, the real shots come from weaker teams than those on both sides. This dip rests on 1302 shots and lies more than three standard errors below zero, so it is probably not chance. It may come from the kind of shots that get such an xG, but this has not been examined. The model cannot follow the dip, and is not meant to: a rule where a better chance spoke for a weaker team would make no sense as football. Appendix B.6 says more about both differences.
+Real shots with a high xG do come from stronger teams, and by about as much as in the model. There are two differences. The strength rises already at the lowest xG in the Premier League, and the model hardly sees any difference between shots below 0.10. Between 0.25 and 0.30, the real shots come from weaker teams than those on both sides. This dip rests on 1302 shots and lies more than three standard errors below zero. It was found by looking at many ranges, however, so it may be partly chance. If it is real, it may come from the kind of shots that get such an xG, but this has not been examined. The model cannot follow the dip, and is not meant to: a rule where a better chance spoke for a weaker team would make no sense as football. Appendix B.6 says more about both differences.
 
 ## 8.4 Predicting results
 
