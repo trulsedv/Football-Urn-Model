@@ -379,7 +379,7 @@ The cause lies in the rules. Skill decides which of the two shot urns is used, b
 
 This may cost something, since 75% of the real shots are below 0.10. How much better the predictions could be has not been measured. To use this information, skill would also have to affect how good an ordinary chance is, and that needs a change of the rules. If the model is to be improved, this is a natural place to begin.
 
-One idea for future work is to let both teams draw balls from their match urns to decide the colours of a fixed share of the shot urn. The rest would be filled as now. The difference in skill would then also affect how good each kind of chance is, not just how likely it is. This probably complicates the model more than it is worth, and it would need a new fit.
+One idea for future work is to let both teams draw balls from their match urns to decide the colours of a fixed share of the shot urn. The rest would be filled as now. The difference in skill would then also affect how good each kind of chance is, not just how likely it is. This probably complicates the model more than it is worth, and it would need a new fit, but it has the potential to fit the data better with enough training data.
 
 ### Shots with an xG between 0.25 and 0.30 come from weaker teams
 
