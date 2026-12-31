@@ -215,7 +215,7 @@ The figure shows the simulated matches next to the formulas. The formulas are av
 ![Formulas against simulated matches for nine matchups](figures/4-formulas-and-simulation.png)
 
 <!-- table 4.9 start -->
-The formula lies inside the bars for 180 of the 189 values, 95%, as expected from chance alone.
+The formula lies inside the bars for 178 of the 189 values, 94%, as expected from chance alone.
 <!-- table 4.9 end -->
 
 The formulas therefore agree with the rules. The panels for the number of shots look worse than the rest only because their axes cover a very small range: the formula gives a mean of exactly 25 shots in every matchup, so luck is all the panel shows.

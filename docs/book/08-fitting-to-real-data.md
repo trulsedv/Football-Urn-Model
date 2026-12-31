@@ -165,7 +165,7 @@ The spread of xG over the shots is roughly right, and every value from 0.01 to 0
 
 Appendix B.7 shows the same comparison as histograms, for each group of matches and game state.
 
-A higher xG should also be a sign of a better team, and in the model it always is (section 5.5). The next figure checks this against the real shots. A team's strength is its average points in the other matches of the season. For every range of xG, the figure shows how much stronger the shooting team is than its opponent, compared with other shots at the same venue and in the same game state. The model is measured in the same way, in a hundred seasons it has played itself.
+A higher xG should also be a sign of a better team, and in the model it always is (section 5.5). The next figure checks this against the real shots. A team's strength is its average points in the other matches of the season. For every range of xG, the figure shows how much stronger the shooting team is than its opponent, compared with other shots at the same venue and in the same game state. The model is measured in the same way, in a hundred seasons it has played itself. The small dip in its line near 0.55 is chance, since the xG should make almost no difference above 0.25 in the model (section 5.5).
 
 ![How much stronger the shooting team is than its opponent, by the xG of the shot](figures/8-xg-evidence.png)
 
@@ -198,7 +198,7 @@ The urn model is clearly better than the fixed rates. It is also ahead of Elo, b
 
 The training seasons do not show the same lead. There the two models are equally good, with a mean difference of 0.001 and an accuracy of 0.004. This is no independent test, and Elo has the advantage that it was fitted to these very results, while the urn model only saw the shots.
 
-In the simulated matches of appendix B.3, where the urn model was exactly right, it was 0.016 better than Elo. The lead on real matches is smaller. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
+In the simulated matches of appendix B.3, where the urn model was exactly right, it was 0.017 better than Elo. The lead on real matches is smaller. The differences in section 8.3 may be one reason, since real matches do not follow the rules of the urns exactly.
 
 ## 8.5 Recommendation for the final test
 

@@ -85,21 +85,21 @@ The formulas are tested by letting a computer play three matchups by the rules o
 
 | Quantity | Weak against strong, formula | Weak against strong, simulated | Two equal teams, formula | Two equal teams, simulated | Strong against weak, formula | Strong against weak, simulated |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Shots, home team | 6.08 | 6.08 | 13.77 | 13.78 | 21.08 | 21.09 |
-| Shots, away team | 19.32 | 19.34 | 11.63 | 11.63 | 4.32 | 4.32 |
-| Shots, home team, standard deviation | 3.31 | 3.30 | 4.48 | 4.48 | 4.77 | 4.76 |
-| Shots, away team, standard deviation | 4.73 | 4.75 | 4.28 | 4.30 | 2.78 | 2.77 |
-| xG of home shot, level | 0.0969 | 0.0967 | 0.1034 | 0.1034 | 0.1107 | 0.1106 |
-| xG of home shot, home team leads | 0.1271 | 0.1275 | 0.1352 | 0.1349 | 0.1441 | 0.1443 |
-| xG of home shot, away team leads | 0.0963 | 0.0963 | 0.1025 | 0.1023 | 0.1094 | 0.1100 |
-| xG of away shot, level | 0.1086 | 0.1084 | 0.1016 | 0.1014 | 0.0952 | 0.0949 |
-| xG of away shot, home team leads | 0.1074 | 0.1077 | 0.1008 | 0.1007 | 0.0947 | 0.0947 |
-| xG of away shot, away team leads | 0.1416 | 0.1415 | 0.1330 | 0.1332 | 0.1249 | 0.1229 |
-| Home win | 0.0619 | 0.0615 | 0.4152 | 0.4149 | 0.8327 | 0.8327 |
-| Draw | 0.1842 | 0.1842 | 0.3033 | 0.3028 | 0.1367 | 0.1368 |
-| Away win | 0.7539 | 0.7543 | 0.2815 | 0.2823 | 0.0306 | 0.0305 |
+| Shots, home team | 6.08 | 6.08 | 13.77 | 13.76 | 21.08 | 21.09 |
+| Shots, away team | 19.32 | 19.31 | 11.63 | 11.62 | 4.32 | 4.31 |
+| Shots, home team, standard deviation | 3.31 | 3.31 | 4.48 | 4.47 | 4.77 | 4.77 |
+| Shots, away team, standard deviation | 4.73 | 4.73 | 4.28 | 4.28 | 2.78 | 2.78 |
+| xG of home shot, level | 0.0969 | 0.0969 | 0.1034 | 0.1035 | 0.1107 | 0.1108 |
+| xG of home shot, home team leads | 0.1271 | 0.1257 | 0.1352 | 0.1352 | 0.1441 | 0.1443 |
+| xG of home shot, away team leads | 0.0963 | 0.0963 | 0.1025 | 0.1025 | 0.1094 | 0.1094 |
+| xG of away shot, level | 0.1086 | 0.1085 | 0.1016 | 0.1016 | 0.0952 | 0.0948 |
+| xG of away shot, home team leads | 0.1074 | 0.1076 | 0.1008 | 0.1006 | 0.0947 | 0.0944 |
+| xG of away shot, away team leads | 0.1416 | 0.1418 | 0.1330 | 0.1327 | 0.1249 | 0.1268 |
+| Home win | 0.0619 | 0.0612 | 0.4152 | 0.4146 | 0.8327 | 0.8333 |
+| Draw | 0.1842 | 0.1839 | 0.3033 | 0.3049 | 0.1367 | 0.1361 |
+| Away win | 0.7539 | 0.7549 | 0.2815 | 0.2804 | 0.0306 | 0.0306 |
 
-The formula lies within two standard errors of the simulation for 36 of the 39 values, and the largest gap is 2.5 standard errors.
+The formula lies within two standard errors of the simulation for 38 of the 39 values, and the largest gap is 2.1 standard errors.
 <!-- table 6.5 end -->
 
 The table also shows what the rules lead to. The same team gets clearly better shots when it leads. The strong team wins 83% of its home matches against the weak one, and 75% away.
@@ -119,7 +119,7 @@ The predictions are also nearly as sharp as they can be. The probability given t
 <!-- score 6.6 end -->
 
 <!-- favourites 6.6 start -->
-Results that were predicted with a probability of 70% or more happened in 79.6% of the cases when skill changed as the inference assumes, and the average prediction was 79.9%. When skill followed the curves, they happened in 73.7%, and the average prediction was 76.1%.
+Results that were predicted with a probability of 70% or more happened in 79.4% of the cases when skill changed as the inference assumes, and the average prediction was 79.9%. When skill followed the curves, they happened in 73.4%, and the average prediction was 76.0%.
 <!-- favourites 6.6 end -->
 
 The predictions are thus honest when skill changes as assumed. When it follows the curves, those of a clear favourite are too sure by two or three percentage points, because the estimates lag behind.
