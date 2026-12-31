@@ -1,6 +1,6 @@
 # Appendix B. Data and checks
 
-This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and simulated matches are compared through (B.1). Then come the real shots by game state, which are the reason for the rules about the team in the lead (B.2). B.3 and B.4 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.5 lists the choices that were made by hand, B.6 describes places where the fitted model does not fit reality and the cause is not known, and B.7 shows the xG of real shots and of the model in histograms.
+This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and simulated matches are compared through (B.1). Then come the real shots by game state, which are the reason for the rules about the team in the lead (B.2). B.3 and B.4 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.5 lists the choices that were made by hand, B.6 describes places where the fitted model does not fit reality and the cause is not known, B.7 shows the xG of real shots and of the model in histograms, and B.8 follows the team that changed the most within a season.
 
 ## B.1 The formulas over the match urns
 
@@ -300,3 +300,15 @@ The shares of the fitted model come from the same calculation as in section 8.3.
 The model has the right overall shape in every cell. Most shots are poor, and there is a long and nearly flat tail that is thicker for the team in the lead. The spread is also right. Over all shots, the standard deviation of the xG is 0.161 in the Premier League and 0.159 in the model, and the skewness is 2.6 in both.
 
 The details differ in the same way in nearly all the cells. The Premier League has a dip between 0.15 and 0.25, with 1.6% of the shots, where the model has 4.0%. The ordinary and the big chances of real football are thus more clearly apart than in the model, where the two kinds overlap. The model also has too many shots between 0.65 and 0.75, and too few between 0.75 and 0.80. That peak is mostly penalties, which always have an xG of 0.761 and are 1.1% of all shots. The model has no rule for penalties.
+
+## B.8 The team that changed the most within a season
+
+Appendix B.4 compares the signals of skill for a simulated team. This section does the same for a real one: the team whose estimate moved the furthest within a season, measured from its lowest to its highest value. A team's first season in the data, or after promotion, is left out. The estimate then moves mostly because the model is learning about a new team. That leaves 170 seasons, and `results/chapter8/changes.csv` lists them all.
+
+The typical change is 4 or 5 red balls. The largest is 10, for Tottenham in 2024/25. The figure shows that season and the one before. The season after is the test season, which stays closed for now. The estimate is the one from before each match, and the points are from the match itself. The signals and the axes are the same as in B.4, but the true skill and the match urns are missing, since nobody can see them in real football.
+
+![Tottenham's estimate, points and expected points in 2023/24 and 2024/25](figures/B8-changed-most.png)
+
+The estimate rises to 616 red balls after seven matches, and falls to 606 before the last one. The two 80% intervals, from 613 to 618 and from 604 to 609, do not overlap, so the model is fairly sure that the team became weaker. Still, the largest of 170 changes has probably had some help from luck.
+
+The points fell much more than the estimate. Tottenham got 66 points in the first of these seasons and 38 in the second, while the expected points from the shots and the estimate fell only from 56 to 54. The team was thus lucky in the first season and very unlucky in the second, if the model is right. In the last ten matches it got 0.4 points per match, where the shots and the estimate say 1.2. The expected points may be too high there, since they build on an estimate that follows a change with a delay (B.4).

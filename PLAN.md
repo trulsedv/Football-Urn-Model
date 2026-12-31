@@ -24,6 +24,7 @@ Read each chapter with the code that implements it.
 ## 5. The final test
 - When you are happy with section 8.5, open the 2025/26 file, check it like the other seasons, and run the test once.
 - Compare the model with Elo and the fixed rates, and put the result in chapter 8.
+- Add 2025/26 to the figures of the teams' skill in section 8.2 and appendix B.8.
 
 ## 6. For later
 - The scripts that check the model. A wrong check would give false confidence, so read what each one compares with what. The tables and figures need less care.
