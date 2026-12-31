@@ -18,7 +18,7 @@ import plotly.graph_objects as go
 
 from football_urn_model.inference import lookup_tables, match_likelihoods, update, xg_densities
 from football_urn_model.mechanics import big_chance_probability, home_shot_probability, hypergeometric, xg_probabilities
-from football_urn_model.simulate import choose_shot_urn, fill_shot_urns, load_parameters, simulate_match, who_shoots
+from football_urn_model.simulate import fill_shot_urn, load_parameters, ordinary_or_big, simulate_match, who_shoots
 from scripts.shared.book import save_figure, save_results, write_between_markers
 from scripts.shared.league import even_belief
 
@@ -138,9 +138,9 @@ def play_shot(
     """
     is_home, _ = who_shoots(urns, lead, s, rng)
     shooter_leads = lead > 0 if is_home else lead < 0
-    shot_urns, _ = fill_shot_urns(s, rng)
-    is_big_chance, _ = choose_shot_urn(urns, s, rng, is_home=is_home, shooter_leads=shooter_leads)
-    return is_home, is_big_chance, shot_urns[is_big_chance] / s["shot_urn_size"]
+    is_big_chance, _ = ordinary_or_big(urns, s, rng, is_home=is_home, shooter_leads=shooter_leads)
+    shot_urn_red, _ = fill_shot_urn(s, rng, is_big_chance=is_big_chance)
+    return is_home, is_big_chance, shot_urn_red / s["shot_urn_size"]
 
 
 def compare_with_long_way(s: dict[str, int]) -> float:

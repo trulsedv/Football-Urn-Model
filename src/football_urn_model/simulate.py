@@ -98,12 +98,12 @@ def play_match(
         is_home, draws = who_shoots(urns, lead, settings, rng)
         yield from draws
         shooter_leads = lead > 0 if is_home else lead < 0
-        shot_urns, draws = fill_shot_urns(settings, rng)
+        is_big_chance, draws = ordinary_or_big(urns, settings, rng, is_home=is_home, shooter_leads=shooter_leads)
         yield from draws
-        is_big_chance, draws = choose_shot_urn(urns, settings, rng, is_home=is_home, shooter_leads=shooter_leads)
-        yield from draws
-        # One ball from the chosen shot urn: red is a goal.
-        shot_urn_red, shot_urn_size = shot_urns[is_big_chance], settings["shot_urn_size"]
+        shot_urn_red, draw = fill_shot_urn(settings, rng, is_big_chance=is_big_chance)
+        yield draw
+        # One ball from the shot urn: red is a goal.
+        shot_urn_size = settings["shot_urn_size"]
         is_goal = bool(rng.integers(shot_urn_size) < shot_urn_red)
         yield ("goal", lead, is_home, is_big_chance, shot_urn_red / shot_urn_size, is_goal)
         if is_goal:
@@ -193,37 +193,7 @@ def who_shoots(
             return home_drawn > away_drawn, draws
 
 
-def fill_shot_urns(settings: dict[str, int], rng: np.random.Generator) -> tuple[dict[bool, int], list[tuple]]:
-    """Fill two shot urns that the shot may use: one for an ordinary chance and one for a big chance.
-
-    For each of them, balls are drawn from its own urn one at a time, without putting them back, until the second white
-    ball. The shot urn gets one red ball, and one more for each red ball that was drawn. The rest are white.
-
-    Parameters
-    ----------
-    settings : dict
-        The model parameters.
-    rng : np.random.Generator
-        The source of the draws.
-
-    Returns
-    -------
-    tuple
-        The red balls in each shot urn, by whether it is the big chance's, and the draws that filled the two urns.
-
-    """
-    red = settings["shot_urn_size"] - 2
-    shot_urns, draws = {}, []
-    for is_big_chance, kind in ((False, "ordinary"), (True, "big_chance")):
-        white = settings[f"{kind}_urn_white"]
-        places_of_white = np.sort(rng.permutation(red + white)[:white])  # in the order that all the balls would come
-        red_drawn = int(places_of_white[1]) - 1
-        shot_urns[is_big_chance] = 1 + red_drawn
-        draws.append(("shot urn", is_big_chance, red_drawn, shot_urns[is_big_chance]))
-    return shot_urns, draws
-
-
-def choose_shot_urn(
+def ordinary_or_big(
     urns: dict[bool, tuple[int, int]],
     settings: dict[str, int],
     rng: np.random.Generator,
@@ -263,3 +233,32 @@ def choose_shot_urn(
         ("defence", not is_home, defender_draws, defender_drawn, is_big_chance),
     ]
     return is_big_chance, draws
+
+
+def fill_shot_urn(settings: dict[str, int], rng: np.random.Generator, *, is_big_chance: bool) -> tuple[int, tuple]:
+    """Fill the shot urn from the ordinary urn or, for a big chance, from the big-chance urn.
+
+    Balls are drawn from that urn one at a time, without putting them back, until the second white ball. The shot urn
+    gets one red ball, and one more for each red ball that was drawn. The rest are white.
+
+    Parameters
+    ----------
+    settings : dict
+        The model parameters.
+    rng : np.random.Generator
+        The source of the draws.
+    is_big_chance : bool
+        Whether the shot is a big chance.
+
+    Returns
+    -------
+    tuple
+        The red balls in the shot urn, and the draw that filled it.
+
+    """
+    red = settings["shot_urn_size"] - 2
+    white = settings["big_chance_urn_white" if is_big_chance else "ordinary_urn_white"]
+    places_of_white = np.sort(rng.permutation(red + white)[:white])  # in the order that all the balls would come
+    red_drawn = int(places_of_white[1]) - 1
+    shot_urn_red = 1 + red_drawn
+    return shot_urn_red, ("shot urn", red_drawn, shot_urn_red)

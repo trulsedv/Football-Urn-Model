@@ -131,7 +131,7 @@ Nobody knows the true skill of a real team, so the inference is tested on simula
 The first test is of the calculation itself: do the simulator and the formulas describe the same game? For two pairs of match urns and each of the three game states, the simulator took 200,000 shots, and the share of each kind of shot was compared with the probability from section 5.2. A kind of shot is a team, an ordinary or a big chance, and an xG value.
 
 <!-- check 5.9 start -->
-The simulated share lies within two standard errors of the calculated probability for 1166 of 1219 kinds of shot, 96%.
+The simulated share lies within two standard errors of the calculated probability for 1165 of 1219 kinds of shot, 96%.
 <!-- check 5.9 end -->
 
 ## 5.10 Testing with a league
@@ -142,11 +142,11 @@ In the second test, twenty teams play two seasons. Their skill lies between abou
 
 Orange is the true skill and blue is the estimate, both read on the left axis. The estimate is the middle of the belief, with as much probability above it as below. The 80% interval is the middle 80% of the belief. Green shows the red balls each team drew into its match urns, which is its form, read on the right axis. The inference does not see these draws. The axes are lined up, so when green is above orange, the team has drawn better than its skill would give. A few of the dots fall outside the panels.
 
-The estimates take large steps in the beginning, because the inference starts without knowing anything about the teams. After one match they are typically 4 or 5 red balls off, after ten matches 1 or 2, and after half a season about 1. In real use the large steps come only when a team is new to the model, for example after promotion. The other teams start a season from what is already known.
+The estimates take large steps in the beginning, because the inference starts without knowing anything about the teams. After one match they are typically about 5 red balls off, after ten matches 2, and after half a season about 1. In real use the large steps come only when a team is new to the model, for example after promotion. The other teams start a season from what is already known.
 
-Blue does not follow orange exactly, and green shows the main reason. A weak team with 604 red balls in its skill pool draws about 583 into its match urn on average, and a strong team with 622 draws about 601. That is a difference of 18, and the luck of the draw typically moves a single match urn by 3 or 4. The luck in the shots comes on top of that. A team can therefore look better or worse than it is for weeks, and the estimate is pulled along. Team 3 never changes in the first season, but its estimate is 5 red balls too low at the end of it.
+Blue does not follow orange exactly, and green shows the main reason. A weak team with 604 red balls in its skill pool draws about 583 into its match urn on average, and a strong team with 622 draws about 601. That is a difference of 18, and the luck of the draw typically moves a single match urn by 3 or 4. The luck in the shots comes on top of that. A team can therefore look better or worse than it is for weeks, and the estimate is pulled along. Team 4 never changes in the first season, but its estimate is 4 red balls too high at the end of it.
 
-When the skill changes, the estimate follows with a delay. This is not luck. A few good matches can just as well be good form, so the inference has to see more of them before it moves far. Team 6 is the clearest example: its skill falls by 6 red balls in the first half of the second season, and the estimate has hardly moved by then.
+When the skill changes, the estimate follows with a delay. This is not luck. A few good matches can just as well be good form, so the inference has to see more of them before it moves far. Team 14 is a clear example: its skill falls by 4 red balls in the first half of the second season, and the estimate has only fallen by 1 by then.
 
 Appendix B.4 follows one team through ten seasons, and compares the estimate with points and other signs of skill.
 
@@ -163,16 +163,16 @@ The table shows how often the interval held the true skill. The upper half looks
 
 | Skill measured as | How skill changes | 1 match | 10 matches | 38 matches | 48 matches | 76 matches |
 | --- | --- | --- | --- | --- | --- | --- |
-| Against the league average | As the inference assumes | 82% | 80% | 82% | 82% | 82% |
-| Against the league average | Constant, then curves | 96% | 85% | 92% | 84% | 77% |
-| Number of red balls | As the inference assumes | 83% | 78% | 76% | 75% | 74% |
-| Number of red balls | Constant, then curves | 97% | 86% | 90% | 84% | 79% |
+| Against the league average | As the inference assumes | 82% | 80% | 81% | 79% | 81% |
+| Against the league average | Constant, then curves | 95% | 84% | 93% | 83% | 76% |
+| Number of red balls | As the inference assumes | 84% | 78% | 75% | 72% | 73% |
+| Number of red balls | Constant, then curves | 96% | 86% | 91% | 84% | 78% |
 <!-- table 5.11 end -->
 
-Against the league average, the share is 80% to 82% when skill changes as the inference assumes. This is what we should see if the calculation is right.
+Against the league average, the share is 79% to 82% when skill changes as the inference assumes. This is what we should see if the calculation is right.
 
-For the number of red balls, the share falls to about 74%, which is too low. The reason is that the shots of a match show which team is better, and by how much, but hardly how good both of them are. The estimates therefore tell the teams apart, while the average of the whole league stays close to where the first belief put it. That average is typically 1.4 red balls off, and the inference does not know this. It treats the teams as independent, and twenty independent errors would mostly even out. The harm is small, because what a match will look like depends on the difference between the teams. Estimates that are all a little too low predict almost the same matches as the true skills do.
+For the number of red balls, the share falls to about 73%, which is too low. The reason is that the shots of a match show which team is better, and by how much, but hardly how good both of them are. The estimates therefore tell the teams apart, while the average of the whole league stays close to where the first belief put it. That average is typically 1.4 red balls off, and the inference does not know this. It treats the teams as independent, and twenty independent errors would mostly even out. The harm is small, because what a match will look like depends on the difference between the teams. Estimates that are all a little too low predict almost the same matches as the true skills do.
 
-When skill is first constant and then changes, the interval is wider than it needs to be at the end of the first season, and a little too narrow at the end of the second, where it holds 77% against the league average. The fitted drift is a compromise. If real teams change faster than these, the inference will be too sure of itself. The shares after one match are high in this case, because few of these teams have a skill near the ends of the first belief.
+When skill is first constant and then changes, the interval is wider than it needs to be at the end of the first season, and a little too narrow at the end of the second, where it holds 76% against the league average. The fitted drift is a compromise. If real teams change faster than these, the inference will be too sure of itself. The shares after one match are high in this case, because few of these teams have a skill near the ends of the first belief.
 
 After a season, the 80% interval is about 5 red balls wide, which is a little more than a quarter of the distance between the weak and the strong team above. More matches do not make it narrower, because the old ones say less and less when skill may be changing.
