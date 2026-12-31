@@ -381,7 +381,7 @@ This may cost something, since 75% of the real shots are below 0.10. How much be
 
 One idea for future work is to let the difference in skill between the two teams decide the colours of a fixed share of the shot urn. The rest would be filled as now. Both teams would draw balls from their match urns. Each red ball the shooting team draws adds a red ball to the shot urn, and each white one a white ball. For the defending team it is the other way round, so its red balls add white ones. The better the shooting team is compared with the defending team, the better its chances of both kinds would then be, which is easy to understand and which the present rules do not give. The share sets how much the difference in skill affects the xG, and a share of zero gives the present model.
 
-The rule probably complicates the model more than it is worth, and it would need a new fit. With the fitted parameters, teams with 604 and 622 red balls among 1500 differ by only 0.012 in their share of red balls. If a tenth of the shot urn were filled this way, the average xG of their shots against each other would differ by about 0.001 because of it, while the poorest shots would be lifted by 0.04 to 0.06 on average, whoever takes them.
+The rule probably complicates the model more than it is worth, and it would need a new fit.
 
 ### Shots with an xG between 0.25 and 0.30 come from weaker teams
 
