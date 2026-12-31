@@ -14,15 +14,15 @@ The match is played in rounds, and each round goes like this:
 
 1. Draw one ball from the *tempo urn*, which both teams share, and put it back. If it is white, there is no shot and the round is over. If it is red, there is a shot.
 2. To decide who shoots, each team draws balls from its match urn. A team that leads the match draws a few balls fewer than the other. The team with more red balls shoots and the other team defends. If they have equally many, they put the balls back and draw again. All the balls are put back.
-3. Two *shot urns* are filled from the box, one for an ordinary chance and one for a *big chance*. They hold the same number of balls. To fill the first, draw balls one at a time from the *ordinary urn*, without putting them back, until the second white ball comes. The shot urn gets one red ball, and one more for each red ball that was drawn. The rest are white. Fill the other in the same way from the *big-chance urn*, which has fewer white balls, so that more red balls usually come before the second white one. All the drawn balls are put back.
-4. To decide which shot urn is used, both teams draw again from their match urns, count the red balls and put all the balls back. The shooting team draws fewer balls than the defending team. If the shooting team still gets the most red balls, the shot is a big chance, and otherwise it is an ordinary chance. If the shooting team leads the match, the defending team draws a few balls fewer than it would otherwise.
-5. Draw one ball from the chosen shot urn. If it is red, the shot is a goal. Both shot urns are then emptied back into the box.
+3. To decide what kind of chance it is, both teams draw again from their match urns, count the red balls and put all the balls back. The shooting team draws fewer balls than the defending team. If the shooting team still gets the most red balls, the shot is a *big chance*, and otherwise it is an *ordinary chance*. If the shooting team leads the match, the defending team draws a few balls fewer than it would otherwise.
+4. The *shot urn* is filled from the box. An ordinary chance uses the *ordinary urn* and a big chance the *big-chance urn*. Draw balls from that urn one at a time, without putting them back, until the second white ball comes. The shot urn gets one red ball, and one more for each red ball that was drawn. It is then filled up with white balls, so that it always holds the same number of balls. The big-chance urn has fewer white balls than the ordinary urn, so more red balls usually come before the second white one. All the drawn balls are put back.
+5. Draw one ball from the shot urn. If it is red, the shot is a goal. The shot urn is then emptied back into the box.
 
 The share of red balls in the shot urn is the probability of a goal. In football this is called the shot's expected goals, or *xG*.
 
 Each team uses the same match urn when it attacks and when it defends, so both its skill and its home advantage count in both roles.
 
-The rules take the *game state* into account, that is, whether the home team leads, the score is level or the away team leads. Appendix B.2 shows why: in the Premier League, the team in the lead takes fewer of the shots, but its shots are better. Drawing fewer balls to decide who shoots gives the leading team fewer shots, and the smaller draw of its opponent in step 4 gives it more big chances.
+The rules take the *game state* into account, that is, whether the home team leads, the score is level or the away team leads. Appendix B.2 shows why: in the Premier League, the team in the lead takes fewer of the shots, but its shots are better. Drawing fewer balls to decide who shoots gives the leading team fewer shots, and the smaller draw of its opponent in step 3 gives it more big chances.
 
 The team with more goals wins. After the match, the home team's extra balls go back into the box and the rest go back into the skill pools. If a team has become better or worse, some of the balls in its skill pool are then swapped for balls of the other colour from the box.
 
@@ -46,7 +46,7 @@ The numbers below are the parameters of the model. They are the same whichever t
 | Balls in a shot urn | $X$ | 20 |
 | White balls in the ordinary urn | $w_o$ | 35 |
 | White balls in the big-chance urn | $w_b$ | 4 |
-| Balls the shooting team draws to choose between the shot urns | $K_a$ | 4 |
+| Balls the shooting team draws to decide if it is a big chance | $K_a$ | 4 |
 | Balls the defending team draws against it | $K_d$ | 10 |
 | Balls fewer for the defending team if it is behind | $K_T$ | 2 |
 <!-- table 4.2 end -->

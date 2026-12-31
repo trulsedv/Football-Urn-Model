@@ -6,7 +6,7 @@ The book in [`docs/book/`](docs/book/README.md) describes the model, how skill i
 
 ## How to play
 
-A match is played with urns and red and white balls. Each team fills a match urn from its skill pool, and in each round draws decide whether there is a shot and who takes it. Luck then creates two possible chances, an ordinary and a big one, and a new draw from the match urns decides which of them the team gets. The last ball decides whether it is a goal. The team in the lead gets fewer shots, but more of them are big chances. Section 4.1 of [the book](docs/book/04-model-mechanics.md) gives the rules.
+A match is played with urns and red and white balls. Each team fills a match urn from its skill pool, and in each round draws decide whether there is a shot and who takes it. A new draw from the match urns decides whether it is an ordinary or a big chance, and luck then decides how good the chance is. The last ball decides whether it is a goal. The team in the lead gets fewer shots, but more of them are big chances. Section 4.1 of [the book](docs/book/04-model-mechanics.md) gives the rules.
 
 ## Predict a match
 

@@ -275,7 +275,7 @@ A better fitting method could be to choose the parameters that make everything t
 
 In the Premier League, shots with an xG below 0.02 come from teams that are weaker than for the average shot. The difference is 0.047 points per match, with a standard error of 0.006. In the model it is 0.008. The figure in section 8.3 shows this at its left edge.
 
-The cause lies in the rules. Skill decides which of the two shot urns is used, but not how good the chance in each of them is. In the model, 99% of the shots below 0.10 are ordinary chances, so within this range the xG is only luck and says nothing more about the teams.
+The cause lies in the rules. Skill decides whether a shot is an ordinary or a big chance, but not how good a chance of each kind is. In the model, 99% of the shots below 0.10 are ordinary chances, so within this range the xG is only luck and says nothing more about the teams.
 
 This may cost something, since 75% of the real shots are below 0.10. How much better the predictions could be has not been measured. To use this information, skill would also have to affect how good an ordinary chance is, and that needs a change of the rules. If the model is to be improved, this is a natural place to begin.
 

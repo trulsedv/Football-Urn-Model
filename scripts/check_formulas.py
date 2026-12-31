@@ -224,7 +224,7 @@ def set_up_table() -> str:
         "X": "Balls in a shot urn",
         "w_o": "White balls in the ordinary urn",
         "w_b": "White balls in the big-chance urn",
-        "K_a": "Balls the shooting team draws to choose between the shot urns",
+        "K_a": "Balls the shooting team draws to decide if it is a big chance",
         "K_d": "Balls the defending team draws against it",
         "K_T": "Balls fewer for the defending team if it is behind",
     }

@@ -108,7 +108,7 @@ Two things are added to make it work here. The first is caution. Far from the lo
 
 The search stops when a move lowers the error by less than 1. That is a small change: in the simulated seasons of appendix B.3, luck alone made the best fit about 12 or more better than the true parameters.
 
-The search can end in a place that is only the lowest nearby. The reason is the small whole numbers, above all the draws $K_a$, $K_d$ and $K_T$ that choose between the two shot urns. If $K_T$ is 2 when 3 is best, the other two draws can make up for most of it, and to change all three at once is not a small move. The search is therefore run from many starting points, and the end point with the lowest error is kept.
+The search can end in a place that is only the lowest nearby. The reason is the small whole numbers, above all the draws $K_a$, $K_d$ and $K_T$ that decide between an ordinary and a big chance. If $K_T$ is 2 when 3 is best, the other two draws can make up for most of it, and to change all three at once is not a small move. The search is therefore run from many starting points, and the end point with the lowest error is kept.
 
 ## 7.9 Training, validation and test
 

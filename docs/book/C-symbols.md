@@ -19,7 +19,7 @@ A few letters have more than one meaning, but never in the same section: $d$ is 
 | $K_L$ | Balls fewer in that draw for the team in the lead | 4.2 |
 | $X$ | Balls in a shot urn | 4.2 |
 | $w_o$, $w_b$ | White balls in the ordinary urn and in the big-chance urn | 4.2 |
-| $K_T$ | Balls fewer for the defending team if it is behind, when the shot urn is chosen | 4.2 |
+| $K_T$ | Balls fewer for the defending team if it is behind, when the kind of chance is decided | 4.2 |
 | $h(i \mid m, M, K)$ | Probability of $i$ red balls when $K$ are drawn from $M$ balls, $m$ of them red (hypergeometric) | 4.3 |
 | $p_s$ | Red share of a skill pool, $m_s / M_s$ | 4.3 |
 | $M_H$, $m_H$, $M_A$, $m_A$ | Balls and red balls in the home and the away team's match urn, the home team's extra balls included | 4.3 |
@@ -32,7 +32,7 @@ A few letters have more than one meaning, but never in the same section: $d$ is 
 | $N_H$ | Home shots in a match | 4.5 |
 | $S$ | Home share of shots, $N_H / N$ | 4.5 |
 | $c$ | Probability that a shot is a big chance | 4.6 |
-| $K_a$, $K_d$ | Balls drawn by the attacking and the defending team to choose the shot urn | 4.2 |
+| $K_a$, $K_d$ | Balls drawn by the attacking and the defending team to decide if the shot is a big chance | 4.2 |
 | $K_d'$ | Balls the defending team draws in the game state, $K_d$ or $K_d - K_T$ | 4.6 |
 | $M_a$, $m_a$, $M_d$, $m_d$ | Balls and red balls in the attacking and the defending team's match urn | 4.6 |
 | $r$ | Red balls drawn before the second white one | 4.7 |
