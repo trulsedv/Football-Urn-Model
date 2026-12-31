@@ -2,7 +2,7 @@
 
 A file stays only if you should review it now, if you should review it later, or if a command makes it. The rules of the model and the fitted parameters do not change. Each step is one pull request. This file replaces the earlier milestone plan and is deleted when the last step is done.
 
-The scripts have shrunk from 6,100 lines to about 4,500, the book from 32,000 words to about 28,000, and the figures from 18 to 11. I had expected 3,500 lines of scripts. The rest are checks of the model and the inference that are worth keeping.
+The scripts have shrunk from 6,100 lines to about 4,850, and the book from 32,000 words to about 28,000. The figures were 18 and are now 16, since new ones of the xG and of the teams' skill have been added. I had expected 3,500 lines of scripts. The rest are checks of the model and the inference that are worth keeping.
 
 ## 1. Fix errors, and add a licence: done
 
