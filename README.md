@@ -52,7 +52,7 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/), and then 
 ```bash
 uv run streamlit run src/football_urn_model/app.py   # play one match by hand in the browser
 uv run python -m scripts.check_formulas              # run one script
-uv run python -m scripts.run_all                     # run all of them, which takes a little over an hour
+uv run python -m scripts.run_all                     # run all of them, which takes one to two hours
 ```
 
 In the app, each press of "Next draw" makes one draw from an urn, as when playing with real urns. All the parameters and both teams' red balls can be changed.

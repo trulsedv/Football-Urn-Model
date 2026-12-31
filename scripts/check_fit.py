@@ -2,7 +2,7 @@
 
 Writes to results/chapter7 every move of every search on ten seasons, searches.csv, the best fit to each of 18
 other sets, other_sets.csv, the best fit when the level of the league is moved, levels.csv, and the rise of the error
-around the truth, slices.csv. Takes about half an hour:
+around the truth, slices.csv. Takes from half an hour to an hour and a half:
 
     uv run python -m scripts.check_fit
 """

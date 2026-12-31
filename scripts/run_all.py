@@ -1,6 +1,6 @@
 """Run all the scripts in order. Afterwards, `git diff` shows whether any number, table or figure has changed.
 
-Takes a little over an hour. Saving the figures needs Chrome or Chromium on the computer:
+Takes one to two hours. Saving the figures needs Chrome or Chromium on the computer:
 
     uv run python -m scripts.run_all
 """
