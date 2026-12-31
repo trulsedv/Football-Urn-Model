@@ -247,7 +247,7 @@ The last is an earlier rule for how good a chance is. A ball from a separate urn
 
 ## B.6 Where the model does not fit reality
 
-Section 8.3 compares the fitted model with the Premier League and explains the largest differences. This section describes three observations that are not understood. They are written down for later work, and the model has not been changed because of them. The causes below are ideas and have not been tested.
+Section 8.3 compares the fitted model with the Premier League and explains the largest differences. This section describes three observations that are not understood. They are written down for later work, and the model has not been changed because of them. The causes below are ideas and have not been tested. Two ideas about form, also for future work, come last.
 
 ### The starting beliefs are too narrow
 
@@ -279,11 +279,19 @@ The cause lies in the rules. Skill decides whether a shot is an ordinary or a bi
 
 This may cost something, since 75% of the real shots are below 0.10. How much better the predictions could be has not been measured. To use this information, skill would also have to affect how good an ordinary chance is, and that needs a change of the rules. If the model is to be improved, this is a natural place to begin.
 
+One idea for future work is to let both teams draw balls from their match urns to decide the colours of a fixed share of the shot urn. The rest would be filled as now. The difference in skill would then also affect how good each kind of chance is, not just how likely it is. This probably complicates the model more than it is worth, and it would need a new fit, but it has the potential to fit the data better with enough training data.
+
 ### Shots with an xG between 0.25 and 0.30 come from weaker teams
 
 These shots come from teams that are weaker than for the average shot by 0.063 points per match, with a standard error of 0.018. The shots just below and just above this range show no such difference. The dip rests on 1302 shots. It was found by looking at many ranges, so it may be partly chance.
 
 If it is real, it may come from a certain kind of shot that often gets such an xG and that weaker teams depend more on, such as shots from set pieces. The data have the situation and the body part of every shot, so this can be examined. The model should not follow the dip in any case, since a higher xG is meant to always speak for a better team (section 5.5).
+
+### Two ideas about form
+
+One idea is to remove the match urn and let the teams draw straight from their skill pools. The draws during a match are so random that the data may say too little about the difference between the match urn and the skill pool for the match urn to be needed for good results. The model would then be simpler, but it would have no form on the day.
+
+The opposite idea is to add a *form pool* between the skill pool and the match urn. Before each match, a part of the balls in the form pool would be exchanged with balls from the skill pool, and the match urn would then be drawn from the form pool. Over about five matches, for example, the whole form pool would probably have been exchanged. Form would then vary around the skill over time, instead of starting afresh in every match. This would make the model more complicated, and it would probably need much more data than there is now to show a significantly better fit.
 
 ## B.7 The xG of the shots in the 27 cells
 
