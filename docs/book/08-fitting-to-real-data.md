@@ -163,6 +163,8 @@ The spread of xG over the shots is roughly right, and every value from 0.01 to 0
 | 0.70 to 1.00 | 1.9% | 1.5% |
 <!-- table 8.3 xg end -->
 
+Appendix B.7 shows the same comparison as histograms, for each group of matches and game state.
+
 A higher xG should also be a sign of a better team, and in the model it always is (section 5.5). The next figure checks this against the real shots. A team's strength is its average points in the other matches of the season. For every range of xG, the figure shows how much stronger the shooting team is than its opponent, compared with other shots at the same venue and in the same game state. The model is measured in the same way, in a hundred seasons it has played itself.
 
 ![How much stronger the shooting team is than its opponent, by the xG of the shot](figures/8-xg-evidence.png)

@@ -1,6 +1,6 @@
 # Appendix B. Data and checks
 
-This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and simulated matches are compared through (B.1). Then come the real shots by game state, which are the reason for the rules about the team in the lead (B.2). B.3 and B.4 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.5 lists the choices that were made by hand, and B.6 describes places where the fitted model does not fit reality and the cause is not known.
+This appendix holds the evidence behind chapters 4 to 8. It starts with the averages that formulas and simulated matches are compared through (B.1). Then come the real shots by game state, which are the reason for the rules about the team in the lead (B.2). B.3 and B.4 use simulated matches, where the truth is known, to show what the fit and the inference can find out. B.5 lists the choices that were made by hand, B.6 describes places where the fitted model does not fit reality and the cause is not known, and B.7 shows the xG of real shots and of the model in histograms.
 
 ## B.1 The formulas over the match urns
 
@@ -384,3 +384,19 @@ This may cost something, since 75% of the real shots are below 0.10. How much be
 These shots come from teams that are weaker than for the average shot by 0.063 points per match, with a standard error of 0.018. The shots just below and just above this range show no such difference. The dip rests on 1302 shots. It was found by looking at many ranges, so it may be partly chance.
 
 If it is real, it may come from a certain kind of shot that often gets such an xG and that weaker teams depend more on, such as shots from set pieces. The data have the situation and the body part of every shot, so this can be examined. The model should not follow the dip in any case, since a higher xG is meant to always speak for a better team (section 5.5).
+
+## B.7 The xG of the shots in the 27 cells
+
+Section 8.3 compares averages. The figures below show the whole distribution of the xG in each of the 27 cells of B.2, with the fitted model on top. The rows are the nine groups of matches, by the two teams' combined strength and by whether the home team is weaker, equal or stronger. Each bar covers 0.05 of the xG scale.
+
+The scale is logarithmic, so that the few shots with a high xG can be seen: each line is ten times the one below it. Shares below 0.1% fall outside. In the smallest cells a single shot is more than that, so the low bars there are mostly chance.
+
+The shares of the fitted model come from the same calculation as in section 8.3. In each cell, a certain share of its shots are big chances, and this share decides the whole distribution (section 4.7).
+
+![The xG of a home shot in the 27 cells, in the Premier League and the fitted model](figures/B7-home-xg.png)
+
+![The xG of an away shot in the 27 cells, in the Premier League and the fitted model](figures/B7-away-xg.png)
+
+The model has the right overall shape in every cell. Most shots are poor, and there is a long and nearly flat tail that is thicker for the team in the lead. The spread is also right. Over all shots, the standard deviation of the xG is 0.161 in the Premier League and 0.159 in the model, and the skewness is 2.6 in both.
+
+The details differ in the same way in nearly all the cells. The Premier League has a dip between 0.15 and 0.25, with 1.6% of the shots, where the model has 4.0%. The ordinary and the big chances of real football are thus more clearly apart than in the model, where the two kinds overlap. The model also has too many shots between 0.65 and 0.75, and too few between 0.75 and 0.80. That peak is mostly penalties, which always have an xG of 0.761 and are 1.1% of all shots. The model has no rule for penalties.
