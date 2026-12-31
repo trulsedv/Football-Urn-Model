@@ -389,6 +389,6 @@ If it is real, it may come from a certain kind of shot that often gets such an x
 
 ### Two ideas about form
 
-One idea is to remove the match urn and let the teams draw straight from their skill pools. The draws during a match are so random that the data may say too little about the difference between the match urn and the skill pool for the match urn to be needed for good results. The model would then be simpler, but it would have no form on the day.
+One idea is to remove the match urn and let the teams draw straight from their skill pools. The draws during a match are so random that the data may say too little about the difference between the match urn and the skill pool for the match urn to be needed for good results. The fit points the same way, since it chose a match urn with almost as many balls as the whole skill pool (section 8.2). The model would then be simpler, but it would have no form on the day.
 
 The opposite idea is to add a *form pool* between the skill pool and the match urn. Before each match, a part of the balls in the form pool would be exchanged with balls from the skill pool, and the match urn would then be drawn from the form pool. Over about five matches, for example, the whole form pool would probably have been exchanged. Form would then vary around the skill over time, instead of starting afresh in every match. This would make the model more complicated, and it would probably need much more data than there is now to show a significantly better fit.
