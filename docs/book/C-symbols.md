@@ -4,7 +4,7 @@ This appendix lists every symbol used in chapters 4 to 8 and appendices A and B,
 
 The symbols follow one pattern. $M$ and $m$ count the balls and the red balls an urn holds, $K$ and $k$ the balls and the red balls a team draws, $X$ the balls in a shot urn, and $w$ with a subscript the white balls in an urn that chances are drawn from. The subscripts $H$ and $A$ mark the home and away team, and $a$ and $d$ the attacking and defending team.
 
-A few letters have more than one meaning, but never in the same section: $d$ is a goal difference in $D_i(d)$ and an accuracy in section 7.9, $D$ alone is an observed match, $\sigma$ is the drift from chapter 5 on and a standard deviation in appendix B.1, and $w$ without a subscript is a number of white balls in section 4.7, a weight in section 5.5 and a strength in section 7.9.
+A few letters have more than one meaning, but never in the same section: $d$ is a goal difference in $D_i(d)$ and an accuracy in section 7.9, $D$ alone is an observed match, $\sigma$ is the drift from chapter 5 on and a standard deviation in section 4.7 and appendix B.1, and $w$ without a subscript is a number of white balls in section 4.7, a weight in section 5.5 and a strength in section 7.9.
 
 ## Model (chapter 4)
 
@@ -37,7 +37,8 @@ A few letters have more than one meaning, but never in the same section: $d$ is 
 | $M_a$, $m_a$, $M_d$, $m_d$ | Balls and red balls in the attacking and the defending team's match urn | 4.6 |
 | $r$ | Red balls drawn before the second white one | 4.7 |
 | $P_w(r)$ | Probability of $r$ when the urn has $w$ white balls | 4.7 |
-| $\mu_o$, $\mu_b$ | Average xG of an ordinary and a big chance | 4.7 |
+| $\mu_w$, $\sigma_w^2$ | Mean and variance of the xG when the urn has $w$ white balls | 4.7 |
+| $\mu_o$, $\sigma_o^2$, $\mu_b$, $\sigma_b^2$ | Mean and variance of the xG of an ordinary and a big chance | 4.7 |
 | $\bar{v}_{H,g}$, $\bar{v}_{A,g}$ | Average xG of a home and an away shot in game state $g$ | 4.8 |
 | $a_g$, $b_g$ | Probability that the next shot is a home goal, and that it is an away goal, in game state $g$ | 4.8 |
 | $D_i(d)$ | Probability that the home team is $d$ goals ahead after $i$ shots | 4.8 |

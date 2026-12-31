@@ -139,11 +139,14 @@ $$
 P_w(r) = \frac{(r + 1) \binom{X - 4 - r + w}{w - 2}}{\binom{X - 2 + w}{w}}
 $$
 
-The fewer white balls there are, the longer it takes before the second one comes, so a big chance is usually better than an ordinary one. The average number of red balls before the second white one is $2 (X - 2) / (w + 1)$, so the average xG of one kind of chance is
+The fewer white balls there are, the longer it takes before the second one comes, so a big chance is usually better than an ordinary one. The xG of one kind of chance has
 
-$$
-\mu_w = \frac{1}{X} \Big( 1 + \frac{2 (X - 2)}{w + 1} \Big)
-$$
+- Mean: $\mu_w = \dfrac{1}{X} \Big( 1 + \dfrac{2 (X - 2)}{w + 1} \Big)$
+- Variance: $\sigma_w^2 = \dfrac{2 (w - 1)(X - 2)(X + w - 1)}{X^2 (w + 1)^2 (w + 2)}$
+
+The skewness has no short formula and is computed from $P_w(r)$.
+
+The large variance is the reason for drawing until the second white ball. It would be simpler to draw a fixed number of balls $K$ from the urn and let their red share be the xG, but the variance would then be at most $\mu_w (1 - \mu_w) / K$. Many balls give fine steps of xG but almost no spread, and few balls give a large spread but coarse steps. When the draw goes on until the second white ball, the length of the draw is itself a matter of luck. The steps can then be made as fine as we like by adding red balls, and the spread remains. With the example values, a big chance has an average xG of 0.41 and a standard deviation of 0.20. With $K = 20$ balls, which give equally fine steps, the standard deviation would be at most 0.11.
 
 A shot is an ordinary chance with probability $1 - c$ and a big chance with probability $c$. The probability that its xG is $(r + 1) / X$ is therefore
 
@@ -151,7 +154,30 @@ $$
 P(r) = (1 - c) \thinspace P_{w_o}(r) + c \thinspace P_{w_b}(r)
 $$
 
-and its average xG is $(1 - c) \mu_o + c \mu_b$, with $\mu_o$ and $\mu_b$ for the averages of the two kinds. The variance and the skewness follow from $P(r)$ in the usual way. The teams only enter through $c$. How good each kind of chance is depends on luck alone.
+Writing $\mu_o$, $\sigma_o^2$, $\mu_b$ and $\sigma_b^2$ for the mean and variance of the two kinds, the xG of a shot has
+
+- Mean: $(1 - c) \mu_o + c \mu_b$
+- Variance: $(1 - c) \sigma_o^2 + c \sigma_b^2 + c (1 - c)(\mu_b - \mu_o)^2$
+
+The first two parts of the variance are the spread within each kind of chance, and the last is there because the two kinds have different averages. The skewness is again computed from the probabilities. The teams only enter through $c$. How good each kind of chance is depends on luck alone.
+
+The table and the figure show this for a home shot at a level score when both teams have drawn four red balls into their match urns.
+
+<!-- table 4.7 start -->
+**The xG of a shot, with example values**
+
+| Kind | Share of the shots | Mean | Standard deviation | Skewness |
+| --- | --- | ---: | ---: | ---: |
+| Ordinary chance | 90% | 0.100 | 0.059 | 1.43 |
+| Big chance | 10% | 0.410 | 0.203 | 0.29 |
+| Any shot | 100% | 0.130 | 0.125 | 2.92 |
+<!-- table 4.7 end -->
+
+![The xG of an ordinary chance, a big chance and any shot](figures/4-xg.png)
+
+Most shots are ordinary chances with a low xG, and the big chances give the distribution its long tail to the right. This is why a shot has a much larger skewness than either kind of chance has alone. About half of the variance comes from the difference between the two averages, and the rest from the spread within each kind. A better team gets more big chances, so its tail is thicker.
+
+The spread does not change how many goals to expect, since section 4.8 only needs the average xG. It matters when skill is inferred from real shots in chapter 5, because the model must then be able to produce every xG that occurs, and about as often as it does in real matches. Section 8.3 compares the two.
 
 ## 4.8 Goals and result
 
