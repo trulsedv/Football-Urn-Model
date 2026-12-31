@@ -4,7 +4,7 @@ This appendix holds the evidence behind chapters 4 to 8. It starts with the aver
 
 ## B.1 The formulas over the match urns
 
-Chapter 4 gives the formulas for each step once the step before is known. To compare them with many matches, they have to be averaged over everything that can happen before that step, above all over the match urns. This section gives those averages, and the numbers behind the figure of section 4.9.
+Chapter 4 gives the formulas for each step once the step before is known. To compare them with many matches, they have to be averaged over everything that can happen before that step, above all over the match urns. This section gives those averages.
 
 The number of shots does not depend on the teams (section 4.4), so its formula needs no averaging. For the rest, start with the match urns given.
 
@@ -35,107 +35,7 @@ The weights are scaled to add up to 1. With $\mu_r$, $\sigma_r^2$ and $t_r$ the 
 
 Pairs of match urns that would tie for ever are left out, as in the rules.
 
-The tables give the numbers. A matchup is given by the red balls in the two skill pools. Together the teams have 26 (low), 34 (middle) or 42 (high) red balls, and the home team has 6 fewer than the away team (weaker), as many (equal), or 6 more (stronger). The parameters are the example values of section 4.2.
-
-<!-- table B.1 start -->
-**Shots in a match, N**
-
-| Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 25.0 | 25.0 | 4.3 | 4.3 | 0.12 | 0.12 |
-| Low | Equal | 25.0 | 25.0 | 4.3 | 4.3 | 0.12 | 0.11 |
-| Low | Stronger | 25.0 | 25.0 | 4.3 | 4.3 | 0.12 | 0.11 |
-| Middle | Weaker | 25.0 | 25.0 | 4.3 | 4.3 | 0.12 | 0.12 |
-| Middle | Equal | 25.0 | 25.0 | 4.3 | 4.3 | 0.12 | 0.08 |
-| Middle | Stronger | 25.0 | 25.0 | 4.3 | 4.3 | 0.12 | 0.12 |
-| High | Weaker | 25.0 | 25.0 | 4.3 | 4.3 | 0.12 | 0.12 |
-| High | Equal | 25.0 | 25.0 | 4.3 | 4.4 | 0.12 | 0.12 |
-| High | Stronger | 25.0 | 24.9 | 4.3 | 4.3 | 0.12 | 0.13 |
-
-**Home share of shots, S**
-
-| Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.470 | 0.469 | 0.237 | 0.236 | 0.22 | 0.22 |
-| Low | Equal | 0.601 | 0.600 | 0.234 | 0.236 | -0.19 | -0.19 |
-| Low | Stronger | 0.726 | 0.726 | 0.211 | 0.212 | -0.63 | -0.63 |
-| Middle | Weaker | 0.467 | 0.467 | 0.230 | 0.230 | 0.16 | 0.16 |
-| Middle | Equal | 0.582 | 0.581 | 0.228 | 0.229 | -0.18 | -0.18 |
-| Middle | Stronger | 0.693 | 0.693 | 0.211 | 0.211 | -0.54 | -0.53 |
-| High | Weaker | 0.465 | 0.467 | 0.226 | 0.226 | 0.14 | 0.13 |
-| High | Equal | 0.570 | 0.572 | 0.225 | 0.224 | -0.16 | -0.18 |
-| High | Stronger | 0.672 | 0.671 | 0.211 | 0.211 | -0.47 | -0.46 |
-
-**xG of a home shot**
-
-| Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.154 | 0.154 | 0.154 | 0.155 | 2.32 | 2.32 |
-| Low | Equal | 0.178 | 0.178 | 0.177 | 0.176 | 1.87 | 1.86 |
-| Low | Stronger | 0.208 | 0.208 | 0.196 | 0.196 | 1.47 | 1.47 |
-| Middle | Weaker | 0.150 | 0.150 | 0.150 | 0.150 | 2.40 | 2.40 |
-| Middle | Equal | 0.172 | 0.172 | 0.171 | 0.171 | 1.97 | 1.97 |
-| Middle | Stronger | 0.198 | 0.199 | 0.191 | 0.191 | 1.59 | 1.58 |
-| High | Weaker | 0.145 | 0.145 | 0.145 | 0.145 | 2.51 | 2.50 |
-| High | Equal | 0.165 | 0.165 | 0.165 | 0.166 | 2.10 | 2.09 |
-| High | Stronger | 0.189 | 0.189 | 0.184 | 0.184 | 1.71 | 1.72 |
-
-**xG of an away shot**
-
-| Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.164 | 0.164 | 0.164 | 0.164 | 2.11 | 2.12 |
-| Low | Equal | 0.143 | 0.144 | 0.142 | 0.143 | 2.56 | 2.55 |
-| Low | Stronger | 0.128 | 0.128 | 0.121 | 0.121 | 3.01 | 3.00 |
-| Middle | Weaker | 0.161 | 0.161 | 0.161 | 0.162 | 2.17 | 2.17 |
-| Middle | Equal | 0.142 | 0.142 | 0.141 | 0.141 | 2.60 | 2.60 |
-| Middle | Stronger | 0.127 | 0.127 | 0.120 | 0.120 | 3.02 | 3.02 |
-| High | Weaker | 0.156 | 0.156 | 0.157 | 0.157 | 2.26 | 2.26 |
-| High | Equal | 0.139 | 0.139 | 0.137 | 0.137 | 2.67 | 2.68 |
-| High | Stronger | 0.126 | 0.126 | 0.118 | 0.118 | 3.07 | 3.07 |
-
-**Home goals**
-
-| Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 1.80 | 1.81 | 1.88 | 1.89 | 1.59 | 1.61 |
-| Low | Equal | 2.68 | 2.66 | 2.33 | 2.32 | 1.22 | 1.22 |
-| Low | Stronger | 3.77 | 3.77 | 2.73 | 2.73 | 0.88 | 0.91 |
-| Middle | Weaker | 1.75 | 1.75 | 1.83 | 1.83 | 1.62 | 1.60 |
-| Middle | Equal | 2.50 | 2.48 | 2.24 | 2.23 | 1.31 | 1.31 |
-| Middle | Stronger | 3.44 | 3.43 | 2.63 | 2.62 | 1.00 | 0.99 |
-| High | Weaker | 1.69 | 1.69 | 1.77 | 1.77 | 1.64 | 1.67 |
-| High | Equal | 2.35 | 2.37 | 2.15 | 2.17 | 1.37 | 1.39 |
-| High | Stronger | 3.17 | 3.17 | 2.52 | 2.52 | 1.09 | 1.09 |
-
-**Away goals**
-
-| Combined strength | Home team | Mean, formula | Mean, simulation | SD, formula | SD, simulation | Skewness, formula | Skewness, simulation |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 2.18 | 2.18 | 2.02 | 2.03 | 1.27 | 1.29 |
-| Low | Equal | 1.43 | 1.44 | 1.61 | 1.63 | 1.61 | 1.61 |
-| Low | Stronger | 0.88 | 0.87 | 1.22 | 1.21 | 1.98 | 1.99 |
-| Middle | Weaker | 2.14 | 2.15 | 2.00 | 2.01 | 1.33 | 1.33 |
-| Middle | Equal | 1.48 | 1.49 | 1.62 | 1.64 | 1.62 | 1.65 |
-| Middle | Stronger | 0.98 | 0.97 | 1.27 | 1.27 | 1.90 | 1.91 |
-| High | Weaker | 2.09 | 2.08 | 1.96 | 1.96 | 1.38 | 1.36 |
-| High | Equal | 1.50 | 1.49 | 1.61 | 1.62 | 1.63 | 1.63 |
-| High | Stronger | 1.04 | 1.04 | 1.29 | 1.30 | 1.85 | 1.83 |
-
-**Probability of the result**
-
-| Combined strength | Home team | Home win, formula | Home win, simulation | Draw, formula | Draw, simulation | Away win, formula | Away win, simulation |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Low | Weaker | 0.370 | 0.370 | 0.153 | 0.154 | 0.477 | 0.476 |
-| Low | Equal | 0.569 | 0.569 | 0.145 | 0.143 | 0.286 | 0.288 |
-| Low | Stronger | 0.755 | 0.756 | 0.106 | 0.106 | 0.139 | 0.138 |
-| Middle | Weaker | 0.364 | 0.363 | 0.162 | 0.163 | 0.474 | 0.474 |
-| Middle | Equal | 0.542 | 0.538 | 0.156 | 0.157 | 0.303 | 0.305 |
-| Middle | Stronger | 0.712 | 0.713 | 0.123 | 0.123 | 0.165 | 0.164 |
-| High | Weaker | 0.359 | 0.358 | 0.171 | 0.172 | 0.470 | 0.470 |
-| High | Equal | 0.520 | 0.523 | 0.167 | 0.166 | 0.313 | 0.311 |
-| High | Stronger | 0.679 | 0.677 | 0.138 | 0.138 | 0.184 | 0.185 |
-<!-- table B.1 end -->
+The numbers behind the figure of section 4.9 are in [formulas_and_simulation.csv](../../results/chapter4/formulas_and_simulation.csv), with the formula and the simulation side by side. Together the two teams have 26 (low), 34 (middle) or 42 (high) red balls in their skill pools, and the home team has 6 fewer than the away team (weaker), as many (equal), or 6 more (stronger). The parameters are the example values of section 4.2.
 
 ## B.2 Shots and the game state
 

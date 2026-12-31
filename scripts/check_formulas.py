@@ -1,6 +1,7 @@
 """Chapter 4 and appendix B.1: the xG of a shot, and the formulas against the simulator for nine matchups.
 
-Uses the example parameters. Writes results/chapter4/formulas.csv and simulation.csv, and puts them in the book:
+Uses the example parameters. Writes results/chapter4/formulas_and_simulation.csv, and puts the tables
+and figures in chapter 4:
 
     uv run python -m scripts.check_formulas
 """
@@ -25,27 +26,28 @@ from scripts.shared.nine_groups import (
     moments_given_match_urns,
     weighted_average,
 )
-from scripts.shared.nine_groups_figure import draw_figure, quantity_titles
+from scripts.shared.nine_groups_figure import draw_figure
 
 
 def main() -> None:
     """Compute and play the nine matchups, and put them next to each other in the book."""
-    save_results(compute_matchups(), "formulas", chapter=4)
-    save_results(play_matchups(), "simulation", chapter=4)
+    keys = ["quantity", "strength", "home_team", "statistic"]
+    formulas = compute_matchups().rename(columns={"value": "formulas"})
+    simulation = play_matchups().rename(columns={"value": "simulation", "standard_error": "simulation_error"})
+    columns = formulas.merge(simulation, on=keys, validate="one_to_one")
+    save_results(columns, "formulas_and_simulation", chapter=4)
 
-    columns = read_columns()
     chapter = "docs/book/04-model-mechanics.md"
     write_between_markers([set_up_table()], chapter, "table 4.2")
     write_between_markers([xg_table()], chapter, "table 4.7")
     write_between_markers([simulation_sentence(columns)], chapter, "table 4.9")
-    write_between_markers(quantity_tables(columns), "docs/book/B-data-and-checks.md", "table B.1")
     draw_xg()
     names = {"simulation": "Simulated matches, with two standard errors to each side", "formulas": "Formula"}
     draw_figure(columns, names, "4-formulas-and-simulation")
 
 
 def compute_matchups() -> pd.DataFrame:
-    """Compute the Formula column.
+    """Compute the matchups with the formulas.
 
     Returns
     -------
@@ -70,7 +72,7 @@ def compute_matchups() -> pd.DataFrame:
 
 
 def result_rows(probabilities: np.ndarray, strength: str, home_team: str) -> pd.DataFrame:
-    """Lay out one matchup's results as rows of a column of the tables of appendix B.1.
+    """Lay out one matchup's results in rows, like those of `matchup_rows`.
 
     Parameters
     ----------
@@ -95,7 +97,7 @@ def result_rows(probabilities: np.ndarray, strength: str, home_team: str) -> pd.
 
 
 def play_matchups() -> pd.DataFrame:
-    """Play the matchups, and make the Simulation column.
+    """Play the matchups, and describe the matches.
 
     Returns
     -------
@@ -171,22 +173,6 @@ def describe_results(matches: np.ndarray, strength: str, home_team: str) -> pd.D
     rows = result_rows(shares, strength, home_team)
     rows["standard_error"] = np.sqrt(shares * (1 - shares) / len(matches))
     return rows
-
-
-def read_columns() -> pd.DataFrame:
-    """Read the Formula and the Simulation column and put them side by side.
-
-    Returns
-    -------
-    pd.DataFrame
-        One row per quantity, matchup and statistic, with both values and the simulation's standard error.
-
-    """
-    keys = ["quantity", "strength", "home_team", "statistic"]
-    columns = pd.read_csv("results/chapter4/formulas.csv").rename(columns={"value": "formulas"})
-    simulation = pd.read_csv("results/chapter4/simulation.csv")
-    simulation = simulation.rename(columns={"value": "simulation", "standard_error": "simulation_error"})
-    return columns.merge(simulation, on=keys, validate="one_to_one")
 
 
 def example_values() -> dict[str, int]:
@@ -303,70 +289,13 @@ def draw_xg() -> None:
     save_figure(figure, "4-xg", height=480)
 
 
-def quantity_tables(columns: pd.DataFrame) -> list[str]:
-    """Lay out the two columns side by side for every quantity, with a row for each matchup.
-
-    Parameters
-    ----------
-    columns : pd.DataFrame
-        The result of `read_columns`.
-
-    Returns
-    -------
-    list
-        One Markdown table for each quantity.
-
-    """
-    titles = quantity_titles()
-    sources = {"formulas": "formula", "simulation": "simulation"}
-    tables = []
-    for quantity in columns["quantity"].unique():
-        of_quantity = columns[columns["quantity"] == quantity]
-        statistics = of_quantity["statistic"].unique()
-        short_names = [statistic.replace("Standard deviation", "SD") for statistic in statistics]
-        header = ["Combined strength", "Home team"]
-        header += [f"{statistic}, {name}" for statistic in short_names for name in sources.values()]
-        rows = []
-        for (strength, home_team), matchup in of_quantity.groupby(["strength", "home_team"], sort=False):
-            values = matchup.set_index("statistic")[list(sources)]
-            cells = []
-            for statistic in statistics:
-                places = decimals(quantity, statistic)
-                cells += [f"{value:.{places}f}" for value in values.loc[statistic]]
-            rows.append([strength, home_team, *cells])
-        tables.append(markdown_table(titles[quantity], header, rows))
-    return tables
-
-
-def decimals(quantity: str, statistic: str) -> int:
-    """Choose how many decimals a statistic is shown with, the same down a whole column.
-
-    Parameters
-    ----------
-    quantity : str
-        The quantity.
-    statistic : str
-        "Mean", "Standard deviation" or "Skewness", or a result.
-
-    Returns
-    -------
-    int
-        The number of decimals.
-
-    """
-    if statistic == "Skewness":
-        return 2
-    places = {"N": 1, "S": 3, "xG_H": 3, "xG_A": 3, "G_H": 2, "G_A": 2, "Result": 3}
-    return places[quantity]
-
-
 def simulation_sentence(columns: pd.DataFrame) -> str:
-    """Say how far the Simulation column is from the Formula column.
+    """Say how far the simulation is from the formulas.
 
     Parameters
     ----------
     columns : pd.DataFrame
-        The result of `read_columns`.
+        One row per quantity, matchup and statistic, with the formula, the simulation and its standard error.
 
     Returns
     -------

@@ -149,7 +149,7 @@ def weighted_average(values: np.ndarray, weights: np.ndarray) -> np.ndarray:
 
 
 def matchup_rows(moments: dict[str, np.ndarray], strength: str, home_team: str) -> pd.DataFrame:
-    """Lay out one matchup's values as rows of a column of the tables of appendix B.
+    """Lay out one matchup's values in rows.
 
     Parameters
     ----------
