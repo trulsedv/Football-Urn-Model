@@ -379,7 +379,9 @@ The cause lies in the rules. Skill decides which of the two shot urns is used, b
 
 This may cost something, since 75% of the real shots are below 0.10. How much better the predictions could be has not been measured. To use this information, skill would also have to affect how good an ordinary chance is, and that needs a change of the rules. If the model is to be improved, this is a natural place to begin.
 
-One idea is to let the shooting team fill a part of the shot urn. The rest is filled from the ordinary urn or the big-chance urn as now, and these stay the same for all teams. For the team's part, balls are drawn from its match urn, and as many red balls as were drawn are added from the box, with white balls for the rest. A better team would then get better chances of both kinds, and not only more big ones. Since the opponent's red balls do not count in this draw, two strong teams would also create better chances than two weak ones, which the present rules do not give (section 9.2).
+One idea for future work is to let the shooting team fill a part of the shot urn. It is easy to understand that a better team creates better chances of every kind, and the present rules do not give that. The rule would, however, probably complicate the model more than it is worth, so it is not part of it.
+
+The rest of the shot urn would be filled from the ordinary urn or the big-chance urn as now, and these stay the same for all teams. For the team's part, balls would be drawn from its match urn, and as many red balls as were drawn added from the box, with white balls for the rest. A better team would then get better chances of both kinds, and not only more big ones. Since the opponent's red balls do not count in this draw, two strong teams would also create better chances than two weak ones, which the present rules do not give (section 9.2).
 
 The rule is best described by the size of the shot urn and the team's share of it, rather than by the two numbers of balls. The share then sets how much skill affects the xG, and the size can be changed without changing that. A share of zero gives the present model, so the two are easy to compare.
 
