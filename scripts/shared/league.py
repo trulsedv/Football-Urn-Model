@@ -177,12 +177,9 @@ def play_schedule(
         home_red, away_red = red_balls[home_team, round_number], red_balls[away_team, round_number]
         steps = play_match(int(home_red), int(away_red), s, rng)
         urns.append([step["red"] for step in steps if step["name"] == "form"])
-        shot_rounds = [step["round"] for step in steps if step["name"] == "shot" and step["is_shot"]]
-        match_shots = [step for step in steps if step["name"] == "goal"]
-        for shot_round, shot in zip(shot_rounds, match_shots, strict=True):
-            rows.append({"game_id": game_id, "match_round": shot_round, **shot})
+        rows.extend({"game_id": game_id, **step} for step in steps if step["name"] == "summary")
 
-    shots = pd.DataFrame(rows).drop(columns="name")
+    shots = pd.DataFrame(rows).drop(columns="name").rename(columns={"round": "match_round"})
     goals = shots[shots["is_goal"]].groupby(["game_id", "is_home"]).size()
     matches = schedule.copy()
     matches[["home_urn_red", "away_urn_red"]] = urns

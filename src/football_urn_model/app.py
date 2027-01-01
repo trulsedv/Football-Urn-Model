@@ -17,7 +17,8 @@ def main() -> None:
     # A new match gets the next seed; the button's callback runs before the sidebar reads the seed.
     if st.button("New match", on_click=lambda: state.update(seed=state["seed"] + 1)) or "steps" not in state:
         rng = np.random.default_rng(seed)
-        state["steps"] = iter(play_match(home_red_balls, away_red_balls, settings, rng))
+        steps = play_match(home_red_balls, away_red_balls, settings, rng)
+        state["steps"] = iter([step for step in steps if step["name"] != "summary"])
         state.update({"urns": {}, "rows": [], "score": {True: 0, False: 0}, "is_over": False})
         state["rounds"] = settings["rounds"]
 
@@ -124,8 +125,8 @@ def record(step: dict) -> None:
     elif name == "xg":
         # The draw ends with the second white ball; the red ones are written first.
         row["shot urn"] = f"{balls(step['red_drawn'], step['red_drawn'] + 2)} → {step['shot_urn_red']} red"
-    elif name == "goal":
         row["xg"] = f"{step['xg']:.2f}"
+    elif name == "goal":
         row["goal"] = "GOAL" if step["is_goal"] else "-"
         state["score"][step["is_home"]] += step["is_goal"]
 
