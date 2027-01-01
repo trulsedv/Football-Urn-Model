@@ -162,6 +162,10 @@ def match_likelihoods(s: dict[str, int], tables: Tables, shots: pd.DataFrame) ->
         matches, first_shots = np.unique(of_team["match"], return_index=True)
         for match, kinds_in_match in zip(matches, np.split(kinds, first_shots[1:]), strict=True):
             log_likelihood[match] += logs[kinds_in_match].sum(axis=0)
+
+    # Two match urns that always tie at a level score, such as two with only red balls, cannot have been drawn.
+    always_tie = np.isnan(tables.shooter[0, 0]).ravel()
+    log_likelihood[:, always_tie] = -np.inf
     scaled = np.exp(log_likelihood - log_likelihood.max(axis=1, keepdims=True))
     return scaled.reshape(-1, len(tables.urns), len(tables.urns))
 
@@ -191,10 +195,21 @@ def update(
         The two beliefs after the match.
 
     """
+    # How probable each match urn was before the match, averaged over the skill the team may have.
     home_match_urn = home_belief @ match_urns
     away_match_urn = away_belief @ match_urns
-    home_after = home_belief * (match_urns @ (likelihood @ away_match_urn))
-    away_after = away_belief * (match_urns @ (home_match_urn @ likelihood))
+
+    # How well the match fits each match urn of a team, averaged over the match urns the opponent may have had.
+    fit_of_home_urn = likelihood @ away_match_urn
+    fit_of_away_urn = home_match_urn @ likelihood
+
+    # How well the match fits each skill, averaged over the match urns that a team with that skill may draw.
+    fit_of_home_skill = match_urns @ fit_of_home_urn
+    fit_of_away_skill = match_urns @ fit_of_away_urn
+
+    # Bayes' rule: the belief before the match times the fit, scaled to add up to 1.
+    home_after = home_belief * fit_of_home_skill
+    away_after = away_belief * fit_of_away_skill
     return home_after / home_after.sum(), away_after / away_after.sum()
 
 

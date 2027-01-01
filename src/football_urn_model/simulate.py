@@ -1,7 +1,6 @@
 """The urn model as a game: play matches by the rules of section 4.1, one draw of balls at a time."""
 
 import json
-from collections.abc import Generator
 from pathlib import Path
 
 import numpy as np
@@ -53,7 +52,7 @@ def simulate_match(
     """
     steps = play_match(home_red_balls, away_red_balls, settings, rng)
     keys = ["lead", "is_home", "is_big_chance", "xg", "is_goal"]
-    return [{key: step[key] for key in keys} for step in steps if step["name"] == "last ball"]
+    return [{key: step[key] for key in keys} for step in steps if step["name"] == "goal"]
 
 
 def play_match(
@@ -61,8 +60,8 @@ def play_match(
     away_red_balls: int,
     settings: dict[str, int],
     rng: np.random.Generator,
-) -> Generator[dict]:
-    """Play one match by the rules of section 4.1, one physical step (a draw of one or more balls) at a time.
+) -> list[dict]:
+    """Play one match by the rules of section 4.1, and list every draw of balls.
 
     Parameters
     ----------
@@ -75,49 +74,60 @@ def play_match(
     rng : np.random.Generator
         The source of the draws.
 
-    Yields
-    ------
-    dict
-        One per step: its name, and what was drawn. A match starts with two steps called "match urn". Each round
-        has the step "tempo" and, if there is a shot, then "who shoots" (both teams, and again after a tie), "attack",
-        "defence", "shot urn" and "last ball". In the steps where a team draws, is_home says which team, balls how many
-        it draws and red how many of them are red.
+    Returns
+    -------
+    list
+        One dict per step: its name, which says what the draw decides, and what was drawn. A match starts with the
+        "form" of both teams. Each round has the step "shot" and, if there is one, then "who shoots" (both teams, and
+        again after a tie), "kind of chance" (both teams), "xg" and "goal". In the steps where a team draws, is_home
+        says which team, balls how many it draws and red how many of them are red. The second step of "who shoots" and
+        of "kind of chance" also has what the two draws decided.
 
     """
-    # Fill the match urns from the skill pools; the home team adds extra red balls. Urns are (red, size).
+    # Before the match, both teams fill a match urn from their skill pool. The home team then adds extra red balls.
     urn_size, home_extra = settings["match_urn_size"], settings["home_balls"]
     home_red, away_red = fill_match_urns(home_red_balls, away_red_balls, settings, rng)
-    yield {"name": "match urn", "is_home": True, "balls": urn_size, "red": home_red, "extra_red": home_extra}
-    yield {"name": "match urn", "is_home": False, "balls": urn_size, "red": away_red, "extra_red": 0}
+    steps = [
+        {"name": "form", "is_home": True, "balls": urn_size, "red": home_red, "extra_red": home_extra},
+        {"name": "form", "is_home": False, "balls": urn_size, "red": away_red, "extra_red": 0},
+    ]
+    # The red balls and all the balls in the home team's match urn (True) and the away team's (False).
     urns = {True: (home_red + home_extra, urn_size + home_extra), False: (away_red, urn_size)}
 
     lead = 0  # the home team's goals minus the away team's
     for round_number in range(1, settings["rounds"] + 1):
-        # One ball from the tempo urn: red is a shot.
+        # 1. One ball from the tempo urn. If it is red, there is a shot, and otherwise the round is over.
         is_shot = bool(rng.integers(settings["tempo_urn_size"]) < settings["tempo_urn_red"])
-        yield {"name": "tempo", "round": round_number, "is_shot": is_shot}
+        steps.append({"name": "shot", "round": round_number, "is_shot": is_shot})
         if not is_shot:
             continue
+
+        # 2. Both teams draw from their match urns, and the one with more red balls shoots.
         is_home, draws = who_shoots(urns, lead, settings, rng)
-        yield from draws
+        steps.extend(draws)
+
+        # 3. Both teams draw again. If the shooting team gets the most red balls, it is a big chance.
         shooter_leads = lead > 0 if is_home else lead < 0
         is_big_chance, draws = ordinary_or_big(urns, settings, rng, is_home=is_home, shooter_leads=shooter_leads)
-        yield from draws
+        steps.extend(draws)
+
+        # 4. The shot urn is filled from the ordinary or the big-chance urn. Its share of red balls is the xG.
         shot_urn_red, draw = fill_shot_urn(settings, rng, is_big_chance=is_big_chance)
-        yield draw
-        # One ball from the shot urn: red is a goal.
-        shot_urn_size = settings["shot_urn_size"]
-        is_goal = bool(rng.integers(shot_urn_size) < shot_urn_red)
-        yield {
-            "name": "last ball",
+        steps.append(draw)
+
+        # 5. One ball from the shot urn. If it is red, the shot is a goal.
+        is_goal = bool(rng.integers(settings["shot_urn_size"]) < shot_urn_red)
+        steps.append({
+            "name": "goal",
             "lead": lead,
             "is_home": is_home,
             "is_big_chance": is_big_chance,
-            "xg": shot_urn_red / shot_urn_size,
+            "xg": draw["xg"],
             "is_goal": is_goal,
-        }
+        })
         if is_goal:
             lead += 1 if is_home else -1
+    return steps
 
 
 def fill_match_urns(
@@ -198,7 +208,11 @@ def who_shoots(
         home_drawn = int(rng.hypergeometric(home_red, home_size - home_red, home_draws))
         draws.append({"name": "who shoots", "is_home": True, "balls": home_draws, "red": home_drawn})
         away_drawn = int(rng.hypergeometric(away_red, away_size - away_red, away_draws))
-        draws.append({"name": "who shoots", "is_home": False, "balls": away_draws, "red": away_drawn})
+        if home_drawn == away_drawn:
+            result = "tie, draw again"
+        else:
+            result = "home shoots" if home_drawn > away_drawn else "away shoots"
+        draws.append({"name": "who shoots", "is_home": False, "balls": away_draws, "red": away_drawn, "result": result})
         if home_drawn != away_drawn:
             return home_drawn > away_drawn, draws
 
@@ -238,10 +252,17 @@ def ordinary_or_big(
     shooter_drawn = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, shooter_draws))
     defender_drawn = int(rng.hypergeometric(defender_red, defender_size - defender_red, defender_draws))
     is_big_chance = shooter_drawn > defender_drawn
-    attack = {"name": "attack", "is_home": is_home, "balls": shooter_draws, "red": shooter_drawn}
+    attack = {
+        "name": "kind of chance",
+        "is_home": is_home,
+        "is_attacking": True,
+        "balls": shooter_draws,
+        "red": shooter_drawn,
+    }
     defence = {
-        "name": "defence",
+        "name": "kind of chance",
         "is_home": not is_home,
+        "is_attacking": False,
         "balls": defender_draws,
         "red": defender_drawn,
         "is_big_chance": is_big_chance,
@@ -275,4 +296,5 @@ def fill_shot_urn(settings: dict[str, int], rng: np.random.Generator, *, is_big_
     places_of_white = np.sort(rng.permutation(red + white)[:white])  # in the order that all the balls would come
     red_drawn = int(places_of_white[1]) - 1
     shot_urn_red = 1 + red_drawn
-    return shot_urn_red, {"name": "shot urn", "red_drawn": red_drawn, "shot_urn_red": shot_urn_red}
+    xg = shot_urn_red / settings["shot_urn_size"]
+    return shot_urn_red, {"name": "xg", "red_drawn": red_drawn, "shot_urn_red": shot_urn_red, "xg": xg}
