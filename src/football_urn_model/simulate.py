@@ -53,7 +53,7 @@ def simulate_match(
     """
     steps = play_match(home_red_balls, away_red_balls, settings, rng)
     keys = ["lead", "is_home", "is_big_chance", "xg", "is_goal"]
-    return [dict(zip(keys, values, strict=True)) for step, *values in steps if step == "goal"]
+    return [{key: step[key] for key in keys} for step in steps if step["name"] == "last ball"]
 
 
 def play_match(
@@ -61,7 +61,7 @@ def play_match(
     away_red_balls: int,
     settings: dict[str, int],
     rng: np.random.Generator,
-) -> Generator[tuple]:
+) -> Generator[dict]:
     """Play one match by the rules of section 4.1, one physical step (a draw of one or more balls) at a time.
 
     Parameters
@@ -77,22 +77,25 @@ def play_match(
 
     Yields
     ------
-    tuple
-        One per step: its name, then what was drawn. The steps are spelled out in app.py.
+    dict
+        One per step: its name, and what was drawn. A match starts with two steps called "match urn". Each round
+        has the step "tempo" and, if there is a shot, then "who shoots" (both teams, and again after a tie), "attack",
+        "defence", "shot urn" and "last ball". In the steps where a team draws, is_home says which team, balls how many
+        it draws and red how many of them are red.
 
     """
     # Fill the match urns from the skill pools; the home team adds extra red balls. Urns are (red, size).
     urn_size, home_extra = settings["match_urn_size"], settings["home_balls"]
     home_red, away_red = fill_match_urns(home_red_balls, away_red_balls, settings, rng)
-    yield ("match urn", True, urn_size, home_red, home_extra)
-    yield ("match urn", False, urn_size, away_red, 0)
+    yield {"name": "match urn", "is_home": True, "balls": urn_size, "red": home_red, "extra_red": home_extra}
+    yield {"name": "match urn", "is_home": False, "balls": urn_size, "red": away_red, "extra_red": 0}
     urns = {True: (home_red + home_extra, urn_size + home_extra), False: (away_red, urn_size)}
 
     lead = 0  # the home team's goals minus the away team's
     for round_number in range(1, settings["rounds"] + 1):
         # One ball from the tempo urn: red is a shot.
         is_shot = bool(rng.integers(settings["tempo_urn_size"]) < settings["tempo_urn_red"])
-        yield ("tempo", round_number, is_shot)
+        yield {"name": "tempo", "round": round_number, "is_shot": is_shot}
         if not is_shot:
             continue
         is_home, draws = who_shoots(urns, lead, settings, rng)
@@ -105,7 +108,14 @@ def play_match(
         # One ball from the shot urn: red is a goal.
         shot_urn_size = settings["shot_urn_size"]
         is_goal = bool(rng.integers(shot_urn_size) < shot_urn_red)
-        yield ("goal", lead, is_home, is_big_chance, shot_urn_red / shot_urn_size, is_goal)
+        yield {
+            "name": "last ball",
+            "lead": lead,
+            "is_home": is_home,
+            "is_big_chance": is_big_chance,
+            "xg": shot_urn_red / shot_urn_size,
+            "is_goal": is_goal,
+        }
         if is_goal:
             lead += 1 if is_home else -1
 
@@ -160,7 +170,7 @@ def who_shoots(
     lead: int,
     settings: dict[str, int],
     rng: np.random.Generator,
-) -> tuple[bool, list[tuple]]:
+) -> tuple[bool, list[dict]]:
     """Let both teams draw until one of them has more red balls; that team shoots. The leading team draws fewer balls.
 
     Parameters
@@ -186,9 +196,9 @@ def who_shoots(
     draws = []
     while True:
         home_drawn = int(rng.hypergeometric(home_red, home_size - home_red, home_draws))
-        draws.append(("who shoots", True, home_draws, home_drawn))
+        draws.append({"name": "who shoots", "is_home": True, "balls": home_draws, "red": home_drawn})
         away_drawn = int(rng.hypergeometric(away_red, away_size - away_red, away_draws))
-        draws.append(("who shoots", False, away_draws, away_drawn))
+        draws.append({"name": "who shoots", "is_home": False, "balls": away_draws, "red": away_drawn})
         if home_drawn != away_drawn:
             return home_drawn > away_drawn, draws
 
@@ -200,7 +210,7 @@ def ordinary_or_big(
     *,
     is_home: bool,
     shooter_leads: bool,
-) -> tuple[bool, list[tuple]]:
+) -> tuple[bool, list[dict]]:
     """Let both teams draw again: the shot is a big chance if the shooting team draws the most red balls.
 
     Parameters
@@ -228,14 +238,18 @@ def ordinary_or_big(
     shooter_drawn = int(rng.hypergeometric(shooter_red, shooter_size - shooter_red, shooter_draws))
     defender_drawn = int(rng.hypergeometric(defender_red, defender_size - defender_red, defender_draws))
     is_big_chance = shooter_drawn > defender_drawn
-    draws = [
-        ("attack", is_home, shooter_draws, shooter_drawn),
-        ("defence", not is_home, defender_draws, defender_drawn, is_big_chance),
-    ]
-    return is_big_chance, draws
+    attack = {"name": "attack", "is_home": is_home, "balls": shooter_draws, "red": shooter_drawn}
+    defence = {
+        "name": "defence",
+        "is_home": not is_home,
+        "balls": defender_draws,
+        "red": defender_drawn,
+        "is_big_chance": is_big_chance,
+    }
+    return is_big_chance, [attack, defence]
 
 
-def fill_shot_urn(settings: dict[str, int], rng: np.random.Generator, *, is_big_chance: bool) -> tuple[int, tuple]:
+def fill_shot_urn(settings: dict[str, int], rng: np.random.Generator, *, is_big_chance: bool) -> tuple[int, dict]:
     """Fill the shot urn from the ordinary urn or, for a big chance, from the big-chance urn.
 
     Balls are drawn from that urn one at a time, without putting them back, until the second white ball. The shot urn
@@ -261,4 +275,4 @@ def fill_shot_urn(settings: dict[str, int], rng: np.random.Generator, *, is_big_
     places_of_white = np.sort(rng.permutation(red + white)[:white])  # in the order that all the balls would come
     red_drawn = int(places_of_white[1]) - 1
     shot_urn_red = 1 + red_drawn
-    return shot_urn_red, ("shot urn", red_drawn, shot_urn_red)
+    return shot_urn_red, {"name": "shot urn", "red_drawn": red_drawn, "shot_urn_red": shot_urn_red}

@@ -13,7 +13,7 @@ The sections of appendix B have new numbers, since two of them are gone: B.3 is 
 The scripts are now named by what they do, and `uv run python -m scripts.run_all` runs them all. The downloaded shots are in `data/`, which was `output/`.
 
 ## 4. Your review
-Read each chapter with the code that implements it.
+Read each chapter with the code that implements it. `examples/simulate.py` and `examples/infer.py` are small programs to step through with a debugger for chapters 4 and 5.
 1. Chapters 1 to 3.
 2. Chapter 4, with `simulate.py` and `mechanics.py`.
 3. Chapter 5 and appendix A, with `inference.py`.

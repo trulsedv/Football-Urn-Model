@@ -176,12 +176,13 @@ def play_schedule(
     for game_id, round_number, home_team, away_team in schedule.itertuples(index=False):
         home_red, away_red = red_balls[home_team, round_number], red_balls[away_team, round_number]
         steps = list(play_match(int(home_red), int(away_red), s, rng))
-        urns.append([values[2] for step, *values in steps if step == "match urn"])
-        shot_rounds = [values[0] for step, *values in steps if step == "tempo" and values[1]]
-        match_shots = [values for step, *values in steps if step == "goal"]
-        rows.extend([game_id, shot_round, *shot] for shot_round, shot in zip(shot_rounds, match_shots, strict=True))
+        urns.append([step["red"] for step in steps if step["name"] == "match urn"])
+        shot_rounds = [step["round"] for step in steps if step["name"] == "tempo" and step["is_shot"]]
+        match_shots = [step for step in steps if step["name"] == "last ball"]
+        for shot_round, shot in zip(shot_rounds, match_shots, strict=True):
+            rows.append({"game_id": game_id, "match_round": shot_round, **shot})
 
-    shots = pd.DataFrame(rows, columns=["game_id", "match_round", "lead", "is_home", "is_big_chance", "xg", "is_goal"])
+    shots = pd.DataFrame(rows).drop(columns="name")
     goals = shots[shots["is_goal"]].groupby(["game_id", "is_home"]).size()
     matches = schedule.copy()
     matches[["home_urn_red", "away_urn_red"]] = urns
