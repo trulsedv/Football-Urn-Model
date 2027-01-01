@@ -55,25 +55,59 @@ def lookup_tables(s: dict[str, int], beliefs: np.ndarray) -> Tables:
         The tables.
 
     """
+    # The chance of each number of red balls in the match urn (column), for each number in the skill pool (row).
     pool, size = s["skill_pool_size"], s["match_urn_size"]
     skills = np.arange(pool + 1)
     of_skills = hypergeometric(skills, pool, size)
+
+    # Leave out the match urns that none of the teams could realistically draw.
     unlikely = 1e-9
     possible = np.flatnonzero((beliefs @ of_skills > unlikely).any(axis=0))
 
-    # Neighbouring numbers of red balls give nearly the same result, so it is enough to use some of them.
+    # Neighbouring numbers of red balls give nearly the same result, so it is enough to use some of them. The distance
+    # between those used is two thirds of the standard deviation of the draw from a typical skill pool.
     red_share = (beliefs @ skills).mean() / pool
     spread = np.sqrt(size * red_share * (1 - red_share) * (pool - size) / (pool - 1))
     step = max(round(spread / 1.5), 1)
     urns = possible[::step]
 
+    # Each match urn that is used also stands for those that were skipped, so its probability is multiplied by the step.
+    match_urns = step * of_skills[:, urns]
+
+    # Every shot is taken by one of the teams, so the away team's probability is what is left.
     home_shot = home_shot_probability(s, urns)
-    return Tables(
-        urns=urns,
-        match_urns=step * of_skills[:, urns],
-        shooter=np.stack([home_shot, 1 - home_shot]),
-        big_chance=big_chance_probability(s, urns),
-    )
+    shooter = np.stack([home_shot, 1 - home_shot])
+
+    big_chance = big_chance_probability(s, urns)
+    return Tables(urns, match_urns, shooter, big_chance)
+
+
+def label_tables(tables: Tables) -> dict[str, pd.DataFrame]:
+    """Split the tables into small ones with names on the rows and columns, for reading. No calculation uses them.
+
+    Parameters
+    ----------
+    tables : Tables
+        The result of `lookup_tables`.
+
+    Returns
+    -------
+    dict
+        What the probabilities in a table are of, to the table. The probability that the away team shoots is left out,
+        since it is 1 minus that of the home team.
+
+    """
+    drawn = pd.Index(tables.urns, name="red in match urn")
+    skills = pd.RangeIndex(len(tables.match_urns), name="red in skill pool")
+    labelled = {"Red balls drawn into the match urn": pd.DataFrame(tables.match_urns, skills, drawn)}
+
+    home, away = drawn.rename("red in home match urn"), drawn.rename("red in away match urn")
+    for state, probabilities in zip(("level", "home leads", "away leads"), tables.shooter[0], strict=True):
+        labelled[f"Home team shoots, {state}"] = pd.DataFrame(probabilities, home, away)
+    for team, (not_leading, leading) in zip(("Home", "Away"), tables.big_chance, strict=True):
+        labelled[f"{team} shot is a big chance, {team.lower()} does not lead"] = pd.DataFrame(not_leading, home, away)
+        labelled[f"{team} shot is a big chance, {team.lower()} leads"] = pd.DataFrame(leading, home, away)
+    return labelled
 
 
 def xg_densities(s: dict[str, int], xg: np.ndarray) -> np.ndarray:

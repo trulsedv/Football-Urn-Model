@@ -43,7 +43,7 @@ The folders follow the work from data to book:
 - `data/` holds the downloaded shots. It is made on the first run and is not in git.
 - `src/football_urn_model/` is the model, and the only part that is installed.
 - `scripts/` holds the programs that test the model and fit it to the data. Each is named by what it does, and its first line says which section of the book it belongs to. What they share is in `scripts/shared/`.
-- `examples/` holds small programs to run or step through with a debugger while reading the code: `simulate.py` for chapter 4 and `infer.py` for chapter 5.
+- `examples/` holds small programs to run or step through with a debugger while reading the code: `simulate.py` for chapter 4, `infer.py` for chapter 5 and `tables.py` for the lookup tables of appendix A.1.
 - `results/` holds the numbers that the scripts compute, by chapter. The scripts also write the tables and figures into the book.
 
 ## Running
