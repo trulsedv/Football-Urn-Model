@@ -30,6 +30,7 @@ Read each chapter with the code that implements it. The small programs in `examp
 - The scripts that check the model. A wrong check would give false confidence, so read what each one compares with what. The tables and figures need less care.
 - `app.py`. It only shows the game, and no result depends on it.
 - The open questions in B.6.
+- A new section in appendix B on how many seasons of matches the inference needs. Start it from different seasons and compare the beliefs it ends with today, to show how much history is enough (section 5.8).
 
 Never worth reading: `results/`, the figure files and `uv.lock`. Commands make them.
 
