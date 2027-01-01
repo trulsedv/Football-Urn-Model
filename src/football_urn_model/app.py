@@ -80,31 +80,31 @@ def advance(rounds: int) -> None:
             return
         record(step)
         # A round ends with a white ball from the tempo urn, or with the draw from the shot urn.
-        is_round_over = step[0] == "goal" or (step[0] == "tempo" and not step[2])
+        is_round_over = step["name"] == "last ball" or (step["name"] == "tempo" and not step["is_shot"])
         state["is_over"] = is_round_over and len(state["rows"]) == state["rounds"]
         rounds_ended += is_round_over
         if state["is_over"] or rounds_ended >= rounds:
             return
 
 
-def record(step: tuple) -> None:
+def record(step: dict) -> None:
     """Write one step of `play_match` into the match: the match urns, or a cell of the current round's row.
 
     Parameters
     ----------
-    step : tuple
-        The step's name, then what was drawn.
+    step : dict
+        The step's name, and what was drawn.
 
     """
     state = st.session_state
-    name, *values = step
+    name = step["name"]
     row = state["rows"][-1] if state["rows"] else {}
     if name == "match urn":
-        state["urns"][values[0]] = values[1:]
+        state["urns"][step["is_home"]] = step["balls"], step["red"], step["extra_red"]
     elif name == "tempo":
         state["rows"].append(
             {
-                "shot": balls(values[1], 1),
+                "shot": balls(step["is_shot"], 1),
                 "shooter": {True: "", False: ""},
                 "kind": {True: "", False: ""},
                 "shot urn": "",
@@ -113,24 +113,21 @@ def record(step: tuple) -> None:
             },
         )
     elif name == "who shoots":
-        is_home, draws, red = values
+        is_home = step["is_home"]
         # ↺: the draw before was a tie, so all balls went back and both teams draw again.
-        row["shooter"][is_home] += f"{' ↺ ' if row['shooter'][is_home] else ''}{balls(red, draws)}"
+        row["shooter"][is_home] += f"{' ↺ ' if row['shooter'][is_home] else ''}{balls(step['red'], step['balls'])}"
     elif name == "attack":
-        is_home, draws, red = values
-        row["kind"][is_home] = balls(red, draws)
+        row["kind"][step["is_home"]] = balls(step["red"], step["balls"])
     elif name == "defence":
-        is_home, draws, red, is_big_chance = values
-        row["kind"][is_home] = f"{balls(red, draws)} → {'big' if is_big_chance else 'ordinary'}"
+        kind = "big" if step["is_big_chance"] else "ordinary"
+        row["kind"][step["is_home"]] = f"{balls(step['red'], step['balls'])} → {kind}"
     elif name == "shot urn":
-        red_drawn, shot_urn_red = values
         # The draw ends with the second white ball; the red ones are written first.
-        row["shot urn"] = f"{balls(red_drawn, red_drawn + 2)} → {shot_urn_red} red"
-    elif name == "goal":
-        _, is_home, _, xg, is_goal = values
-        row["xg"] = f"{xg:.2f}"
-        row["goal"] = "GOAL" if is_goal else "-"
-        state["score"][is_home] += is_goal
+        row["shot urn"] = f"{balls(step['red_drawn'], step['red_drawn'] + 2)} → {step['shot_urn_red']} red"
+    elif name == "last ball":
+        row["xg"] = f"{step['xg']:.2f}"
+        row["goal"] = "GOAL" if step["is_goal"] else "-"
+        state["score"][step["is_home"]] += step["is_goal"]
 
 
 def show_rounds(rows: list[dict]) -> None:
