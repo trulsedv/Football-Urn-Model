@@ -162,6 +162,10 @@ def match_likelihoods(s: dict[str, int], tables: Tables, shots: pd.DataFrame) ->
         matches, first_shots = np.unique(of_team["match"], return_index=True)
         for match, kinds_in_match in zip(matches, np.split(kinds, first_shots[1:]), strict=True):
             log_likelihood[match] += logs[kinds_in_match].sum(axis=0)
+
+    # Two match urns that always tie at a level score, such as two with only red balls, cannot have been drawn.
+    always_tie = np.isnan(tables.shooter[0, 0]).ravel()
+    log_likelihood[:, always_tie] = -np.inf
     scaled = np.exp(log_likelihood - log_likelihood.max(axis=1, keepdims=True))
     return scaled.reshape(-1, len(tables.urns), len(tables.urns))
 
