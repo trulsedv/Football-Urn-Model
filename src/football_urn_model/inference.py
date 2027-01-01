@@ -191,10 +191,21 @@ def update(
         The two beliefs after the match.
 
     """
+    # How probable each match urn was before the match, averaged over the skill the team may have.
     home_match_urn = home_belief @ match_urns
     away_match_urn = away_belief @ match_urns
-    home_after = home_belief * (match_urns @ (likelihood @ away_match_urn))
-    away_after = away_belief * (match_urns @ (home_match_urn @ likelihood))
+
+    # How well the match fits each match urn of a team, averaged over the match urns the opponent may have had.
+    fit_of_home_urn = likelihood @ away_match_urn
+    fit_of_away_urn = home_match_urn @ likelihood
+
+    # How well the match fits each skill, averaged over the match urns that a team with that skill may draw.
+    fit_of_home_skill = match_urns @ fit_of_home_urn
+    fit_of_away_skill = match_urns @ fit_of_away_urn
+
+    # Bayes' rule: the belief before the match times the fit, scaled to add up to 1.
+    home_after = home_belief * fit_of_home_skill
+    away_after = away_belief * fit_of_away_skill
     return home_after / home_after.sum(), away_after / away_after.sum()
 
 
