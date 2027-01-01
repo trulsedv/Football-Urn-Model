@@ -17,7 +17,7 @@ def main() -> None:
     # A new match gets the next seed; the button's callback runs before the sidebar reads the seed.
     if st.button("New match", on_click=lambda: state.update(seed=state["seed"] + 1)) or "steps" not in state:
         rng = np.random.default_rng(seed)
-        state["steps"] = play_match(home_red_balls, away_red_balls, settings, rng)
+        state["steps"] = iter(play_match(home_red_balls, away_red_balls, settings, rng))
         state.update({"urns": {}, "rows": [], "score": {True: 0, False: 0}, "is_over": False})
         state["rounds"] = settings["rounds"]
 
@@ -80,7 +80,7 @@ def advance(rounds: int) -> None:
             return
         record(step)
         # A round ends with a white ball from the tempo urn, or with the draw from the shot urn.
-        is_round_over = step["name"] == "last ball" or (step["name"] == "tempo" and not step["is_shot"])
+        is_round_over = step["name"] == "goal" or (step["name"] == "shot" and not step["is_shot"])
         state["is_over"] = is_round_over and len(state["rows"]) == state["rounds"]
         rounds_ended += is_round_over
         if state["is_over"] or rounds_ended >= rounds:
@@ -99,9 +99,9 @@ def record(step: dict) -> None:
     state = st.session_state
     name = step["name"]
     row = state["rows"][-1] if state["rows"] else {}
-    if name == "match urn":
+    if name == "form":
         state["urns"][step["is_home"]] = step["balls"], step["red"], step["extra_red"]
-    elif name == "tempo":
+    elif name == "shot":
         state["rows"].append(
             {
                 "shot": balls(step["is_shot"], 1),
@@ -116,15 +116,15 @@ def record(step: dict) -> None:
         is_home = step["is_home"]
         # ↺: the draw before was a tie, so all balls went back and both teams draw again.
         row["shooter"][is_home] += f"{' ↺ ' if row['shooter'][is_home] else ''}{balls(step['red'], step['balls'])}"
-    elif name == "attack":
+    elif name == "kind of chance" and step["is_attacking"]:
         row["kind"][step["is_home"]] = balls(step["red"], step["balls"])
-    elif name == "defence":
+    elif name == "kind of chance":
         kind = "big" if step["is_big_chance"] else "ordinary"
         row["kind"][step["is_home"]] = f"{balls(step['red'], step['balls'])} → {kind}"
-    elif name == "shot urn":
+    elif name == "xg":
         # The draw ends with the second white ball; the red ones are written first.
         row["shot urn"] = f"{balls(step['red_drawn'], step['red_drawn'] + 2)} → {step['shot_urn_red']} red"
-    elif name == "last ball":
+    elif name == "goal":
         row["xg"] = f"{step['xg']:.2f}"
         row["goal"] = "GOAL" if step["is_goal"] else "-"
         state["score"][step["is_home"]] += step["is_goal"]
