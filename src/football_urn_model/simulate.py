@@ -52,7 +52,7 @@ def simulate_match(
     """
     steps = play_match(home_red_balls, away_red_balls, settings, rng)
     keys = ["lead", "is_home", "is_big_chance", "xg", "is_goal"]
-    return [{key: step[key] for key in keys} for step in steps if step["name"] == "goal"]
+    return [{key: step[key] for key in keys} for step in steps if step["name"] == "summary"]
 
 
 def play_match(
@@ -81,7 +81,8 @@ def play_match(
         "form" of both teams. Each round has the step "shot" and, if there is one, then "who shoots" (both teams, and
         again after a tie), "kind of chance" (both teams), "xg" and "goal". In the steps where a team draws, is_home
         says which team, balls how many it draws and red how many of them are red. The second step of "who shoots" and
-        of "kind of chance" also has what the two draws decided.
+        of "kind of chance" also has what the two draws decided. Every shot ends with a "summary" of it, which is not
+        a draw.
 
     """
     # Before the match, both teams fill a match urn from their skill pool. The home team then adds extra red balls.
@@ -117,14 +118,18 @@ def play_match(
 
         # 5. One ball from the shot urn. If it is red, the shot is a goal.
         is_goal = bool(rng.integers(settings["shot_urn_size"]) < shot_urn_red)
-        steps.append({
-            "name": "goal",
-            "lead": lead,
-            "is_home": is_home,
-            "is_big_chance": is_big_chance,
-            "xg": draw["xg"],
-            "is_goal": is_goal,
-        })
+        steps.extend([
+            {"name": "goal", "is_home": is_home, "is_goal": is_goal},
+            {
+                "name": "summary",
+                "round": round_number,
+                "lead": lead,
+                "is_home": is_home,
+                "is_big_chance": is_big_chance,
+                "xg": draw["xg"],
+                "is_goal": is_goal,
+            },
+        ])
         if is_goal:
             lead += 1 if is_home else -1
     return steps
@@ -206,13 +211,20 @@ def who_shoots(
     draws = []
     while True:
         home_drawn = int(rng.hypergeometric(home_red, home_size - home_red, home_draws))
-        draws.append({"name": "who shoots", "is_home": True, "balls": home_draws, "red": home_drawn})
+        draws.append({"name": "who shoots", "lead": lead, "is_home": True, "balls": home_draws, "red": home_drawn})
         away_drawn = int(rng.hypergeometric(away_red, away_size - away_red, away_draws))
         if home_drawn == away_drawn:
             result = "tie, draw again"
         else:
             result = "home shoots" if home_drawn > away_drawn else "away shoots"
-        draws.append({"name": "who shoots", "is_home": False, "balls": away_draws, "red": away_drawn, "result": result})
+        draws.append({
+            "name": "who shoots",
+            "lead": lead,
+            "is_home": False,
+            "balls": away_draws,
+            "red": away_drawn,
+            "result": result,
+        })
         if home_drawn != away_drawn:
             return home_drawn > away_drawn, draws
 
@@ -256,6 +268,7 @@ def ordinary_or_big(
         "name": "kind of chance",
         "is_home": is_home,
         "is_attacking": True,
+        "shooter_leads": shooter_leads,
         "balls": shooter_draws,
         "red": shooter_drawn,
     }
@@ -263,6 +276,7 @@ def ordinary_or_big(
         "name": "kind of chance",
         "is_home": not is_home,
         "is_attacking": False,
+        "shooter_leads": shooter_leads,
         "balls": defender_draws,
         "red": defender_drawn,
         "is_big_chance": is_big_chance,
