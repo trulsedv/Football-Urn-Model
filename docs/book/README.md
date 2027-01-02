@@ -20,6 +20,7 @@ This folder holds the book, one file per chapter. It is the source of truth for 
 | A | Appendix: computation | [A-computation.md](A-computation.md) | No |
 | B | Appendix: data and checks | [B-data-and-checks.md](B-data-and-checks.md) | No |
 | C | Appendix: symbols | [C-symbols.md](C-symbols.md) | No |
+| D | Appendix: inference from goals | [D-inference-from-goals.md](D-inference-from-goals.md) | No |
 
 The last column says which chapters the author has reviewed. Chapter 8 uses the validation season until the review is finished, and then the final test on the test season is added.
 
