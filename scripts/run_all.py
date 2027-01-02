@@ -20,6 +20,7 @@ from scripts import (
     fit,
     game_state,
     premier_league,
+    result_distribution,
     show_signals,
     team_skill,
     validation,
@@ -31,7 +32,15 @@ from scripts import (
 def main() -> None:
     """Run the scripts one at a time, since each of them uses several processor cores."""
     of_real_data = [check_data, game_state, fit, validation, premier_league, xg_evidence, xg_histograms]
-    of_simulated_data = [check_inference, check_leagues, check_predictions, show_signals, check_fit, check_one_season]
+    of_simulated_data = [
+        result_distribution,
+        check_inference,
+        check_leagues,
+        check_predictions,
+        show_signals,
+        check_fit,
+        check_one_season,
+    ]
     scripts = [check_formulas, *of_real_data, *of_simulated_data, team_skill]  # the last uses a result of show_signals
 
     # The scripts start many processes, and these get in each other's way if each of them uses several threads. NumPy

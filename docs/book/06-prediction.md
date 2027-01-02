@@ -68,13 +68,33 @@ The prediction for an away shot, $P_A(v \mid g)$, is the same with $\ell_A$ and 
 
 ## 6.4 The result
 
-Section 4.8 gives the probabilities of a home win, a draw and an away win when the match urns are known. Before the match, they are averaged over the match urns:
+Section 4.8 gives the probabilities of a home win, a draw and an away win when the match urns are known. For a pair of skill pools with $s_H$ and $s_A$ red balls, they are averaged over the match urns the teams could draw:
 
 $$
-P(\text{home win}) = \sum_{j, k} \omega(j, k) \thinspace P(\text{home win} \mid j, k)
+P(\text{home win} \mid s_H, s_A) = \sum_{j, k} h(j \mid s_H, M_s, M_u) \thinspace h(k \mid s_A, M_s, M_u) \thinspace P(\text{home win} \mid j, k)
 $$
 
-and the same for a draw and an away win.
+and the same for a draw and an away win. This takes in form on the day and the luck in the match, but not that we do not know the teams' skill.
+
+That uncertainty is described by a distribution. Each pair of skill pools gives three result probabilities, and the pair itself has the probability $\pi_H(s_H) \thinspace \pi_A(s_A)$. All the pairs together show which result probabilities are possible, and how probable each of them is.
+
+The prediction is the mean of this distribution:
+
+$$
+P(\text{home win}) = \sum_{s_H, s_A} \pi_H(s_H) \thinspace \pi_A(s_A) \thinspace P(\text{home win} \mid s_H, s_A) = \sum_{j, k} \omega(j, k) \thinspace P(\text{home win} \mid j, k)
+$$
+
+The last step puts in $\omega$ from section 6.1, so the mean can be computed without the distribution.
+
+The figure shows the distribution for a made-up match, where the home team has 615 red balls on average and the away team 611. The beliefs are bell-shaped, with a standard deviation of 5 red balls in the left panel and 2 in the right, which is about what remains after a season (section 5.11). In each corner of the triangle, one result is certain, and it becomes less probable towards the opposite side. The triangle is split into small cells, and the colour of a cell shows how probable it is that the result probabilities lie in it.
+
+![How uncertain the result probabilities are with wide and narrow beliefs about skill](figures/6-result-distribution.png)
+
+<!-- distribution 6.4 start -->
+The middle 80% of the distribution goes from 28% to 75% for a home win in the left panel, and from 42% to 64% in the right one. The mean is almost the same, 52% and 53%.
+<!-- distribution 6.4 end -->
+
+The cells lie along a curve because the result depends almost only on the difference in skill between the teams. Less uncertainty about skill makes the coloured part of the curve shorter.
 
 ## 6.5 Testing the formulas
 
